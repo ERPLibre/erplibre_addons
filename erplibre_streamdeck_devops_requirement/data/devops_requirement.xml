@@ -6770,7 +6770,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="missing">No automated test checks it: it needs a USB Stream Deck, and the long test and the tests of the games repository stop where a game goes on to the hardware. Manual check, a deck plugged in: run make streamdeck_&lt;id&gt;, whose hand-over stops the deck service and passes the game's exit code on, play, quit the game the way its --help states, then run echo $?, which prints 0. Repeat for each game whose --help states its own way to quit.</field>
+        <field name="missing">No automated test checks it: it needs a USB Stream Deck, and the long test and the tests of the games repository stop where a game goes on to the hardware. Manual check, a deck plugged in: run script/install/erplibre_home_streamdeck_handover.sh .venv.streamdeck/bin/python script/stream_deck/games/game_&lt;id&gt;.py, the command make streamdeck_&lt;id&gt; runs, whose hand-over stops the deck service and passes the game's exit code on; play, quit the game the way its --help states, then run echo $?, which prints 0. make streamdeck_&lt;id&gt; is no check of a game quit by Ctrl+C: the SIGINT reaches make too, which dies of it, and echo $? prints 130 whatever the game's code. Repeat for each game whose --help states its own way to quit.</field>
         <field name="notes">Origin: long test needed.</field>
     </record>
     <record id="req_sd_grepo_r91" model="devops.requirement">

@@ -386,6 +386,31 @@ class TestStreamdeckRequirementData(TransactionCase):
                 self.assertFalse(requirement.missing)
                 self.assertFalse(requirement.test_ids)
 
+    def test_the_manual_exit_check_of_a_game_warns_of_make_and_ctrl_c(self):
+        # make, tué par le SIGINT d'un Ctrl+C, sort en 130 quel que soit le
+        # code du jeu : la vérification à la main le dit, et nomme la
+        # commande de la passation qui rend le code du jeu lui-même.
+        missing = self._requirement("SD-GREPO-R90").missing
+        self.assertIn("130", missing)
+        self.assertIn("SIGINT", missing)
+        self.assertIn(
+            "script/install/erplibre_home_streamdeck_handover.sh "
+            ".venv.streamdeck/bin/python "
+            "script/stream_deck/games/game_<id>.py",
+            missing,
+        )
+
+    def test_the_bounded_imports_of_a_game_are_proved_by_their_test(self):
+        # Le test des jeux qui borne les imports d'un jeu, imbriqués
+        # compris, prouve SD-GREPO-R89 et son texte le cite.
+        reference = (
+            "streamdeck_game:tests/test_contract.py::TestLayout::"
+            "test_a_game_imports_nothing_above_the_repository"
+        )
+        requirement = self._requirement("SD-GREPO-R89")
+        self.assertIn(reference, requirement.achievement)
+        self.assertIn(reference, requirement.test_ids.mapped("reference"))
+
     def test_notes_open_on_an_origin(self):
         for requirement in self.requirements:
             self.assertRegex(requirement.notes or "", ORIGIN, requirement.code)
