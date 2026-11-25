@@ -2125,9 +2125,8 @@ erplibre_home_mobile:doc/SERVICES.base.md states the design but not its rational
         <field name="devsecops_stage">plan</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_streamdeck:tests/streamdeck_stubs.py states that the diff of the JSON files is what gets reviewed.</field>
-        <field name="missing">The repository does not state that a commit rewriting goldens lists each golden and its reason.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre_streamdeck:README.base.md, section Tests, in English and French, and the docstring of check_golden in erplibre_streamdeck:tests/streamdeck_stubs.py: a commit that rewrites goldens lists each rewritten golden with the behaviour change behind it, and a golden that changes without a behaviour change is a bug. The diff of the JSON files is what gets reviewed.</field>
         <field name="notes">Origin: documented only.</field>
     </record>
     <record id="req_sd_defects_r87" model="devops.requirement">
@@ -2221,9 +2220,8 @@ erplibre_home_mobile:doc/SERVICES.base.md states the design but not its rational
         <field name="devsecops_stage">plan</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">SD-DEFECTS-R85 pins the update-from-package mode.</field>
-        <field name="missing">The repository does not state that a commit rewriting goldens lists each golden and its reason.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">SD-DEFECTS-R85 pins the update-from-package mode. erplibre_streamdeck:README.base.md, section Tests, and the docstring of check_golden in erplibre_streamdeck:tests/streamdeck_stubs.py state the accepted risk: update-from-package writes a golden from the package under test, so a fault of the package reaches the golden too, and the list of rewritten goldens of a commit is where it gets reviewed.</field>
         <field name="notes">Origin: documented only.</field>
     </record>
     <record id="req_sd_defects_r94" model="devops.requirement">
@@ -2341,15 +2339,14 @@ erplibre:long_test/README.base.md says only that a VM has no deck; no README sta
         <field name="sequence" eval="40" />
         <field name="moscow">must</field>
         <field name="requirement_type">security</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
+        <field name="done" eval="True" />
         <field name="security_relevant" eval="True" />
         <field name="description">An automatic login on the user's machine would open the session without a password.</field>
-        <field name="achievement">Only erplibre:long_test/install_erplibre_home.py (autologin) writes the autologin keys of the display manager, inside the long test's VMs; erplibre:script/install/install_erplibre_home.sh never writes them. erplibre:long_test/README.base.md describes the VM autologin.</field>
-        <field name="missing">No test asserts that the installer never writes an autologin key, and no README states the rule.</field>
-        <field name="notes">Origin: documented only.</field>
+        <field name="achievement">Only erplibre:long_test/install_erplibre_home.py (autologin) writes the autologin keys of the display manager, inside the long test's VMs. erplibre:script/install/install_erplibre_home.sh never writes them: erplibre:test/test_install_erplibre_home.py::LAutologin::test_neither_the_script_nor_what_it_sources_names_an_autologin; erplibre:test/test_install_erplibre_home.py::LAutologin::test_no_run_writes_an_autologin_key_on_any_family, the latter by a --dry-run of each family, install and uninstall. erplibre:long_test/README.base.md and erplibre:doc/erplibre_home_gnome_extension.base.md state the rule.</field>
+        <field name="notes">Origin: documented only; a unit test pins it.</field>
     </record>
     <record id="req_sd_deploy_r05" model="devops.requirement">
         <field name="code">SD-DEPLOY-R05</field>
@@ -3900,8 +3897,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="achievement">Stage 2 of the long test checks that the rule is written and holds uaccess and 0fd9 (SD-DEPLOY-R114).</field>
-        <field name="missing">Open risk: the long test runs in VMs without USB, so no test proves that the uaccess rule grants the session user access to a plugged-in deck. No README states this limit: erplibre:long_test/README.base.md says only that a VM has no deck.</field>
+        <field name="achievement">Stage 2 of the long test checks that the rule is written and holds uaccess and 0fd9 (SD-DEPLOY-R114). erplibre:long_test/README.base.md states the limit: the VMs have no USB, so stage 2 proves the rule written, not the access it grants, and names erplibre:long_test/usb_passthrough.py.</field>
+        <field name="missing">Open risk: no test proves that the uaccess rule grants the session user access to a plugged-in deck. The long test that would prove it passes the emulated deck of erplibre:long_test/usb_passthrough.py into the install VM, then reads the ACL of its device node with getfacl; it needs sudo, dummy_hcd and a VM.</field>
         <field name="notes">Origin: documented only.</field>
     </record>
     <record id="req_sd_deploy_r127" model="devops.requirement">
@@ -4100,9 +4097,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: erplibre-home-gnome-extension:extension.js applies these changes from its GSettings handlers, and erplibre:long_test/install_erplibre_home.py checks only that the indicators mount at enable, not a live toggle or reorder. The manual checklist erplibre-home-gnome-extension:test/manual.md lists it.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/extension.test.js::enable-&lt;id&gt; and button-order apply live, without re-enable: a change of an enable-&lt;id&gt; key or of button-order reaches the panel while the extension stays enabled.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r10" model="devops.requirement">
         <field name="code">SD-EXT-R10</field>
@@ -4247,12 +4244,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="240" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:extension.js runs runSchemaMigrations (1→2) at enable, then the asynchronous runMigrationGjs of erplibre-home-gnome-extension:lib/settings.js sets schema-version back to 1 on the first enable with migration-done false. The next enable reruns the step v1→v2, and migrateFilmToMedia refills an emptied media list from a non-empty films list.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">runMigrationGjs of erplibre-home-gnome-extension:lib/settings.js only raises schema-version: erplibre-home-gnome-extension:test/unit/extension.test.js::a second enable does not rerun the v1 to v2 migration; erplibre-home-gnome-extension:test/unit/settings.test.js::the legacy migration never lowers schema-version.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r25" model="devops.requirement">
         <field name="code">SD-EXT-R25</field>
@@ -4305,14 +4302,13 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="sequence" eval="280" />
         <field name="moscow">must</field>
         <field name="requirement_type">security</field>
-        <field name="devsecops_stage">plan</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
+        <field name="done" eval="True" />
         <field name="security_relevant" eval="True" />
-        <field name="achievement">MasterPasswordCache in erplibre-home-gnome-extension:lib/keepass.js holds the password in memory for its TTL, and keepassxc-cli receives it on stdin (SD-EXT-R60); erplibre-home-gnome-extension:README.base.md, section KeepassXC, documents the in-memory cache.</field>
-        <field name="missing">No test asserts that the password never reaches a file or a GSettings key.</field>
-        <field name="notes">Origin: documented only.</field>
+        <field name="achievement">MasterPasswordCache in erplibre-home-gnome-extension:lib/keepass.js holds the password in memory for its TTL, and keepassxc-cli receives it on stdin (SD-EXT-R60); erplibre-home-gnome-extension:README.base.md, section KeepassXC, documents the in-memory cache. erplibre-home-gnome-extension:test/unit/erplibre.test.js::the master password reaches keepassxc-cli stdin, nothing else: after an unlock the password is in no file of the test environment, no settings key, no argument, no environment variable and no notification, only on the stdin of keepassxc-cli.</field>
+        <field name="notes">Origin: documented only; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r29" model="devops.requirement">
         <field name="code">SD-EXT-R29</field>
@@ -4347,9 +4343,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the item lives in GJS in erplibre-home-gnome-extension:indicators/controller.js; only the manual checklist erplibre-home-gnome-extension:test/manual.md lists it.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/extension.test.js::the controller's Open prefs opens the preferences.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r33" model="devops.requirement">
         <field name="code">SD-EXT-R33</field>
@@ -4360,9 +4356,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: erplibre-home-gnome-extension:test/unit/spawn.test.js::buildTerminalArgv with cwd + command pins only the shape of the argv; the 'claude --resume' command is written in the GJS Resume button of erplibre-home-gnome-extension:indicators/pencil.js, which no test reaches.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/pencil-indicator.test.js::Resume runs claude --resume in a terminal at the path.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r34" model="devops.requirement">
         <field name="code">SD-EXT-R34</field>
@@ -4373,9 +4369,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the Fresh button lives in GJS in erplibre-home-gnome-extension:indicators/pencil.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/pencil-indicator.test.js::Fresh runs claude without a flag at the path.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r35" model="devops.requirement">
         <field name="code">SD-EXT-R35</field>
@@ -4383,12 +4379,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="350" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:indicators/pencil.js runs terminal-claude-cmd without a dialog; the manual checklist erplibre-home-gnome-extension:test/manual.md describes that simplification, and no design drops the dialog.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Custom… of erplibre-home-gnome-extension:indicators/pencil.js opens a dialog prefilled with terminal-claude-cmd and runs the typed command in a terminal at the path; a cancel or an empty command runs nothing: erplibre-home-gnome-extension:test/unit/pencil-indicator.test.js::Custom… asks the command, prefilled, and runs what is typed.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r36" model="devops.requirement">
         <field name="code">SD-EXT-R36</field>
@@ -4396,12 +4392,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="360" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:indicators/pencil.js passes no onDelete to the dialog, and erplibre-home-gnome-extension:ui/path-dialog.js has no Delete button.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:ui/path-dialog.js shows a Delete button when it edits an entry: erplibre-home-gnome-extension:test/unit/pencil-indicator.test.js::✎ then Delete removes the entry from paths.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r37" model="devops.requirement">
         <field name="code">SD-EXT-R37</field>
@@ -4409,12 +4405,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="370" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:ui/path-dialog.js has no file chooser, while the manual checklist erplibre-home-gnome-extension:test/manual.md expects one. The menu part is in place in erplibre-home-gnome-extension:indicators/pencil.js.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/pencil-indicator.test.js::Add path: label, path, a folder chooser and recent paths; erplibre-home-gnome-extension:test/unit/pencil-indicator.test.js::the menu ends with a separator, Add path and Open prefs.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r38" model="devops.requirement">
         <field name="code">SD-EXT-R38</field>
@@ -4438,9 +4434,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the push happens in _launch, in GJS, in erplibre-home-gnome-extension:indicators/pencil.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/pencil-indicator.test.js::each launch pushes its path to recent-paths, capped: Resume, Fresh and Custom… each push their path.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r39" model="devops.requirement">
         <field name="code">SD-EXT-R39</field>
@@ -4460,12 +4456,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="410" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:lib/spawn.js tries gnome-terminal, then kgx, then xterm. Start server (erplibre-home-gnome-extension:indicators/erplibre.js) and the SSH terminal (erplibre-home-gnome-extension:indicators/network.js) return silently when no terminal is found.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/spawn.test.js::findTerminal tries gnome-terminal, then xterm, then kgx; erplibre-home-gnome-extension:test/unit/erplibre.test.js::without a terminal Start server and TODO notify; erplibre-home-gnome-extension:test/unit/network.test.js::without a terminal SSH terminal notifies.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r41" model="devops.requirement">
         <field name="code">SD-EXT-R41</field>
@@ -4512,12 +4508,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="450" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:indicators/media.js passes the position to mpv as typed, and parsePosition (erplibre-home-gnome-extension:lib/spawn.js) logs nothing on failure.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">normalisePosition of erplibre-home-gnome-extension:lib/spawn.js writes the position as HH:MM:SS before mpv: erplibre-home-gnome-extension:test/unit/media-indicator.test.js::mpv starts at the position written as HH:MM:SS; erplibre-home-gnome-extension:test/unit/spawn.test.js::parsePosition warns on text it cannot read, never on empty.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r45" model="devops.requirement">
         <field name="code">SD-EXT-R45</field>
@@ -4554,9 +4550,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the check lives in GJS in erplibre-home-gnome-extension:ui/media-dialog.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/media-indicator.test.js::the media dialog refuses an empty URL, nothing saved.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r48" model="devops.requirement">
         <field name="code">SD-EXT-R48</field>
@@ -4594,9 +4590,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the scan is in erplibre-home-gnome-extension:lib/erplibre-detect.js and its GJS caller in erplibre-home-gnome-extension:indicators/erplibre.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/erplibre.test.js::local instances come from the pattern only with auto-detect on.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r51" model="devops.requirement">
         <field name="code">SD-EXT-R51</field>
@@ -4620,9 +4616,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the menu item is in erplibre-home-gnome-extension:indicators/erplibre.js and the D-Bus action in erplibre-home-gnome-extension:extension.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/erplibre.test.js::Start server runs make run in the local path, local only; erplibre-home-gnome-extension:test/unit/extension.test.js::OpenInstance start_server on a local id runs make run there.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r53" model="devops.requirement">
         <field name="code">SD-EXT-R53</field>
@@ -4672,12 +4668,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="590" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:ui/instance-dialog.js shows no marker; only erplibre-home-gnome-extension:README.base.md calls xdotool experimental.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:ui/instance-dialog.js marks xdotool as experimental in the hint of the field and in a line under it: erplibre-home-gnome-extension:test/unit/erplibre.test.js::the instance dialog marks xdotool as experimental.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r57" model="devops.requirement">
         <field name="code">SD-EXT-R57</field>
@@ -4688,9 +4684,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the menu is built in GJS in erplibre-home-gnome-extension:indicators/erplibre.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/erplibre.test.js::the login method none hides Auto-login; erplibre-home-gnome-extension:test/unit/erplibre.test.js::the KeePassXC items need both a database and an entry.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r58" model="devops.requirement">
         <field name="code">SD-EXT-R58</field>
@@ -4702,10 +4698,10 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
+        <field name="done" eval="True" />
         <field name="security_relevant" eval="True" />
-        <field name="missing">No long test checks it yet: the copy runs in GJS in erplibre-home-gnome-extension:indicators/erplibre.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/erplibre.test.js::Copy username and password copy what keepassxc-cli shows.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r59" model="devops.requirement">
         <field name="code">SD-EXT-R59</field>
@@ -4753,13 +4749,13 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="sequence" eval="650" />
         <field name="moscow">must</field>
         <field name="requirement_type">security</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
+        <field name="done" eval="True" />
         <field name="security_relevant" eval="True" />
-        <field name="missing">erplibre-home-gnome-extension:indicators/erplibre.js notifies and invalidates the cache but never prompts again; the prompt comes back only at the next click.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/erplibre.test.js::a wrong master password notifies and prompts again once; erplibre-home-gnome-extension:test/unit/erplibre.test.js::a second wrong master password stops prompting.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r63" model="devops.requirement">
         <field name="code">SD-EXT-R63</field>
@@ -4770,9 +4766,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the menu is built in GJS in erplibre-home-gnome-extension:indicators/erplibre.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/erplibre.test.js::the menu ends with Add remote and Re-scan local; erplibre-home-gnome-extension:test/unit/erplibre.test.js::Edit instance opens the instance dialog prefilled.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r64" model="devops.requirement">
         <field name="code">SD-EXT-R64</field>
@@ -4796,9 +4792,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the filter lives in the GJS indicator erplibre-home-gnome-extension:indicators/network.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::wildcard Host stanzas are left out of Configured.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r65" model="devops.requirement">
         <field name="code">SD-EXT-R65</field>
@@ -4806,12 +4802,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="690" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">parseSshConfig in erplibre-home-gnome-extension:lib/ssh-config.js stores an Include line inside a Host block as a field of that host (fields.Include), where the directive must be ignored. Only an Include before the first Host is ignored, which erplibre-home-gnome-extension:test/unit/ssh-config.test.js::parseSshConfig ignores an Include before the first Host pins.</field>
-        <field name="notes">Origin: unit test missing; its unit test shows the violation.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">parseSshConfig in erplibre-home-gnome-extension:lib/ssh-config.js ignores an Include line wherever it stands: erplibre-home-gnome-extension:test/unit/ssh-config.test.js::parseSshConfig ignores an Include inside a Host block; erplibre-home-gnome-extension:test/unit/ssh-config.test.js::parseSshConfig ignores an Include before the first Host.</field>
+        <field name="notes">Origin: unit test missing; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r66" model="devops.requirement">
         <field name="code">SD-EXT-R66</field>
@@ -4834,9 +4830,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: both items live in GJS in erplibre-home-gnome-extension:indicators/network.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::Copy hostname and Copy IP copy the name and the address.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r68" model="devops.requirement">
         <field name="code">SD-EXT-R68</field>
@@ -4844,12 +4840,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="720" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:indicators/network.js opens sftp://&lt;ip&gt; without the user.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::Open Files opens sftp://alias, or sftp://user@ip once scanned: the user is network-ssh-user, else $USER.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r69" model="devops.requirement">
         <field name="code">SD-EXT-R69</field>
@@ -4861,7 +4857,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:indicators/network.js shows the details as notifications, without latency.</field>
+        <field name="achievement">erplibre-home-gnome-extension:ui/details-dialog.js shows the details of a host in a dialog: erplibre-home-gnome-extension:test/unit/network.test.js::Show details opens a dialog: hostname, latency, ports.</field>
+        <field name="missing">The latency is the time of the nc probe only: nmap -oG prints none, so a host found by nmap shows '?' as its latency.</field>
         <field name="notes">Origin: violated.</field>
     </record>
     <record id="req_sd_ext_r70" model="devops.requirement">
@@ -4895,12 +4892,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="760" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:indicators/network.js scans only the first range, cidrs[0].</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::every range of network-cidrs is scanned: the hosts are merged by address.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r73" model="devops.requirement">
         <field name="code">SD-EXT-R73</field>
@@ -4908,12 +4905,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="770" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:indicators/network.js has no open-state-changed handler, so opening the menu starts no scan.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::opening the menu starts a scan.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r74" model="devops.requirement">
         <field name="code">SD-EXT-R74</field>
@@ -4924,9 +4921,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the header is built in GJS in erplibre-home-gnome-extension:indicators/network.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::the header shows the subnet, the last scan and the scanning state.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r75" model="devops.requirement">
         <field name="code">SD-EXT-R75</field>
@@ -4937,9 +4934,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the timer lives in GJS in erplibre-home-gnome-extension:indicators/network.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::network-auto-refresh-sec registers a timer that rescans.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r76" model="devops.requirement">
         <field name="code">SD-EXT-R76</field>
@@ -4950,9 +4947,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the guard and the cancellation live in GJS in erplibre-home-gnome-extension:indicators/network.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::one scan at a time; destroy cancels the running one: a cancelled scan kills its nmap.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r77" model="devops.requirement">
         <field name="code">SD-EXT-R77</field>
@@ -4960,12 +4957,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="810" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:indicators/network.js sends a notification instead, and the header shows 'Subnet: ?'.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::with no network the menu says so, without a notification: the header line reads '(no network detected)'.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r78" model="devops.requirement">
         <field name="code">SD-EXT-R78</field>
@@ -4973,12 +4970,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="820" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:lib/network.js puts no timeout on the scan.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">SCAN_TIMEOUT_MS bounds the nmap and the nc scans: erplibre-home-gnome-extension:test/unit/network.test.js::a scan longer than 30 s is killed, notified, its hosts kept; erplibre-home-gnome-extension:test/unit/network.test.js::a finished scan removes its 30 s limit.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r79" model="devops.requirement">
         <field name="code">SD-EXT-R79</field>
@@ -4986,12 +4983,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="830" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:lib/network.js throws on an invalid CIDR; the scan in erplibre-home-gnome-extension:indicators/network.js wraps it in try/finally without catch, and the nmap path notifies nothing.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::an invalid range is skipped with a notification; erplibre-home-gnome-extension:test/unit/network.test.js::isValidCidrV4 accepts a.b.c.d/n only: on the nmap and the nc paths alike.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r80" model="devops.requirement">
         <field name="code">SD-EXT-R80</field>
@@ -5015,9 +5012,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the line is built in GJS in erplibre-home-gnome-extension:indicators/device.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/device.test.js::with no deck a non-clickable line says so.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r82" model="devops.requirement">
         <field name="code">SD-EXT-R82</field>
@@ -5028,9 +5025,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the labels are built in GJS in erplibre-home-gnome-extension:indicators/device.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/device.test.js::two identical decks are told apart by their serial.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r84b" model="devops.requirement">
         <field name="code">SD-EXT-R84b</field>
@@ -5041,9 +5038,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the restart lives in GJS in erplibre-home-gnome-extension:indicators/device.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/device.test.js::without the unit, Restart kills the pidfile PID, relaunches in 500 ms: the path of the pidfile is read at the call.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r85" model="devops.requirement">
         <field name="code">SD-EXT-R85</field>
@@ -5066,9 +5063,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: both live in GJS in erplibre-home-gnome-extension:indicators/device.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/device.test.js::Re-scan USB and the auto-refresh timer rescan the decks.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r87" model="devops.requirement">
         <field name="code">SD-EXT-R87</field>
@@ -5076,12 +5073,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="920" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:lib/usb.js returns [] silently when lsusb is missing.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">requireLsusb of erplibre-home-gnome-extension:lib/usb.js: erplibre-home-gnome-extension:test/unit/device.test.js::without lsusb, Show details asks once to install usbutils.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r88" model="devops.requirement">
         <field name="code">SD-EXT-R88</field>
@@ -5089,12 +5086,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="930" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:indicators/device.js shows both as notifications, the details cut at 800 characters, like the network details of SD-EXT-R69.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/device.test.js::Show details opens the whole lsusb -v output in a dialog; erplibre-home-gnome-extension:test/unit/device.test.js::Status opens a dialog with the deck's bus, device and serial.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r89" model="devops.requirement">
         <field name="code">SD-EXT-R89</field>
@@ -5105,9 +5102,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the page is built in erplibre-home-gnome-extension:prefs.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::a drop on the order list rewrites button-order; erplibre-home-gnome-extension:test/unit/prefs.test.js::the Buttons page has one SwitchRow per indicator, bound.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r90" model="devops.requirement">
         <field name="code">SD-EXT-R90</field>
@@ -5118,9 +5115,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the bindings are made in erplibre-home-gnome-extension:prefs.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::the Pencil, ERPLibre, Network and Device keys are bound.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r91" model="devops.requirement">
         <field name="code">SD-EXT-R91</field>
@@ -5132,7 +5129,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:prefs.js shows empty groups that point to the indicators' menus instead, and CIDR has no interface; no design drops these lists.</field>
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::Network: the CIDR ranges are added and removed in the page; erplibre-home-gnome-extension:test/unit/prefs.test.js::Paths, Media and Remote instances list their entries to delete.</field>
+        <field name="missing">The Paths, Media and Remote groups of erplibre-home-gnome-extension:prefs.js list their entries with a delete button only: they offer no edit and no drag to reorder, and an entry is edited in the dialogs of the indicators.</field>
         <field name="notes">Origin: violated.</field>
     </record>
     <record id="req_sd_ext_r92" model="devops.requirement">
@@ -5141,12 +5139,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="970" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">The Device page of erplibre-home-gnome-extension:prefs.js holds only a SpinRow.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::the Device page lists the decks and refreshes them: the page reads the decks through ListDevices of the extension's D-Bus interface, and says so when the extension does not answer.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r93" model="devops.requirement">
         <field name="code">SD-EXT-R93</field>
@@ -5158,7 +5156,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="missing">The Theming page of erplibre-home-gnome-extension:prefs.js offers only an EntryRow.</field>
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::Theming: a Browse button sets an SVG as the icon.</field>
+        <field name="missing">The Theming page of erplibre-home-gnome-extension:prefs.js has no ComboRow: the design names no list of icons to fill it with.</field>
         <field name="notes">Origin: violated.</field>
     </record>
     <record id="req_sd_ext_r94" model="devops.requirement">
@@ -5167,12 +5166,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="990" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">The Sync page of erplibre-home-gnome-extension:prefs.js has no Sync now button.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::Sync now pulls, imports, then commits and pushes; erplibre-home-gnome-extension:test/unit/prefs.test.js::a failed Sync now pull aborts the rebase and commits nothing.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r95" model="devops.requirement">
         <field name="code">SD-EXT-R95</field>
@@ -5180,12 +5179,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="1000" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:prefs.js resets immediately, without confirmation.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::Reset to defaults asks first; Cancel resets nothing.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r96" model="devops.requirement">
         <field name="code">SD-EXT-R96</field>
@@ -5193,12 +5192,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="1010" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">The About page of erplibre-home-gnome-extension:prefs.js shows no version.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::the About page shows the version of metadata.json.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r97" model="devops.requirement">
         <field name="code">SD-EXT-R97</field>
@@ -5222,7 +5221,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="missing">Only the terminal (erplibre-home-gnome-extension:lib/spawn.js), nmap (erplibre-home-gnome-extension:indicators/network.js) and lsusb (erplibre-home-gnome-extension:lib/usb.js) are probed; nothing limits the notification to once per session, and no feature is disabled.</field>
+        <field name="achievement">erplibre-home-gnome-extension:lib/programs.js probes keepassxc-cli, keepassxc, xdotool, mpv, nc and lsusb: an action whose program is missing is skipped and notified once per session: erplibre-home-gnome-extension:test/unit/programs.test.js::a missing program is notified once per session, per name; erplibre-home-gnome-extension:test/unit/erplibre.test.js::without keepassxc-cli the KeePassXC actions notify once.</field>
+        <field name="missing">The menu items of a missing program stay shown, where the requirement disables their feature, and the notice of a missing terminal (erplibre-home-gnome-extension:lib/spawn.js) still shows at every click instead of once per session.</field>
         <field name="notes">Origin: violated.</field>
     </record>
     <record id="req_sd_ext_r99" model="devops.requirement">
@@ -5269,12 +5269,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="1070" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre:conf/make.installation.Makefile: extension_i18n_compile loops over the fixed list en fr, not over po/*.po, so an extra po/eo.po yields no locale/eo/LC_MESSAGES/erplibre-home.mo. erplibre:test/test_install_erplibre_home.py::TestCiblesDeLExtension::test_extension_i18n_compile_compile_chaque_po_au_nom_du_domaine pins only the en and fr catalogues.</field>
-        <field name="notes">Origin: unit test missing; its unit test shows the violation.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre:conf/make.installation.Makefile: extension_i18n_compile compiles every po/*.po of the extension and stops on the first msgfmt failure. erplibre:test/test_install_erplibre_home.py::TestCiblesDeLExtension::test_extension_i18n_compile_compiles_a_po_added_to_po: an extra po/eo.po yields locale/eo/LC_MESSAGES/erplibre-home.mo; erplibre:test/test_install_erplibre_home.py::TestCiblesDeLExtension::test_extension_i18n_compile_compile_chaque_po_au_nom_du_domaine pins the en and fr catalogues.</field>
+        <field name="notes">Origin: unit test missing; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r103" model="devops.requirement">
         <field name="code">SD-EXT-R103</field>
@@ -5285,9 +5285,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the cleanup lives in erplibre-home-gnome-extension:extension.js and in each indicator, such as erplibre-home-gnome-extension:indicators/network.js; a hot reload is not checked.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/extension.test.js::disable destroys every indicator and leaves nothing running. A hot reload in a real GNOME Shell stays an item of erplibre-home-gnome-extension:test/manual.md.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r104" model="devops.requirement">
         <field name="code">SD-EXT-R104</field>
@@ -5344,12 +5344,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="1140" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">gitPull in erplibre-home-gnome-extension:lib/git-sync.js resolves false, and erplibre-home-gnome-extension:extension.js ignores that result and imports anyway.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">gitAbortRebase of erplibre-home-gnome-extension:lib/git-sync.js: erplibre-home-gnome-extension:test/unit/extension.test.js::a failed pull aborts the rebase, notifies, imports nothing.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r109" model="devops.requirement">
         <field name="code">SD-EXT-R109</field>
@@ -5369,12 +5369,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="1160" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">SCHEMA_KEYS in erplibre-home-gnome-extension:lib/settings.js lacks enable-summary, media-active-tab, media-sort-mode, media-group-by, badge-orientation and migration-done.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/settings.test.js::SCHEMA_KEYS is every gschema key but the local ones: SCHEMA_KEYS is the schema less its three inventory keys.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r111" model="devops.requirement">
         <field name="code">SD-EXT-R111</field>
@@ -5382,12 +5382,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="1170" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">The import in erplibre-home-gnome-extension:lib/settings.js checks no version and runs no migration.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/settings.test.js::an older import is migrated to the current version; erplibre-home-gnome-extension:test/unit/settings.test.js::a newer or unversioned import is refused, nothing set.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r112" model="devops.requirement">
         <field name="code">SD-EXT-R112</field>
@@ -5436,9 +5436,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">plan</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre-home-gnome-extension:test/manual.md exists and is the release gate of the extension.</field>
-        <field name="missing">Some items of erplibre-home-gnome-extension:test/manual.md describe behaviour the code no longer has: the controller menu's About item (About is a preferences page) and the file picker of the Add path dialog.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/manual.md is the release gate of the extension and follows the menus and the preferences as they are: no About item in the controller menu, Custom… asks its command, Add path offers its folder chooser.</field>
         <field name="notes">Origin: documented only.</field>
     </record>
     <record id="req_sd_ext_r116" model="devops.requirement">
@@ -5448,13 +5447,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="sequence" eval="1220" />
         <field name="moscow">should</field>
         <field name="requirement_type">non_functional</field>
-        <field name="devsecops_stage">plan</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre-home-gnome-extension:README.base.md has sections for the indicators, the preferences, the GSettings keys, D-Bus, KeepassXC, the auto-login methods and the limitations.</field>
-        <field name="missing">The GSettings section lists selected keys only, and the only gdbus example calls HotReload; no example calls an indicator method.</field>
-        <field name="notes">Origin: documented only.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:README.base.md has sections for the indicators, the preferences, the GSettings keys, D-Bus, KeepassXC, the auto-login methods and the limitations. erplibre-home-gnome-extension:test/unit/readme.test.js::the README lists every GSettings key, in English and French; erplibre-home-gnome-extension:test/unit/readme.test.js::the README calls an indicator method with gdbus.</field>
+        <field name="notes">Origin: documented only; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r117" model="devops.requirement">
         <field name="code">SD-EXT-R117</field>
@@ -5480,8 +5478,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">plan</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:README.base.md does not say it; only its update procedure runs both compile steps again before a new login.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:README.base.md, section Install, in English and French: a change to the GSettings schema needs glib-compile-schemas, then a Shell reload or a new login.</field>
         <field name="notes">Origin: documented only.</field>
     </record>
     <record id="req_sd_ext_r119" model="devops.requirement">
@@ -5530,14 +5528,13 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="sequence" eval="1280" />
         <field name="moscow">must</field>
         <field name="requirement_type">security</field>
-        <field name="devsecops_stage">plan</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
+        <field name="done" eval="True" />
         <field name="security_relevant" eval="True" />
-        <field name="achievement">The network indicator runs ssh &lt;alias&gt; or ssh &lt;user&gt;@&lt;ip&gt; and leaves authentication to OpenSSH; the schema erplibre-home-gnome-extension:schemas/org.gnome.shell.extensions.erplibre-home.gschema.xml holds no SSH password key.</field>
-        <field name="missing">No test asserts that the settings schema holds no SSH password or key.</field>
-        <field name="notes">Origin: documented only.</field>
+        <field name="achievement">The network indicator runs ssh &lt;alias&gt; or ssh &lt;user&gt;@&lt;ip&gt; and leaves authentication to OpenSSH. erplibre-home-gnome-extension:test/unit/gschema.test.js::no gschema key holds an SSH password, key or secret: the schema erplibre-home-gnome-extension:schemas/org.gnome.shell.extensions.erplibre-home.gschema.xml holds none.</field>
+        <field name="notes">Origin: documented only; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r123" model="devops.requirement">
         <field name="code">SD-EXT-R123</field>
@@ -5561,7 +5558,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the menu is built in GJS in erplibre-home-gnome-extension:indicators/media.js.</field>
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/media-indicator.test.js::a film row offers Browser, mpv and Edit.</field>
+        <field name="missing">'+ Add media…' stays at the top of the menu of erplibre-home-gnome-extension:indicators/media.js, where a long list keeps it in reach, a choice its code comments; the requirement puts it at the bottom. Either the item moves to the bottom, or the requirement is reworded to the top.</field>
         <field name="notes">Origin: long test needed.</field>
     </record>
     <record id="req_sd_ext_r125" model="devops.requirement">
@@ -5587,9 +5585,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the condition lives in GJS in erplibre-home-gnome-extension:indicators/network.js.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::Configured shows only with network-read-ssh-config on.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r127" model="devops.requirement">
         <field name="code">SD-EXT-R127</field>
@@ -5597,12 +5595,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="1330" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">Some strings of erplibre-home-gnome-extension:indicators/erplibre.js, erplibre-home-gnome-extension:indicators/media.js, erplibre-home-gnome-extension:indicators/network.js and erplibre-home-gnome-extension:indicators/device.js are not wrapped.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/i18n-literals.test.js::the indicators wrap every user-facing string in _(): po/fr.po, po/en.po and the .pot of the extension carry every msgid.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r128" model="devops.requirement">
         <field name="code">SD-EXT-R128</field>
@@ -5622,12 +5620,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="1350" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:extension.js watches only some keys: terminal-claude-cmd, network-*, erplibre-* and device-auto-refresh-sec never trigger a sync.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">One 'changed' handler of erplibre-home-gnome-extension:extension.js covers SCHEMA_KEYS but schema-version and migration-done: erplibre-home-gnome-extension:test/unit/extension.test.js::a change of any synced key schedules the sync write; erplibre-home-gnome-extension:test/unit/extension.test.js::a successful pull imports the sync file; an import does not write itself back.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r130" model="devops.requirement">
         <field name="code">SD-EXT-R130</field>
@@ -5635,12 +5633,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="1360" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">Each scan in erplibre-home-gnome-extension:lib/erplibre-detect.js gives a local instance an empty KeePassXC configuration, so erplibre-home-gnome-extension:indicators/erplibre.js hides its items; Edit instance saves a remote copy, without Start server.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Edit instance saves a local instance in 'instances' as type local, and each scan merges it back: erplibre-home-gnome-extension:test/unit/erplibre.test.js::Edit on a local instance keeps it local, KeePassXC across scans; erplibre-home-gnome-extension:test/unit/erplibre-detect.test.js::mergeLocalOverrides keeps the saved KeePassXC config by path.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r131" model="devops.requirement">
         <field name="code">SD-EXT-R131</field>
@@ -5648,12 +5646,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="1370" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:lib/erplibre-detect.js gives a local instance a new UUID at every scan, and ListInstances in erplibre-home-gnome-extension:extension.js omits local instances, while OpenInstance needs that id.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">A local instance's id is local:&lt;path&gt;: erplibre-home-gnome-extension:test/unit/extension.test.js::ListInstances lists the remote and the local instances; erplibre-home-gnome-extension:test/unit/erplibre-detect.test.js::a local instance id is derived from its path, stable; erplibre-home-gnome-extension:test/unit/extension.test.js::OpenInstance start_server on a local id runs make run there.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r132" model="devops.requirement">
         <field name="code">SD-EXT-R132</field>
@@ -6713,13 +6711,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="sequence" eval="860" />
         <field name="moscow">should</field>
         <field name="requirement_type">non_functional</field>
-        <field name="devsecops_stage">plan</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">The installer refuses a sync that would delete a project still on disk (erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_the_shrink_guard_stops_before_a_sync_that_would_delete), and so does erplibre:script/git/repo_pull.py. repo refuses to delete a project with uncommitted changes, and the saves of contract 1.1 and later live outside both repositories. ERPLibre has never tracked script/stream_deck/games/ on master, so a git checkout of an older commit touches nothing there; erplibre:script/git/hooks/post-checkout warns when a checkout touches the games clone.</field>
-        <field name="missing">A repo sync whose manifest no longer names script/stream_deck/games, such as after the manifest merge of an ERPLibre commit older than manifest/git_manifest_streamdeck_game.xml or a repo init without the streamdeck group, deletes the games worktree and its directory under .repo/projects/: local branches and unpushed commits go with it, only their objects stay under .repo/project-objects/. The update_manifest_*.sh scripts of erplibre:script/manifest/ run repo sync without the installer's check, and no document states the risk.</field>
-        <field name="notes">Origin: documented only.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre:script/manifest/repo_shrink_guard.sh, sourced by the installer and run by every update_manifest_*.sh between repo init and repo sync, refuses a sync that would delete a project still on disk, the games included, and names each path with its remedy: move it aside or delete it. erplibre:test/test_manifest_shrink_guard.py::LesScriptsDeManifeste::test_every_update_script_guards_between_init_and_sync; erplibre:test/test_manifest_shrink_guard.py::LaGarde::test_the_manifest_guard_refuses_and_names_the_remedy; erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_the_shrink_guard_stops_before_a_sync_that_would_delete. erplibre:script/git/repo_pull.py holds the same rule, and erplibre:doc/streamdeck_game.base.md states the risk of a manifest without the games. repo refuses to delete a project with uncommitted changes, the saves of contract 1.1 and later live outside both repositories, and erplibre:script/git/hooks/post-checkout warns when a checkout touches the games clone. A repo sync run by hand still deletes such a project.</field>
+        <field name="notes">Origin: documented only; a unit test pins it.</field>
     </record>
     <record id="req_sd_grepo_r87" model="devops.requirement">
         <field name="code">SD-GREPO-R87</field>
@@ -6731,7 +6728,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="missing">No automated test checks it: it needs a USB Stream Deck, which the machine of erplibre:long_test/install_erplibre_home.py does not have. Manual check, a deck plugged in, the Stream Deck level installed and GAMES=on: play one game from TODO › ERPLibre Home › Games, then the same game by make streamdeck_&lt;id&gt;, then from the gallery (make streamdeck_gallery, or the Games submenu of the extension). Each time the deck service stops, the game draws on the deck and answers its keys, and once the player quits the service comes back with its home page.</field>
+        <field name="missing">No automated test checks it: it needs a USB Stream Deck, which the machine of erplibre:long_test/install_erplibre_home.py does not have. Manual check, a deck plugged in, the Stream Deck level installed and GAMES=on: play one game from TODO › ERPLibre Home › Games, then the same game by make streamdeck_&lt;id&gt;, then from the gallery (make streamdeck_gallery, or the Games submenu of the extension). Each time, systemctl --user is-active erplibre-home-streamdeck.service prints inactive while the game runs, the game draws on the deck and answers its keys, and once the player quits it prints active again and the deck shows its home page.</field>
         <field name="notes">Origin: long test needed.</field>
     </record>
     <record id="req_sd_grepo_r88" model="devops.requirement">
@@ -6769,9 +6766,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No automated test checks it: it needs a USB Stream Deck, and the long test and the tests of the games repository stop where a game goes on to the hardware. Manual check, a deck plugged in: run script/install/erplibre_home_streamdeck_handover.sh .venv.streamdeck/bin/python script/stream_deck/games/game_&lt;id&gt;.py, the command make streamdeck_&lt;id&gt; runs, whose hand-over stops the deck service and passes the game's exit code on; play, quit the game the way its --help states, then run echo $?, which prints 0. make streamdeck_&lt;id&gt; is no check of a game quit by Ctrl+C: the SIGINT reaches make too, which dies of it, and echo $? prints 130 whatever the game's code. Repeat for each game whose --help states its own way to quit.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">streamdeck_game:tests/test_contract.py::TestPlaying::test_every_game_quit_by_sigint_exits_0: each game, run without an option on a fake deck, is quit by SIGINT once in its loop and exits 0; no game's --help states a way of its own to quit. A check by hand on a real deck runs script/install/erplibre_home_streamdeck_handover.sh .venv.streamdeck/bin/python script/stream_deck/games/game_&lt;id&gt;.py, which passes the game's exit code on. make streamdeck_&lt;id&gt; is no check of a game quit by Ctrl+C: the SIGINT reaches make too, which dies of it, and echo $? prints 130 whatever the game's code.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_grepo_r91" model="devops.requirement">
         <field name="code">SD-GREPO-R91</field>
@@ -6951,9 +6948,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">streamdeck_game:gallery_server.py sets SCRIPT_DIR to its own directory and scans game_*.py there; streamdeck_game:tests/test_contract.py::TestGallery::test_api_games_lists_every_game_with_its_id.</field>
-        <field name="missing">No test asserts that the gallery serves index.html from that directory.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">streamdeck_game:gallery_server.py sets SCRIPT_DIR to its own directory and scans game_*.py there; streamdeck_game:tests/test_contract.py::TestGallery::test_api_games_lists_every_game_with_its_id. streamdeck_game:tests/test_gallery_access.py::TestGalleryPage::test_the_page_is_the_index_html_next_to_the_gallery: a copy of the gallery serves, at / and /index.html, the index.html beside it, from another working directory.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_gsplit_r13" model="devops.requirement">
@@ -7030,10 +7026,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
+        <field name="done" eval="True" />
         <field name="achievement">erplibre-home-gnome-extension:test/manual.md expects the ERPLibre submenu hidden and Window Tiler started from the device indicator's 'Start deck program'.</field>
-        <field name="missing">No long test checks it: it needs a real GNOME session. erplibre-home-gnome-extension:test/manual.md lists it as a manual check.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="notes">Origin: long test needed; the manual checklist holds it.</field>
     </record>
     <record id="req_sd_gsplit_r18" model="devops.requirement">
         <field name="code">SD-GSPLIT-R18</field>
@@ -7608,9 +7603,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">streamdeck_game:tests/test_contract.py::TestLayout::test_every_game_is_named_executable_and_has_its_shebang, streamdeck_game:tests/test_contract.py::TestLayout::test_no_game_imports_a_sibling_but_games_cli and streamdeck_game:tests/test_contract.py::TestMeta::test_every_game_answers_meta_with_the_required_keys. The gallery is no game: streamdeck_game:gallery_server.py puts its own directory on sys.path to import games_cli when it is loaded by its path.</field>
-        <field name="missing">No test refuses sys.path code in a game.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">streamdeck_game:tests/test_contract.py::TestLayout::test_every_game_is_named_executable_and_has_its_shebang, streamdeck_game:tests/test_contract.py::TestLayout::test_no_game_imports_a_sibling_but_games_cli and streamdeck_game:tests/test_contract.py::TestMeta::test_every_game_answers_meta_with_the_required_keys. streamdeck_game:tests/test_contract.py::TestLayout::test_a_game_imports_nothing_above_the_repository refuses a game that touches sys.path. The gallery is no game: streamdeck_game:gallery_server.py puts its own directory on sys.path to import games_cli when it is loaded by its path.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_gsplit_r60" model="devops.requirement">
@@ -9973,12 +9967,12 @@ The games and the gallery live in the streamdeck_game repository.</field>
         <field name="category_id" ref="cat_sd_plugin" />
         <field name="sequence" eval="900" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre:script/todo/streamdeck_menu.py restarts an active deck service without asking, and erplibre:test/test_todo_streamdeck_menu.py::LeReglageDesPlugins::test_an_active_unit_is_restarted pins that automatic restart. Either the entry asks before restarting, or this requirement is reworded to the automatic restart.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre:script/todo/streamdeck_menu.py asks before it restarts an active deck service, Enter meaning yes; on a no the setting is written and the menu says it applies at the next start of the deck. erplibre:test/test_todo_streamdeck_menu.py::LeReglageDesPlugins::test_an_active_unit_is_restarted; erplibre:test/test_todo_streamdeck_menu.py::LeReglageDesPlugins::test_an_active_unit_declined_is_not_restarted.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_plugin_r82" model="devops.requirement">
         <field name="code">SD-PLUGIN-R82</field>
@@ -10144,13 +10138,12 @@ The games and the gallery live in the streamdeck_game repository.</field>
         <field name="sequence" eval="1030" />
         <field name="moscow">should</field>
         <field name="requirement_type">non_functional</field>
-        <field name="devsecops_stage">plan</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">No plugin under erplibre:script/stream_deck/erplibre_streamdeck/plugins/ imports PIL; erplibre:script/stream_deck/erplibre_streamdeck/ui/render.py holds the PIL import.</field>
-        <field name="missing">No test or document states the rule: the tests load every plugin under the stub PIL of erplibre_streamdeck:tests/streamdeck_stubs.py, so a plugin that imports PIL at module level still passes.</field>
-        <field name="notes">Origin: documented only.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">No plugin under erplibre_streamdeck:erplibre_streamdeck/plugins/ imports PIL when it is imported; erplibre_streamdeck:erplibre_streamdeck/ui/render.py holds the PIL import. erplibre_streamdeck:tests/test_erplibre_streamdeck_loader.py::PilImportTest::test_no_repository_plugin_imports_pil_at_module_level; erplibre_streamdeck:tests/test_erplibre_streamdeck_loader.py::PilImportTest::test_the_check_tells_import_time_from_call_time: the check flags a PIL import that runs at import time, at module level, under a module-level if, try or with, or in a class body, and lets one inside a function or a lambda pass.</field>
+        <field name="notes">Origin: documented only; a unit test pins it.</field>
     </record>
     <record id="req_sd_plugin_r95" model="devops.requirement">
         <field name="code">SD-PLUGIN-R95</field>
@@ -10422,7 +10415,7 @@ The games and the gallery live in the streamdeck_game repository.</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: nothing in erplibre:long_test/ drives the deck program.</field>
+        <field name="missing">No automated test checks it: the replug tests of erplibre_streamdeck:tests/test_erplibre_streamdeck_app.py run on a fake deck (SD-PLUGIN-R111), and the long test's VM has no USB. Manual check, a USB Stream Deck plugged in and the deck service active: unplug the deck; journalctl --user -u erplibre-home-streamdeck.service shows 'Stream Deck unplugged, waiting for it to come back'. Plug it back: within 30 s the deck redraws its home page and its keys answer, and systemctl --user is-active erplibre-home-streamdeck.service still prints active.</field>
         <field name="notes">Origin: long test needed.</field>
     </record>
     <record id="req_sd_plugin_r113" model="devops.requirement">
@@ -10498,8 +10491,8 @@ The games and the gallery live in the streamdeck_game repository.</field>
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No long test checks it yet: the 'extension-dbus' check of erplibre:long_test/install_erplibre_home.py calls ListPaths and ListDevices only, and never runs the deck program.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre:long_test/install_erplibre_home.py, check 'deck-detects-extension' of stage 2: erplibre_streamdeck.dbus.available() run from .venv.streamdeck on the session bus finds TileWindow. erplibre:test/test_longtest_install_erplibre_home.py::LesCinqEtapes::test_the_deck_program_detects_the_extension_in_the_session; erplibre:test/test_longtest_install_erplibre_home.py::LesCinqEtapes::test_the_stream_deck_stage_checks_rule_venv_service_extension pin the check in the stage.</field>
         <field name="notes">Origin: long test needed.</field>
     </record>
     <record id="req_sd_plugin_r119" model="devops.requirement">
@@ -10700,9 +10693,8 @@ The games and the gallery live in the streamdeck_game repository.</field>
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_streamdeck:tests/test_erplibre_streamdeck_base.py::PathsTest::test_settings_stay_under_dot_config and ::test_user_plugin_dir_follows_xdg_config_home pin the deck program's side.</field>
-        <field name="missing">No test pins the configuration paths of erplibre:script/stream_deck/translator.py (settings.json, translator-history.json).</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre_streamdeck:tests/test_erplibre_streamdeck_base.py::PathsTest::test_settings_stay_under_dot_config and ::test_user_plugin_dir_follows_xdg_config_home pin the deck program's side. erplibre_streamdeck:tests/test_translator.py::TestConfigPaths::test_settings_are_read_from_dot_config; erplibre_streamdeck:tests/test_translator.py::TestConfigPaths::test_history_is_written_under_dot_config pin erplibre_streamdeck:translator.py: settings.json and translator-history.json under ~/.config/erplibre-home/, whatever XDG_CONFIG_HOME says.</field>
         <field name="notes">Origin: covered by a test.</field>
     </record>
     <record id="req_sd_rename_r12" model="devops.requirement">
@@ -11122,7 +11114,8 @@ The games and the gallery live in the streamdeck_game repository.</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="missing">No release plans the removal of erplibre-home-gnome-extension:tools/migrate_legacy.py, and no document says when it happens. The removal also takes its test, its call in erplibre:script/install/install_erplibre_home.sh and its entry in erplibre-home-gnome-extension:CONTRACT.md.</field>
+        <field name="achievement">erplibre-home-gnome-extension:CONTRACT.md, section Versioning, and the Deprecated part of erplibre-home-gnome-extension:CHANGELOG.md plan the removal of erplibre-home-gnome-extension:tools/migrate_legacy.py for contract 2.0, once every supported ERPLibre release installs the current identity.</field>
+        <field name="missing">The removal itself is left for contract 2.0: erplibre-home-gnome-extension:tools/migrate_legacy.py, its test, its call in erplibre:script/install/install_erplibre_home.sh and its entry in erplibre-home-gnome-extension:CONTRACT.md. The condition that opens it, every supported ERPLibre release installing the current identity, is still to confirm.</field>
         <field name="notes">Origin: documented only.</field>
     </record>
     <record id="req_sd_rename_r45" model="devops.requirement">
@@ -11361,12 +11354,12 @@ The games and the gallery live in the streamdeck_game repository.</field>
         <field name="category_id" ref="cat_sd_rename" />
         <field name="sequence" eval="660" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre-home-gnome-extension:test/e2e_nested.sh greps only the 'mount ... failed' lines, never '[ERPLibreHome] enabled'. Low severity: journal_lu in erplibre:long_test/install_erplibre_home.py holds the same check.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:test/e2e_nested.sh fails without the journal line '[ERPLibreHome] enabled': erplibre-home-gnome-extension:test/python/test_identity.py::TestDbusClients::test_the_nested_smoke_test_needs_the_enabled_line.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_rename_r67" model="devops.requirement">
         <field name="code">SD-RENAME-R67</field>
@@ -11392,9 +11385,8 @@ The games and the gallery live in the streamdeck_game repository.</field>
         <field name="devsecops_stage">plan</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre-home-gnome-extension:README.base.md presents the extension through its indicators and its D-Bus interface, and the Stream Deck features as what an ERPLibre checkout adds.</field>
-        <field name="missing">No README of erplibre-home-gnome-extension names ERPLibre Home Mobile as the mobile counterpart of ERPLibre Home.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:README.base.md opens, in English and French, on ERPLibre Home Mobile as the mobile counterpart of ERPLibre Home, a link to its repository, and on the Stream Deck as one input device among others.</field>
         <field name="notes">Origin: documented only.</field>
     </record>
     <record id="req_sd_service_r01" model="devops.requirement">
@@ -12335,7 +12327,7 @@ The games and the gallery live in the streamdeck_game repository.</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="missing">No long test checks it: it needs a real deck and a GNOME session, and the long test's VM has no deck, so it checks only service-enabled and the skipped start. The hand-over half is covered by unit tests (SD-SERVICE-R30 to R32).</field>
+        <field name="missing">No automated test checks it: it needs a real deck and a GNOME session. The long test's VM has no deck, so it checks only service-enabled and the skipped start, and the emulated deck of erplibre:long_test/usb_passthrough.py does not speak the protocol of a real deck. The hand-over half is covered by unit tests (SD-SERVICE-R30 to R32). Manual check: run erplibre:script/install/install_erplibre_home.sh --stream-deck --autostart, log out, plug the deck in and log in: the tiler comes up on the deck and systemctl --user is-active erplibre-home-streamdeck.service prints active. Start a game with make streamdeck_&lt;id&gt;: the service prints inactive and the game holds the deck. Quit the game: the service prints active again and the tiler is back on the deck.</field>
         <field name="notes">Origin: long test needed.</field>
     </record>
     <record id="req_sd_service_r70" model="devops.requirement">
@@ -12451,13 +12443,12 @@ The games and the gallery live in the streamdeck_game repository.</field>
         <field name="sequence" eval="840" />
         <field name="moscow">should</field>
         <field name="requirement_type">non_functional</field>
-        <field name="devsecops_stage">plan</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">Stated in erplibre:script/stream_deck/INSTALL.base.md (The deck service): the lock stays held while any process of the game runs.</field>
-        <field name="missing">Open risk: a game forgotten in a terminal keeps the deck, and the service stays down, until its last process ends. Nothing bounds it or warns about it; Status and Diagnosis only name the holder.</field>
-        <field name="notes">Origin: documented only.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Stated in erplibre:script/stream_deck/INSTALL.base.md (The deck service): the lock stays held while any process of the game runs. Status and Diagnosis of erplibre:script/todo/erplibre_home_status.py say how long the holder has held the deck, the age of its last write of the lock, beside the remedy: close the game, or kill it as a last resort. erplibre:test/test_erplibre_home_status.py::LeDiagnostic::test_a_game_left_open_says_how_long_it_has_held_the_deck; erplibre:test/test_erplibre_home_status.py::LEtat::test_a_held_lock_says_for_how_long; erplibre:test/test_erplibre_home_status.py::LaCollecte::test_the_lock_age_is_the_age_of_the_holder_text.</field>
+        <field name="notes">Origin: documented only; a unit test pins it.</field>
     </record>
     <record id="req_sd_service_r81" model="devops.requirement">
         <field name="code">SD-SERVICE-R81</field>
@@ -12469,9 +12460,8 @@ The games and the gallery live in the streamdeck_game repository.</field>
         <field name="devsecops_stage">plan</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">The holder naming is pinned by SD-SERVICE-R27 and SD-SERVICE-R55.</field>
-        <field name="missing">Open risk: a deck program started by hand takes the lock first, and the service fails to start (exit 2) until it ends. erplibre:script/stream_deck/INSTALL.base.md gives the second-holder rule for a game, not for this hand-started case.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre:script/stream_deck/INSTALL.base.md (The deck service) covers a deck program started by hand: the service exits with code 2, which systemd does not retry, Status names the holder (SD-SERVICE-R27, SD-SERVICE-R55), and the service comes back with systemctl --user start, a replug or the next login.</field>
         <field name="notes">Origin: documented only.</field>
     </record>
     <record id="req_sd_service_r82" model="devops.requirement">
@@ -12495,13 +12485,12 @@ The games and the gallery live in the streamdeck_game repository.</field>
         <field name="sequence" eval="870" />
         <field name="moscow">should</field>
         <field name="requirement_type">non_functional</field>
-        <field name="devsecops_stage">plan</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">Stated in erplibre:script/stream_deck/INSTALL.base.md (The deck service): set XDG_CONFIG_HOME in ~/.config/environment.d/*.conf.</field>
-        <field name="missing">Open risk: XDG_CONFIG_HOME set only in the shell rc file makes the installer write the unit where systemd does not look, and the service reads its default settings. Neither the installer nor Diagnosis detects it.</field>
-        <field name="notes">Origin: documented only.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Stated in erplibre:script/stream_deck/INSTALL.base.md (The deck service): set XDG_CONFIG_HOME in ~/.config/environment.d/*.conf. Diagnosis and the installer compare the shell's configuration directory with the one of systemctl --user show-environment, and on a mismatch warn and name ~/.config/environment.d/*.conf; the installer goes on. erplibre:test/test_erplibre_home_status.py::LeDiagnostic::test_a_config_home_systemd_does_not_share_is_named; erplibre:test/test_erplibre_home_status.py::LaCollecte::test_the_manager_config_home_is_read_with_the_unit; erplibre:test/test_install_erplibre_home.py::TestLeConfigHomeDuGestionnaire::test_a_mismatch_warns_and_installs_anyway.</field>
+        <field name="notes">Origin: documented only; a unit test pins it.</field>
     </record>
     <record id="req_sd_service_r84" model="devops.requirement">
         <field name="code">SD-SERVICE-R84</field>
@@ -12561,11 +12550,11 @@ The games and the gallery live in the streamdeck_game repository.</field>
         <field name="category_id" ref="cat_sd_service" />
         <field name="sequence" eval="920" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">Nothing refuses an unknown RESTART_AFTER_GAME, and its readers disagree: erplibre:script/install/erplibre_home_streamdeck_handover.sh restarts only on 'yes' ('Yes' reads as no, and the service stays down after a game), while _erplibre_home_streamdeck_options in erplibre:script/todo/streamdeck_menu.py offers '(Y/n)' for anything but 'no' (reads as yes). diagnosis_lines in erplibre:script/todo/erplibre_home_status.py flags an unknown DECK_PROGRAM or GAMES but not this key. The refusal is tied to the entry point, which never reads this key, so which reader owns the check is open; minor.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">RESTART_AFTER_GAME accepts yes or no, nothing else. Diagnosis names any other value with the installer option that rewrites it; erplibre:script/install/erplibre_home_streamdeck_handover.sh leaves the service stopped after the game and says so on stderr, with the restart command; the install question of the TODO menu shows the value with no default and asks until it gets y or n. erplibre:test/test_erplibre_home_status.py::LeDiagnostic::test_diagnosis_names_an_unknown_restart_after_game_value; erplibre:test/test_erplibre_home_streamdeck_handover.py::Passation::test_an_unknown_restart_after_game_is_refused_aloud; erplibre:test/test_todo_streamdeck_menu.py::LInstallationStreamDeck::test_an_unknown_restart_value_has_no_default. erplibre:script/stream_deck/INSTALL.base.md states the rule.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
 </odoo>

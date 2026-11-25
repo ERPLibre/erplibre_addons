@@ -713,8 +713,8 @@
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
         <field name="security_relevant" eval="True" />
-        <field name="achievement">Examples are invented (host-a, SN-CFG, SN-PLUS); erplibre:script/analyse/check_comment_hygiene.py reports identifying data in comments, and the commit-msg hook of erplibre:script/git/hooks refuses an address, an email or an account path in a commit body.</field>
-        <field name="missing">No test sweeps the files of the control: check_comment_hygiene.py runs by hand and from the pre-commit hook, which lists its findings without blocking the commit.</field>
+        <field name="achievement">Examples are invented (host-a, SN-CFG, SN-PLUS); erplibre:script/analyse/check_comment_hygiene.py reports identifying data in comments, and the commit-msg hook of erplibre:script/git/hooks refuses an address, an email or an account path in a commit body. erplibre:test/test_control_comment_hygiene.py::LePilotage::test_the_erplibre_scripts_carry_no_identifying_data; erplibre:test/test_control_comment_hygiene.py::LePilotage::test_the_extension_carries_no_identifying_data; erplibre:test/test_control_comment_hygiene.py::LePilotage::test_the_erplibre_streamdeck_module_carries_no_identifying_data; erplibre:test/test_control_comment_hygiene.py::LePilotage::test_the_sweep_sees_an_account_path: the sweep runs on the ERPLibre Home scripts and on the Python and shell files of the extension and of erplibre_streamdeck, fails on any identifying finding, and sees an invented account path.</field>
+        <field name="missing">The sweep reads only the # comments and the docstrings of Python and shell files: the JavaScript of the extension, whose comments open with //, and the XML of erplibre_streamdeck are not swept.</field>
         <field name="notes">Origin: unit test missing.</field>
     </record>
     <record id="req_sd_ctl_r50" model="devops.requirement">
@@ -2661,6 +2661,30 @@
         <field name="sequence" eval="30" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/inventory-service.test.js::a_catalog_that_times_out_is_left_out</field>
+    </record>
+    <record id="test_sd_ctl_r49_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ctl_r49" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_control_comment_hygiene.py::LePilotage::test_the_erplibre_scripts_carry_no_identifying_data</field>
+    </record>
+    <record id="test_sd_ctl_r49_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ctl_r49" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_control_comment_hygiene.py::LePilotage::test_the_extension_carries_no_identifying_data</field>
+    </record>
+    <record id="test_sd_ctl_r49_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ctl_r49" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_control_comment_hygiene.py::LePilotage::test_the_erplibre_streamdeck_module_carries_no_identifying_data</field>
+    </record>
+    <record id="test_sd_ctl_r49_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ctl_r49" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_control_comment_hygiene.py::LePilotage::test_the_sweep_sees_an_account_path</field>
     </record>
     <record id="test_sd_ctl_r50_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ctl_r50" />

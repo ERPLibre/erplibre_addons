@@ -75,6 +75,10 @@ PLAIN_CLONE_INSTALL = (
     "SD-GREPO-R75",
 )
 
+# Les vérifications qu'un vrai Stream Deck USB est seul à pouvoir mener :
+# chacune reste à faire, ses gestes à la main décrits.
+MANUAL_CHECKS = ("SD-GREPO-R87", "SD-PLUGIN-R112", "SD-SERVICE-R69")
+
 # Le français des requis suit celui de l'interface d'ERPLibre : « plugin »,
 # « hors périmètre », « se termine avec le code N ».
 FRENCH_LEXICON = re.compile(
@@ -326,7 +330,6 @@ class TestStreamdeckRequirementData(TransactionCase):
             "SD-MOBPLUG-R80",
             "SD-MOBPLUG-R90",
             "SD-RENAME-R44",
-            "SD-SERVICE-R81",
             "SD-DEPLOY-R126",
         ):
             requirement = self._requirement(code)
@@ -386,18 +389,62 @@ class TestStreamdeckRequirementData(TransactionCase):
                 self.assertFalse(requirement.missing)
                 self.assertFalse(requirement.test_ids)
 
-    def test_the_manual_exit_check_of_a_game_warns_of_make_and_ctrl_c(self):
-        # make, tué par le SIGINT d'un Ctrl+C, sort en 130 quel que soit le
-        # code du jeu : la vérification à la main le dit, et nomme la
-        # commande de la passation qui rend le code du jeu lui-même.
-        missing = self._requirement("SD-GREPO-R90").missing
-        self.assertIn("130", missing)
-        self.assertIn("SIGINT", missing)
+    def test_a_game_quit_by_sigint_is_proved_and_make_is_no_check(self):
+        # Le test des jeux qui interrompt chaque jeu sur un faux deck prouve
+        # SD-GREPO-R90. make, tué par le SIGINT d'un Ctrl+C, sort en 130
+        # quel que soit le code du jeu : la vérification à la main sur un
+        # vrai deck le dit, et nomme la commande de la passation qui rend
+        # le code du jeu lui-même.
+        reference = (
+            "streamdeck_game:tests/test_contract.py::TestPlaying::"
+            "test_every_game_quit_by_sigint_exits_0"
+        )
+        requirement = self._requirement("SD-GREPO-R90")
+        self.assertTrue(requirement.done)
+        self.assertIn(reference, requirement.test_ids.mapped("reference"))
+        achievement = requirement.achievement
+        self.assertIn(reference, achievement)
+        self.assertIn("130", achievement)
+        self.assertIn("SIGINT", achievement)
         self.assertIn(
             "script/install/erplibre_home_streamdeck_handover.sh "
             ".venv.streamdeck/bin/python "
             "script/stream_deck/games/game_<id>.py",
-            missing,
+            achievement,
+        )
+
+    def test_a_manual_check_names_its_steps_and_what_to_read(self):
+        # Une vérification qu'aucun test ne peut mener sans vrai deck reste
+        # à faire, et Ce qui manque dit comment la mener à la main : les
+        # gestes, et la commande dont la sortie tranche.
+        for code in MANUAL_CHECKS:
+            with self.subTest(code=code):
+                requirement = self._requirement(code)
+                self.assertFalse(requirement.done)
+                self.assertIn("Manual check", requirement.missing)
+                self.assertIn(
+                    "systemctl --user is-active "
+                    "erplibre-home-streamdeck.service",
+                    requirement.missing,
+                )
+
+    def test_the_registry_only_rows_cite_what_holds_them(self):
+        # Le test des jeux qui borne les imports refuse aussi sys.path dans
+        # un jeu ; la liste de vérification manuelle de l'extension est le
+        # livrable de SD-GSPLIT-R17.
+        imports = self._requirement("SD-GSPLIT-R59")
+        reference = (
+            "streamdeck_game:tests/test_contract.py::TestLayout::"
+            "test_a_game_imports_nothing_above_the_repository"
+        )
+        self.assertTrue(imports.done)
+        self.assertIn(reference, imports.test_ids.mapped("reference"))
+        self.assertIn(reference, imports.achievement)
+        checklist = self._requirement("SD-GSPLIT-R17")
+        self.assertTrue(checklist.done)
+        self.assertIn(
+            "erplibre-home-gnome-extension:test/manual.md",
+            checklist.achievement,
         )
 
     def test_the_bounded_imports_of_a_game_are_proved_by_their_test(self):

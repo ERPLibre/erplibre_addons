@@ -44,6 +44,30 @@ CONTRACT_1_4 = (
     "erplibre-home-gnome-extension:test/unit/contract.test.js::"
     "the contract is at 1.4 since Odoo lays out the home keys"
 )
+# Des requis que les tests d'ERPLibre, de l'extension, du deck et des jeux
+# ferment ou précisent depuis le premier 18.0.1.5.0 poussé, un par sorte
+# d'écriture : violé puis fait, fait en partie, fait par un test long, fait
+# par un document, preuve ajoutée à d'autres, vérification à la main, et
+# un requis du pilotage, dans son propre fichier.
+CHANGED_SINCE_1_5 = {
+    "req_sd_ext_r24": REQUIREMENTS,
+    "req_sd_ext_r69": REQUIREMENTS,
+    "req_sd_plugin_r118": REQUIREMENTS,
+    "req_sd_service_r81": REQUIREMENTS,
+    "req_sd_gsplit_r59": REQUIREMENTS,
+    "req_sd_grepo_r87": REQUIREMENTS,
+    "req_sd_ctl_r49": CONTROL,
+}
+# Les preuves de ces requis qu'une base du premier 18.0.1.5.0 poussé n'a
+# pas.
+PROVED_SINCE_1_5 = (
+    "test_sd_ext_r24_1",
+    "test_sd_plugin_r118_1",
+    "test_sd_gsplit_r59_4",
+    "test_sd_ctl_r49_1",
+)
+# Les champs d'un requis que la migration recharge de son fichier.
+LOADED_FIELDS = ("done", "devsecops_stage", "achievement", "missing", "notes")
 
 
 @tagged("post_install", "-at_install")
@@ -247,7 +271,7 @@ class TestRequirementUpgrade(TransactionCase):
         cases = (
             ("req_sd_deploy_r15", "achievement", ""),
             ("req_sd_plugin_r04", "achievement", " Edited by hand."),
-            ("req_sd_plugin_r94", "missing", ""),
+            ("req_sd_plugin_r112", "missing", ""),
         )
         for xmlid, field, edit in cases:
             text = self._in_file(xmlid, field, REQUIREMENTS)
@@ -483,7 +507,7 @@ class TestRequirementUpgrade(TransactionCase):
         proof.write({"reference": former(reference)})
         cases = (
             ("req_sd_gsplit_r43", "achievement", " Edited by hand."),
-            ("req_sd_service_r88", "missing", ""),
+            ("req_sd_service_r88", "achievement", ""),
         )
         for xmlid, field, edit in cases:
             text = self._in_file(xmlid, field, REQUIREMENTS)
@@ -774,12 +798,12 @@ class TestRequirementUpgrade(TransactionCase):
             self._in_file("req_sd_grepo_r87", "missing", REQUIREMENTS),
         )
         risk = self.env.ref("%s.req_sd_grepo_r86" % MODULE)
-        self.assertFalse(risk.done)
-        for field in ("achievement", "missing"):
-            self.assertEqual(
-                risk[field],
-                self._in_file("req_sd_grepo_r86", field, REQUIREMENTS),
-            )
+        self.assertTrue(risk.done)
+        self.assertFalse(risk.missing)
+        self.assertEqual(
+            risk.achievement,
+            self._in_file("req_sd_grepo_r86", "achievement", REQUIREMENTS),
+        )
         for xmlid in proofs + ("test_sd_gsplit_r26_1",):
             with self.subTest(xmlid=xmlid):
                 proof = self.env.ref("%s.%s" % (MODULE, xmlid))
@@ -837,6 +861,22 @@ class TestRequirementUpgrade(TransactionCase):
         )
 
     @staticmethod
+    def _file_value(xmlid, field, data):
+        """The value of the field `field` of the record `xmlid` of `data`,
+        its eval read as a literal, or False when the record does not
+        carry the field."""
+        nodes = etree.parse(file_path(data)).xpath(
+            "//record[@id=$xmlid]/field[@name=$field]",
+            xmlid=xmlid,
+            field=field,
+        )
+        if not nodes:
+            return False
+        if nodes[0].get("eval") is not None:
+            return ast.literal_eval(nodes[0].get("eval"))
+        return nodes[0].text
+
+    @staticmethod
     def _carried(xmlid, data=AUDIT_PROOFS):
         """True when `data` still carries the record `xmlid`."""
         return bool(
@@ -866,7 +906,9 @@ class TestRequirementUpgrade(TransactionCase):
         18.0.1.5.0: a requirement put out of scope since still to do, a
         proof removed since still present, a proof citing a make test
         under its former name, the manual check of SD-GREPO-R90 without
-        its warning, and a hand edit of a record no migration names."""
+        its warning, the requirements of CHANGED_SINCE_1_5 as they were
+        then, without the proofs of PROVED_SINCE_1_5, and a hand edit of
+        a record no migration names."""
         self.env["res.lang"]._activate_lang("fr_CA")
         plain = self.env.ref("%s.req_sd_grepo_r40" % MODULE)
         plain.with_context(lang="en_US").write(
@@ -905,6 +947,18 @@ class TestRequirementUpgrade(TransactionCase):
         self.env.ref("%s.req_sd_grepo_r90" % MODULE).write(
             {"missing": "Manual check: run make streamdeck_<id>, play."}
         )
+        for xmlid in CHANGED_SINCE_1_5:
+            self.env.ref("%s.%s" % (MODULE, xmlid)).write(
+                {
+                    "done": False,
+                    "devsecops_stage": "code",
+                    "achievement": "An outdated way",
+                    "missing": "An outdated gap",
+                    "notes": "Origin: violated.",
+                }
+            )
+        for xmlid in PROVED_SINCE_1_5:
+            self.env.ref("%s.%s" % (MODULE, xmlid)).unlink()
         self.env.ref("%s.req_sd_inv_r10" % MODULE).with_context(
             lang="en_US"
         ).write({"name": "Edited by hand"})
@@ -934,8 +988,16 @@ class TestRequirementUpgrade(TransactionCase):
         )
         self.assertEqual(
             self.env.ref("%s.req_sd_grepo_r90" % MODULE).missing,
-            self._in_file("req_sd_grepo_r90", "missing", REQUIREMENTS),
+            self._file_value("req_sd_grepo_r90", "missing", REQUIREMENTS),
         )
+        for xmlid, data in CHANGED_SINCE_1_5.items():
+            requirement = self.env.ref("%s.%s" % (MODULE, xmlid))
+            for field in LOADED_FIELDS:
+                with self.subTest(xmlid=xmlid, field=field):
+                    self.assertEqual(
+                        requirement[field],
+                        self._file_value(xmlid, field, data),
+                    )
         self.assertEqual(
             self.env.ref("%s.req_sd_inv_r10" % MODULE)
             .with_context(lang="en_US")

@@ -1289,6 +1289,18 @@
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre:test/test_longtest_install_erplibre_home.py::LaReponseDeGnomeShell::test_an_error_text_alone_is_not_active</field>
     </record>
+    <record id="test_sd_deploy_r04_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_deploy_r04" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_install_erplibre_home.py::LAutologin::test_neither_the_script_nor_what_it_sources_names_an_autologin</field>
+    </record>
+    <record id="test_sd_deploy_r04_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_deploy_r04" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_install_erplibre_home.py::LAutologin::test_no_run_writes_an_autologin_key_on_any_family</field>
+    </record>
     <record id="test_sd_deploy_r06_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_deploy_r06" />
         <field name="sequence" eval="10" />
@@ -3389,6 +3401,12 @@
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/registry.test.js::orderedIds applies button-order, ignoring unknowns, appending missing</field>
     </record>
+    <record id="test_sd_ext_r09_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r09" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/extension.test.js::enable-&lt;id&gt; and button-order apply live, without re-enable</field>
+    </record>
     <record id="test_sd_ext_r10_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r10" />
         <field name="sequence" eval="10" />
@@ -3503,6 +3521,18 @@
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/migrations.test.js::runSchemaMigrations: idempotent on already-current data</field>
     </record>
+    <record id="test_sd_ext_r24_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r24" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/extension.test.js::a second enable does not rerun the v1 to v2 migration</field>
+    </record>
+    <record id="test_sd_ext_r24_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r24" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/settings.test.js::the legacy migration never lowers schema-version</field>
+    </record>
     <record id="test_sd_ext_r25_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r25" />
         <field name="sequence" eval="10" />
@@ -3539,6 +3569,12 @@
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/keepass.test.js::callKeepassCli runs show -a with the password on stdin</field>
     </record>
+    <record id="test_sd_ext_r28_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r28" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::the master password reaches keepassxc-cli stdin, nothing else</field>
+    </record>
     <record id="test_sd_ext_r29_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r29" />
         <field name="sequence" eval="10" />
@@ -3550,6 +3586,48 @@
         <field name="sequence" eval="10" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/gallery-launch.test.js::the controller lists the :8042 games and launches one</field>
+    </record>
+    <record id="test_sd_ext_r32_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r32" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/extension.test.js::the controller's Open prefs opens the preferences</field>
+    </record>
+    <record id="test_sd_ext_r33_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r33" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/pencil-indicator.test.js::Resume runs claude --resume in a terminal at the path</field>
+    </record>
+    <record id="test_sd_ext_r34_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r34" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/pencil-indicator.test.js::Fresh runs claude without a flag at the path</field>
+    </record>
+    <record id="test_sd_ext_r35_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r35" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/pencil-indicator.test.js::Custom… asks the command, prefilled, and runs what is typed</field>
+    </record>
+    <record id="test_sd_ext_r36_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r36" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/pencil-indicator.test.js::✎ then Delete removes the entry from paths</field>
+    </record>
+    <record id="test_sd_ext_r37_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r37" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/pencil-indicator.test.js::Add path: label, path, a folder chooser and recent paths</field>
+    </record>
+    <record id="test_sd_ext_r37_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r37" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/pencil-indicator.test.js::the menu ends with a separator, Add path and Open prefs</field>
     </record>
     <record id="test_sd_ext_r38_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r38" />
@@ -3563,11 +3641,35 @@
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/settings.test.js::pushRecent moves duplicate to front</field>
     </record>
+    <record id="test_sd_ext_r38b_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r38b" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/pencil-indicator.test.js::each launch pushes its path to recent-paths, capped</field>
+    </record>
     <record id="test_sd_ext_r39_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r39" />
         <field name="sequence" eval="10" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/settings.test.js::recent-paths keeps the 10 most recent paths</field>
+    </record>
+    <record id="test_sd_ext_r40_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r40" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/spawn.test.js::findTerminal tries gnome-terminal, then xterm, then kgx</field>
+    </record>
+    <record id="test_sd_ext_r40_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r40" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::without a terminal Start server and TODO notify</field>
+    </record>
+    <record id="test_sd_ext_r40_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r40" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::without a terminal SSH terminal notifies</field>
     </record>
     <record id="test_sd_ext_r41_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r41" />
@@ -3599,6 +3701,18 @@
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/spawn.test.js::parsePosition handles hh:mm:ss / mm:ss / seconds</field>
     </record>
+    <record id="test_sd_ext_r44_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r44" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/media-indicator.test.js::mpv starts at the position written as HH:MM:SS</field>
+    </record>
+    <record id="test_sd_ext_r44_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r44" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/spawn.test.js::parsePosition warns on text it cannot read, never on empty</field>
+    </record>
     <record id="test_sd_ext_r45_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r45" />
         <field name="sequence" eval="10" />
@@ -3610,6 +3724,12 @@
         <field name="sequence" eval="10" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/media.test.js::validatePositionInput accepts hh:mm:ss / mm:ss / seconds</field>
+    </record>
+    <record id="test_sd_ext_r46b_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r46b" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/media-indicator.test.js::the media dialog refuses an empty URL, nothing saved</field>
     </record>
     <record id="test_sd_ext_r50_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r50" />
@@ -3623,11 +3743,29 @@
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre-detect.test.js::expandHome resolves ~</field>
     </record>
+    <record id="test_sd_ext_r50b_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r50b" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::local instances come from the pattern only with auto-detect on</field>
+    </record>
     <record id="test_sd_ext_r51_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r51" />
         <field name="sequence" eval="10" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre-detect.test.js::deriveInstanceFromDir falls back to 8069 when no port</field>
+    </record>
+    <record id="test_sd_ext_r52_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r52" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::Start server runs make run in the local path, local only</field>
+    </record>
+    <record id="test_sd_ext_r52_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r52" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/extension.test.js::OpenInstance start_server on a local id runs make run there</field>
     </record>
     <record id="test_sd_ext_r53_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r53" />
@@ -3652,6 +3790,30 @@
         <field name="sequence" eval="20" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::selenium without .venv.erplibre falls back to xdotool</field>
+    </record>
+    <record id="test_sd_ext_r56_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r56" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::the instance dialog marks xdotool as experimental</field>
+    </record>
+    <record id="test_sd_ext_r57_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r57" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::the login method none hides Auto-login</field>
+    </record>
+    <record id="test_sd_ext_r57_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r57" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::the KeePassXC items need both a database and an entry</field>
+    </record>
+    <record id="test_sd_ext_r58_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r58" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::Copy username and password copy what keepassxc-cli shows</field>
     </record>
     <record id="test_sd_ext_r59_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r59" />
@@ -3683,6 +3845,30 @@
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/keepass.test.js::extractAttribute strips trailing newline from CLI stdout</field>
     </record>
+    <record id="test_sd_ext_r62_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r62" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::a wrong master password notifies and prompts again once</field>
+    </record>
+    <record id="test_sd_ext_r62_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r62" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::a second wrong master password stops prompting</field>
+    </record>
+    <record id="test_sd_ext_r63_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r63" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::the menu ends with Add remote and Re-scan local</field>
+    </record>
+    <record id="test_sd_ext_r63_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r63" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::Edit instance opens the instance dialog prefilled</field>
+    </record>
     <record id="test_sd_ext_r64_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r64" />
         <field name="sequence" eval="10" />
@@ -3695,11 +3881,23 @@
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/ssh-config.test.js::parseSshConfig collects Host stanzas</field>
     </record>
+    <record id="test_sd_ext_r64b_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r64b" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::wildcard Host stanzas are left out of Configured</field>
+    </record>
     <record id="test_sd_ext_r65_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r65" />
         <field name="sequence" eval="10" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/ssh-config.test.js::parseSshConfig ignores an Include before the first Host</field>
+    </record>
+    <record id="test_sd_ext_r65_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r65" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/ssh-config.test.js::parseSshConfig ignores an Include inside a Host block</field>
     </record>
     <record id="test_sd_ext_r66_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r66" />
@@ -3718,6 +3916,24 @@
         <field name="sequence" eval="30" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::SSH terminal on a configured host runs ssh &lt;alias&gt;</field>
+    </record>
+    <record id="test_sd_ext_r67_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r67" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::Copy hostname and Copy IP copy the name and the address</field>
+    </record>
+    <record id="test_sd_ext_r68_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r68" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::Open Files opens sftp://alias, or sftp://user@ip once scanned</field>
+    </record>
+    <record id="test_sd_ext_r69_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r69" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::Show details opens a dialog: hostname, latency, ports</field>
     </record>
     <record id="test_sd_ext_r70_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r70" />
@@ -3749,6 +3965,66 @@
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::deriveCidrFromIpRoute returns null when no default route</field>
     </record>
+    <record id="test_sd_ext_r72_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r72" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::every range of network-cidrs is scanned</field>
+    </record>
+    <record id="test_sd_ext_r73_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r73" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::opening the menu starts a scan</field>
+    </record>
+    <record id="test_sd_ext_r74_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r74" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::the header shows the subnet, the last scan and the scanning state</field>
+    </record>
+    <record id="test_sd_ext_r75_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r75" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::network-auto-refresh-sec registers a timer that rescans</field>
+    </record>
+    <record id="test_sd_ext_r76_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r76" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::one scan at a time; destroy cancels the running one</field>
+    </record>
+    <record id="test_sd_ext_r77_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r77" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::with no network the menu says so, without a notification</field>
+    </record>
+    <record id="test_sd_ext_r78_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r78" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::a scan longer than 30 s is killed, notified, its hosts kept</field>
+    </record>
+    <record id="test_sd_ext_r78_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r78" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::a finished scan removes its 30 s limit</field>
+    </record>
+    <record id="test_sd_ext_r79_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r79" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::an invalid range is skipped with a notification</field>
+    </record>
+    <record id="test_sd_ext_r79_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r79" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::isValidCidrV4 accepts a.b.c.d/n only</field>
+    </record>
     <record id="test_sd_ext_r80_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r80" />
         <field name="sequence" eval="10" />
@@ -3761,11 +4037,119 @@
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/usb.test.js::parseLsusbVerbose handles empty input</field>
     </record>
+    <record id="test_sd_ext_r81_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r81" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/device.test.js::with no deck a non-clickable line says so</field>
+    </record>
+    <record id="test_sd_ext_r82_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r82" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/device.test.js::two identical decks are told apart by their serial</field>
+    </record>
+    <record id="test_sd_ext_r84b_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r84b" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/device.test.js::without the unit, Restart kills the pidfile PID, relaunches in 500 ms</field>
+    </record>
     <record id="test_sd_ext_r85_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r85" />
         <field name="sequence" eval="10" />
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre_streamdeck:tests/test_deck_lock.py::LesProgrammesLePrennent::test_the_controller_holds_its_pidfile_while_it_runs</field>
+    </record>
+    <record id="test_sd_ext_r86_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r86" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/device.test.js::Re-scan USB and the auto-refresh timer rescan the decks</field>
+    </record>
+    <record id="test_sd_ext_r87_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r87" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/device.test.js::without lsusb, Show details asks once to install usbutils</field>
+    </record>
+    <record id="test_sd_ext_r88_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r88" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/device.test.js::Show details opens the whole lsusb -v output in a dialog</field>
+    </record>
+    <record id="test_sd_ext_r88_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r88" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/device.test.js::Status opens a dialog with the deck's bus, device and serial</field>
+    </record>
+    <record id="test_sd_ext_r89_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r89" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::a drop on the order list rewrites button-order</field>
+    </record>
+    <record id="test_sd_ext_r89_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r89" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::the Buttons page has one SwitchRow per indicator, bound</field>
+    </record>
+    <record id="test_sd_ext_r90_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r90" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::the Pencil, ERPLibre, Network and Device keys are bound</field>
+    </record>
+    <record id="test_sd_ext_r91_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r91" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::Network: the CIDR ranges are added and removed in the page</field>
+    </record>
+    <record id="test_sd_ext_r91_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r91" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::Paths, Media and Remote instances list their entries to delete</field>
+    </record>
+    <record id="test_sd_ext_r92_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r92" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::the Device page lists the decks and refreshes them</field>
+    </record>
+    <record id="test_sd_ext_r93_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r93" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::Theming: a Browse button sets an SVG as the icon</field>
+    </record>
+    <record id="test_sd_ext_r94_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r94" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::Sync now pulls, imports, then commits and pushes</field>
+    </record>
+    <record id="test_sd_ext_r94_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r94" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::a failed Sync now pull aborts the rebase and commits nothing</field>
+    </record>
+    <record id="test_sd_ext_r95_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r95" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::Reset to defaults asks first; Cancel resets nothing</field>
+    </record>
+    <record id="test_sd_ext_r96_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r96" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::the About page shows the version of metadata.json</field>
     </record>
     <record id="test_sd_ext_r97_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r97" />
@@ -3778,6 +4162,18 @@
         <field name="sequence" eval="20" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/spawn.test.js::a spawn that fails notifies and logs under the program</field>
+    </record>
+    <record id="test_sd_ext_r98_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r98" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/programs.test.js::a missing program is notified once per session, per name</field>
+    </record>
+    <record id="test_sd_ext_r98_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r98" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::without keepassxc-cli the KeePassXC actions notify once</field>
     </record>
     <record id="test_sd_ext_r99_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r99" />
@@ -3814,6 +4210,18 @@
         <field name="sequence" eval="10" />
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre:test/test_install_erplibre_home.py::TestCiblesDeLExtension::test_extension_i18n_compile_compile_chaque_po_au_nom_du_domaine</field>
+    </record>
+    <record id="test_sd_ext_r102_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r102" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_install_erplibre_home.py::TestCiblesDeLExtension::test_extension_i18n_compile_compiles_a_po_added_to_po</field>
+    </record>
+    <record id="test_sd_ext_r103_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r103" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/extension.test.js::disable destroys every indicator and leaves nothing running</field>
     </record>
     <record id="test_sd_ext_r104_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r104" />
@@ -3869,11 +4277,35 @@
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/git-sync.test.js::gitCommitPush pushes when the repository has a remote</field>
     </record>
+    <record id="test_sd_ext_r108_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r108" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/extension.test.js::a failed pull aborts the rebase, notifies, imports nothing</field>
+    </record>
     <record id="test_sd_ext_r109_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r109" />
         <field name="sequence" eval="10" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/settings.test.js::the export is {schema_version, settings: {key: value}}</field>
+    </record>
+    <record id="test_sd_ext_r110_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r110" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/settings.test.js::SCHEMA_KEYS is every gschema key but the local ones</field>
+    </record>
+    <record id="test_sd_ext_r111_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r111" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/settings.test.js::an older import is migrated to the current version</field>
+    </record>
+    <record id="test_sd_ext_r111_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r111" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/settings.test.js::a newer or unversioned import is refused, nothing set</field>
     </record>
     <record id="test_sd_ext_r113_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r113" />
@@ -3886,6 +4318,18 @@
         <field name="sequence" eval="10" />
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre:test/test_install_erplibre_home.py::TestCiblesDeLExtension::test_test_gnome_extension_valide_le_schema_puis_lance_node</field>
+    </record>
+    <record id="test_sd_ext_r116_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r116" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/readme.test.js::the README lists every GSettings key, in English and French</field>
+    </record>
+    <record id="test_sd_ext_r116_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r116" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/readme.test.js::the README calls an indicator method with gdbus</field>
     </record>
     <record id="test_sd_ext_r122_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r122" />
@@ -3905,6 +4349,12 @@
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::without network-ssh-user the scanned host gets $USER</field>
     </record>
+    <record id="test_sd_ext_r122_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r122" />
+        <field name="sequence" eval="40" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/gschema.test.js::no gschema key holds an SSH password, key or secret</field>
+    </record>
     <record id="test_sd_ext_r123_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r123" />
         <field name="sequence" eval="10" />
@@ -3917,17 +4367,77 @@
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::an unknown login method is stored as selenium</field>
     </record>
+    <record id="test_sd_ext_r124_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r124" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/media-indicator.test.js::a film row offers Browser, mpv and Edit</field>
+    </record>
     <record id="test_sd_ext_r125_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r125" />
         <field name="sequence" eval="10" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::a fresh cached master password unlocks without a prompt</field>
     </record>
+    <record id="test_sd_ext_r126_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r126" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::Configured shows only with network-read-ssh-config on</field>
+    </record>
+    <record id="test_sd_ext_r127_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r127" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/i18n-literals.test.js::the indicators wrap every user-facing string in _()</field>
+    </record>
     <record id="test_sd_ext_r128_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r128" />
         <field name="sequence" eval="10" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/spawn.test.js::a malformed URL reaches the player verbatim</field>
+    </record>
+    <record id="test_sd_ext_r129_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r129" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/extension.test.js::a change of any synced key schedules the sync write</field>
+    </record>
+    <record id="test_sd_ext_r129_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r129" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/extension.test.js::a successful pull imports the sync file</field>
+    </record>
+    <record id="test_sd_ext_r130_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r130" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre.test.js::Edit on a local instance keeps it local, KeePassXC across scans</field>
+    </record>
+    <record id="test_sd_ext_r130_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r130" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre-detect.test.js::mergeLocalOverrides keeps the saved KeePassXC config by path</field>
+    </record>
+    <record id="test_sd_ext_r131_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r131" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/extension.test.js::ListInstances lists the remote and the local instances</field>
+    </record>
+    <record id="test_sd_ext_r131_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r131" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/erplibre-detect.test.js::a local instance id is derived from its path, stable</field>
+    </record>
+    <record id="test_sd_ext_r131_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r131" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/extension.test.js::OpenInstance start_server on a local id runs make run there</field>
     </record>
     <record id="test_sd_ext_r132_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r132" />
@@ -4715,6 +5225,24 @@
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/project-root.test.js::galleryServerCommand quotes a path with a space or a quote</field>
     </record>
+    <record id="test_sd_grepo_r86_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r86" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_manifest_shrink_guard.py::LesScriptsDeManifeste::test_every_update_script_guards_between_init_and_sync</field>
+    </record>
+    <record id="test_sd_grepo_r86_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r86" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_manifest_shrink_guard.py::LaGarde::test_the_manifest_guard_refuses_and_names_the_remedy</field>
+    </record>
+    <record id="test_sd_grepo_r86_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r86" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_the_shrink_guard_stops_before_a_sync_that_would_delete</field>
+    </record>
     <record id="test_sd_grepo_r88_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_grepo_r88" />
         <field name="sequence" eval="10" />
@@ -4780,6 +5308,12 @@
         <field name="sequence" eval="30" />
         <field name="kind">repo_unittest</field>
         <field name="reference">streamdeck_game:tests/test_contract.py::TestLayout::test_a_game_imports_nothing_above_the_repository</field>
+    </record>
+    <record id="test_sd_grepo_r90_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r90" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">streamdeck_game:tests/test_contract.py::TestPlaying::test_every_game_quit_by_sigint_exits_0</field>
     </record>
     <record id="test_sd_grepo_r91_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_grepo_r91" />
@@ -4966,6 +5500,12 @@
         <field name="sequence" eval="20" />
         <field name="kind">repo_unittest</field>
         <field name="reference">streamdeck_game:tests/test_standalone.py::TestGalleryAlone::test_without_erplibre</field>
+    </record>
+    <record id="test_sd_gsplit_r12_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_gsplit_r12" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">streamdeck_game:tests/test_gallery_access.py::TestGalleryPage::test_the_page_is_the_index_html_next_to_the_gallery</field>
     </record>
     <record id="test_sd_gsplit_r13_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_gsplit_r13" />
@@ -5614,6 +6154,12 @@
         <field name="sequence" eval="30" />
         <field name="kind">repo_unittest</field>
         <field name="reference">streamdeck_game:tests/test_contract.py::TestMeta::test_every_game_answers_meta_with_the_required_keys</field>
+    </record>
+    <record id="test_sd_gsplit_r59_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_gsplit_r59" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">streamdeck_game:tests/test_contract.py::TestLayout::test_a_game_imports_nothing_above_the_repository</field>
     </record>
     <record id="test_sd_gsplit_r60_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_gsplit_r60" />
@@ -6875,6 +7421,18 @@
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre:test/test_todo_streamdeck_menu.py::LesTraductions::test_every_label_has_fr_and_en</field>
     </record>
+    <record id="test_sd_plugin_r81b_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_plugin_r81b" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_todo_streamdeck_menu.py::LeReglageDesPlugins::test_an_active_unit_is_restarted</field>
+    </record>
+    <record id="test_sd_plugin_r81b_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_plugin_r81b" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_todo_streamdeck_menu.py::LeReglageDesPlugins::test_an_active_unit_declined_is_not_restarted</field>
+    </record>
     <record id="test_sd_plugin_r82_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_plugin_r82" />
         <field name="sequence" eval="10" />
@@ -7030,6 +7588,18 @@
         <field name="sequence" eval="10" />
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre_streamdeck:tests/test_erplibre_streamdeck_pages.py::GoldenWriterTest::test_update_writes_then_compare_reads</field>
+    </record>
+    <record id="test_sd_plugin_r94_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_plugin_r94" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_streamdeck:tests/test_erplibre_streamdeck_loader.py::PilImportTest::test_no_repository_plugin_imports_pil_at_module_level</field>
+    </record>
+    <record id="test_sd_plugin_r94_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_plugin_r94" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_streamdeck:tests/test_erplibre_streamdeck_loader.py::PilImportTest::test_the_check_tells_import_time_from_call_time</field>
     </record>
     <record id="test_sd_plugin_r96_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_plugin_r96" />
@@ -7583,6 +8153,24 @@
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre:test/test_streamdeck_entry_points.py::TestTheDeckProgramIsNotAGame::test_it_refuses_meta_and_declares_no_game_meta</field>
     </record>
+    <record id="test_sd_plugin_r118_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_plugin_r118" />
+        <field name="sequence" eval="10" />
+        <field name="kind">long_test</field>
+        <field name="reference">erplibre:long_test/install_erplibre_home.py::deck-detects-extension</field>
+    </record>
+    <record id="test_sd_plugin_r118_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_plugin_r118" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_longtest_install_erplibre_home.py::LesCinqEtapes::test_the_deck_program_detects_the_extension_in_the_session</field>
+    </record>
+    <record id="test_sd_plugin_r118_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_plugin_r118" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_longtest_install_erplibre_home.py::LesCinqEtapes::test_the_stream_deck_stage_checks_rule_venv_service_extension</field>
+    </record>
     <record id="test_sd_plugin_r119_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_plugin_r119" />
         <field name="sequence" eval="10" />
@@ -7738,6 +8326,18 @@
         <field name="sequence" eval="30" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/settings.test.js::the legacy file is migrated once, then kept as .bak</field>
+    </record>
+    <record id="test_sd_rename_r11_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_rename_r11" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_streamdeck:tests/test_translator.py::TestConfigPaths::test_settings_are_read_from_dot_config</field>
+    </record>
+    <record id="test_sd_rename_r11_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_rename_r11" />
+        <field name="sequence" eval="50" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_streamdeck:tests/test_translator.py::TestConfigPaths::test_history_is_written_under_dot_config</field>
     </record>
     <record id="test_sd_rename_r12_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_rename_r12" />
@@ -8326,6 +8926,12 @@
         <field name="sequence" eval="10" />
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre-home-gnome-extension:test/python/test_migrate_legacy.py::TestDataDirs::test_move_renames_the_directory_itself</field>
+    </record>
+    <record id="test_sd_rename_r66_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_rename_r66" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre-home-gnome-extension:test/python/test_identity.py::TestDbusClients::test_the_nested_smoke_test_needs_the_enabled_line</field>
     </record>
     <record id="test_sd_service_r01_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_service_r01" />
@@ -9911,6 +10517,24 @@
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre:test/test_install_erplibre_home.py::TestServiceRetire::test_a_failing_systemctl_still_removes_the_files</field>
     </record>
+    <record id="test_sd_service_r80_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_service_r80" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_erplibre_home_status.py::LeDiagnostic::test_a_game_left_open_says_how_long_it_has_held_the_deck</field>
+    </record>
+    <record id="test_sd_service_r80_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_service_r80" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_erplibre_home_status.py::LEtat::test_a_held_lock_says_for_how_long</field>
+    </record>
+    <record id="test_sd_service_r80_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_service_r80" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_erplibre_home_status.py::LaCollecte::test_the_lock_age_is_the_age_of_the_holder_text</field>
+    </record>
     <record id="test_sd_service_r82_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_service_r82" />
         <field name="sequence" eval="10" />
@@ -9922,6 +10546,24 @@
         <field name="sequence" eval="20" />
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre:test/test_streamdeck_entry_points.py::TestMakefileGuard::test_a_dry_run_hands_the_game_over_after_the_guard</field>
+    </record>
+    <record id="test_sd_service_r83_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_service_r83" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_erplibre_home_status.py::LeDiagnostic::test_a_config_home_systemd_does_not_share_is_named</field>
+    </record>
+    <record id="test_sd_service_r83_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_service_r83" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_erplibre_home_status.py::LaCollecte::test_the_manager_config_home_is_read_with_the_unit</field>
+    </record>
+    <record id="test_sd_service_r83_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_service_r83" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_install_erplibre_home.py::TestLeConfigHomeDuGestionnaire::test_a_mismatch_warns_and_installs_anyway</field>
     </record>
     <record id="test_sd_service_r84_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_service_r84" />
@@ -9952,5 +10594,23 @@
         <field name="sequence" eval="20" />
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre:test/test_erplibre_home_status.py::LEtat::test_a_lock_naming_a_process_gone_says_so</field>
+    </record>
+    <record id="test_sd_service_r88_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_service_r88" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_erplibre_home_status.py::LeDiagnostic::test_diagnosis_names_an_unknown_restart_after_game_value</field>
+    </record>
+    <record id="test_sd_service_r88_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_service_r88" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_erplibre_home_streamdeck_handover.py::Passation::test_an_unknown_restart_after_game_is_refused_aloud</field>
+    </record>
+    <record id="test_sd_service_r88_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_service_r88" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_todo_streamdeck_menu.py::LInstallationStreamDeck::test_an_unknown_restart_value_has_no_default</field>
     </record>
 </odoo>
