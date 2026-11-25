@@ -1,5 +1,6 @@
 # Copyright 2026 TechnoLibre inc. - Mathieu Benoit
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+import ast
 import importlib.util
 
 import polib
@@ -13,6 +14,7 @@ MIGRATION = "%s/migrations/18.0.1.2.0/post-migrate.py" % MODULE
 MIGRATION_1_3 = "%s/migrations/18.0.1.3.0/post-migrate.py" % MODULE
 MIGRATION_1_4 = "%s/migrations/18.0.1.4.0/post-migrate.py" % MODULE
 MIGRATION_1_5 = "%s/migrations/18.0.1.5.0/post-migrate.py" % MODULE
+MIGRATION_1_6 = "%s/migrations/18.0.1.6.0/post-migrate.py" % MODULE
 INVENTORY = "%s/data/requirement_inventory.xml" % MODULE
 CONTROL = "%s/data/requirement_control.xml" % MODULE
 MONITORING = "%s/data/requirement_monitoring.xml" % MODULE
@@ -125,6 +127,8 @@ class TestRequirementUpgrade(TransactionCase):
         proof = self.env.ref("%s.test_sd_inv_r09_2" % MODULE)
         proof.write({"reference": GONE})
         self._migrate(None)
+        self.assertEqual(proof.reference, GONE)
+        self._migrate(None, MIGRATION_1_6)
         self.assertEqual(proof.reference, GONE)
 
     def test_an_upgrade_to_1_3_follows_the_renamed_contract_test(self):
@@ -838,3 +842,134 @@ class TestRequirementUpgrade(TransactionCase):
         return bool(
             etree.parse(file_path(data)).xpath("//record[@id=$x]", x=xmlid)
         )
+
+    @staticmethod
+    def _proofs_in_files():
+        """XML id -> reference of every proof that the data files of the
+        module carry."""
+        manifest = file_path("%s/__manifest__.py" % MODULE)
+        with open(manifest) as handle:
+            data = ast.literal_eval(handle.read())["data"]
+        proofs = {}
+        for name in data:
+            root = etree.parse(file_path("%s/%s" % (MODULE, name)))
+            for record in root.xpath(
+                "//record[@model='devops.requirement.test']"
+            ):
+                proofs[record.get("id")] = record.xpath(
+                    "string(field[@name='reference'])"
+                )
+        return proofs
+
+    def _as_pushed_at_1_5(self):
+        """Put the base in the state of an install of the first pushed
+        18.0.1.5.0: a requirement put out of scope since still to do, a
+        proof removed since still present, a proof citing a make test
+        under its former name, the manual check of SD-GREPO-R90 without
+        its warning, and a hand edit of a record no migration names."""
+        self.env["res.lang"]._activate_lang("fr_CA")
+        plain = self.env.ref("%s.req_sd_grepo_r40" % MODULE)
+        plain.with_context(lang="en_US").write(
+            {
+                "name": "An outdated name",
+                "moscow": "must",
+                "devsecops_stage": "test",
+                "done": False,
+                "missing": "An outdated gap",
+            }
+        )
+        plain.with_context(lang="fr_CA").write({"name": "Un nom dépassé"})
+        removed = self.env["devops.requirement.test"].create(
+            {
+                "requirement_id": plain.id,
+                "kind": "repo_unittest",
+                "reference": "erplibre:test/test_gone.py::TestGone::test_gone",
+            }
+        )
+        self.env["ir.model.data"].create(
+            {
+                "module": MODULE,
+                "name": "test_sd_grepo_r40_1",
+                "model": removed._name,
+                "res_id": removed.id,
+                "noupdate": True,
+            }
+        )
+        self.env.ref("%s.test_sd_grepo_r56_2" % MODULE).write(
+            {
+                "reference": "erplibre:test/test_streamdeck_entry_points.py"
+                "::TestMakefileUsesTheVenv"
+                "::test_every_game_target_requires_the_games_guard"
+            }
+        )
+        self.env.ref("%s.req_sd_grepo_r90" % MODULE).write(
+            {"missing": "Manual check: run make streamdeck_<id>, play."}
+        )
+        self.env.ref("%s.req_sd_inv_r10" % MODULE).with_context(
+            lang="en_US"
+        ).write({"name": "Edited by hand"})
+
+    def _assert_as_the_files(self):
+        """The records that _as_pushed_at_1_5 changed are those of the
+        data files, the hand edit kept, and the proofs of the module are
+        those of the files, one for one."""
+        self.env["ir.module.module"]._load_module_terms([MODULE], ["fr_CA"])
+        self.env.invalidate_all()
+        french = {
+            entry.msgid: entry.msgstr
+            for entry in polib.pofile(file_path("%s/i18n/fr_CA.po" % MODULE))
+        }
+        plain = self.env.ref("%s.req_sd_grepo_r40" % MODULE)
+        name = self._in_file("req_sd_grepo_r40", "name", REQUIREMENTS)
+        self.assertEqual(plain.with_context(lang="en_US").name, name)
+        self.assertEqual(plain.with_context(lang="fr_CA").name, french[name])
+        self.assertEqual(plain.moscow, "wont")
+        self.assertEqual(plain.devsecops_stage, "plan")
+        self.assertTrue(plain.done)
+        self.assertFalse(plain.missing)
+        self.assertFalse(
+            self.env.ref(
+                "%s.test_sd_grepo_r40_1" % MODULE, raise_if_not_found=False
+            )
+        )
+        self.assertEqual(
+            self.env.ref("%s.req_sd_grepo_r90" % MODULE).missing,
+            self._in_file("req_sd_grepo_r90", "missing", REQUIREMENTS),
+        )
+        self.assertEqual(
+            self.env.ref("%s.req_sd_inv_r10" % MODULE)
+            .with_context(lang="en_US")
+            .name,
+            "Edited by hand",
+        )
+        data = self.env["ir.model.data"].search(
+            [
+                ("module", "=", MODULE),
+                ("model", "=", "devops.requirement.test"),
+            ]
+        )
+        loaded = {
+            record.name: self.env["devops.requirement.test"]
+            .browse(record.res_id)
+            .reference
+            for record in data
+        }
+        self.assertEqual(loaded, self._proofs_in_files())
+
+    def test_an_upgrade_from_1_5_brings_the_base_to_the_data_files(self):
+        # Une base installée du premier 18.0.1.5.0 poussé ne repasse jamais
+        # par la migration 18.0.1.5.0, qui a grandi depuis : la migration
+        # 18.0.1.6.0 la refait, et la base finit comme une installation
+        # neuve, retouche à la main comprise.
+        self._as_pushed_at_1_5()
+        self._migrate("18.0.1.5.0", MIGRATION_1_6)
+        self._assert_as_the_files()
+
+    def test_an_upgrade_from_1_4_runs_both_and_ends_as_the_data_files(self):
+        # Une base de la version 18.0.1.4.0 passe par les deux migrations,
+        # l'une après l'autre comme Odoo les lance : la seconde refait la
+        # première sans rien en défaire.
+        self._as_pushed_at_1_5()
+        self._migrate("18.0.1.4.0", MIGRATION_1_5)
+        self._migrate("18.0.1.4.0", MIGRATION_1_6)
+        self._assert_as_the_files()
