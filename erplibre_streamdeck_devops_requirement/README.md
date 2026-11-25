@@ -89,7 +89,11 @@ module, of every domain, to the same rules. The games and the mobile
 application are read from their clones under `script/stream_deck/games`
 and `mobile/erplibre_home_mobile`. A proof of kind *Long test* names the
 command or a check of a stage of the `ETAPES` of its file, the name the
-long test gives its verdict.
+long test gives its verdict. A mobile proof names a vitest test by its
+`describe` names and its own joined by ` > `
+(`erplibre_home_mobile:src/__tests__/<file>.test.ts::<describe> > <test>`),
+or a JUnit `@Test` method by `<Class>::<method>`; a variant (`it.each`,
+`describe.skip`, …) or a computed name names no test.
 
 ## The Monitoring domain
 
@@ -143,8 +147,8 @@ a repository:
 
 | Kind | Repository | Test id | Example |
 |---|---|---|---|
-| Repository unit test | `erplibre`, `erplibre_streamdeck`, `erplibre-home-gnome-extension`, `streamdeck_game` | `Class::method` | `erplibre_streamdeck:tests/test_deck_lock.py::LaCommandeSousVerrou::test_a_busy_deck_runs_nothing_and_exits_two` |
-| Node test | `erplibre-home-gnome-extension` | the test name | `erplibre-home-gnome-extension:test/unit/deck-service.test.js::restart goes through the unit only when it exists` |
+| Repository unit test | `erplibre`, `erplibre_streamdeck`, `erplibre-home-gnome-extension`, `streamdeck_game`, `erplibre_home_mobile` (JUnit, `.java`) | `Class::method` | `erplibre_streamdeck:tests/test_deck_lock.py::LaCommandeSousVerrou::test_a_busy_deck_runs_nothing_and_exits_two` |
+| Node test | `erplibre-home-gnome-extension`, `erplibre_home_mobile` (vitest, `.test.ts`) | the test name; for vitest, its `describe` names and its own joined by ` > ` | `erplibre-home-gnome-extension:test/unit/deck-service.test.js::restart goes through the unit only when it exists` |
 | Long test | `erplibre` | the check name | `erplibre:long_test/install_erplibre_home.py::extension-indicators` |
 | Python test | an Odoo module | its dotted path | `odoo.addons.erplibre_streamdeck.tests.test_streamdeck_access.TestStreamdeckAccess.test_the_manager_reads_the_whole_fleet` |
 

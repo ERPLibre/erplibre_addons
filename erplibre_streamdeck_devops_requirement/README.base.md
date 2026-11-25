@@ -94,7 +94,11 @@ module, of every domain, to the same rules. The games and the mobile
 application are read from their clones under `script/stream_deck/games`
 and `mobile/erplibre_home_mobile`. A proof of kind *Long test* names the
 command or a check of a stage of the `ETAPES` of its file, the name the
-long test gives its verdict.
+long test gives its verdict. A mobile proof names a vitest test by its
+`describe` names and its own joined by ` > `
+(`erplibre_home_mobile:src/__tests__/<file>.test.ts::<describe> > <test>`),
+or a JUnit `@Test` method by `<Class>::<method>`; a variant (`it.each`,
+`describe.skip`, …) or a computed name names no test.
 
 ## The Monitoring domain
 
@@ -148,8 +152,8 @@ a repository:
 
 | Kind | Repository | Test id | Example |
 |---|---|---|---|
-| Repository unit test | `erplibre`, `erplibre_streamdeck`, `erplibre-home-gnome-extension`, `streamdeck_game` | `Class::method` | `erplibre_streamdeck:tests/test_deck_lock.py::LaCommandeSousVerrou::test_a_busy_deck_runs_nothing_and_exits_two` |
-| Node test | `erplibre-home-gnome-extension` | the test name | `erplibre-home-gnome-extension:test/unit/deck-service.test.js::restart goes through the unit only when it exists` |
+| Repository unit test | `erplibre`, `erplibre_streamdeck`, `erplibre-home-gnome-extension`, `streamdeck_game`, `erplibre_home_mobile` (JUnit, `.java`) | `Class::method` | `erplibre_streamdeck:tests/test_deck_lock.py::LaCommandeSousVerrou::test_a_busy_deck_runs_nothing_and_exits_two` |
+| Node test | `erplibre-home-gnome-extension`, `erplibre_home_mobile` (vitest, `.test.ts`) | the test name; for vitest, its `describe` names and its own joined by ` > ` | `erplibre-home-gnome-extension:test/unit/deck-service.test.js::restart goes through the unit only when it exists` |
 | Long test | `erplibre` | the check name | `erplibre:long_test/install_erplibre_home.py::extension-indicators` |
 | Python test | an Odoo module | its dotted path | `odoo.addons.erplibre_streamdeck.tests.test_streamdeck_access.TestStreamdeckAccess.test_the_manager_reads_the_whole_fleet` |
 
@@ -253,7 +257,11 @@ les preuves du module, de chaque domaine. Les jeux et l'application mobile
 se lisent dans leurs clones, sous `script/stream_deck/games` et
 `mobile/erplibre_home_mobile`. Une preuve de sorte *Test long* nomme la
 commande ou un contrôle d'une étape des `ETAPES` de son fichier, le nom que
-le test long donne à son verdict.
+le test long donne à son verdict. Une preuve mobile nomme un test vitest
+par les noms de ses `describe` et le sien joints par ` > `
+(`erplibre_home_mobile:src/__tests__/<fichier>.test.ts::<describe> > <test>`),
+ou une méthode `@Test` JUnit par `<Classe>::<méthode>` ; une variante
+(`it.each`, `describe.skip`, …) ou un nom calculé ne nomme aucun test.
 
 ## Le domaine Surveillance
 
@@ -308,8 +316,8 @@ un test d'un dépôt :
 
 | Sorte | Dépôt | Identifiant | Exemple |
 |---|---|---|---|
-| Test unitaire de dépôt | `erplibre`, `erplibre_streamdeck`, `erplibre-home-gnome-extension`, `streamdeck_game` | `Classe::méthode` | `erplibre_streamdeck:tests/test_deck_lock.py::LaCommandeSousVerrou::test_a_busy_deck_runs_nothing_and_exits_two` |
-| Test Node | `erplibre-home-gnome-extension` | le nom du test | `erplibre-home-gnome-extension:test/unit/deck-service.test.js::restart goes through the unit only when it exists` |
+| Test unitaire de dépôt | `erplibre`, `erplibre_streamdeck`, `erplibre-home-gnome-extension`, `streamdeck_game`, `erplibre_home_mobile` (JUnit, `.java`) | `Classe::méthode` | `erplibre_streamdeck:tests/test_deck_lock.py::LaCommandeSousVerrou::test_a_busy_deck_runs_nothing_and_exits_two` |
+| Test Node | `erplibre-home-gnome-extension`, `erplibre_home_mobile` (vitest, `.test.ts`) | le nom du test ; pour vitest, les noms de ses `describe` et le sien joints par ` > ` | `erplibre-home-gnome-extension:test/unit/deck-service.test.js::restart goes through the unit only when it exists` |
 | Test long | `erplibre` | le nom du contrôle | `erplibre:long_test/install_erplibre_home.py::extension-indicators` |
 | Test Python | un module Odoo | son chemin pointé | `odoo.addons.erplibre_streamdeck.tests.test_streamdeck_access.TestStreamdeckAccess.test_the_manager_reads_the_whole_fleet` |
 

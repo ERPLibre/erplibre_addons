@@ -1,5 +1,7 @@
 # Copyright 2026 TechnoLibre inc. - Mathieu Benoit
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+import unittest
+
 from odoo.tests.common import TransactionCase, tagged
 
 from .test_requirement_inventory import (
@@ -10,11 +12,24 @@ from .test_requirement_inventory import (
     assert_python_proof,
     committed_names,
     long_test_checks,
+    repository_checkout,
 )
 
 # Chaque sorte de preuve que livre ce module, et ce qui la vérifie : un
 # test Odoo s'importe, les autres se lisent au HEAD du clone de leur dépôt.
 CHECKED_KINDS = ("python", "repo_unittest", "node_test", "long_test")
+
+# Un test vitest et un test JUnit de l'application mobile, sous la forme
+# que leur preuve cite : le nom vitest joint ses describe par « > ».
+MOBILE_VITEST = (
+    "erplibre_home_mobile:src/__tests__/streamDeckHealth.test.ts"
+    "::planSickRestart > restarts nothing when every deck is healthy"
+)
+MOBILE_JUNIT = (
+    "erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home"
+    "/streamdeck/CloseOnceTest.java::CloseOnceTest"
+    "::only_the_first_caller_claims_the_close"
+)
 
 
 @tagged("post_install", "-at_install")
@@ -113,3 +128,69 @@ class TestRequirementProofs(TransactionCase):
         ):
             with self.subTest(reference=reference):
                 self.assertEqual(bool(PROOF_REFERENCE.match(reference)), valid)
+
+    def test_a_mobile_proof_names_a_vitest_or_junit_test(self):
+        # Un nom vitest joint ses describe ; une variante (.each, .skip,
+        # .only, .todo) ne nomme rien, ni pour elle ni pour ce qu'elle
+        # contient. Un commentaire, une chaîne ou une expression régulière
+        # ne déclare aucun test.
+        vitest = (
+            "describe('outer', () => {\n"
+            '    describe("inner", () => {\n'
+            "        it('a ' + 'name', () => { f(')'); });\n"
+            "    });\n"
+            "    test(`plain`, () => {});\n"
+            "    it.each([1])('each %s', () => {});\n"
+            "    it.skip('skipped', () => {});\n"
+            "    it(`hole ${x}`, () => {});\n"
+            "});\n"
+            "describe.each([1])('table %s', () => {\n"
+            "    it('hidden', () => {});\n"
+            "});\n"
+            "// it('commented', () => {});\n"
+            "const re = /\\(/;\n"
+            "it('after a regex', () => {});\n"
+        )
+        self.assertEqual(
+            committed_names("node_test", vitest, "src/__tests__/x.test.ts"),
+            {"outer > inner > a name", "outer > plain", "after a regex"},
+        )
+        junit = (
+            "package x;\n"
+            "import org.junit.Test;\n"
+            "public class XTest {\n"
+            "    // @Test public void commented() {}\n"
+            "    @Test\n"
+            "    public void plain() {}\n"
+            "    @Test(expected = IllegalStateException.class)\n"
+            "    public void throws_it() {\n"
+            '        String s = "@Test public void in_string() {";\n'
+            "    }\n"
+            "    public void helper() {}\n"
+            "    static final class Fake {\n"
+            "        @Test public void nested() {}\n"
+            "    }\n"
+            "}\n"
+        )
+        self.assertEqual(
+            committed_names("repo_unittest", junit, "a/XTest.java"),
+            {"XTest::plain", "XTest::throws_it", "XTest$Fake::nested"},
+        )
+
+    def test_mobile_proofs_resolve_in_the_mobile_clone(self):
+        if repository_checkout("erplibre_home_mobile") is None:
+            self.skipTest("no clone of erplibre_home_mobile in this checkout")
+        assert_proofs_committed(
+            self,
+            [("node_test", MOBILE_VITEST), ("repo_unittest", MOBILE_JUNIT)],
+        )
+        for kind, reference in (
+            ("node_test", MOBILE_VITEST + " twice"),
+            ("node_test", MOBILE_VITEST.replace("planSickRestart > ", "")),
+            ("repo_unittest", MOBILE_JUNIT.replace("::only", "::not_only")),
+        ):
+            with self.subTest(reference=reference):
+                with self.assertRaises(AssertionError):
+                    assert_proofs_committed(
+                        unittest.TestCase(), [(kind, reference)]
+                    )

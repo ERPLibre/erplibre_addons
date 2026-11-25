@@ -99,6 +99,38 @@ JS_NUMBER = re.compile(r"-?\d+(?:\.\d+)?(?![\w.])")
 # objet, un identifiant, une expression. Un trou qui la lit ne nomme rien.
 OPAQUE = object()
 
+# Un fichier vitest (.test.ts) de l'application mobile déclare ses tests
+# par it() et test(), groupés par describe() : vitest nomme un test par
+# les noms de ses describe et le sien joints par « > ». Une variante
+# (.each, .skip, .only, .todo, …) ne nomme aucun test, ni elle ni ce
+# qu'elle contient : son nom est un gabarit, ou son test ne se lance pas
+# seul.
+VITEST_SEPARATOR = " > "
+VITEST_CALL = re.compile(
+    r"(?<![\w.$])(describe|it|test)((?:\s*\.\s*\w+)*)\s*\("
+)
+VITEST_NAME = re.compile(
+    r"\s*(%s(?:\s*\+\s*%s)*)\s*," % (JS_STRING, JS_STRING)
+)
+# Un « / » après l'un de ces caractères, ou après l'un de ces mots, ouvre
+# une expression régulière JS ; ailleurs il divise.
+JS_REGEX_AFTER = set("(,=:[!&|?{};+-*%<>~^")
+JS_REGEX_KEYWORD = re.compile(
+    r"(?<![\w$])(?:return|typeof|case|do|else|in|of|void|yield|await"
+    r"|delete|instanceof|new)$"
+)
+# Une méthode @Test de JUnit 4 ou 5 : ses autres annotations et ses
+# modificateurs, puis `void nom(`. Une méthode static n'est pas lancée.
+JUNIT_TEST = re.compile(
+    r"@(?:org\.junit\.(?:jupiter\.api\.)?)?Test\b(?:\s*\([^()]*\))?"
+    r"((?:\s*@[\w.]+(?:\s*\([^()]*\))?"
+    r"|\s*\b(?:public|protected|private|static|final|synchronized)\b)*)"
+    r"\s*void\s+(\w+)\s*\("
+)
+JAVA_TYPE = re.compile(
+    r"(?<![\w.$@])(?:class|interface|enum|record)\s+(\w+)[^{;]*\{"
+)
+
 ANTI_GOAL = re.compile(r"^Anti-goal\b")
 
 # Les requis qui protègent un secret ou un accès, dont ceux que la revue du
@@ -407,18 +439,268 @@ def long_test_checks(source):
     return names
 
 
-def committed_names(kind, source):
+def literal_end(source, start, quote):
+    """La fin du littéral chaîne ou caractère ouvert par `quote` à
+    `source[start]` : après son guillemet fermant, ou à la fin de la
+    ligne quand il n'en a pas."""
+    i = start + 1
+    while i < len(source):
+        char = source[i]
+        if char == "\\":
+            i += 2
+            continue
+        if char == quote:
+            return i + 1
+        if char == "\n":
+            return i
+        i += 1
+    return len(source)
+
+
+def regex_end(source, start):
+    """La fin de l'expression régulière JS ouverte à `source[start]`,
+    drapeaux compris, ou None quand la ligne ne la ferme pas."""
+    i, in_class = start + 1, False
+    while i < len(source):
+        char = source[i]
+        if char == "\\":
+            i += 2
+            continue
+        if char == "\n":
+            return None
+        if char == "[":
+            in_class = True
+        elif char == "]":
+            in_class = False
+        elif char == "/" and not in_class:
+            i += 1
+            while i < len(source) and (
+                source[i].isalnum() or source[i] in "_$"
+            ):
+                i += 1
+            return i
+        i += 1
+    return None
+
+
+def opens_regex(source, i, last):
+    """Vrai quand le « / » de `source[i]` ouvre une expression régulière
+    JS : rien avant lui, ou un `last` (le dernier caractère de code lu)
+    ou un mot après lesquels une valeur commence."""
+    return (
+        not last
+        or last in JS_REGEX_AFTER
+        or bool(JS_REGEX_KEYWORD.search(source[max(0, i - 12) : i].rstrip()))
+    )
+
+
+def literal_or_comment_end(source, i, javascript, last):
+    """La fin du commentaire ou du littéral — chaîne, caractère, bloc de
+    texte Java, expression régulière JS — qui s'ouvre à `source[i]`, ou
+    None quand rien ne s'y ouvre. `last` est le dernier caractère de code
+    lu avant `i`."""
+    if source.startswith("//", i):
+        end = source.find("\n", i)
+        return len(source) if end < 0 else end
+    if source.startswith("/*", i):
+        end = source.find("*/", i + 2)
+        return len(source) if end < 0 else end + 2
+    if not javascript and source.startswith('"""', i):
+        end = source.find('"""', i + 3)
+        return len(source) if end < 0 else end + 3
+    if source[i] in "'\"":
+        return literal_end(source, i, source[i])
+    if javascript and source[i] == "/" and opens_regex(source, i, last):
+        return regex_end(source, i)
+    return None
+
+
+def template_text_end(source, i):
+    """(fin, fermé) du texte de gabarit JS qui court à `source[i]` : après
+    son « ` » fermant (fermé vrai, la fin de `source` aussi), ou après le
+    « ${ » d'un trou (fermé faux)."""
+    while i < len(source):
+        if source[i] == "\\":
+            i += 2
+        elif source[i] == "`":
+            return i + 1, True
+        elif source.startswith("${", i):
+            return i + 2, False
+        else:
+            i += 1
+    return len(source), True
+
+
+def brace_closes_hole(holes, char):
+    """Compte l'accolade `char` dans le trou ${…} ouvert le plus profond
+    de `holes` (ses accolades ouvertes) ; vrai quand elle le ferme, et le
+    retire."""
+    if not holes or char not in "{}":
+        return False
+    if char == "{":
+        holes[-1] += 1
+    elif holes[-1]:
+        holes[-1] -= 1
+    else:
+        holes.pop()
+        return True
+    return False
+
+
+def blank(out, start, end):
+    """Change en espaces les caractères `out[start:end]`, ses fins de
+    ligne gardées."""
+    for k in range(start, min(end, len(out))):
+        if out[k] != "\n":
+            out[k] = " "
+
+
+def code_only(source, javascript):
+    """`source`, de même longueur, chaque commentaire et chaque littéral
+    changé en espaces, ses fins de ligne gardées : chaîne et caractère,
+    bloc de texte Java, et en JS gabarit (ses trous compris) et expression
+    régulière. Un appel ou une parenthèse qui reste est du code, à la
+    position qu'il a dans `source`."""
+    out = list(source)
+    holes = []  # accolades ouvertes dans chaque trou ${…} en cours
+    in_template = False
+    template_start = 0
+    last = ""
+    i = 0
+    while i < len(source):
+        if in_template:
+            i, closed = template_text_end(source, i)
+            in_template = False
+            if not closed:
+                holes.append(0)
+            elif not holes:
+                blank(out, template_start, i)
+            last = "x"
+            continue
+        end = literal_or_comment_end(source, i, javascript, last)
+        if end is not None:
+            if not holes:
+                blank(out, i, end)
+            if not source.startswith(("//", "/*"), i):
+                last = "x"
+            i = end
+            continue
+        char = source[i]
+        if javascript and char == "`":
+            template_start = template_start if holes else i
+            in_template = True
+        else:
+            in_template = brace_closes_hole(holes, char)
+            last = last if char.isspace() else char
+        i += 1
+    if holes:
+        blank(out, template_start, len(source))
+    return "".join(out)
+
+
+def closing(code, start):
+    """L'indice du délimiteur qui ferme celui de `code[start]` (« ( » ou
+    « { »), ou la longueur de `code` quand il ne se ferme pas."""
+    pair = {"(": ")", "{": "}"}[code[start]]
+    depth = 0
+    for i in range(start, len(code)):
+        if code[i] == code[start]:
+            depth += 1
+        elif code[i] == pair:
+            depth -= 1
+            if not depth:
+                return i
+    return len(code)
+
+
+def vitest_test_names(source):
+    """Les noms complets des tests d'un fichier vitest : les noms de ses
+    describe et le sien joints par VITEST_SEPARATOR. Un test ou un
+    describe dont le nom n'est pas fait de chaînes littérales sans trou,
+    ou qui est une variante (it.each, describe.skip, …), n'en nomme aucun,
+    ni lui ni ce qu'il contient."""
+    code = code_only(source, javascript=True)
+    calls = []
+    for call in VITEST_CALL.finditer(code):
+        name = None
+        literal = VITEST_NAME.match(source, call.end())
+        if literal and not call.group(2).strip():
+            parts = [
+                js_string(part)
+                for part in JS_STRING_PART.findall(literal.group(1))
+            ]
+            if not any(q == "`" and "${" in body for q, body in parts):
+                name = "".join(body for _quote, body in parts)
+        # Un appel chaîné, describe.each(table)(nom, corps), s'étend
+        # jusqu'à la fin de son dernier jeu de parenthèses.
+        start = end = call.end() - 1
+        while end < len(code) and code[end] == "(":
+            end = closing(code, end)
+            end = JS_SPACE.match(code, end + 1).end()
+        calls.append((start, end, call.group(1), name))
+    names = set()
+    for start, _end, function, name in calls:
+        if function == "describe":
+            continue
+        scopes = [
+            scope
+            for scope in calls
+            if scope[2] == "describe" and scope[0] < start < scope[1]
+        ]
+        path = [scope[3] for scope in sorted(scopes)] + [name]
+        if None not in path:
+            names.add(VITEST_SEPARATOR.join(path))
+    return names
+
+
+def junit_test_methods(source):
+    """Les `Classe::méthode` des méthodes @Test d'un fichier JUnit, la
+    classe nommée comme JUnit la nomme : une classe imbriquée par
+    `Englobante$Imbriquée`. Une méthode static n'y est pas : JUnit ne la
+    lance pas."""
+    code = code_only(source, javascript=False)
+    types = []
+    for declaration in JAVA_TYPE.finditer(code):
+        start = declaration.end() - 1
+        types.append((start, closing(code, start), declaration.group(1)))
+    names = set()
+    for method in JUNIT_TEST.finditer(code):
+        if re.search(r"\bstatic\b", method.group(1)):
+            continue
+        owners = sorted(
+            kind for kind in types if kind[0] < method.start() < kind[1]
+        )
+        if owners:
+            names.add(
+                "%s::%s"
+                % ("$".join(owner[2] for owner in owners), method.group(2))
+            )
+    return names
+
+
+def committed_names(kind, source, path=""):
     """Les noms qu'une preuve de sorte `kind` cite dans `source`, le texte
-    d'un fichier de test : `Classe::méthode` d'un test unittest, nom d'un
-    test() node:test, commande ou contrôle d'un test long. Lève KeyError
-    pour une sorte qui ne se lit pas dans un fichier."""
+    du fichier de test `path` : `Classe::méthode` d'un test unittest ou,
+    pour un fichier .java, d'une méthode @Test JUnit ; nom d'un test()
+    node:test ou, pour un fichier .ts, nom complet d'un test vitest ;
+    commande ou contrôle d'un test long. Lève KeyError pour une sorte qui
+    ne se lit pas dans un fichier."""
+    suffix = Path(path).suffix
     return {
-        "repo_unittest": lambda: {
-            "%s::%s" % (class_name, method)
-            for class_name, methods in python_test_methods(source).items()
-            for method in methods
-        },
-        "node_test": lambda: node_test_names(source),
+        "repo_unittest": lambda: (
+            junit_test_methods(source)
+            if suffix == ".java"
+            else {
+                "%s::%s" % (class_name, method)
+                for class_name, methods in python_test_methods(source).items()
+                for method in methods
+            }
+        ),
+        "node_test": lambda: (
+            vitest_test_names(source)
+            if suffix == ".ts"
+            else node_test_names(source)
+        ),
         "long_test": lambda: long_test_checks(source),
     }[kind]()
 
@@ -442,7 +724,9 @@ def assert_proofs_committed(case, proofs):
             if (kind, repository, path) not in names:
                 source = committed(checkout, path)
                 case.assertIsNotNone(source, "%s not committed" % path)
-                names[kind, repository, path] = committed_names(kind, source)
+                names[kind, repository, path] = committed_names(
+                    kind, source, path
+                )
             read = True
             case.assertIn(name, names[kind, repository, path])
     if not read:
