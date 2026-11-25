@@ -3947,6 +3947,18 @@
         <field name="kind">repo_unittest</field>
         <field name="reference">streamdeck_game:tests/test_contract.py::TestLayout::test_every_game_opens_on_a_one_line_description</field>
     </record>
+    <record id="test_sd_grepo_r03_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r03" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_streamdeck_entry_points.py::TestTodoGamesLauncher::test_a_game_is_described_by_its_game_meta</field>
+    </record>
+    <record id="test_sd_grepo_r03_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r03" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_streamdeck_entry_points.py::TestTodoGamesLauncher::test_without_game_meta_the_first_docstring_line_describes_it</field>
+    </record>
     <record id="test_sd_grepo_r04_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_grepo_r04" />
         <field name="sequence" eval="10" />
@@ -3964,6 +3976,12 @@
         <field name="sequence" eval="10" />
         <field name="kind">repo_unittest</field>
         <field name="reference">streamdeck_game:tests/test_contract.py::TestMeta::test_every_game_answers_meta_with_the_required_keys</field>
+    </record>
+    <record id="test_sd_grepo_r05_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r05" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">streamdeck_game:tests/test_contract.py::TestMeta::test_every_game_answers_meta_within_the_gallery_timeout</field>
     </record>
     <record id="test_sd_grepo_r06_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_grepo_r06" />
@@ -4096,6 +4114,12 @@
         <field name="sequence" eval="10" />
         <field name="kind">repo_unittest</field>
         <field name="reference">streamdeck_game:tests/test_gallery_access.py::TestGalleryAccess::test_the_page_sends_the_header_on_every_action</field>
+    </record>
+    <record id="test_sd_grepo_r16_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r16" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/gallery-launch.test.js::the extension calls no gallery route but /api/games and /launch/&lt;id&gt;</field>
     </record>
     <record id="test_sd_grepo_r17_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_grepo_r17" />
@@ -4263,29 +4287,59 @@
         <field name="requirement_id" ref="req_sd_grepo_r39" />
         <field name="sequence" eval="10" />
         <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_the_games_read_their_url_and_revision_from_their_manifest</field>
+    </record>
+    <record id="test_sd_grepo_r39_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r39" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
         <field name="reference">erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_the_dry_run_line_reads_the_project_of_its_manifest</field>
+    </record>
+    <record id="test_sd_grepo_r43_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r43" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_a_second_run_over_posed_games_moves_nothing</field>
     </record>
     <record id="test_sd_grepo_r47_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_grepo_r47" />
         <field name="sequence" eval="10" />
         <field name="kind">repo_unittest</field>
-        <field name="reference">erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_a_synced_checkout_follows_main</field>
+        <field name="reference">erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_the_games_follow_a_new_commit_and_a_rewritten_main</field>
+    </record>
+    <record id="test_sd_grepo_r47_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r47" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_install_erplibre_home.py::TestAvecVraiRepo::test_the_games_follow_main_its_tags_and_a_rewrite</field>
     </record>
     <record id="test_sd_grepo_r48_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_grepo_r48" />
         <field name="sequence" eval="10" />
         <field name="kind">repo_unittest</field>
-        <field name="reference">erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_a_refused_local_sync_on_a_checkout_exits_zero</field>
+        <field name="reference">erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_a_refused_games_sync_keeps_the_local_work_and_says_so</field>
     </record>
     <record id="test_sd_grepo_r48_2" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_grepo_r48" />
         <field name="sequence" eval="20" />
         <field name="kind">repo_unittest</field>
-        <field name="reference">erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_a_failed_fetch_on_a_checkout_exits_zero_not_updated</field>
+        <field name="reference">erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_a_failed_games_fetch_is_reported_not_fatal</field>
+    </record>
+    <record id="test_sd_grepo_r48_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r48" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_install_erplibre_home.py::TestAvecVraiRepo::test_a_branch_and_local_work_in_the_games_stay</field>
     </record>
     <record id="test_sd_grepo_r52_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_grepo_r52" />
         <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_install_erplibre_home.py::TestVenv::test_the_games_requirements_are_installed_a_failure_reported</field>
+    </record>
+    <record id="test_sd_grepo_r52_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r52" />
+        <field name="sequence" eval="20" />
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre:test/test_install_erplibre_home.py::LeDryRun::test_the_games_come_before_the_venv_that_takes_their_requirements</field>
     </record>
@@ -4607,6 +4661,12 @@
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre:test/test_longtest_install_erplibre_home.py::LesCinqEtapes::test_the_stream_deck_stage_checks_rule_venv_service_extension</field>
     </record>
+    <record id="test_sd_grepo_r76_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r76" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_streamdeck_games_repo.py::LeManifeste::test_the_code_generator_init_keeps_the_streamdeck_group</field>
+    </record>
     <record id="test_sd_grepo_r78_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_grepo_r78" />
         <field name="sequence" eval="10" />
@@ -4630,6 +4690,18 @@
         <field name="sequence" eval="40" />
         <field name="kind">repo_unittest</field>
         <field name="reference">streamdeck_game:tests/test_standalone.py::TestGalleryAlone::test_the_loop_really_runs_without_erplibre</field>
+    </record>
+    <record id="test_sd_grepo_r83_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r83" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/gallery-launch.test.js::the Games submenu hides while the games are absent</field>
+    </record>
+    <record id="test_sd_grepo_r83_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r83" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/gallery-launch.test.js::the Games submenu shows when the checkout can start the gallery</field>
     </record>
     <record id="test_sd_grepo_r84_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_grepo_r84" />
@@ -4703,6 +4775,12 @@
         <field name="kind">repo_unittest</field>
         <field name="reference">streamdeck_game:tests/test_contract.py::TestLayout::test_games_cli_is_not_a_game_and_imports_the_stdlib_only</field>
     </record>
+    <record id="test_sd_grepo_r89_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r89" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">streamdeck_game:tests/test_contract.py::TestLayout::test_a_game_imports_nothing_above_the_repository</field>
+    </record>
     <record id="test_sd_grepo_r91_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_grepo_r91" />
         <field name="sequence" eval="10" />
@@ -4732,6 +4810,24 @@
         <field name="sequence" eval="50" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/gallery-launch.test.js::launchRefusal: a body without error falls back on the status</field>
+    </record>
+    <record id="test_sd_grepo_r91_6" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r91" />
+        <field name="sequence" eval="60" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">streamdeck_game:tests/test_gallery_access.py::TestGalleryAccess::test_launch_answers_503_when_no_terminal_can_run_the_game</field>
+    </record>
+    <record id="test_sd_grepo_r91_7" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r91" />
+        <field name="sequence" eval="70" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/gallery-launch.test.js::launchRefusal: 503 gives the gallery error line</field>
+    </record>
+    <record id="test_sd_grepo_r91_8" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_grepo_r91" />
+        <field name="sequence" eval="80" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/gallery-launch.test.js::the controller shows the line of a gallery no terminal can serve</field>
     </record>
     <record id="test_sd_grepo_r92_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_grepo_r92" />
@@ -4959,7 +5055,13 @@
         <field name="requirement_id" ref="req_sd_gsplit_r26" />
         <field name="sequence" eval="10" />
         <field name="kind">repo_unittest</field>
-        <field name="reference">erplibre:test/test_streamdeck_entry_points.py::TestTodoGamesLauncher::test_a_game_is_described_by_its_file_name_key</field>
+        <field name="reference">erplibre:test/test_streamdeck_entry_points.py::TestTodoGamesLauncher::test_no_game_has_a_translation_key</field>
+    </record>
+    <record id="test_sd_gsplit_r26_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_gsplit_r26" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre:test/test_streamdeck_entry_points.py::TestTodoGamesLauncher::test_a_game_is_described_by_its_game_meta</field>
     </record>
     <record id="test_sd_gsplit_r27_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_gsplit_r27" />
@@ -5397,7 +5499,7 @@
         <field name="requirement_id" ref="req_sd_gsplit_r53" />
         <field name="sequence" eval="80" />
         <field name="kind">repo_unittest</field>
-        <field name="reference">erplibre:test/test_streamdeck_entry_points.py::TestTodoGamesLauncher::test_a_game_is_described_by_its_file_name_key</field>
+        <field name="reference">erplibre:test/test_streamdeck_entry_points.py::TestTodoGamesLauncher::test_a_game_is_described_by_its_game_meta</field>
     </record>
     <record id="test_sd_gsplit_r53_9" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_gsplit_r53" />

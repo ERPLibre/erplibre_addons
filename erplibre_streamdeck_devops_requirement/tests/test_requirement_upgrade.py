@@ -336,8 +336,8 @@ class TestRequirementUpgrade(TransactionCase):
     def test_an_upgrade_to_1_5_follows_the_stale_proofs(self):
         # Une base de la version 18.0.1.4.0 cite des tests qu'ERPLibre a
         # renommés ou retirés depuis : la preuve renommée suit son test, la
-        # preuve retirée part, et son requis redevient à faire, son texte
-        # repris du fichier.
+        # preuve retirée part, et son requis prend l'état du fichier, ses
+        # textes absents du fichier vidés.
         renamed = self.env.ref("%s.test_sd_deploy_r45_1" % MODULE)
         renamed.write(
             {
@@ -347,7 +347,12 @@ class TestRequirementUpgrade(TransactionCase):
         )
         requirement = self.env.ref("%s.req_sd_grepo_r41" % MODULE)
         requirement.write(
-            {"done": True, "achievement": "An outdated way", "missing": False}
+            {
+                "moscow": "must",
+                "done": False,
+                "achievement": "An outdated way",
+                "missing": "An outdated gap",
+            }
         )
         self.assertFalse(self._carried("test_sd_grepo_r41_1"))
         gone = self.env["devops.requirement.test"].create(
@@ -379,17 +384,20 @@ class TestRequirementUpgrade(TransactionCase):
                 "%s.test_sd_grepo_r41_1" % MODULE, raise_if_not_found=False
             )
         )
-        self.assertFalse(requirement.done)
+        self.assertEqual(requirement.moscow, "wont")
+        self.assertTrue(requirement.done)
         self.assertFalse(requirement.achievement)
+        self.assertFalse(requirement.missing)
         self.assertEqual(
-            requirement.missing,
-            self._in_file("req_sd_grepo_r41", "missing", REQUIREMENTS),
+            requirement.description,
+            self._in_file("req_sd_grepo_r41", "description", REQUIREMENTS),
         )
 
     def test_an_upgrade_to_1_5_renames_what_the_code_no_longer_names(self):
         # Un requis qui nomme une constante ou un fichier que le code n'a
         # plus prend le nom du fichier, dans les deux langues ; un requis
-        # fait dont la seule preuve ne le prouvait pas redevient à faire.
+        # dont la seule preuve ne le prouvait pas la perd et reçoit celle
+        # du fichier, qui le prouve.
         self.env["res.lang"]._activate_lang("fr_CA")
         renamed = self.env.ref("%s.req_sd_rename_r28" % MODULE)
         renamed.with_context(lang="en_US").write(
@@ -401,12 +409,13 @@ class TestRequirementUpgrade(TransactionCase):
         reset = self.env.ref("%s.req_sd_grepo_r43" % MODULE)
         reset.write(
             {
-                "done": True,
-                "missing": False,
-                "notes": "Origin: unit test missing; a unit test pins it.",
+                "done": False,
+                "missing": "An outdated gap",
+                "notes": "Origin: unit test missing.",
             }
         )
         self.assertFalse(self._carried("test_sd_grepo_r43_1"))
+        self.env.ref("%s.test_sd_grepo_r43_2" % MODULE).unlink()
         unproven = self.env["devops.requirement.test"].create(
             {
                 "requirement_id": reset.id,
@@ -435,12 +444,19 @@ class TestRequirementUpgrade(TransactionCase):
         }
         self.assertEqual(renamed.with_context(lang="fr_CA").name, french[name])
         self.assertFalse(unproven.exists())
-        self.assertFalse(reset.done)
-        for field in ("missing", "notes"):
+        self.assertTrue(reset.done)
+        self.assertFalse(reset.missing)
+        for field in ("achievement", "notes"):
             self.assertEqual(
                 reset[field],
                 self._in_file("req_sd_grepo_r43", field, REQUIREMENTS),
             )
+        proof = self.env.ref("%s.test_sd_grepo_r43_2" % MODULE)
+        self.assertEqual(proof.requirement_id, reset)
+        self.assertEqual(
+            proof.reference,
+            self._in_file("test_sd_grepo_r43_2", "reference", AUDIT_PROOFS),
+        )
 
     def test_an_upgrade_to_1_5_follows_the_renamed_hand_over(self):
         # La passation d'ERPLibre et son test portent le nom du service
@@ -679,6 +695,109 @@ class TestRequirementUpgrade(TransactionCase):
                 self.assertTrue(requirement.done)
                 self.assertFalse(requirement.missing)
                 self.assertFalse(requirement.test_ids)
+
+    def test_an_upgrade_to_1_5_closes_the_grepo_requirements_by_their_tests(
+        self,
+    ):
+        # Une base de la version 18.0.1.4.0 tient pour à faire des requis
+        # SD-GREPO que les tests de la pose des jeux, des jeux et de
+        # l'extension prouvent désormais, nomme un risque qui n'est plus
+        # celui du code et cite le test d'une clé game_<id> qu'ERPLibre n'a
+        # plus : chacun prend le texte et l'état du fichier, ses noms dans
+        # les deux langues, et ses preuves posées.
+        self.env["res.lang"]._activate_lang("fr_CA")
+        french = {
+            entry.msgid: entry.msgstr
+            for entry in polib.pofile(file_path("%s/i18n/fr_CA.po" % MODULE))
+        }
+        named = ("req_sd_grepo_r03", "req_sd_grepo_r86", "req_sd_gsplit_r26")
+        for xmlid in named:
+            requirement = self.env.ref("%s.%s" % (MODULE, xmlid))
+            requirement.with_context(lang="en_US").write(
+                {"name": "An outdated name", "done": False}
+            )
+            requirement.with_context(lang="fr_CA").write(
+                {"name": "Un nom dépassé"}
+            )
+        texts = ("req_sd_grepo_r03", "req_sd_grepo_r91", "req_sd_grepo_r87")
+        for xmlid in texts:
+            self.env.ref("%s.%s" % (MODULE, xmlid)).write(
+                {
+                    "done": False,
+                    "achievement": "An outdated way",
+                    "missing": "An outdated gap",
+                }
+            )
+        proofs = (
+            "test_sd_grepo_r03_1",
+            "test_sd_grepo_r03_2",
+            "test_sd_grepo_r91_6",
+            "test_sd_grepo_r91_7",
+            "test_sd_grepo_r91_8",
+            "test_sd_gsplit_r26_2",
+        )
+        for xmlid in proofs:
+            self.env.ref("%s.%s" % (MODULE, xmlid)).unlink()
+        stale = self.env.ref("%s.test_sd_gsplit_r26_1" % MODULE)
+        stale.write(
+            {
+                "reference": "erplibre:test/test_streamdeck_entry_points.py"
+                "::TestTodoGamesLauncher"
+                "::test_a_game_is_described_by_its_file_name_key"
+            }
+        )
+        self._migrate("18.0.1.4.0", MIGRATION_1_5)
+        self.env["ir.module.module"]._load_module_terms([MODULE], ["fr_CA"])
+        self.env.invalidate_all()
+        for xmlid in named:
+            with self.subTest(xmlid=xmlid):
+                requirement = self.env.ref("%s.%s" % (MODULE, xmlid))
+                name = self._in_file(xmlid, "name", REQUIREMENTS)
+                self.assertEqual(
+                    requirement.with_context(lang="en_US").name, name
+                )
+                self.assertEqual(
+                    requirement.with_context(lang="fr_CA").name, french[name]
+                )
+        done = self.env.ref("%s.req_sd_grepo_r91" % MODULE)
+        self.assertTrue(done.done)
+        self.assertFalse(done.missing)
+        manual = self.env.ref("%s.req_sd_grepo_r87" % MODULE)
+        self.assertFalse(manual.done)
+        self.assertFalse(manual.achievement)
+        self.assertEqual(
+            manual.missing,
+            self._in_file("req_sd_grepo_r87", "missing", REQUIREMENTS),
+        )
+        risk = self.env.ref("%s.req_sd_grepo_r86" % MODULE)
+        self.assertFalse(risk.done)
+        for field in ("achievement", "missing"):
+            self.assertEqual(
+                risk[field],
+                self._in_file("req_sd_grepo_r86", field, REQUIREMENTS),
+            )
+        for xmlid in proofs + ("test_sd_gsplit_r26_1",):
+            with self.subTest(xmlid=xmlid):
+                proof = self.env.ref("%s.%s" % (MODULE, xmlid))
+                self.assertEqual(
+                    proof.reference,
+                    self._in_file(xmlid, "reference", AUDIT_PROOFS),
+                )
+                requirement = self._in_file_ref(xmlid, "requirement_id")
+                self.assertEqual(
+                    proof.requirement_id,
+                    self.env.ref("%s.%s" % (MODULE, requirement)),
+                )
+
+    @staticmethod
+    def _in_file_ref(xmlid, field, data=AUDIT_PROOFS):
+        """La `ref` du champ `field` du record `xmlid` de `data`."""
+        [node] = etree.parse(file_path(data)).xpath(
+            "//record[@id=$xmlid]/field[@name=$field]",
+            xmlid=xmlid,
+            field=field,
+        )
+        return node.get("ref")
 
     def test_an_upgrade_to_1_5_names_the_manager_out_of_the_group(self):
         # Un gestionnaire nommé sorti du groupe des gestionnaires ne reçoit

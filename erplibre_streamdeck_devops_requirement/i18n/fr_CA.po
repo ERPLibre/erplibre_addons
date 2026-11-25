@@ -3711,8 +3711,34 @@ msgstr ""
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_grepo_r41
-msgid "Leftover saves are carried into the clone"
-msgstr "Les sauvegardes restantes sont reportées dans le clone"
+msgid "Out of scope: carrying leftover saves into the games clone"
+msgstr ""
+"Hors périmètre : reporter des sauvegardes restantes dans le clone des jeux"
+
+#. module: erplibre_streamdeck_devops_requirement
+#: model:devops.requirement,description:erplibre_streamdeck_devops_requirement.req_sd_grepo_r41
+msgid ""
+"Since contract 1.1 the games keep their saves in $XDG_DATA_HOME/erplibre-"
+"home/streamdeck/save/, outside both repositories (SD-GREPO-R11): the "
+"installer has no save to carry. A repo checkout of the games keeps a former "
+"save/ in place, which the games repository ignores and the games move out on"
+" their next run "
+"(erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_a_second_run_over_posed_games_moves_nothing;"
+" streamdeck_game:tests/test_saves.py::TestSaveDirectory). A games/ that is "
+"no repo checkout is set aside whole as games.avant-repo-<date>/, its save/ "
+"included, and the summary names where "
+"(erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_games_content_that_is_no_checkout_is_set_aside)."
+msgstr ""
+"Depuis le contrat 1.1, les jeux gardent leurs sauvegardes dans "
+"$XDG_DATA_HOME/erplibre-home/streamdeck/save/, hors des deux dépôts (SD-"
+"GREPO-R11) : l'installateur n'a aucune sauvegarde à reporter. Un checkout de"
+" repo des jeux garde en place un ancien save/, que le dépôt des jeux ignore "
+"et que les jeux déplacent à leur prochaine exécution "
+"(erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_a_second_run_over_posed_games_moves_nothing"
+" ; streamdeck_game:tests/test_saves.py::TestSaveDirectory). Un games/ qui "
+"n'est pas un checkout de repo est mis de côté entier sous games.avant-"
+"repo-<date>/, son save/ compris, et le bilan dit où "
+"(erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_games_content_that_is_no_checkout_is_set_aside)."
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r50b
@@ -5609,12 +5635,11 @@ msgstr ""
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_grepo_r86
 msgid ""
-"Risk: updating from an ERPLibre commit older than the move of the games runs"
-" no guard and deletes games/ with the saves it holds"
+"Risk: a repo sync from a manifest that no longer names the games deletes "
+"games/ with its local branches"
 msgstr ""
-"Risque : une mise à jour depuis un commit ERPLibre antérieur au déplacement "
-"des jeux n'exécute aucune garde et supprime games/ avec les sauvegardes "
-"qu'il contient"
+"Risque : un repo sync depuis un manifeste qui ne nomme plus les jeux "
+"supprime games/ avec ses branches locales"
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_deploy_r42
@@ -6435,11 +6460,13 @@ msgstr ""
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_grepo_r03
 msgid ""
-"The TODO menu shows the first docstring line as the description when "
-"todo_i18n has no game_<id> entry"
+"CONTRACT.md, Description: the TODO menu shows description_fr or description "
+"of a game's GAME_META, read without running it, else the first line of its "
+"module docstring"
 msgstr ""
-"Le menu TODO affiche la première ligne de la docstring comme description "
-"quand todo_i18n n'a pas d'entrée game_<id>"
+"CONTRACT.md, description : le menu TODO montre description_fr ou description"
+" du GAME_META d'un jeu, lu sans le lancer, sinon la première ligne de la "
+"docstring de son module"
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_plugin_r120
@@ -7083,11 +7110,11 @@ msgstr ""
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_gsplit_r26
 msgid ""
-"The game_<id> i18n keys come from the file name and give the TODO "
-"description"
+"A game describes itself in the TODO menu: ERPLibre's translations carry no "
+"game_<id> key"
 msgstr ""
-"Les clés i18n game_<id> viennent du nom de fichier et donnent la description"
-" dans TODO"
+"Un jeu se décrit lui-même dans le menu TODO : les traductions d'ERPLibre ne "
+"portent aucune clé game_<id>"
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_gsplit_r01

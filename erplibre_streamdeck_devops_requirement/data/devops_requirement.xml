@@ -5695,16 +5695,16 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
     </record>
     <record id="req_sd_grepo_r03" model="devops.requirement">
         <field name="code">SD-GREPO-R03</field>
-        <field name="name">The TODO menu shows the first docstring line as the description when todo_i18n has no game_&lt;id&gt; entry</field>
+        <field name="name">CONTRACT.md, Description: the TODO menu shows description_fr or description of a game's GAME_META, read without running it, else the first line of its module docstring</field>
         <field name="category_id" ref="cat_sd_grepo" />
         <field name="sequence" eval="30" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">The docstring fallback of erplibre:script/todo/todo.py skips the line that opens with """, which is where CONTRACT.md puts the description, and takes the next non-blank line instead. A game without a todo_i18n entry, such as game_pinball.py, shows a sentence of the second paragraph of its docstring instead of its one-line description. No test pins the fallback.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre:test/test_streamdeck_entry_points.py::TestTodoGamesLauncher::test_a_game_is_described_by_its_game_meta reads GAME_META in French and in English without running the game, and falls back on the docstring when GAME_META is no literal; erplibre:test/test_streamdeck_entry_points.py::TestTodoGamesLauncher::test_without_game_meta_the_first_docstring_line_describes_it reads the line that opens the docstring, a one-line docstring and a file ast refuses included.</field>
+        <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_grepo_r04" model="devops.requirement">
         <field name="code">SD-GREPO-R04</field>
@@ -5728,9 +5728,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">streamdeck_game:tests/test_contract.py::TestMeta::test_every_game_answers_meta_with_the_required_keys. The 5 s bound is the gallery's timeout; no test asserts it.</field>
-        <field name="missing">No test asserts the 5 s bound.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">streamdeck_game:tests/test_contract.py::TestMeta::test_every_game_answers_meta_with_the_required_keys: one JSON object, exit 0, the required keys, without opening the deck; streamdeck_game:tests/test_contract.py::TestMeta::test_every_game_answers_meta_within_the_gallery_timeout: each game, run alone, answers within 5 s, the timeout the gallery passes. The readers read only the keys they name: streamdeck_game:gallery_server.py, erplibre:script/todo/todo.py and erplibre-home-gnome-extension:indicators/controller.js.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_grepo_r06" model="devops.requirement">
@@ -5859,10 +5858,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
+        <field name="done" eval="True" />
         <field name="security_relevant" eval="True" />
-        <field name="achievement">streamdeck_game:tests/test_gallery_access.py::TestGalleryAccess::test_the_page_sends_the_header_on_every_action. The extension calls none of these routes (erplibre-home-gnome-extension:indicators/controller.js); no test pins that.</field>
-        <field name="missing">No test pins that the extension calls none of these routes.</field>
+        <field name="achievement">streamdeck_game:tests/test_gallery_access.py::TestGalleryAccess::test_the_page_sends_the_header_on_every_action: the gallery's own page sends its header on each of these routes; erplibre-home-gnome-extension:test/unit/gallery-launch.test.js::the extension calls no gallery route but /api/games and /launch/&lt;id&gt;: no source of the extension names /stop, /api/restart or /api/saves, and its calls to the gallery are those two routes.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_grepo_r17" model="devops.requirement">
@@ -6110,10 +6108,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">The reader is pinned on the extension: erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_the_dry_run_line_reads_the_project_of_its_manifest reads the url and the revision of the extension's project, its attributes over several lines.</field>
-        <field name="missing">No test pins the url nor a revision of the games line read from manifest/git_manifest_streamdeck_game.xml: erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_the_games_are_posed_like_the_deck checks the path the games are posed at and the revision main of the summary, erplibre:test/test_install_erplibre_home.py::LeDryRun::test_only_the_stream_deck_level_has_a_games_sync the path of the --dry-run line.</field>
-        <field name="notes">Origin: unit test missing.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_the_games_read_their_url_and_revision_from_their_manifest: the --dry-run line, the project added to the local manifest and the summary take the url and the revision of manifest/git_manifest_streamdeck_game.xml, its project and its remote over several lines, freeze-revision before revision; erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_the_dry_run_line_reads_the_project_of_its_manifest reads the extension's project the same way. Once the local manifest names the games, a later revision of that file reaches it through the manifest merge of make: the installer keeps a project already there as it is.</field>
+        <field name="notes">Origin: unit test missing; a unit test pins it.</field>
     </record>
     <record id="req_sd_grepo_r40" model="devops.requirement">
         <field name="code">SD-GREPO-R40</field>
@@ -6130,16 +6127,16 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
     </record>
     <record id="req_sd_grepo_r41" model="devops.requirement">
         <field name="code">SD-GREPO-R41</field>
-        <field name="name">Leftover saves are carried into the clone</field>
+        <field name="name">Out of scope: carrying leftover saves into the games clone</field>
         <field name="category_id" ref="cat_sd_grepo" />
         <field name="sequence" eval="410" />
-        <field name="moscow">must</field>
-        <field name="devsecops_stage">test</field>
+        <field name="moscow">wont</field>
+        <field name="devsecops_stage">plan</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">A games/ that is no repo checkout is set aside whole, its save/ included, before repo poses the games (erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_games_content_that_is_no_checkout_is_set_aside); no step carries its saves into the posed games.</field>
-        <field name="notes">Origin: unit test missing.</field>
+        <field name="done" eval="True" />
+        <field name="description">Since contract 1.1 the games keep their saves in $XDG_DATA_HOME/erplibre-home/streamdeck/save/, outside both repositories (SD-GREPO-R11): the installer has no save to carry. A repo checkout of the games keeps a former save/ in place, which the games repository ignores and the games move out on their next run (erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_a_second_run_over_posed_games_moves_nothing; streamdeck_game:tests/test_saves.py::TestSaveDirectory). A games/ that is no repo checkout is set aside whole as games.avant-repo-&lt;date&gt;/, its save/ included, and the summary names where (erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_games_content_that_is_no_checkout_is_set_aside).</field>
+        <field name="notes">Origin: documented only.</field>
     </record>
     <record id="req_sd_grepo_r42" model="devops.requirement">
         <field name="code">SD-GREPO-R42</field>
@@ -6163,9 +6160,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No test runs the installer again over posed games/: for the extension, erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_a_first_pose_inits_once_without_groups_then_syncs_the_path pins that a second run over its checkout sets nothing aside, its summary empty.</field>
-        <field name="notes">Origin: unit test missing.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_a_second_run_over_posed_games_moves_nothing: a second run over games posed by repo, .git a link into .repo/projects/, syncs them in place; nothing is set aside, the link and a former save/ stay, the local manifest keeps its bytes and the summary is empty.</field>
+        <field name="notes">Origin: unit test missing; a unit test pins it.</field>
     </record>
     <record id="req_sd_grepo_r44" model="devops.requirement">
         <field name="code">SD-GREPO-R44</field>
@@ -6217,10 +6214,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">For the extension: erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_a_synced_checkout_follows_main: the extension checkout follows a new commit of main at each run.</field>
-        <field name="missing">No test pins that the games follow a new commit of main, a new tag or a main rewritten upstream.</field>
-        <field name="notes">Origin: unit test missing.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_the_games_follow_a_new_commit_and_a_rewritten_main, on the fake repo, and erplibre:test/test_install_erplibre_home.py::TestAvecVraiRepo::test_the_games_follow_main_its_tags_and_a_rewrite, on the git-repo of .venv.erplibre: a new commit of main, a tag pushed upstream and a main rewritten upstream reach the games checkout at the next run, and the summary says 'games updated'. The git-repo test skips where git-repo is absent.</field>
+        <field name="notes">Origin: unit test missing; a unit test pins it.</field>
     </record>
     <record id="req_sd_grepo_r48" model="devops.requirement">
         <field name="code">SD-GREPO-R48</field>
@@ -6231,10 +6227,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">For the extension, the summary names a failed fetch, erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_a_failed_fetch_on_a_checkout_exits_zero_not_updated, and a refused repo sync -l, erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_a_refused_local_sync_on_a_checkout_exits_zero.</field>
-        <field name="missing">No test pins that a branch or local work in games/ stays, nor the summary of the games.</field>
-        <field name="notes">Origin: unit test missing.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre:test/test_install_erplibre_home.py::TestAvecVraiRepo::test_a_branch_and_local_work_in_the_games_stay, on the git-repo of .venv.erplibre: a branch of repo start keeps its commits, rebased on the new main, and the summary says 'games updated'; uncommitted work makes repo refuse the sync and stays; an unreachable upstream changes nothing; both exit 0, the summary saying 'games NOT updated' with the log. repo rebases only the commits whose committer is the project's user.email. On the fake repo: erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_a_refused_games_sync_keeps_the_local_work_and_says_so; erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_a_failed_games_fetch_is_reported_not_fatal.</field>
+        <field name="notes">Origin: unit test missing; a unit test pins it.</field>
     </record>
     <record id="req_sd_grepo_r49" model="devops.requirement">
         <field name="code">SD-GREPO-R49</field>
@@ -6284,10 +6279,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre:test/test_install_erplibre_home.py::LeDryRun::test_the_games_come_before_the_venv_that_takes_their_requirements pins that the games come before the venv.</field>
-        <field name="missing">No test pins that the venv step installs the games' requirements.txt, nor that its failure is only reported.</field>
-        <field name="notes">Origin: unit test missing.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre:test/test_install_erplibre_home.py::TestVenv::test_the_games_requirements_are_installed_a_failure_reported: with the games posed, a second pip installs their requirements.txt into the venv, its failure is named in the summary and the install goes on; without the file only the deck's pip runs. erplibre:test/test_install_erplibre_home.py::LeDryRun::test_the_games_come_before_the_venv_that_takes_their_requirements pins that the games come first (SD-GREPO-R53).</field>
+        <field name="notes">Origin: unit test missing; a unit test pins it.</field>
     </record>
     <record id="req_sd_grepo_r53" model="devops.requirement">
         <field name="code">SD-GREPO-R53</field>
@@ -6496,8 +6490,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:vite.config.ts (excludeAbsPaths); erplibre:script/mobile/check_bundle_transfer.py. No ERPLibre test pins it.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="achievement">erplibre_home_mobile:src/__tests__/bundleManifestProjects.test.ts pins, in the mobile repository, that a manifest project present on disk, the games included, leaves the walk of the workspace bundle (manifestProjectPathsOnDisk and excludeAbsPaths of erplibre_home_mobile:vite.config.ts), so the games ship once, in their archive of the manifest projects. erplibre:script/mobile/check_bundle_transfer.py checks a built bundle.</field>
+        <field name="missing">No test builds the mobile bundle with script/stream_deck/games/ in the manifest and checks that the games' archive is in it, its files under 1 MB, and that erplibre:script/mobile/check_bundle_transfer.py passes on it. The cases of erplibre_home_mobile:src/__tests__/bundleManifestProjects.test.ts are vitest it() calls, which no proof kind of this registry reads.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_grepo_r69" model="devops.requirement">
@@ -6600,9 +6594,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">No test pins that update_manifest_local_dev_code_generator.sh passes the streamdeck group to repo init: erplibre:test/test_erplibre_home_extension_repo.py::LeManifeste::test_the_code_generator_init_keeps_the_erplibre_home_group checks the erplibre_home group only.</field>
-        <field name="notes">Origin: unit test missing.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre:test/test_streamdeck_games_repo.py::LeManifeste::test_the_code_generator_init_keeps_the_streamdeck_group: the repo init of erplibre:script/manifest/update_manifest_local_dev_code_generator.sh names streamdeck among its groups, the group of the games' project.</field>
+        <field name="notes">Origin: unit test missing; a unit test pins it.</field>
     </record>
     <record id="req_sd_grepo_r77" model="devops.requirement">
         <field name="code">SD-GREPO-R77</field>
@@ -6691,12 +6685,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_grepo" />
         <field name="sequence" eval="830" />
         <field name="moscow">could</field>
-        <field name="devsecops_stage">plan</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">The extension does not hide its Games submenu when the games are absent: the submenu shows the placeholder 'Gallery offline (start gallery_server.py)' (erplibre-home-gnome-extension:indicators/controller.js). No document states the follow-up.</field>
-        <field name="notes">Origin: documented only.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre-home-gnome-extension:indicators/controller.js hides the Games submenu while the gallery neither answers nor starts and no folder of 'Start gallery server…' can start it, and shows it again once the gallery answers: erplibre-home-gnome-extension:test/unit/gallery-launch.test.js::the Games submenu hides while the games are absent; erplibre-home-gnome-extension:test/unit/gallery-launch.test.js::the Games submenu shows when the checkout can start the gallery.</field>
+        <field name="notes">Origin: documented only; a unit test pins it.</field>
     </record>
     <record id="req_sd_grepo_r84" model="devops.requirement">
         <field name="code">SD-GREPO-R84</field>
@@ -6714,7 +6708,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
     </record>
     <record id="req_sd_grepo_r86" model="devops.requirement">
         <field name="code">SD-GREPO-R86</field>
-        <field name="name">Risk: updating from an ERPLibre commit older than the move of the games runs no guard and deletes games/ with the saves it holds</field>
+        <field name="name">Risk: a repo sync from a manifest that no longer names the games deletes games/ with its local branches</field>
         <field name="category_id" ref="cat_sd_grepo" />
         <field name="sequence" eval="860" />
         <field name="moscow">should</field>
@@ -6723,7 +6717,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="missing">No document states the risk. A commit older than the move does not run erplibre:script/manifest/streamdeck_games_to_repo.sh, so nothing protects games/ during its update. Saves of contract 1.1 and later live in $XDG_DATA_HOME/erplibre-home/streamdeck/save/, outside both repositories; files still in a former save/ next to the games are exposed. erplibre:script/git/hooks/post-checkout warns when a checkout touched the games clone, and restores nothing.</field>
+        <field name="achievement">The installer refuses a sync that would delete a project still on disk (erplibre:test/test_install_erplibre_home.py::TestPoseParRepo::test_the_shrink_guard_stops_before_a_sync_that_would_delete), and so does erplibre:script/git/repo_pull.py. repo refuses to delete a project with uncommitted changes, and the saves of contract 1.1 and later live outside both repositories. ERPLibre has never tracked script/stream_deck/games/ on master, so a git checkout of an older commit touches nothing there; erplibre:script/git/hooks/post-checkout warns when a checkout touches the games clone.</field>
+        <field name="missing">A repo sync whose manifest no longer names script/stream_deck/games, such as after the manifest merge of an ERPLibre commit older than manifest/git_manifest_streamdeck_game.xml or a repo init without the streamdeck group, deletes the games worktree and its directory under .repo/projects/: local branches and unpushed commits go with it, only their objects stay under .repo/project-objects/. The update_manifest_*.sh scripts of erplibre:script/manifest/ run repo sync without the installer's check, and no document states the risk.</field>
         <field name="notes">Origin: documented only.</field>
     </record>
     <record id="req_sd_grepo_r87" model="devops.requirement">
@@ -6736,7 +6731,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="missing">No long test checks it: it needs a USB Stream Deck, which the machine of erplibre:long_test/install_erplibre_home.py does not have. It remains a manual check.</field>
+        <field name="missing">No automated test checks it: it needs a USB Stream Deck, which the machine of erplibre:long_test/install_erplibre_home.py does not have. Manual check, a deck plugged in, the Stream Deck level installed and GAMES=on: play one game from TODO › ERPLibre Home › Games, then the same game by make streamdeck_&lt;id&gt;, then from the gallery (make streamdeck_gallery, or the Games submenu of the extension). Each time the deck service stops, the game draws on the deck and answers its keys, and once the player quits the service comes back with its home page.</field>
         <field name="notes">Origin: long test needed.</field>
     </record>
     <record id="req_sd_grepo_r88" model="devops.requirement">
@@ -6761,9 +6756,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">streamdeck_game:tests/test_contract.py::TestLayout::test_no_game_imports_a_sibling_but_games_cli; streamdeck_game:tests/test_contract.py::TestLayout::test_games_cli_is_not_a_game_and_imports_the_stdlib_only</field>
-        <field name="missing">No test refuses the import of a module above the games repository, such as deck_lock: the sibling check knows only the files of the repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">streamdeck_game:tests/test_contract.py::TestLayout::test_a_game_imports_nothing_above_the_repository: every import of a game, a nested one included, names a module of the standard library, games_cli or a package of requirements.txt, never deck_lock nor another module of ERPLibre; no game imports relatively, touches sys.path or imports by name at run time. streamdeck_game:tests/test_contract.py::TestLayout::test_no_game_imports_a_sibling_but_games_cli; streamdeck_game:tests/test_contract.py::TestLayout::test_games_cli_is_not_a_game_and_imports_the_stdlib_only.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_grepo_r90" model="devops.requirement">
@@ -6776,7 +6770,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="missing">No test checks it: it needs a USB Stream Deck. Neither the long test nor the tests of the games repository check it; those stop at 'goes on to the hardware'.</field>
+        <field name="missing">No automated test checks it: it needs a USB Stream Deck, and the long test and the tests of the games repository stop where a game goes on to the hardware. Manual check, a deck plugged in: run make streamdeck_&lt;id&gt;, whose hand-over stops the deck service and passes the game's exit code on, play, quit the game the way its --help states, then run echo $?, which prints 0. Repeat for each game whose --help states its own way to quit.</field>
         <field name="notes">Origin: long test needed.</field>
     </record>
     <record id="req_sd_grepo_r91" model="devops.requirement">
@@ -6788,9 +6782,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">streamdeck_game:gallery_server.py answers 503; no test of the games repository asserts it. On the extension side, the launchRefusal tests of erplibre-home-gnome-extension:test/unit/gallery-launch.test.js read the error line of any non-2xx answer (403, 404, fallback), none with 503.</field>
-        <field name="missing">No test of streamdeck_game asserts the 503 answer, and no launchRefusal test gives a 503.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">streamdeck_game:tests/test_gallery_access.py::TestGalleryAccess::test_launch_answers_503_when_no_terminal_can_run_the_game: with no terminal on PATH, /launch/&lt;id&gt; starts nothing and answers 503 with a one-line error. On the extension side, erplibre-home-gnome-extension:test/unit/gallery-launch.test.js::launchRefusal: 503 gives the gallery error line, and erplibre-home-gnome-extension:test/unit/gallery-launch.test.js::the controller shows the line of a gallery no terminal can serve: its notification names the game and that line.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_grepo_r92" model="devops.requirement">
@@ -7133,7 +7126,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
     </record>
     <record id="req_sd_gsplit_r26" model="devops.requirement">
         <field name="code">SD-GSPLIT-R26</field>
-        <field name="name">The game_&lt;id&gt; i18n keys come from the file name and give the TODO description</field>
+        <field name="name">A game describes itself in the TODO menu: ERPLibre's translations carry no game_&lt;id&gt; key</field>
         <field name="category_id" ref="cat_sd_gsplit" />
         <field name="sequence" eval="270" />
         <field name="moscow">must</field>

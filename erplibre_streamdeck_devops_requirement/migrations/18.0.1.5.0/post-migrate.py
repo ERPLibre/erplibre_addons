@@ -5,8 +5,10 @@ this version: the proofs of the contract test the extension renamed, of
 the tests of the deck program, which live in their own repository, and of
 the tests ERPLibre renamed or moved since the proofs were written, with
 the requirements that cite them; the requirement on lent decks, whose
-achievement names how an event links its deck; and the requirement on
-the named manager, who gets nothing out of the manager group.
+achievement names how an event links its deck; the requirement on the
+named manager, who gets nothing out of the manager group; and the
+SD-GREPO requirements that the tests of the games' pose, of the games and
+of the extension close, with their proofs.
 
 The data files are noupdate: an upgrade creates the records it does not
 find and leaves the others as they are, so a proof would keep its former
@@ -97,6 +99,28 @@ REWRITTEN = {
         "test_sd_bundle_r05_4",
         "test_sd_bundle_r05b_1",
         "test_sd_bundle_r05b_2",
+        # The tests of the games' pose, of the games and of the extension
+        # that close SD-GREPO requirements, and the tests of the TODO menu
+        # that read a game's own GAME_META.
+        "test_sd_grepo_r03_1",
+        "test_sd_grepo_r03_2",
+        "test_sd_grepo_r05_2",
+        "test_sd_grepo_r16_2",
+        "test_sd_grepo_r39_2",
+        "test_sd_grepo_r43_2",
+        "test_sd_grepo_r47_4",
+        "test_sd_grepo_r48_3",
+        "test_sd_grepo_r52_2",
+        "test_sd_grepo_r76_2",
+        "test_sd_grepo_r83_1",
+        "test_sd_grepo_r83_2",
+        "test_sd_grepo_r89_3",
+        "test_sd_grepo_r91_6",
+        "test_sd_grepo_r91_7",
+        "test_sd_grepo_r91_8",
+        "test_sd_gsplit_r26_1",
+        "test_sd_gsplit_r26_2",
+        "test_sd_gsplit_r53_8",
     ),
     "data/devops_requirement.xml": (
         # Done, proved by the tests of ERPLibre's bundle checker.
@@ -140,6 +164,23 @@ REWRITTEN = {
         # An open risk that the streamdeck_% pattern rule closes: make runs
         # every game through the hand-over.
         "req_sd_service_r82",
+        # Done, proved by the tests of the games' pose, of the games and of
+        # the extension; the saves to carry and the update from an older
+        # commit, out of scope or restated as the risk that remains; the
+        # checks a real deck needs, their manual steps named.
+        "req_sd_grepo_r03",
+        "req_sd_grepo_r05",
+        "req_sd_grepo_r16",
+        "req_sd_grepo_r68",
+        "req_sd_grepo_r83",
+        "req_sd_grepo_r86",
+        "req_sd_grepo_r87",
+        "req_sd_grepo_r89",
+        "req_sd_grepo_r90",
+        "req_sd_grepo_r91",
+        # A game describes itself: ERPLibre's translations carry no
+        # game_<id> key.
+        "req_sd_gsplit_r26",
     ),
 }
 
