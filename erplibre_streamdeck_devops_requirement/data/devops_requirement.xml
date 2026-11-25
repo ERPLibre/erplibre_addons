@@ -14,10 +14,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">The `bundleSourcePlugin` build step of erplibre_home_mobile:vite.config.ts writes one archive per repository. erplibre:test/test_mobile_bundle_transfer.py::TestTheRealBundle checks a real dist/ build only: test_the_apk_stays_under_the_zip_entry_limit counts the index, archive and pack files, so a return to loose files still passes it, and test_the_transfer_is_coherent fails on the slug collision of SD-BUNDLE-R40 before it asserts anything.</field>
-        <field name="missing">No unit test of erplibre_home_mobile pins the one-archive-per-repository layout.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">bundleManifestProject, the per-project step of erplibre_home_mobile:vite.config.ts, writes one archive and one index per repository and no loose file: erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; writes exactly one archive and one index per project, no loose files.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r01b" model="devops.requirement">
         <field name="code">SD-BUNDLE-R01b</field>
@@ -40,10 +39,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">Inline in the `bundleSourcePlugin` build step of erplibre_home_mobile:vite.config.ts. Only `copyDirToBundle` has unit tests: erplibre_home_mobile:src/__tests__/bundleWorkspaceFilter.test.ts and erplibre_home_mobile:src/__tests__/bundleManifestProjects.test.ts.</field>
-        <field name="missing">No unit test pins the build loop itself.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">A binary (.so), a skipped directory (node_modules) and a file over MAX_BUNDLE_FILE_BYTES are left out, and no stage remains: erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; leaves binaries, build dirs and oversized files out, and removes its stage.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r03" model="devops.requirement">
         <field name="code">SD-BUNDLE-R03</field>
@@ -54,10 +52,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">The `bundleSourcePlugin` build step of erplibre_home_mobile:vite.config.ts writes both copies. erplibre:script/mobile/check_bundle_transfer.py reads the sidecar but never checks the copy inside the archive.</field>
-        <field name="missing">No unit test pins either copy of the index.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The archive holds ./index.json, equal to the sidecar: erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; ships index.json inside the archive, equal to the sidecar.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r04" model="devops.requirement">
         <field name="code">SD-BUNDLE-R04</field>
@@ -68,10 +65,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">The `bundleSourcePlugin` build step of erplibre_home_mobile:vite.config.ts writes the entry; its type is in erplibre_home_mobile:src/models/manifestProject.ts.</field>
-        <field name="missing">No test pins the shape of the entry.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The returned entry has exactly the fields of erplibre_home_mobile:src/models/manifestProject.ts: erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; returns the manifest.json entry with exactly the ManifestProject fields.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r05" model="devops.requirement">
         <field name="code">SD-BUNDLE-R05</field>
@@ -106,10 +102,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">The `bundleSourcePlugin` build step of erplibre_home_mobile:vite.config.ts skips a project whose path does not exist. The same rule for the workspace walk, `manifestProjectPathsOnDisk`, is pinned by erplibre_home_mobile:src/__tests__/bundleManifestProjects.test.ts 'names the projects present on disk only'.</field>
-        <field name="missing">No test pins the skip in the manifest loop itself.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">A project absent from disk gives null and no archive: erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; returns null for a project absent from disk and writes nothing.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r07" model="devops.requirement">
         <field name="code">SD-BUNDLE-R07</field>
@@ -121,9 +116,9 @@
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="achievement">`copyDirToBundle` in erplibre_home_mobile:vite.config.ts skips it; pinned by erplibre_home_mobile:src/__tests__/bundleWorkspaceFilter.test.ts 'skips a broken link with a debug line, not a warning'.</field>
-        <field name="missing">The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="achievement">`copyDirToBundle` in erplibre_home_mobile:vite.config.ts skips a dangling link and keeps walking: erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::copyDirToBundle and a dangling symlink &gt; skips the link and keeps walking.</field>
+        <field name="missing">The log level is not on main: the test erplibre_home_mobile:src/__tests__/bundleWorkspaceFilter.test.ts 'skips a broken link with a debug line, not a warning' and the behaviour it pins live on the branch dev/mobile_chat of erplibre_home_mobile (commits 5344176, aa65038 and f6ad2d3). On main, a broken link logs a warning and counts an error.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r08" model="devops.requirement">
         <field name="code">SD-BUNDLE-R08</field>
@@ -134,10 +129,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">`removeDirRobust` in erplibre_home_mobile:vite.config.ts, with a second attempt after 250 ms.</field>
-        <field name="missing">No unit test of erplibre_home_mobile pins it.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">`removeDirRobust` calls rmSync recursive and forced with 5 retries 100 ms apart, then once more 250 ms apart, and a second failure propagates: erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::removeDirRobust &gt; removes with retries, then once more with a longer delay; erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::removeDirRobust &gt; propagates the second failure.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r09" model="devops.requirement">
         <field name="code">SD-BUNDLE-R09</field>
@@ -145,12 +139,12 @@
         <field name="category_id" ref="cat_sd_bundle" />
         <field name="sequence" eval="110" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">The `bundleSourcePlugin` build step of erplibre_home_mobile:vite.config.ts warns and falls back to an empty list, with no retry and no re-throw: the root files are then silently left out of the bundle. Severity: low.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">`readRootEntries` of erplibre_home_mobile:vite.config.ts retries a failed listing of the root once, then fails the build with '[bundle-source] cannot list &lt;root&gt;: &lt;cause&gt;': erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::readRootEntries &gt; retries a failed listing once; erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::readRootEntries &gt; fails the build when the retry fails too.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r10" model="devops.requirement">
         <field name="code">SD-BUNDLE-R10</field>
@@ -158,12 +152,12 @@
         <field name="category_id" ref="cat_sd_bundle" />
         <field name="sequence" eval="120" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre_home_mobile:vite.config.ts has no such flag, and no later decision drops it. Severity: low (opt-in speed-up).</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">BUNDLE_PRESERVE_ARCHIVES=1, off by default, keeps an archive whose revision and content digest are unchanged; a manifest revision may be a branch name, so the digest covers the content of the files, not only their list: erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; with a stamp directory &gt; keeps the archive when revision and content are unchanged; erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; with a stamp directory &gt; rebuilds when a file changes without changing the file list; erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; with a stamp directory &gt; rebuilds when the revision changes.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r11" model="devops.requirement">
         <field name="code">SD-BUNDLE-R11</field>
@@ -171,12 +165,12 @@
         <field name="category_id" ref="cat_sd_bundle" />
         <field name="sequence" eval="130" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">`createTarGz` and `createTarGzAsync` in erplibre_home_mobile:vite.config.ts call the shell tar only, and erplibre_home_mobile:package.json has no tar devDependency. Severity: low.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">`createTarGzAsync` falls back to node-tar when spawning tar fails with ENOENT; tar is a devDependency of erplibre_home_mobile:package.json: erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::createTarGzAsync &gt; falls back to node-tar when the tar binary is missing.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r12" model="devops.requirement">
         <field name="code">SD-BUNDLE-R12</field>
@@ -187,10 +181,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">`RepoExtractorService.ensureExtracted` in erplibre_home_mobile:src/services/repoExtractorService.ts; erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts 'extracts an archive on first call' asserts the repos/test-slug/... paths.</field>
-        <field name="missing">No test asserts the Cache directory. The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Every write and mkdir of the extraction goes to Directory.Cache under repos/test-slug/: erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; extracts an archive on first call.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r13" model="devops.requirement">
         <field name="code">SD-BUNDLE-R13</field>
@@ -201,9 +194,8 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts 'extracts an archive on first call' extracts a real gzip fixture and asserts the written paths and the number of writes.</field>
-        <field name="missing">No test asserts the written data (see SD-BUNDLE-R66). The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">A real gzip fixture is extracted, its paths, writes and data checked: erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; extracts an archive on first call.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_bundle_r14" model="devops.requirement">
@@ -215,10 +207,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">The early return is pinned by erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts 'is idempotent on second call (sentinel hit)', which also asserts that the sentinel is written.</field>
-        <field name="missing">No test asserts that the sentinel is the last write. The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The sentinel is the last write, and a present sentinel returns early: erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; extracts an archive on first call; erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; is idempotent on second call (sentinel hit).</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r15" model="devops.requirement">
         <field name="code">SD-BUNDLE-R15</field>
@@ -229,10 +220,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts 'extracts an archive on first call' covers a missing sentinel leading to a full extraction; nothing in erplibre_home_mobile:src calls the extractor at startup.</field>
-        <field name="missing">No test pins the absence of an extraction at startup. The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">A missing sentinel leads to a full extraction, and a scan of erplibre_home_mobile:src holds that only the services opening a repository call ensureExtracted, the boot code never, and forceReextract only from the Code tool: erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; extracts an archive on first call; erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::extraction happens on view, never at startup &gt; ensureExtracted is called only by the services that open a repository; erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::extraction happens on view, never at startup &gt; the boot code never extracts, opens nor promotes a repository; erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::extraction happens on view, never at startup &gt; forceReextract is called only from the Code tool, on a user action.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r16" model="devops.requirement">
         <field name="code">SD-BUNDLE-R16</field>
@@ -240,12 +230,12 @@
         <field name="category_id" ref="cat_sd_bundle" />
         <field name="sequence" eval="180" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">`RepoExtractorService.ensureExtracted` in erplibre_home_mobile:src/services/repoExtractorService.ts checks only the sentinel and returns; it never counts the extracted files.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">When the directory holds nothing but .extracted, ensureExtracted removes the Cache copy and extracts again: erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a sentinel that no longer matches the Cache copy &gt; a sentinel over an otherwise empty directory counts as an eviction.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r17" model="devops.requirement">
         <field name="code">SD-BUNDLE-R17</field>
@@ -256,9 +246,8 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts 'dedupes concurrent extractions for the same slug'.</field>
-        <field name="missing">The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">One in-flight promise per slug: erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; dedupes concurrent extractions for the same slug.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_bundle_r18" model="devops.requirement">
@@ -270,9 +259,8 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts 'rejects when archive download fails'.</field>
-        <field name="missing">The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">A failed fetch rejects with BundleNotShippedError: erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; rejects when archive download fails.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_bundle_r19" model="devops.requirement">
@@ -281,12 +269,12 @@
         <field name="category_id" ref="cat_sd_bundle" />
         <field name="sequence" eval="210" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">When the sidecar index exists but the archive answers 404, the Code tool shows 'Bundle archive missing for {slug} (HTTP 404)' from `BundleNotShippedError` (erplibre_home_mobile:src/services/repoExtractorService.ts) with no rebuild hint. Only a missing index (erplibre_home_mobile:src/services/bundleCodeService.ts) and a URL absent from the bundle (erplibre_home_mobile:src/components/options/code/options_code_component.ts) say 'Recompilez'. Severity: low.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The message of BundleNotShippedError ends with "Recompilez l'app (npm run build).": erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a missing archive tells the user to rebuild the app.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r20" model="devops.requirement">
         <field name="code">SD-BUNDLE-R20</field>
@@ -297,10 +285,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">`RepoExtractorService._doExtract` in erplibre_home_mobile:src/services/repoExtractorService.ts wraps the whole stream in one try block.</field>
-        <field name="missing">No test feeds a corrupt or truncated archive to the extractor.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">A truncated gzip and a valid gzip of a corrupt tar both reject with BundleCorruptError, and no sentinel is written: erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a failure mid-extraction never writes the sentinel &gt; a truncated gzip rejects with BundleCorruptError; erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a failure mid-extraction never writes the sentinel &gt; a valid gzip of a corrupt tar rejects with BundleCorruptError.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r21" model="devops.requirement">
         <field name="code">SD-BUNDLE-R21</field>
@@ -311,10 +298,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">The same try block of `RepoExtractorService._doExtract` (erplibre_home_mobile:src/services/repoExtractorService.ts) surfaces it as BundleCorruptError.</field>
-        <field name="missing">No test of erplibre_home_mobile pins it.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">A writeFile rejecting on the second entry rejects with BundleCorruptError, and no sentinel is written: erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a failure mid-extraction never writes the sentinel &gt; a writeFile failure (disk full) rejects with BundleCorruptError.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r22" model="devops.requirement">
         <field name="code">SD-BUNDLE-R22</field>
@@ -322,12 +308,12 @@
         <field name="category_id" ref="cat_sd_bundle" />
         <field name="sequence" eval="240" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">`RepoExtractorService.forceReextract` (erplibre_home_mobile:src/services/repoExtractorService.ts) has no caller in erplibre_home_mobile:src, and the Code tool has no button for it.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The Code tool shows a Re-extract button for a read-only manifest repository; it calls forceReextract, which removes the Cache copy and fetches the archive again, then reloads the tree: erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; forceReextract removes the Cache copy, then fetches the archive again; erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::the Code tool re-extracts and shows extraction progress &gt; a Re-extract button, shown only for a read-only manifest repo, runs onReextract; erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::the Code tool re-extracts and shows extraction progress &gt; onReextract forces the extraction, then rebuilds the reader and reloads the tree.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r23" model="devops.requirement">
         <field name="code">SD-BUNDLE-R23</field>
@@ -335,12 +321,12 @@
         <field name="category_id" ref="cat_sd_bundle" />
         <field name="sequence" eval="250" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">The event carries no total (erplibre_home_mobile:src/services/repoExtractorService.ts), no UI subscribes to `RepoExtractorService.onProgress`, and no test covers the emission.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Extraction emits {slug, written, total, currentPath} per file, the total from the sidecar index, and the Code tool subscribes and draws a progress bar: erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; emits one progress event per file with {slug, written, total, currentPath}; erplibre_home_mobile:src/__tests__/bundleCodeService.test.ts::BundleCodeService &gt; archive mode &gt; initializes via index.json sidecar + extractor; erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::the Code tool re-extracts and shows extraction progress &gt; subscribes to extraction progress, unsubscribes on destroy, and draws a progress bar.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r24" model="devops.requirement">
         <field name="code">SD-BUNDLE-R24</field>
@@ -348,12 +334,12 @@
         <field name="category_id" ref="cat_sd_bundle" />
         <field name="sequence" eval="260" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">`RepoExtractorService` (erplibre_home_mobile:src/services/repoExtractorService.ts) writes serially, with one mkdir per parent directory. Severity: low (performance).</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Each directory is created once, before its writes, and the writes go in parallel batches of 16 cut as the stream is read, the sentinel last: erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; creates each directory once and writes in parallel batches of 16.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r25" model="devops.requirement">
         <field name="code">SD-BUNDLE-R25</field>
@@ -364,10 +350,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/utils/tarParser.ts; erplibre_home_mobile:src/__tests__/tarParser.test.ts covers a single entry, several entries with padding, a directory, the end-of-archive marker and a truncated archive.</field>
-        <field name="missing">No test pins the prefix+name join, a zero-byte file, the mode, or the truncation errors of parseTarStream itself. The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre_home_mobile:src/utils/tarParser.ts: erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; joins the ustar prefix field and the name with a slash; erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; reads the octal mode field; erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; yields a zero-byte file with no data block; erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; streams an entry over 512 bytes split across chunk boundaries; erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; parseTarStream rejects a stream that ends inside a header; erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; parseTarStream rejects a stream that ends inside a file's content; erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; parseTarStream rejects a stream with no end-of-archive marker; erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; rejects truncated input.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r26" model="devops.requirement">
         <field name="code">SD-BUNDLE-R26</field>
@@ -378,9 +363,8 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/__tests__/decompressGzip.test.ts covers both functions.</field>
-        <field name="missing">The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Both wrappers round-trip: erplibre_home_mobile:src/__tests__/decompressGzip.test.ts::decompressGzip &gt; gunzipBytes round-trips simple data; erplibre_home_mobile:src/__tests__/decompressGzip.test.ts::decompressGzip &gt; gunzipStream feeds a ReadableStream through DecompressionStream.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_bundle_r27" model="devops.requirement">
@@ -392,10 +376,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:package.json has no pako or fflate dependency.</field>
-        <field name="missing">No test pins the absence of such a dependency.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre_home_mobile:package.json lists no pako nor fflate among its dependencies and devDependencies: erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::bundle runtime dependencies &gt; ships no pako nor fflate: gunzip goes through the WebView's DecompressionStream.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r28" model="devops.requirement">
         <field name="code">SD-BUNDLE-R28</field>
@@ -406,10 +389,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/services/repoEditService.ts and erplibre_home_mobile:src/services/editableCodeService.ts import it dynamically in each operation; erplibre_home_mobile:src has no static import of it.</field>
-        <field name="missing">No test pins it.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">A scan of erplibre_home_mobile:src finds no static import of isomorphic-git, only import() in the edit services: erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::bundle runtime dependencies &gt; loads isomorphic-git only through a dynamic import().</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r29" model="devops.requirement">
         <field name="code">SD-BUNDLE-R29</field>
@@ -420,10 +402,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">`onPromoteEdit` of erplibre_home_mobile:src/components/options/code/options_code_component.ts runs on the Edit button.</field>
-        <field name="missing">No test pins that promotion is never automatic: the factory test's mock without promote is no assertion.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">A scan holds that promoteToEditable is called only inside onPromoteEdit, which runs only from the Edit button and onRepromoteBaseline: erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::promotion to edit mode is a user action only &gt; promoteToEditable is called only inside onPromoteEdit of the Code tool; erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::promotion to edit mode is a user action only &gt; onPromoteEdit runs only from the Edit button and onRepromoteBaseline.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r30" model="devops.requirement">
         <field name="code">SD-BUNDLE-R30</field>
@@ -434,10 +415,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">`RepoEditService.promoteToEditable` in erplibre_home_mobile:src/services/repoEditService.ts; erplibre_home_mobile:src/__tests__/repoEditService.test.ts asserts the ensureExtracted call, the init directory /repos/foo, and the add and commit calls.</field>
-        <field name="missing">No test asserts the Directory.Data target, the .extracted skip or the filepath '.'. The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The copy goes to Directory.Data without .extracted, and git add gets the filepath '.': erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; promoteToEditable writes the copy to Directory.Data, skips .extracted, stages '.' and commits the baseline.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r31" model="devops.requirement">
         <field name="code">SD-BUNDLE-R31</field>
@@ -448,10 +428,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">`RepoEditService.promoteToEditable` in erplibre_home_mobile:src/services/repoEditService.ts.</field>
-        <field name="missing">No test asserts the message or the author.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The baseline message and its author ERPLibre Mobile &lt;app@local&gt;: erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; promoteToEditable writes the copy to Directory.Data, skips .extracted, stages '.' and commits the baseline.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r32" model="devops.requirement">
         <field name="code">SD-BUNDLE-R32</field>
@@ -462,9 +441,8 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/__tests__/repoEditService.test.ts asserts the INSERT with the slug, the baseline SHA and the build id.</field>
-        <field name="missing">The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The INSERT of the editable_repos row: erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; promoteToEditable copies Cache → Documents, runs git init+add+commit, persists row.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_bundle_r33" model="devops.requirement">
@@ -476,9 +454,8 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/__tests__/repoEditService.test.ts 'promoteToEditable is idempotent (returns existing baseline)'.</field>
-        <field name="missing">The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Promotion of an editable slug returns its baseline: erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; promoteToEditable is idempotent (returns existing baseline).</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_bundle_r34" model="devops.requirement">
@@ -487,12 +464,12 @@
         <field name="category_id" ref="cat_sd_bundle" />
         <field name="sequence" eval="360" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">`RepoEditService.promoteToEditable` (erplibre_home_mobile:src/services/repoEditService.ts) has no try or rollback around `_copyTree`.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">A failure of the copy removes Documents/repos/{slug} and rethrows: erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; promotion rollback &gt; a write failing mid-copy removes the partial Documents copy.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r35" model="devops.requirement">
         <field name="code">SD-BUNDLE-R35</field>
@@ -500,12 +477,12 @@
         <field name="category_id" ref="cat_sd_bundle" />
         <field name="sequence" eval="370" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">`RepoEditService.promoteToEditable` (erplibre_home_mobile:src/services/repoEditService.ts) has no rollback around git init, add and commit. The row is inserted last, so nothing is persisted, but .git and the copy remain.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">A failure of git init or commit removes the copy and its .git, and no row is inserted: erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; promotion rollback &gt; git commit failing removes the copy and its .git, and inserts no row; erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; promotion rollback &gt; git init failing removes the copy too.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r36" model="devops.requirement">
         <field name="code">SD-BUNDLE-R36</field>
@@ -516,9 +493,8 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/__tests__/repoFsFactory.test.ts (3 tests).</field>
-        <field name="missing">The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The factory routes by the editable state: erplibre_home_mobile:src/__tests__/repoFsFactory.test.ts::getRepoFs &gt; returns EditableCodeService when the slug is editable; erplibre_home_mobile:src/__tests__/repoFsFactory.test.ts::getRepoFs &gt; returns initialized BundleCodeService for read-only repos; erplibre_home_mobile:src/__tests__/repoFsFactory.test.ts::getRepoFs &gt; calls initialize on the bundle before returning.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_bundle_r37" model="devops.requirement">
@@ -530,9 +506,8 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts 'writeFile persists to Documents', 'listDir filters .git out' and 'readFile decodes base64 to UTF-8'.</field>
-        <field name="missing">The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Files under Directory.Data: erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; writeFile persists to Documents; erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; listDir filters .git out; erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; readFile decodes base64 to UTF-8.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_bundle_r38" model="devops.requirement">
@@ -544,9 +519,8 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts 'status returns parsed matrix from isomorphic-git'.</field>
-        <field name="missing">The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The status matrix: erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; status returns parsed matrix from isomorphic-git.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_bundle_r39" model="devops.requirement">
@@ -558,10 +532,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts 'commit returns SHA'.</field>
-        <field name="missing">No test asserts the add '.' before the commit. The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">git add with filepath '.' comes before git commit, and the SHA is returned: erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; commit returns SHA.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r40" model="devops.requirement">
         <field name="code">SD-BUNDLE-R40</field>
@@ -569,12 +542,12 @@
         <field name="category_id" ref="cat_sd_bundle" />
         <field name="sequence" eval="420" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">The slug comes from the repository URL alone (`urlToSlug` in erplibre_home_mobile:vite.config.ts). A repository listed several times in the manifest, such as once per Odoo version, gets one slug for all its entries: parallel build workers overwrite a single {slug}.tar.gz and {slug}.index.json, and the manifest's fileCount then disagrees with the index, which erplibre:test/test_mobile_bundle_transfer.py::TestTheRealBundle reports. Severity: high.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The slug of a manifest project comes from its unique workspace path (`projectSlug`), and the build stops before any worker starts when two paths give one slug: erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; gives two projects of one URL two slugs and two archives; erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::project slugs &gt; refuses a manifest where two paths give one slug; erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::project slugs &gt; derives a filesystem-safe slug from the workspace path.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r41" model="devops.requirement">
         <field name="code">SD-BUNDLE-R41</field>
@@ -582,12 +555,12 @@
         <field name="category_id" ref="cat_sd_bundle" />
         <field name="sequence" eval="430" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">`EditableCodeService.commit` (erplibre_home_mobile:src/services/editableCodeService.ts) never touches the database, and erplibre_home_mobile:src has no UPDATE of head_sha.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">EditableCodeService.commit runs UPDATE editable_repos SET head_sha = ? WHERE slug = ?: erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; commit records the new SHA as head_sha of the editable row.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r42" model="devops.requirement">
         <field name="code">SD-BUNDLE-R42</field>
@@ -595,12 +568,12 @@
         <field name="category_id" ref="cat_sd_bundle" />
         <field name="sequence" eval="440" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre_home_mobile:src has no RepoNotEditableError, and `EditableCodeService` does no isEditable check.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">commit, writeFile and deleteFile check the editable_repos row first and reject with RepoNotEditableError (erplibre_home_mobile:src/services/editableRepoStore.ts): erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; commit, writeFile and deleteFile reject on a slug that is not editable.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r43" model="devops.requirement">
         <field name="code">SD-BUNDLE-R43</field>
@@ -608,12 +581,12 @@
         <field name="category_id" ref="cat_sd_bundle" />
         <field name="sequence" eval="450" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">`BundleCodeService` has no writeFile, so the compile-time half holds; erplibre_home_mobile:src has no ReadOnlyError and no runtime guard. Severity: low.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">BundleCodeService.writeFile and deleteFile take never parameters, so a call does not type-check, and throw ReadOnlyError at runtime. erplibre_home_mobile has no tsc step: the compile-time half holds by the types alone: erplibre_home_mobile:src/__tests__/bundleCodeService.test.ts::BundleCodeService &gt; writes &gt; writeFile and deleteFile throw ReadOnlyError.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r44" model="devops.requirement">
         <field name="code">SD-BUNDLE-R44</field>
@@ -624,10 +597,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">`RepoEditService.unpromote` deletes both, pinned by erplibre_home_mobile:src/__tests__/repoEditService.test.ts 'unpromote removes Documents copy and SQLite row'.</field>
-        <field name="missing">`onUnpromote` (erplibre_home_mobile:src/components/options/code/options_code_component.ts) asks for confirmation every time, without checking status(), and `RepoEditService.unpromote` has no force flag; no component test covers it. The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">unpromote throws UncommittedChangesError on uncommitted edits unless {force:true}, and onUnpromote of the Code tool reads the git status and confirms only when it is dirty: erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; unpromote removes Documents copy and SQLite row; erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; unpromote with uncommitted edits &gt; refuses without force, and deletes nothing; erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; unpromote with uncommitted edits &gt; goes through with force; erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; unpromote with uncommitted edits &gt; hasUncommittedChanges reads the git status of the Documents copy; erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::leaving edit mode asks only when edits would be lost &gt; onUnpromote reads the git status first and confirms only when it is dirty.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r45" model="devops.requirement">
         <field name="code">SD-BUNDLE-R45</field>
@@ -638,10 +610,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">`EditableCodeService.diff` in erplibre_home_mobile:src/services/editableCodeService.ts (createTwoFilesPatch, 3 lines of context).</field>
-        <field name="missing">No test pins it.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">A unified patch with ---/+++ headers and 3 lines of context, for one file or every changed one: erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; diff against HEAD over a working tree held in memory &gt; diff('a.txt') is a unified patch with ---/+++ headers and 3 lines of context; erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; diff against HEAD over a working tree held in memory &gt; diff() covers every changed file, untracked ones included.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r47" model="devops.requirement">
         <field name="code">SD-BUNDLE-R47</field>
@@ -652,10 +623,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">`EditableCodeService.log` in erplibre_home_mobile:src/services/editableCodeService.ts (default depth 50).</field>
-        <field name="missing">No test pins it.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Depth 50 by default, and the mapping of each entry: erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; log calls git.log with depth 50 by default, {limit} otherwise, and maps each entry.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r48" model="devops.requirement">
         <field name="code">SD-BUNDLE-R48</field>
@@ -666,10 +636,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">`EditableCodeService.resetFile`, `resetAll` and `deleteFile` in erplibre_home_mobile:src/services/editableCodeService.ts.</field>
-        <field name="missing">No test pins them.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">resetFile, resetAll and deleteFile: erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; resetFile checks the one filepath out of HEAD, forced; erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; resetAll checks HEAD out, forced, then deletes the untracked files; erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; deleteFile removes repos/{slug}/f from Directory.Data.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r49" model="devops.requirement">
         <field name="code">SD-BUNDLE-R49</field>
@@ -680,10 +649,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/__tests__/capacitorFsAdapter.test.ts pins writeFile, readFile (bytes and UTF-8), readdir and stat.</field>
-        <field name="missing">unlink, mkdir, rmdir and lstat are untested. The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Every method against Directory.Data, the leading '/' stripped: erplibre_home_mobile:src/__tests__/capacitorFsAdapter.test.ts::capacitorFsAdapter &gt; unlink deletes the file in Directory.Data with the leading '/' stripped; erplibre_home_mobile:src/__tests__/capacitorFsAdapter.test.ts::capacitorFsAdapter &gt; mkdir creates recursively in Directory.Data unless told otherwise; erplibre_home_mobile:src/__tests__/capacitorFsAdapter.test.ts::capacitorFsAdapter &gt; rmdir removes recursively in Directory.Data; erplibre_home_mobile:src/__tests__/capacitorFsAdapter.test.ts::capacitorFsAdapter &gt; lstat answers like stat, against Directory.Data; erplibre_home_mobile:src/__tests__/capacitorFsAdapter.test.ts::capacitorFsAdapter &gt; readFile, writeFile, readdir and stat strip the leading '/' and use Directory.Data.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r51" model="devops.requirement">
         <field name="code">SD-BUNDLE-R51</field>
@@ -694,10 +662,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">`createEditableReposTable` in erplibre_home_mobile:src/services/databaseService.ts, run by migration 2026042601 of erplibre_home_mobile:src/services/migrations/index.ts.</field>
-        <field name="missing">erplibre_home_mobile:src/__tests__/migrations.test.ts only checks that the migration calls createEditableReposTable; no test pins the columns or their constraints.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">`createEditableReposTable` in erplibre_home_mobile:src/services/databaseService.ts, run by migration 2026042601 (erplibre_home_mobile:src/services/migrations/addEditableReposTable.ts), registered in erplibre_home_mobile:src/js/app.ts. The test checks the executed DDL column by column and the columns PRAGMA table_info lists: erplibre_home_mobile:src/__tests__/databaseService.test.ts::DatabaseService &gt; createEditableReposTable &gt; creates editable_repos with its columns and constraints.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r52" model="devops.requirement">
         <field name="code">SD-BUNDLE-R52</field>
@@ -705,12 +672,12 @@
         <field name="category_id" ref="cat_sd_bundle" />
         <field name="sequence" eval="540" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">The `bundleSourcePlugin` build step of erplibre_home_mobile:vite.config.ts writes '&lt;sha&gt;_&lt;base36 timestamp&gt;', and outside git 'unknown_&lt;timestamp&gt;', with no package version; no test pins it. Severity: low.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">`computeBuildId` of erplibre_home_mobile:vite.config.ts gives '&lt;short sha&gt;_&lt;base36 timestamp&gt;' inside git, else '&lt;package.json version&gt;_&lt;timestamp&gt;', else 'unknown_&lt;timestamp&gt;': erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::computeBuildId &gt; starts with the short commit inside git; erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::computeBuildId &gt; falls back to the package version outside git; erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::computeBuildId &gt; says unknown with neither git nor a version.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r53" model="devops.requirement">
         <field name="code">SD-BUNDLE-R53</field>
@@ -721,10 +688,9 @@
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">`_refreshBaselineStatus` of erplibre_home_mobile:src/components/options/code/options_code_component.ts flags a mismatch when the repository is editable, the shipped build id is known and it differs from the stored one; `onRepromoteBaseline` re-promotes.</field>
-        <field name="missing">No unit test pins the rule, and re-promoting copies the stale Cache extraction (see SD-BUNDLE-R63).</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">`isBaselineStale` of erplibre_home_mobile:src/services/repoEditService.ts, used by _refreshBaselineStatus, is true only for an editable repository whose build id differs from a known shipped one; onRepromoteBaseline re-promotes from the fresh archive (SD-BUNDLE-R63): erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; isBaselineStale &gt; is true only for an editable repo whose build id differs from a known shipped one.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r54" model="devops.requirement">
         <field name="code">SD-BUNDLE-R54</field>
@@ -779,10 +745,9 @@ No document of erplibre_home_mobile states these non-goals.</field>
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">The listing is pinned by erplibre_home_mobile:src/__tests__/bundleCodeService.test.ts 'initializes via index.json sidecar + extractor' (archive mode).</field>
-        <field name="missing">No test covers the Cache read path of `BundleCodeService.readFile` (erplibre_home_mobile:src/services/bundleCodeService.ts). The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The listing from the sidecar index, and readFile from the Cache as UTF-8: erplibre_home_mobile:src/__tests__/bundleCodeService.test.ts::BundleCodeService &gt; archive mode &gt; initializes via index.json sidecar + extractor; erplibre_home_mobile:src/__tests__/bundleCodeService.test.ts::BundleCodeService &gt; archive mode &gt; readFile reads the extracted copy from the Cache as UTF-8; erplibre_home_mobile:src/__tests__/bundleCodeService.test.ts::BundleCodeService &gt; archive mode &gt; readFile throws when the Filesystem returns a non-string.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r58" model="devops.requirement">
         <field name="code">SD-BUNDLE-R58</field>
@@ -808,7 +773,7 @@ No document of erplibre_home_mobile states these non-goals.</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="missing">No long test checks them: they need a device. erplibre_home_mobile:doc/bundle_extract_test_matrix.base.md restates them.</field>
+        <field name="missing">Manual check on a phone with a release build, following erplibre_home_mobile:doc/bundle_extract_test_matrix.base.md: time a cold extraction of a repository of about 200 files (under 2 s) and of about 1500 files (under 8 s), a cache hit (under 50 ms), a promotion (under 5 s), a diff (under 200 ms) and a commit (under 500 ms), and check that the app start extracts nothing.</field>
         <field name="notes">Origin: long test needed.</field>
     </record>
     <record id="req_sd_bundle_r60" model="devops.requirement">
@@ -821,7 +786,7 @@ No document of erplibre_home_mobile states these non-goals.</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="missing">No long test checks it. The matrix is in erplibre_home_mobile:doc/bundle_extract_test_matrix.base.md, with erplibre_home_mobile:scripts/smoke_test_emulator.sh; the 'bundle' check of erplibre:long_test/install_erplibre_home.py is about a git bundle, not this one.</field>
+        <field name="missing">Manual check on a phone, or with erplibre_home_mobile:scripts/smoke_test_emulator.sh, following erplibre_home_mobile:doc/bundle_extract_test_matrix.base.md: cold extraction, cache hit, clearing the cache in the Android settings then reopening, edit, diff, commit, reset, unpromote, and a reinstall (adb install -r) that keeps Documents.</field>
         <field name="notes">Origin: long test needed.</field>
     </record>
     <record id="req_sd_bundle_r61" model="devops.requirement">
@@ -834,9 +799,8 @@ No document of erplibre_home_mobile states these non-goals.</field>
         <field name="devsecops_stage">plan</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:doc/BUNDLE_PIPELINE.base.md describes the pipeline, and erplibre_home_mobile:doc/SERVICES.base.md has a 'Bundle Pipeline tar.gz + Edit Mode' section.</field>
-        <field name="missing">The 'Bundle generation (Vite)' section of erplibre_home_mobile:doc/SERVICES.base.md still describes manifest projects as loose directories src/public/repos/{slug}/ rather than repos/{slug}.tar.gz archives.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre_home_mobile:doc/SERVICES.base.md, in English and French: the /repos/{slug} row and the section 'Bundle generation (Vite)' describe repos/{slug}.tar.gz and {slug}.index.json, and the section 'Bundle Pipeline tar.gz + Edit Mode' the services; erplibre_home_mobile:doc/BUNDLE_PIPELINE.base.md describes the pipeline.</field>
         <field name="notes">Origin: documented only.</field>
     </record>
     <record id="req_sd_bundle_r62" model="devops.requirement">
@@ -858,12 +822,12 @@ No document of erplibre_home_mobile states these non-goals.</field>
         <field name="category_id" ref="cat_sd_bundle" />
         <field name="sequence" eval="650" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">`RepoExtractorService.ensureExtracted` (erplibre_home_mobile:src/services/repoExtractorService.ts) returns as soon as the sentinel exists; the sentinel holds only extracted_at, no build_id, and nothing in erplibre_home_mobile:src clears Directory.Cache on a new build. An app update keeps the Cache, so the new sidecar index lists the new tree while the files come from the old extraction, and `onRepromoteBaseline` (erplibre_home_mobile:src/components/options/code/options_code_component.ts) commits the old content as the new baseline. Severity: medium.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The .extracted sentinel holds the build id; a sentinel of another build, or without one, makes ensureExtracted remove the Cache copy and extract the newly shipped archive: erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a sentinel that no longer matches the Cache copy &gt; a sentinel from another build re-extracts the newly shipped archive; erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a sentinel that no longer matches the Cache copy &gt; a sentinel written before build ids were recorded re-extracts; erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a sentinel that no longer matches the Cache copy &gt; keeps the copy when the shipped build id is unknown; erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; is idempotent on second call (sentinel hit).</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r64" model="devops.requirement">
         <field name="code">SD-BUNDLE-R64</field>
@@ -874,10 +838,9 @@ No document of erplibre_home_mobile states these non-goals.</field>
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/__tests__ holds tarParser, repoExtractorService, editableCodeService and capacitorFsAdapter tests, none of which covers these cases.</field>
-        <field name="missing">Every case of the list is still to write in erplibre_home_mobile.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The cases of the design's test plan. The describe 'tarParser round-trip on a tar -cf archive' of erplibre_home_mobile:src/__tests__/tarParser.test.ts reads erplibre_home_mobile:src/__tests__/fixtures/roundtrip.tar, made by tar, through parseTarBuffer and parseTarStream; its test names are built in a loop, so no proof line cites them. Zero-byte and over-512-byte entries, progress, a corrupt archive, write then diff then commit then an empty diff, and every adapter method: erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; yields a zero-byte file with no data block; erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; streams an entry over 512 bytes split across chunk boundaries; erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; emits one progress event per file with {slug, written, total, currentPath}; erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a failure mid-extraction never writes the sentinel &gt; a valid gzip of a corrupt tar rejects with BundleCorruptError; erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; diff against HEAD over a working tree held in memory &gt; write, diff, commit, then an unchanged tree diffs to ''; erplibre_home_mobile:src/__tests__/capacitorFsAdapter.test.ts::capacitorFsAdapter &gt; readFile, writeFile, readdir and stat strip the leading '/' and use Directory.Data; erplibre_home_mobile:src/__tests__/capacitorFsAdapter.test.ts::capacitorFsAdapter &gt; symlink throws ENOSYS.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_bundle_r65" model="devops.requirement">
         <field name="code">SD-BUNDLE-R65</field>
@@ -903,10 +866,9 @@ erplibre_home_mobile:doc/SERVICES.base.md states the design but not its rational
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">`bytesToBase64` in erplibre_home_mobile:src/services/repoExtractorService.ts encodes each entry.</field>
-        <field name="missing">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts asserts only the paths and the number of writes, never the written data. The erplibre_home_mobile test is not yet linked as a proof of this requirement.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Each written file decodes back to the bytes of its fixture entry, an empty file included: erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; extracts an archive on first call; erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; writes a zero-byte entry as an empty file.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_defects_r01" model="devops.requirement">
         <field name="code">SD-DEFECTS-R01</field>
@@ -7721,9 +7683,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::all_eight_models_present; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/UsbDeviceFilterTest.java::the_filter_lists_exactly_the_known_decks. Several decks at once: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::other_devices_are_independent and erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::decks_are_counted_apart.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. A real hub carrying several decks is checked only by the manual hardware matrix, erplibre_home_mobile:doc/streamdeck_test_matrix.base.md.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The eight supported models and the device filter on vendor 0x0fd9; several decks at once keep one session and one retry budget each. A real hub carrying several decks stays a row of the manual hardware matrix, erplibre_home_mobile:doc/streamdeck_test_matrix.base.md: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::all_eight_models_present; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/UsbDeviceFilterTest.java::UsbDeviceFilterTest::the_filter_lists_exactly_the_known_decks; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::other_devices_are_independent; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::decks_are_counted_apart.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r02" model="devops.requirement">
@@ -7735,9 +7696,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/DeckRegistry.java maps each product ID to its model; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::mk2_lookup_returns_correct_spec asserts the mk2 string.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test asserts the model strings of the seven other models.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">A table over the eight product IDs checks the model string each one maps to in DeckRegistry: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::every_model_matches_its_reference_spec.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r03" model="devops.requirement">
@@ -7749,9 +7709,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::mk2_lookup_returns_correct_spec asserts keyCount=15 for the MK.2; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java loops over each model's keyCount without pinning it.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test pins rows, cols and keyCount of the seven other models.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The same table checks rows, cols and keyCount of each model: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::every_model_matches_its_reference_spec.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r04" model="devops.requirement">
@@ -7763,9 +7722,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java pins the size of the MK.2 only. The encoder tests pin the sizes themselves: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java (72 and 80) and erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/JpegEncoderTest.java::blank_keys_are_the_python_blank_key_images (72, 96 and 120).</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test pins which model gets which size, the MK.2 aside.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The same table checks the key image width and height of each model (72, 80, 96 or 120): erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::every_model_matches_its_reference_spec.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r05" model="devops.requirement">
@@ -7777,9 +7735,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::original_v1_uses_bmp_rot180, ::mini_uses_bmp_rot270 and ::mk2_lookup_returns_correct_spec.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">BMP rotated 180 on the Original v1, 270 on the Mini, JPEG on the MK.2: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::original_v1_uses_bmp_rot180; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::mini_uses_bmp_rot270; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::mk2_lookup_returns_correct_spec.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r06" model="devops.requirement">
@@ -7791,9 +7748,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java asserts TransportV1 for Mini and Original v1, and TransportV2 for the MK.2.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test asserts TransportV2 for XL, XL v2, Original v2, Plus and Neo.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The table checks TransportV1 on the Original v1 and the Mini and TransportV2 on the six other models: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::every_model_matches_its_reference_spec.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r07" model="devops.requirement">
@@ -7805,9 +7761,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/transport/TransportV1Test.java::single_page_smaller_than_payload, ::multi_page_splits_correctly and ::empty_image_yields_no_pages.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">TransportV1 pages: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/transport/TransportV1Test.java::TransportV1Test::single_page_smaller_than_payload; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/transport/TransportV1Test.java::TransportV1Test::multi_page_splits_correctly; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/transport/TransportV1Test.java::TransportV1Test::empty_image_yields_no_pages.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r08" model="devops.requirement">
@@ -7819,9 +7774,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/transport/TransportV2Test.java::single_page_image_when_smaller_than_payload, ::multi_page_image_splits_correctly, ::exact_multiple_payload_creates_full_pages_with_last_flag_on_final and ::last_page_payload_zero_padded.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">TransportV2 pages: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/transport/TransportV2Test.java::TransportV2Test::single_page_image_when_smaller_than_payload; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/transport/TransportV2Test.java::TransportV2Test::multi_page_image_splits_correctly; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/transport/TransportV2Test.java::TransportV2Test::exact_multiple_payload_creates_full_pages_with_last_flag_on_final; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/transport/TransportV2Test.java::TransportV2Test::last_page_payload_zero_padded.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r09" model="devops.requirement">
@@ -7833,9 +7787,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::plus_has_dials_and_lcd and ::only_the_neo_has_an_info_screen.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The Plus spec: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::plus_has_dials_and_lcd; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::only_the_neo_has_an_info_screen.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r10" model="devops.requirement">
@@ -7847,9 +7800,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::neo_has_infobars_and_touchpoints and ::only_the_neo_has_an_info_screen.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The Neo spec: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::neo_has_infobars_and_touchpoints; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::only_the_neo_has_an_info_screen.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r11" model="devops.requirement">
@@ -7861,9 +7813,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::jpeg_key_rotation_matches_the_python_library_flip and ::bmp_models_leave_rotation_to_the_encoder; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/RgbaRotatorTest.java.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The rotation of each model, and the rotation of the BMP encoder: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::jpeg_key_rotation_matches_the_python_library_flip; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::bmp_models_leave_rotation_to_the_encoder; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/RgbaRotatorTest.java::RgbaRotatorTest::two_by_two_no_rotation; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/RgbaRotatorTest.java::RgbaRotatorTest::two_by_two_rotated_180; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/RgbaRotatorTest.java::RgbaRotatorTest::two_by_three_rotated_270.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r12" model="devops.requirement">
@@ -7875,9 +7826,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java pins the rotation; erplibre_home_mobile:src/__tests__/streamDeckCameraStreamer.test.ts pins the bezel ratio, getDefaultBorderRatio("xl_v2") = {0.54, 0.54}.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test pins the grid and the key size of the XL v2.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The XL v2 equals the XL on grid, key size, format, rotation, transport and capabilities, and gets the XL's bezel ratio: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::xl_v2_is_the_xl_under_another_product_id; erplibre_home_mobile:src/__tests__/streamDeckCameraStreamer.test.ts::StreamDeckCameraStreamer default border ratio &gt; gives the XL v2 the XL's ratio, not the generic fallback.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r13" model="devops.requirement">
@@ -7889,9 +7839,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/UsbDeviceFilterTest.java::the_filter_lists_exactly_the_known_decks compares erplibre_home_mobile:android/app/src/main/res/xml/streamdeck_devices.xml with DeckRegistry.productIds() and asserts the vendor of each entry.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">erplibre_home_mobile:android/app/src/main/res/xml/streamdeck_devices.xml is compared with DeckRegistry.productIds(), the vendor of each entry checked: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/UsbDeviceFilterTest.java::UsbDeviceFilterTest::the_filter_lists_exactly_the_known_decks.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r14" model="devops.requirement">
@@ -7903,9 +7852,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/AndroidManifest.xml declares them.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test reads the manifest; it can be parsed the way UsbDeviceFilterTest.java parses the device filter.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The test parses erplibre_home_mobile:android/app/src/main/AndroidManifest.xml: usb.host with required=false, and one activity carrying both the USB_DEVICE_ATTACHED intent filter and the meta-data @xml/streamdeck_devices: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/AndroidManifestUsbTest.java::AndroidManifestUsbTest::usb_host_is_used_but_not_required; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/AndroidManifestUsbTest.java::AndroidManifestUsbTest::an_activity_answers_usb_attach_with_the_deck_filter.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r15" model="devops.requirement">
@@ -7917,10 +7865,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/DeckSession.java sends them; the Original v1 uses its own bytes, 0x05 0x55 0xAA 0xD1 0x01 for brightness and 0x0B 0x63 for reset. erplibre_home_mobile:src/__tests__/streamDeckController.test.ts 'brightness cache' &gt; 'clamps to 0–100 and remembers last value per deck' pins the clamp on the TypeScript side.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No JVM test pins the bytes of the feature reports.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">DeckSession sends the bytes that FeatureReports.brightness and FeatureReports.reset build, per transport: 03 08 &lt;pct&gt; and 03 02 on v2, 05 55 AA D1 01 &lt;pct&gt; and 0B 63 on the Original v1, the percentage clamped to 0..100, as a HID SET_REPORT (0x21, 0x09): erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReportsTest.java::FeatureReportsTest::v2_brightness_is_03_08_percent; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReportsTest.java::FeatureReportsTest::brightness_is_clamped_to_0_100; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReportsTest.java::FeatureReportsTest::v2_reset_is_03_02; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReportsTest.java::FeatureReportsTest::v1_brightness_is_05_55_aa_d1_01_percent; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReportsTest.java::FeatureReportsTest::v1_reset_is_0b_63; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReportsTest.java::FeatureReportsTest::every_report_is_a_hid_set_report_on_the_feature_type.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r16" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R16</field>
@@ -7931,9 +7878,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReadsTest.java::v1_reads_its_own_report_ids_and_headers, ::a_deck_that_answers_gives_firmware_then_serial and ::a_failed_serial_keeps_the_firmware.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Firmware and serial read per generation: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReadsTest.java::FeatureReadsTest::v1_reads_its_own_report_ids_and_headers; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReadsTest.java::FeatureReadsTest::a_deck_that_answers_gives_firmware_then_serial; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReadsTest.java::FeatureReadsTest::a_failed_serial_keeps_the_firmware.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r17" model="devops.requirement">
@@ -7945,9 +7891,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReadsTest.java::deck_id_is_the_usb_serial_whatever_the_probe_did and ::deck_id_falls_back_to_the_feature_serial_then_unknown. The manual hardware matrix, erplibre_home_mobile:doc/streamdeck_test_matrix.base.md, checks that a replugged deck keeps its deckId.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The deckId is the USB serial; the replug row of the manual hardware matrix, erplibre_home_mobile:doc/streamdeck_test_matrix.base.md, checks that a replugged deck keeps it: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReadsTest.java::FeatureReadsTest::deck_id_is_the_usb_serial_whatever_the_probe_did; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReadsTest.java::FeatureReadsTest::deck_id_falls_back_to_the_feature_serial_then_unknown.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r18" model="devops.requirement">
@@ -7959,9 +7904,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java: keys on the MK.2, dials and lcd on the Plus, infobars and touchpoints on the Neo.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">For every product ID the table checks that the capabilities are a subset of keys, dials, lcd, infobars and touchpoints, keys always included: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::every_model_matches_its_reference_spec.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r19" model="devops.requirement">
@@ -7973,9 +7917,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::second_offer_same_slot_drops_first, ::different_slots_do_not_coalesce and ::single_offer_then_take_returns_same_job. They offer two jobs per slot; three follow from the same rule.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Coalescing per slot: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::WriterQueueTest::second_offer_same_slot_drops_first; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::WriterQueueTest::different_slots_do_not_coalesce; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::WriterQueueTest::single_offer_then_take_returns_same_job.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r20" model="devops.requirement">
@@ -7987,9 +7930,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::take_blocks_until_offer and ::different_slots_do_not_coalesce.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">One job at a time, in offer order: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::WriterQueueTest::take_blocks_until_offer; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::WriterQueueTest::different_slots_do_not_coalesce.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r21" model="devops.requirement">
@@ -8001,10 +7943,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/ImageWriteJob.java builds key:N, erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/NeoInfoBarWriteJob.java builds infobar:N and erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java builds lcd; setLcdRegion uses lcd:x,y,w,h.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test pins the slot strings.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">key:N, infobar:N, lcd and lcd:x,y,w,h; the plugin takes the LCD slots from LcdWriteJob.fullSlot() and LcdWriteJob.regionSlot(): erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteJobSlotTest.java::WriteJobSlotTest::a_key_image_takes_the_slot_of_its_key; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteJobSlotTest.java::WriteJobSlotTest::an_info_screen_image_takes_the_slot_of_its_index; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteJobSlotTest.java::WriteJobSlotTest::the_full_lcd_has_one_slot_and_each_region_its_own; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteJobSlotTest.java::WriteJobSlotTest::an_lcd_job_keeps_the_slot_it_was_given.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r22" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R22</field>
@@ -8015,9 +7956,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::second_offer_same_slot_drops_first. erplibre_home_mobile:src/__tests__/streamDeckPlugin.test.ts 'setKeyImage surfaces dropped=true when coalesced' only checks that a mocked value passes through.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">A coalesced job resolves {dropped:true}: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::WriterQueueTest::second_offer_same_slot_drops_first.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r23" model="devops.requirement">
@@ -8029,10 +7969,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/__tests__/streamDeckPlugin.test.ts 'setKeyImage forwards base64 + format to native'.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test pins the bad_base64 rejection of erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The TypeScript side sends base64; the plugin decodes every base64 argument through Base64Arg.decode, which rejects malformed input as bad_base64, and a source check refuses any other Base64.decode in the plugin: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/Base64ArgTest.java::Base64ArgTest::malformed_base64_is_bad_base64; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/Base64ArgTest.java::Base64ArgTest::valid_base64_gives_its_bytes; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/Base64ArgTest.java::Base64ArgTest::a_missing_argument_is_missing_bytes; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/Base64ArgTest.java::Base64ArgTest::the_plugin_decodes_through_base64_arg; erplibre_home_mobile:src/__tests__/streamDeckPlugin.test.ts::StreamDeckPlugin TS bridge &gt; setKeyImage forwards base64 + format to native.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r24" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R24</field>
@@ -8043,9 +7982,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/__tests__/streamDeckController.test.ts 'tile encoding' &gt; 'sends PNG to a BMP deck, whose encoder refuses anything else' and &gt; 'sends JPEG to a JPEG deck'.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Tile encoding per deck format: erplibre_home_mobile:src/__tests__/streamDeckController.test.ts::StreamDeckController &gt; tile encoding &gt; sends PNG to a BMP deck, whose encoder refuses anything else; erplibre_home_mobile:src/__tests__/streamDeckController.test.ts::StreamDeckController &gt; tile encoding &gt; sends JPEG to a JPEG deck.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r25" model="devops.requirement">
@@ -8057,9 +7995,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/JpegEncoderTest.java::jpeg_goes_through_unchanged.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">JPEG passes through the encoder unchanged: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/JpegEncoderTest.java::JpegEncoderTest::jpeg_goes_through_unchanged.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r26" model="devops.requirement">
@@ -8071,9 +8008,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::original_v1_matches_the_python_library_byte_for_byte, ::mini_matches_the_python_library_byte_for_byte, ::header_is_the_pillow_bitmapinfoheader and ::first_pixel_on_the_wire_is_the_top_right_of_the_drawing.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Byte for byte against the Python library: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::BmpEncoderTest::original_v1_matches_the_python_library_byte_for_byte; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::BmpEncoderTest::mini_matches_the_python_library_byte_for_byte; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::BmpEncoderTest::header_is_the_pillow_bitmapinfoheader; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::BmpEncoderTest::first_pixel_on_the_wire_is_the_top_right_of_the_drawing.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r27" model="devops.requirement">
@@ -8085,9 +8021,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::jpeg_on_a_bmp_model_says_the_model_wants_png.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">format_mismatch on a BMP model: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::BmpEncoderTest::jpeg_on_a_bmp_model_says_the_model_wants_png.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r28" model="devops.requirement">
@@ -8099,9 +8034,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/JpegEncoderTest.java::png_on_a_jpeg_model_says_the_model_wants_jpeg and ::bytes_of_no_known_format_say_the_model_wants_jpeg.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">format_mismatch on a JPEG model: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/JpegEncoderTest.java::JpegEncoderTest::png_on_a_jpeg_model_says_the_model_wants_jpeg; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/JpegEncoderTest.java::JpegEncoderTest::bytes_of_no_known_format_say_the_model_wants_jpeg.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r29" model="devops.requirement">
@@ -8113,9 +8047,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::empty_or_truncated_input_is_a_decode_failure and erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/JpegEncoderTest.java::empty_or_truncated_input_is_a_decode_failure.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. The BitmapFactory == null branch needs the Android runtime, which the JVM tests do not have.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Empty or truncated input is a decode failure. The BitmapFactory == null branch needs the Android runtime, which the JVM tests do not have: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::BmpEncoderTest::empty_or_truncated_input_is_a_decode_failure; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/JpegEncoderTest.java::JpegEncoderTest::empty_or_truncated_input_is_a_decode_failure.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r30" model="devops.requirement">
@@ -8127,9 +8060,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::jpeg_larger_than_the_key_is_oversized, ::jpeg_wider_only_is_oversized, ::jpeg_at_or_below_key_size_fits, ::png_larger_than_the_key_is_oversized and ::unreadable_header_is_left_to_the_encoder; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/ImageHeaderTest.java. The LCD and info-screen part is requirement SD-MOBPLUG-R85.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">KeyImages.checkSize reads the header through ImageHeader.oversized; the LCD and info-screen part is SD-MOBPLUG-R85: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::jpeg_larger_than_the_key_is_oversized; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::jpeg_wider_only_is_oversized; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::jpeg_at_or_below_key_size_fits; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::png_larger_than_the_key_is_oversized; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::unreadable_header_is_left_to_the_encoder; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/ImageHeaderTest.java::ImageHeaderTest::reads_png_ihdr; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/ImageHeaderTest.java::ImageHeaderTest::reads_jpeg_sof0_after_other_segments; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/ImageHeaderTest.java::ImageHeaderTest::unknown_or_truncated_input_has_no_dimensions.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r31" model="devops.requirement">
@@ -8141,10 +8073,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java implements it in setKeyImagesBatch.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test covers the loop, which is bound to Capacitor.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">setKeyImagesBatch only parses the JSON and queues what KeyImages.planBatch accepts; the plan counts a bad key, a bad base64 entry or an oversized image as dropped: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::a_batch_queues_valid_entries_and_counts_the_others_as_dropped; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::an_entry_without_a_key_is_dropped; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::an_empty_batch_queues_nothing.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r33" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R33</field>
@@ -8155,10 +8086,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java rejects no_such_deck:&lt;id&gt;; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PermissionRequestPlanTest.java::an_unknown_deck_id_is_refused tests the requestPermission form only.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test covers the rejection by the other methods.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Every deck method looks its session up through SessionLookup.find, which refuses missing:deckId and no_such_deck:&lt;id&gt;, a deck still being opened included: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionLookupTest.java::SessionLookupTest::a_missing_deck_id_is_refused; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionLookupTest.java::SessionLookupTest::an_unknown_deck_id_is_refused_by_name; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionLookupTest.java::SessionLookupTest::a_registered_deck_is_found_by_its_serial; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionLookupTest.java::SessionLookupTest::a_deck_still_being_opened_is_not_found; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionLookupTest.java::SessionLookupTest::the_plugin_looks_sessions_up_through_session_lookup.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r34" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R34</field>
@@ -8169,9 +8099,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::missing_key_is_rejected, ::key_out_of_range_is_rejected, ::every_model_has_a_blank_at_its_native_size_and_format and ::blank_fits_the_size_check_of_its_own_model; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::blank_v1_key_is_the_python_blank_key_image.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test covers the clearKey call of erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The key check and the blank of each model; clearKey queues the blank as a pre-encoded image, which skips the encoder: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::missing_key_is_rejected; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::key_out_of_range_is_rejected; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::every_model_has_a_blank_at_its_native_size_and_format; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::blank_fits_the_size_check_of_its_own_model; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::BmpEncoderTest::blank_v1_key_is_the_python_blank_key_image; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ImageWriteJobTest.java::ImageWriteJobTest::a_pre_encoded_image_skips_the_encoder.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r35" model="devops.requirement">
@@ -8183,10 +8112,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/DeckSession.java holds BULK_WRITE_TIMEOUT_MS = 500.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test pins the value.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">DeckSession.BULK_WRITE_TIMEOUT_MS is 500: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckSessionConstantsTest.java::DeckSessionConstantsTest::a_bulk_write_times_out_after_500_ms.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r36" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R36</field>
@@ -8197,10 +8125,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterStepTest.java::one_failed_transfer_keeps_the_session_open, ::consecutive_failed_transfers_close_the_session_as_usb_lost, ::a_transfer_that_goes_through_resets_the_count and ::failures_in_a_row_are_readable_and_reset_by_a_success.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. The value 3 is held only by WriterStep.FAILURES_TO_CLOSE; no test pins it.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">WriterStep.FAILURES_TO_CLOSE is 3, and the count resets on a clean job: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterStepTest.java::WriterStepTest::three_failed_transfers_in_a_row_close_the_session; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterStepTest.java::WriterStepTest::one_failed_transfer_keeps_the_session_open; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterStepTest.java::WriterStepTest::consecutive_failed_transfers_close_the_session_as_usb_lost; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterStepTest.java::WriterStepTest::a_transfer_that_goes_through_resets_the_count.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r37" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R37</field>
@@ -8211,9 +8138,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteFailureReporterTest.java, among others ::first_failure_is_reported, ::same_failure_repeated_is_reported_once, ::a_success_rearms_the_same_failure and ::each_key_is_reported_on_its_own.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">writeFailed once per key and reason: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteFailureReporterTest.java::WriteFailureReporterTest::first_failure_is_reported; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteFailureReporterTest.java::WriteFailureReporterTest::same_failure_repeated_is_reported_once; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteFailureReporterTest.java::WriteFailureReporterTest::a_success_rearms_the_same_failure; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteFailureReporterTest.java::WriteFailureReporterTest::each_key_is_reported_on_its_own.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r38" model="devops.requirement">
@@ -8225,9 +8151,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::close_drains_remaining_with_dropped; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterStepTest.java::job_taken_after_close_is_resolved_as_dropped.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Queued and taken jobs resolve dropped on close: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::WriterQueueTest::close_drains_remaining_with_dropped; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterStepTest.java::WriterStepTest::job_taken_after_close_is_resolved_as_dropped.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r39" model="devops.requirement">
@@ -8239,9 +8164,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PluginCallLifetimeTest.java::no_call_is_kept_alive_for_a_single_resolve checks the source for setKeepAlive(true).</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The source of the plugin holds no setKeepAlive(true) for a single resolve: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PluginCallLifetimeTest.java::PluginCallLifetimeTest::no_call_is_kept_alive_for_a_single_resolve.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r41" model="devops.requirement">
@@ -8253,9 +8177,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::second_attach_of_a_device_being_opened_is_refused, ::attach_of_a_device_with_an_open_session_reuses_it, ::register_without_reservation_is_refused and ::released_reservation_lets_a_later_attach_through.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">One reservation, then one session, per deck: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::second_attach_of_a_device_being_opened_is_refused; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::attach_of_a_device_with_an_open_session_reuses_it; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::register_without_reservation_is_refused; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::released_reservation_lets_a_later_attach_through.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r42" model="devops.requirement">
@@ -8267,9 +8190,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::connected_is_announced_once_registered and ::refused_registration_announces_nothing; erplibre_home_mobile:src/__tests__/streamDeckController.test.ts 'caches a deck from the deckConnected info without getDeckInfo'.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">deckConnected once registered, and its info cached by the TypeScript controller: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::connected_is_announced_once_registered; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::refused_registration_announces_nothing; erplibre_home_mobile:src/__tests__/streamDeckController.test.ts::StreamDeckController &gt; start &gt; caches a deck from the deckConnected info without getDeckInfo.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r43" model="devops.requirement">
@@ -8281,9 +8203,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::disconnected_is_announced_once_with_the_close_reason, ::session_never_registered_is_never_announced, ::stale_session_close_announces_nothing, ::newest_session_closing_first_hands_the_serial_back and ::unregister_happens_once.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">deckDisconnected exactly once per announced deck: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::disconnected_is_announced_once_with_the_close_reason; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::session_never_registered_is_never_announced; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::stale_session_close_announces_nothing; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::newest_session_closing_first_hands_the_serial_back; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::unregister_happens_once.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r45" model="devops.requirement">
@@ -8296,10 +8217,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
+        <field name="done" eval="True" />
         <field name="security_relevant" eval="True" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PermissionRequestPlanTest.java, among others ::without_a_deck_id_every_attached_stream_deck_is_targeted, ::outcomes_name_themselves_on_the_wire and ::the_call_is_granted_only_when_every_deck_is; the requestPermission tests of erplibre_home_mobile:src/__tests__/streamDeckPlugin.test.ts.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="achievement">The plan of requestPermission and its TypeScript bridge: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PermissionRequestPlanTest.java::PermissionRequestPlanTest::without_a_deck_id_every_attached_stream_deck_is_targeted; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PermissionRequestPlanTest.java::PermissionRequestPlanTest::outcomes_name_themselves_on_the_wire; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PermissionRequestPlanTest.java::PermissionRequestPlanTest::the_call_is_granted_only_when_every_deck_is; erplibre_home_mobile:src/__tests__/streamDeckPlugin.test.ts::StreamDeckPlugin TS bridge &gt; requestPermission without a deckId asks for every attached deck.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r46" model="devops.requirement">
@@ -8311,10 +8231,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/usb/UsbPermissionRequester.java holds TIMEOUT_MS = 30_000.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/usb/PermissionWaitsTest.java uses its own 30_000 constant; no test pins the production value.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">UsbPermissionRequester.TIMEOUT_MS is 30 000 ms: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/usb/UsbPermissionRequesterTest.java::UsbPermissionRequesterTest::a_permission_nobody_answers_fails_after_30_seconds.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r47" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R47</field>
@@ -8325,9 +8244,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::a_deck_whose_attach_lacked_the_permission_is_opened_once_granted, ::a_deck_given_up_for_its_permission_is_opened_once_granted and ::a_deck_granted_after_its_attach_timed_out_is_opened_on_resume.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">A granted idle deck is opened: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::ReattachPlanTest::a_deck_whose_attach_lacked_the_permission_is_opened_once_granted; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::ReattachPlanTest::a_deck_given_up_for_its_permission_is_opened_once_granted; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::ReattachPlanTest::a_deck_granted_after_its_attach_timed_out_is_opened_on_resume.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r48" model="devops.requirement">
@@ -8339,10 +8257,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java lists registry.sessions() in listDecks.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test covers it.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">listDecks is a loop over registry.sessions(), which lists registered sessions only, never a reservation still being opened: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::sessions_lists_registered_sessions_only_never_a_reservation.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r50" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R50</field>
@@ -8354,10 +8271,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
+        <field name="done" eval="True" />
         <field name="security_relevant" eval="True" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java emits it; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/usb/PermissionWaitsTest.java::a_refusal_completes_an_asked_entry_false; erplibre_home_mobile:src/__tests__/streamDeckEventLog.test.ts 'permissionDeniedText'.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test covers the emission by the plugin.</field>
+        <field name="achievement">A refusal completes the permission wait false, and the event log words each denial. The emission by the plugin is Capacitor glue, which the denial row of the manual hardware matrix, erplibre_home_mobile:doc/streamdeck_test_matrix.base.md, checks on a phone: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/usb/PermissionWaitsTest.java::PermissionWaitsTest::a_refusal_completes_an_asked_entry_false; erplibre_home_mobile:src/__tests__/streamDeckEventLog.test.ts::streamDeckEventLog &gt; permissionDeniedText &gt; tells a missing grant from an unanswered and a refused dialog.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r51" model="devops.requirement">
@@ -8369,9 +8285,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java skips it and also emits permissionDenied unknown_product:0x&lt;pid&gt;; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::unknown_pid_returns_null.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">DeckRegistry gives no spec for an unknown product ID; StreamDeckPlugin.attach then logs, emits permissionDenied unknown_product:0x&lt;pid&gt; and returns: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::unknown_pid_returns_null.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r52" model="devops.requirement">
@@ -8380,12 +8295,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_mobplug" />
         <field name="sequence" eval="520" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/DeckSession.java throws interface_busy and erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java emits permissionDenied with it, but ReattachPolicy.attachFailed returns NONE outside a retry (erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java): nothing retries after 500 ms. The claim is forced (forceClaim=true), which makes the case rare. Either the requirement drops the retry or the code adds it.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">Outside a retry sequence, ReattachPolicy.attachFailed gives an interface_busy attach one retry after BUSY_RETRY_MS (500 ms), which spends none of the three-retry budget; a new registration re-arms it and a detach cancels it: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::interface_busy_is_retried_once_after_500_ms; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::a_deck_registered_again_gets_its_busy_retry_back; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::a_detach_cancels_the_busy_retry; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::other_attach_failures_outside_a_retry_are_not_retried.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r53" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R53</field>
@@ -8410,11 +8325,10 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
+        <field name="done" eval="True" />
         <field name="description">The reopen goes through the hotplug path. The attempt count resets after 60 s of healthy session; restartSessions and retryAttach restore the budget; unplug, restart, retry and destroy cancel a pending attempt; permission_missing gives up at once; reattachGaveUp is sent once, with one journal line.</field>
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::self_closed_session_is_retried_after_2_then_4_then_8_seconds, ::fourth_failure_gives_up_once_and_then_stays_silent, ::sixty_seconds_of_healthy_session_resets_the_count, ::a_missing_permission_gives_up_at_once_on_the_first_retry, ::detach_cancels_the_pending_retry_and_forgets_the_count, ::forget_all_restores_the_budget_of_every_deck and ::close_by_the_owner_is_never_retried_and_cancels_the_pending_retry; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachTimersTest.java; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java; erplibre_home_mobile:src/__tests__/streamDeckEventLog.test.ts reattachGaveUpText.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test pins ReattachPolicy.HEALTHY_MS (60 s).</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="achievement">ReattachPolicy.HEALTHY_MS is 60 s; the retries after 2, 4 and 8 s and the reset of the count: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::a_healthy_session_lasts_sixty_seconds; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::self_closed_session_is_retried_after_2_then_4_then_8_seconds; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::fourth_failure_gives_up_once_and_then_stays_silent; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::sixty_seconds_of_healthy_session_resets_the_count.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r55" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R55</field>
@@ -8425,9 +8339,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/RequestReaderTest.java::timeouts_keep_waiting_on_the_same_request, ::a_burst_of_empty_completions_ends_the_reader and ::failed_waits_in_a_row_end_the_reader; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::reader_and_write_failures_are_self_closes_the_owner_reasons_are_not.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The reader keeps waiting on a timeout and ends on a burst of failures, which counts as a self-close: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/RequestReaderTest.java::RequestReaderTest::timeouts_keep_waiting_on_the_same_request; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/RequestReaderTest.java::RequestReaderTest::a_burst_of_empty_completions_ends_the_reader; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/RequestReaderTest.java::RequestReaderTest::failed_waits_in_a_row_end_the_reader; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::reader_and_write_failures_are_self_closes_the_owner_reasons_are_not.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r56" model="devops.requirement">
@@ -8439,10 +8352,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/DeckSession.java parses the input reports inline in its reader.</field>
-        <field name="missing">No long test checks it yet: the manual hardware matrix, erplibre_home_mobile:doc/streamdeck_test_matrix.base.md, checks the inputs by hand. The parsing can be extracted from the reader and unit-tested in erplibre_home_mobile.</field>
-        <field name="notes">Origin: long test needed.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">DeckSession hands each input report to the pure InputReportParser and only turns its events into JSObject. The tests pin the current offsets, which SD-MOBPLUG-R80 still has to confirm on a real Plus and Neo: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::v1_keys_start_at_offset_1; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::v2_keys_start_at_offset_4; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::only_transitions_are_reported; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::plus_dial_press_reports_every_dial; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::plus_dial_rotation_is_a_signed_delta_and_zero_is_skipped; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::plus_lcd_short_and_long_touch_carry_x_and_y; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::plus_lcd_drag_carries_its_end; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::neo_touch_points_follow_the_bitmask_of_byte_5; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::a_deck_without_subtypes_reads_any_byte_1_as_keys.</field>
+        <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r57" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R57</field>
@@ -8455,7 +8367,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
         <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java closes nothing in handleOnPause.</field>
-        <field name="missing">No long test checks it yet: it needs a device, and only the manual hardware matrix, erplibre_home_mobile:doc/streamdeck_test_matrix.base.md, covers it.</field>
+        <field name="missing">Manual check on a phone with a real deck: open the deck in the app, put the app in the background (Home) for more than one minute, then bring it back. The deck stays lit, a key press reaches the app, and the event log shows no deckDisconnected. handleOnPause closes nothing, but only a device runs it.</field>
         <field name="notes">Origin: long test needed.</field>
     </record>
     <record id="req_sd_mobplug_r58" model="devops.requirement">
@@ -8467,10 +8379,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java does it in handleOnDestroy; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::reader_and_write_failures_are_self_closes_the_owner_reasons_are_not covers the close reason.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test covers handleOnDestroy.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">handleOnDestroy needs a Capacitor bridge, so a check of its source holds that it closes every session as app_destroyed, detaches the hotplug receiver and closes the permission waits: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PluginDestroySourceTest.java::PluginDestroySourceTest::destroy_closes_every_session_as_app_destroyed; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PluginDestroySourceTest.java::PluginDestroySourceTest::destroy_detaches_hotplug_and_closes_the_permission_waits; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PluginDestroySourceTest.java::PluginDestroySourceTest::app_destroyed_is_an_owner_close_never_retried.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r59" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R59</field>
@@ -8482,8 +8393,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/usb/UsbHotplugReceiver.java filters on isElgato; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::other_usb_devices_are_skipped.</field>
-        <field name="missing">No long test checks it yet: a real attach is checked only by the manual hardware matrix, erplibre_home_mobile:doc/streamdeck_test_matrix.base.md.</field>
+        <field name="achievement">The vendor filter skips other USB devices: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::ReattachPlanTest::other_usb_devices_are_skipped.</field>
+        <field name="missing">Manual check on a phone with a real deck: with the app open, plug the deck in, then unplug it; the event log shows deckConnected, then deckDisconnected. Plug in a USB device that is not an Elgato one: no event.</field>
         <field name="notes">Origin: long test needed.</field>
     </record>
     <record id="req_sd_mobplug_r60" model="devops.requirement">
@@ -8498,8 +8409,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
         <field name="security_relevant" eval="True" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/UsbDeviceFilterTest.java pins the filter; the manual hardware matrix, erplibre_home_mobile:doc/streamdeck_test_matrix.base.md, checks the launch by hand.</field>
-        <field name="missing">No long test checks it yet.</field>
+        <field name="achievement">The device filter and the manifest declarations: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/UsbDeviceFilterTest.java::UsbDeviceFilterTest::the_filter_lists_exactly_the_known_decks; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/AndroidManifestUsbTest.java::AndroidManifestUsbTest::an_activity_answers_usb_attach_with_the_deck_filter.</field>
+        <field name="missing">Manual check on a phone with a real deck: with the app closed, plug the deck in; the app launches or the system chooser appears. Tick 'open by default', accept, unplug and plug the deck in again: it opens with no permission dialog.</field>
         <field name="notes">Origin: long test needed.</field>
     </record>
     <record id="req_sd_mobplug_r61" model="devops.requirement">
@@ -8512,10 +8423,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
+        <field name="done" eval="True" />
         <field name="security_relevant" eval="True" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::both_options_are_off_by_default, ::options_are_read_back_from_the_store and ::options_are_independent; erplibre_home_mobile:src/__tests__/streamDeckPowerOptions.test.ts.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="achievement">Both options off by default, read back from SharedPreferences and independent, on the native and the TypeScript side: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::both_options_are_off_by_default; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::options_are_read_back_from_the_store; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::options_are_independent; erplibre_home_mobile:src/__tests__/streamDeckPowerOptions.test.ts::Stream Deck power options &gt; are both off by default; erplibre_home_mobile:src/__tests__/streamDeckPowerOptions.test.ts::Stream Deck power options &gt; read back what the plugin stores.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r62" model="devops.requirement">
@@ -8527,10 +8437,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::wake_lock_needs_the_option_and_an_open_deck and ::heartbeat_follows_keep_awake; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::reopening_holds_from_the_self_close_until_the_deck_registers.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test pins DeckSession.HEARTBEAT_MS (700 ms).</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">DeckSession.HEARTBEAT_MS is 700; the wake lock and the heartbeat follow keepAwake and an open deck, and reopening holds the lock: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckSessionConstantsTest.java::DeckSessionConstantsTest::the_heartbeat_runs_every_700_ms; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::wake_lock_needs_the_option_and_an_open_deck; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::heartbeat_follows_keep_awake; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::reopening_holds_from_the_self_close_until_the_deck_registers.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r63" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R63</field>
@@ -8541,9 +8450,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:src/__tests__/deckSleepCoupling.test.ts, notably the restoreDeckSleepAtBoot tests; erplibre_home_mobile:src/__tests__/deckSleepPanels.test.ts.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">The coupling at boot and in the Options panels: erplibre_home_mobile:src/__tests__/deckSleepCoupling.test.ts::restoreDeckSleepAtBoot &gt; journals nothing when the stored pair is coupled; erplibre_home_mobile:src/__tests__/deckSleepCoupling.test.ts::restoreDeckSleepAtBoot &gt; re-arms the plugin from storage, keepAwake on; erplibre_home_mobile:src/__tests__/deckSleepCoupling.test.ts::restoreDeckSleepSettings &gt; turns wake-on-key-press stored on without keepAwake off, and says so; erplibre_home_mobile:src/__tests__/deckSleepPanels.test.ts::Options › Sleep › keep the deck lit &gt; turns keepAwake on with it, and says so; erplibre_home_mobile:src/__tests__/deckSleepPanels.test.ts::Options › Stream Deck › keepAwake &gt; turns the Sleep section's deck-lit option off with it, and says so.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r64" model="devops.requirement">
@@ -8556,10 +8464,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
+        <field name="done" eval="True" />
         <field name="security_relevant" eval="True" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::key_press_wakes_the_screen_only_with_wake_on_key_press_and_lock_screen_option, ::key_press_brings_the_app_forward_over_a_lit_screen_or_with_the_lock_option, ::key_press_never_wakes_the_screen_while_the_app_is_in_front and ::key_press_never_relaunches_the_app_in_front.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="achievement">The decision of a key press: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::key_press_wakes_the_screen_only_with_wake_on_key_press_and_lock_screen_option; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::key_press_brings_the_app_forward_over_a_lit_screen_or_with_the_lock_option; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::key_press_never_wakes_the_screen_while_the_app_is_in_front; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::key_press_never_relaunches_the_app_in_front.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r65" model="devops.requirement">
@@ -8571,10 +8478,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java calls WriterQueue.dropPending in clearPendingWrites.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test calls dropPending.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">WriterQueue.dropPending resolves every queued job dropped, returns the count and leaves the queue and its slot map empty: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::WriterQueueTest::drop_pending_resolves_every_queued_job_dropped_and_returns_the_count.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r66" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R66</field>
@@ -8586,9 +8492,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java exposes them.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No unit test pins the reader-mode values or that a mode applies at the next open.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="achievement">setReaderMode accepts userequest, bulk and polled only, and the legacy boolean maps to bulk or userequest: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckSessionReaderModeTest.java::DeckSessionReaderModeTest::the_three_modes_are_accepted; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckSessionReaderModeTest.java::DeckSessionReaderModeTest::anything_else_leaves_the_mode_unchanged; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckSessionReaderModeTest.java::DeckSessionReaderModeTest::the_old_boolean_maps_to_bulk_or_userequest.</field>
+        <field name="missing">Manual check on a phone with a real deck: with the deck open, call setReaderMode('polled') then restartSessions; getReaderMode answers polled and the deck still sends keyChanged. That a mode applies at the next open needs a device.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r67" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R67</field>
@@ -8599,10 +8505,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java rejects unsupported:no_infobar and invalid_index:N; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java pins count=1.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test covers the index check.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">setInfoBar checks its arguments through DeckArgs.infoBar: unsupported:no_infobar on every deck but the Neo, invalid_index:N for any index but 0: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckArgsTest.java::DeckArgsTest::a_deck_without_info_screen_refuses_set_info_bar; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckArgsTest.java::DeckArgsTest::the_neo_needs_an_index_within_its_single_screen.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r68" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R68</field>
@@ -8613,10 +8518,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/lcd/LcdEncoderTest.java::plus_full_lcd_paginates_with_correct_command_byte, ::plus_lcd_rejects_oversized_region and the neo_screen_* tests.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test covers the unsupported:no_lcd rejection of erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">setLcdImage and setLcdRegion check their arguments through DeckArgs.lcd and DeckArgs.lcdRegion: unsupported:no_lcd on every deck but the Plus, and a region needs all four sides; the LCD encoder paginates the 800x100 image: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckArgsTest.java::DeckArgsTest::only_the_plus_has_an_lcd; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckArgsTest.java::DeckArgsTest::an_lcd_region_needs_all_four_sides; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/lcd/LcdEncoderTest.java::LcdEncoderTest::plus_full_lcd_paginates_with_correct_command_byte; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/lcd/LcdEncoderTest.java::LcdEncoderTest::plus_lcd_rejects_oversized_region.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r71" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R71</field>
@@ -8750,7 +8654,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="missing">To check on a real deck, with the input parsing of SD-MOBPLUG-R56: the offsets of the input reports per model, and the origin of the touch coordinates on the Plus LCD. erplibre_home_mobile:doc/NATIVE_PLUGINS.base.md does not record the answers yet.</field>
+        <field name="missing">Manual check on a phone with a real Plus and a real Neo: turn on setDebugLogging with rawInputReport, press each key, turn and press each dial, touch the four corners of the Plus LCD and the Neo touch points, and read the logged reports. Record the offsets per model and the origin of the Plus touch coordinates in erplibre_home_mobile:doc/NATIVE_PLUGINS.base.md, then pin them in erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java.</field>
         <field name="notes">Origin: documented only.</field>
     </record>
     <record id="req_sd_mobplug_r81" model="devops.requirement">
@@ -8762,10 +8666,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java builds every field in infoOf. lcd and infoBars are omitted rather than null on models without them, which erplibre_home_mobile:src/plugins/streamDeckPlugin.ts matches by declaring them optional.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test calls infoOf.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">DeckInfo.of(spec, serial, firmware, controlPipeOk) builds the description that infoOf built, lcd only on the Plus and infoBars only on the Neo; org.json is on the JVM test classpath: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckInfoTest.java::DeckInfoTest::every_field_of_a_key_deck; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckInfoTest.java::DeckInfoTest::key_image_formats_name_themselves_on_the_wire; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckInfoTest.java::DeckInfoTest::lcd_only_on_the_plus; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckInfoTest.java::DeckInfoTest::info_bars_only_on_the_neo; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckInfoTest.java::DeckInfoTest::capabilities_list_the_spec_in_order.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r82" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R82</field>
@@ -8776,10 +8679,9 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/ImageWriteJob.java fail() rejects the call, or reports writeFailed for a fire-and-forget write.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterStepTest.java uses fake jobs; no test holds the rejection.</field>
-        <field name="notes">Origin: proof in another repository.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">ImageWriteJob writes through the KeyWriteTarget interface, which DeckSession implements: an encoder failure and a failed transfer reject the call with their reason, the transfer failure rethrown, and a fire-and-forget failure reports through writeFailed: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ImageWriteJobTest.java::ImageWriteJobTest::an_encoder_failure_rejects_with_its_reason_and_is_not_rethrown; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ImageWriteJobTest.java::ImageWriteJobTest::a_failed_transfer_rejects_with_its_reason_and_is_rethrown; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ImageWriteJobTest.java::ImageWriteJobTest::a_fire_and_forget_failure_reports_through_write_failed; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ImageWriteJobTest.java::ImageWriteJobTest::a_fire_and_forget_transfer_failure_reports_and_is_rethrown.</field>
+        <field name="notes">Origin: proof in another repository; a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r83" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R83</field>
@@ -8792,7 +8694,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
         <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java calls attach(device, true) for each attached deck in load().</field>
-        <field name="missing">No long test checks it yet: it needs UsbManager, and only the manual hardware matrix, erplibre_home_mobile:doc/streamdeck_test_matrix.base.md, covers it.</field>
+        <field name="missing">Manual check on a phone with a real deck: plug in one deck, or two through a hub, before starting the app, then cold-start it. Each deck gets the plugin's permission dialog and opens. load() calls attach(device, true) and needs UsbManager, which only a device has.</field>
         <field name="notes">Origin: long test needed.</field>
     </record>
     <record id="req_sd_mobplug_r85" model="devops.requirement">
@@ -8801,12 +8703,12 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="category_id" ref="cat_sd_mobplug" />
         <field name="sequence" eval="850" />
         <field name="moscow">must</field>
-        <field name="devsecops_stage">code</field>
+        <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="missing">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/LcdWriteJob.java maps to image_oversized only the out-of-bounds rectangle of LcdEncoder (x+w&gt;800 or y+h&gt;100), never the size in the JPEG header, so setLcdImage sends an oversized JPEG. erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/NeoInfoBarWriteJob.java reaches image_oversized only for empty bytes, which its format check rejects first: the info screen never rejects an oversized image. erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/lcd/LcdEncoderTest.java::plus_lcd_rejects_oversized_region tests the rectangle only.</field>
-        <field name="notes">Origin: violated.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">setLcdImage, setLcdRegion and setInfoBar read the JPEG header through ImageHeader.oversized and reject image_oversized:WxH&gt;TWxTH before queueing, against the region, the whole 800x100 LCD or the 248x58 info screen: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/LcdImageSizeTest.java::LcdImageSizeTest::an_image_larger_than_the_whole_lcd_is_oversized; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/LcdImageSizeTest.java::LcdImageSizeTest::an_image_larger_than_its_region_is_oversized; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/LcdImageSizeTest.java::LcdImageSizeTest::an_image_larger_than_the_info_screen_is_oversized; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/LcdImageSizeTest.java::LcdImageSizeTest::an_exact_fit_passes.</field>
+        <field name="notes">Origin: violated; fixed in erplibre_home_mobile, a unit test pins it.</field>
     </record>
     <record id="req_sd_mobplug_r86" model="devops.requirement">
         <field name="code">SD-MOBPLUG-R86</field>
@@ -8831,9 +8733,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="devsecops_stage">test</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
-        <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::no_limit_opens_every_idle_deck, ::deck_whose_session_closed_itself_is_opened_again and ::a_restart_limited_to_some_devices_opens_only_those.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile.</field>
+        <field name="done" eval="True" />
+        <field name="achievement">restartSessions and retryAttach open idle permitted decks: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::ReattachPlanTest::no_limit_opens_every_idle_deck; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::ReattachPlanTest::deck_whose_session_closed_itself_is_opened_again; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::ReattachPlanTest::a_restart_limited_to_some_devices_opens_only_those.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r88" model="devops.requirement">
@@ -8846,8 +8747,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java closes the session with usb_lost after DETACH_DEBOUNCE_MS (250 ms); erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java holds the once-only announcement.</field>
-        <field name="missing">No long test checks it yet: a real unplug is checked only by the manual hardware matrix, erplibre_home_mobile:doc/streamdeck_test_matrix.base.md.</field>
+        <field name="achievement">The announcement happens once: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::disconnected_is_announced_once_with_the_close_reason.</field>
+        <field name="missing">Manual check on a phone with a real deck: unplug an open deck; the event log shows one deckDisconnected with reason usb_lost after the 250 ms debounce. Unplug and plug it back in within 250 ms: the session stays and no event is logged.</field>
         <field name="notes">Origin: long test needed.</field>
     </record>
     <record id="req_sd_mobplug_r89" model="devops.requirement">
@@ -8860,8 +8761,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="achievement">erplibre_home_mobile:android/app/src/main/java/ca/erplibre/home/streamdeck/StreamDeckPlugin.java calls DeckSession.reset() in clearAllKeys; erplibre_home_mobile:doc/NATIVE_PLUGINS.base.md documents it.</field>
-        <field name="missing">Proof to find in erplibre_home_mobile. No test covers it.</field>
+        <field name="achievement">clearAllKeys calls DeckSession.reset(), whose bytes are checked per transport: erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReportsTest.java::FeatureReportsTest::v2_reset_is_03_02; erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReportsTest.java::FeatureReportsTest::v1_reset_is_0b_63.</field>
+        <field name="missing">Manual check on a phone with a real deck: draw an image on every key, then call clearAllKeys; every key goes black, as after reset.</field>
         <field name="notes">Origin: proof in another repository.</field>
     </record>
     <record id="req_sd_mobplug_r90" model="devops.requirement">

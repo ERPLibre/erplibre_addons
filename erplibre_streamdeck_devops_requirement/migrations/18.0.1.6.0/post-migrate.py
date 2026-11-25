@@ -16,14 +16,22 @@ record neither list names stays.
 
 The manual check of SD-GREPO-R90, rewritten in 18.0.1.5.0, is among the
 records that migration loads again from its file.
+
+The requirements of MOBILE are rewritten too, with every proof that cites
+one of them in the proof file: none of these proofs exists below this
+version, so the file names them all.
 """
 
 import importlib.util
+
+from lxml import etree
 
 from odoo.tools.misc import file_path
 
 MODULE = "erplibre_streamdeck_devops_requirement"
 PREVIOUS = "%s/migrations/18.0.1.5.0/post-migrate.py" % MODULE
+REQUIREMENTS = "data/devops_requirement.xml"
+PROOFS = "data/devops_requirement_test.xml"
 
 # Data file -> XML ids of its records rewritten in this version: the
 # requirements that the tests of ERPLibre, of the extension, of the deck
@@ -259,12 +267,164 @@ REWRITTEN = {
 }
 
 
+# The requirements of the mobile application that its JVM and vitest tests
+# close or narrow, and those whose check on a phone names its steps.
+MOBILE = (
+    # The bundle build, extraction and edit mode.
+    "req_sd_bundle_r01",
+    "req_sd_bundle_r02",
+    "req_sd_bundle_r03",
+    "req_sd_bundle_r04",
+    "req_sd_bundle_r06",
+    "req_sd_bundle_r07",
+    "req_sd_bundle_r08",
+    "req_sd_bundle_r09",
+    "req_sd_bundle_r10",
+    "req_sd_bundle_r11",
+    "req_sd_bundle_r12",
+    "req_sd_bundle_r13",
+    "req_sd_bundle_r14",
+    "req_sd_bundle_r15",
+    "req_sd_bundle_r16",
+    "req_sd_bundle_r17",
+    "req_sd_bundle_r18",
+    "req_sd_bundle_r19",
+    "req_sd_bundle_r20",
+    "req_sd_bundle_r21",
+    "req_sd_bundle_r22",
+    "req_sd_bundle_r23",
+    "req_sd_bundle_r24",
+    "req_sd_bundle_r25",
+    "req_sd_bundle_r26",
+    "req_sd_bundle_r27",
+    "req_sd_bundle_r28",
+    "req_sd_bundle_r29",
+    "req_sd_bundle_r30",
+    "req_sd_bundle_r31",
+    "req_sd_bundle_r32",
+    "req_sd_bundle_r33",
+    "req_sd_bundle_r34",
+    "req_sd_bundle_r35",
+    "req_sd_bundle_r36",
+    "req_sd_bundle_r37",
+    "req_sd_bundle_r38",
+    "req_sd_bundle_r39",
+    "req_sd_bundle_r40",
+    "req_sd_bundle_r41",
+    "req_sd_bundle_r42",
+    "req_sd_bundle_r43",
+    "req_sd_bundle_r44",
+    "req_sd_bundle_r45",
+    "req_sd_bundle_r47",
+    "req_sd_bundle_r48",
+    "req_sd_bundle_r49",
+    "req_sd_bundle_r51",
+    "req_sd_bundle_r52",
+    "req_sd_bundle_r53",
+    "req_sd_bundle_r57",
+    "req_sd_bundle_r59",
+    "req_sd_bundle_r60",
+    "req_sd_bundle_r61",
+    "req_sd_bundle_r63",
+    "req_sd_bundle_r64",
+    "req_sd_bundle_r66",
+    # The native Stream Deck plugin.
+    "req_sd_mobplug_r01",
+    "req_sd_mobplug_r02",
+    "req_sd_mobplug_r03",
+    "req_sd_mobplug_r04",
+    "req_sd_mobplug_r05",
+    "req_sd_mobplug_r06",
+    "req_sd_mobplug_r07",
+    "req_sd_mobplug_r08",
+    "req_sd_mobplug_r09",
+    "req_sd_mobplug_r10",
+    "req_sd_mobplug_r11",
+    "req_sd_mobplug_r12",
+    "req_sd_mobplug_r13",
+    "req_sd_mobplug_r14",
+    "req_sd_mobplug_r15",
+    "req_sd_mobplug_r16",
+    "req_sd_mobplug_r17",
+    "req_sd_mobplug_r18",
+    "req_sd_mobplug_r19",
+    "req_sd_mobplug_r20",
+    "req_sd_mobplug_r21",
+    "req_sd_mobplug_r22",
+    "req_sd_mobplug_r23",
+    "req_sd_mobplug_r24",
+    "req_sd_mobplug_r25",
+    "req_sd_mobplug_r26",
+    "req_sd_mobplug_r27",
+    "req_sd_mobplug_r28",
+    "req_sd_mobplug_r29",
+    "req_sd_mobplug_r30",
+    "req_sd_mobplug_r31",
+    "req_sd_mobplug_r33",
+    "req_sd_mobplug_r34",
+    "req_sd_mobplug_r35",
+    "req_sd_mobplug_r36",
+    "req_sd_mobplug_r37",
+    "req_sd_mobplug_r38",
+    "req_sd_mobplug_r39",
+    "req_sd_mobplug_r41",
+    "req_sd_mobplug_r42",
+    "req_sd_mobplug_r43",
+    "req_sd_mobplug_r45",
+    "req_sd_mobplug_r46",
+    "req_sd_mobplug_r47",
+    "req_sd_mobplug_r48",
+    "req_sd_mobplug_r50",
+    "req_sd_mobplug_r51",
+    "req_sd_mobplug_r52",
+    "req_sd_mobplug_r54",
+    "req_sd_mobplug_r55",
+    "req_sd_mobplug_r56",
+    "req_sd_mobplug_r57",
+    "req_sd_mobplug_r58",
+    "req_sd_mobplug_r59",
+    "req_sd_mobplug_r60",
+    "req_sd_mobplug_r61",
+    "req_sd_mobplug_r62",
+    "req_sd_mobplug_r63",
+    "req_sd_mobplug_r64",
+    "req_sd_mobplug_r65",
+    "req_sd_mobplug_r66",
+    "req_sd_mobplug_r67",
+    "req_sd_mobplug_r68",
+    "req_sd_mobplug_r80",
+    "req_sd_mobplug_r81",
+    "req_sd_mobplug_r82",
+    "req_sd_mobplug_r83",
+    "req_sd_mobplug_r85",
+    "req_sd_mobplug_r87",
+    "req_sd_mobplug_r88",
+    "req_sd_mobplug_r89",
+)
+
+
 def migrate(cr, version):
     if not version:
         return
     previous = _previous()
-    previous.REWRITTEN = _merged(previous.REWRITTEN, REWRITTEN)
+    rewritten = _merged(
+        REWRITTEN,
+        {REQUIREMENTS: MOBILE, PROOFS: _proofs_of(MOBILE)},
+    )
+    previous.REWRITTEN = _merged(previous.REWRITTEN, rewritten)
     previous.migrate(cr, version)
+
+
+def _proofs_of(requirements):
+    """The XML ids of the records of PROOFS whose requirement is one of
+    `requirements`, in the order of the file."""
+    root = etree.parse(file_path("%s/%s" % (MODULE, PROOFS))).getroot()
+    return tuple(
+        record.get("id")
+        for record in root.iter("record")
+        if record.xpath("string(field[@name='requirement_id']/@ref)")
+        in requirements
+    )
 
 
 def _merged(first, second):

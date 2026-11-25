@@ -44,11 +44,13 @@ CONTRACT_1_4 = (
     "erplibre-home-gnome-extension:test/unit/contract.test.js::"
     "the contract is at 1.4 since Odoo lays out the home keys"
 )
-# Des requis que les tests d'ERPLibre, de l'extension, du deck et des jeux
-# ferment ou précisent depuis le premier 18.0.1.5.0 poussé, un par sorte
-# d'écriture : violé puis fait, fait en partie, fait par un test long, fait
-# par un document, preuve ajoutée à d'autres, vérification à la main, et
-# un requis du pilotage, dans son propre fichier.
+# Des requis que les tests d'ERPLibre, de l'extension, du deck, des jeux et
+# de l'application mobile ferment ou précisent depuis le premier
+# 18.0.1.5.0 poussé, un par sorte d'écriture : violé puis fait, fait en
+# partie, fait par un test long, fait par un document, preuve ajoutée à
+# d'autres, vérification à la main, un requis du pilotage, dans son propre
+# fichier, et, pour l'application mobile, un test JUnit, un test vitest et
+# une vérification sur téléphone.
 CHANGED_SINCE_1_5 = {
     "req_sd_ext_r24": REQUIREMENTS,
     "req_sd_ext_r69": REQUIREMENTS,
@@ -57,6 +59,9 @@ CHANGED_SINCE_1_5 = {
     "req_sd_gsplit_r59": REQUIREMENTS,
     "req_sd_grepo_r87": REQUIREMENTS,
     "req_sd_ctl_r49": CONTROL,
+    "req_sd_mobplug_r52": REQUIREMENTS,
+    "req_sd_bundle_r40": REQUIREMENTS,
+    "req_sd_mobplug_r57": REQUIREMENTS,
 }
 # Les preuves de ces requis qu'une base du premier 18.0.1.5.0 poussé n'a
 # pas.
@@ -65,6 +70,8 @@ PROVED_SINCE_1_5 = (
     "test_sd_plugin_r118_1",
     "test_sd_gsplit_r59_4",
     "test_sd_ctl_r49_1",
+    "test_sd_mobplug_r52_1",
+    "test_sd_bundle_r40_1",
 )
 # Les champs d'un requis que la migration recharge de son fichier.
 LOADED_FIELDS = ("done", "devsecops_stage", "achievement", "missing", "notes")

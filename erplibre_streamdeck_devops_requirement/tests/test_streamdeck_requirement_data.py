@@ -28,6 +28,33 @@ REPOSITORY_REFERENCE = re.compile(
     r"^(erplibre|erplibre_streamdeck|erplibre-home-gnome-extension"
     r"|streamdeck_game|erplibre_home_mobile):[^:]+::.+$"
 )
+# Un test node_test est un test node:test de l'extension ou un test vitest
+# de l'application mobile ; une preuve mobile nomme l'un de ses tests
+# vitest, ou une méthode JUnit sous la forme Classe::méthode.
+NODE_TEST_PROOF = re.compile(
+    r"^(erplibre-home-gnome-extension:test/unit/"
+    r"|erplibre_home_mobile:src/__tests__/[\w/.-]+\.test\.ts::)"
+)
+MOBILE_PROOF = re.compile(
+    r"^erplibre_home_mobile:(src/__tests__/[\w/.-]+\.test\.ts::.+"
+    r"|android/app/src/test/java/[\w/]+/(\w+)\.java::\2(\$\w+)?::\w+)$"
+)
+# Les domaines que prouvent les tests de l'application mobile.
+MOBILE_DOMAINS = ("sd_mobplug", "sd_bundle")
+# Les vérifications qu'un vrai téléphone, souvent avec un vrai Stream Deck,
+# est seul à pouvoir mener : chacune reste à faire, ses gestes décrits.
+PHONE_CHECKS = (
+    "SD-MOBPLUG-R57",
+    "SD-MOBPLUG-R59",
+    "SD-MOBPLUG-R60",
+    "SD-MOBPLUG-R66",
+    "SD-MOBPLUG-R80",
+    "SD-MOBPLUG-R83",
+    "SD-MOBPLUG-R88",
+    "SD-MOBPLUG-R89",
+    "SD-BUNDLE-R59",
+    "SD-BUNDLE-R60",
+)
 
 # Une référence que plusieurs requis citent : un seul verdict de test doit
 # les atteindre tous.
@@ -159,12 +186,9 @@ class TestStreamdeckRequirementData(TransactionCase):
             if line.kind == "long_test":
                 self.assertIn(":long_test/", line.reference)
             if line.kind == "node_test":
-                self.assertTrue(
-                    line.reference.startswith(
-                        "erplibre-home-gnome-extension:test/unit/"
-                    ),
-                    line.reference,
-                )
+                self.assertRegex(line.reference, NODE_TEST_PROOF)
+            if line.reference.startswith("erplibre_home_mobile:"):
+                self.assertRegex(line.reference, MOBILE_PROOF)
 
     def test_no_reference_points_into_the_moved_extension(self):
         # Les tests de l'extension vivent dans son propre dépôt : une
@@ -427,6 +451,60 @@ class TestStreamdeckRequirementData(TransactionCase):
                     "erplibre-home-streamdeck.service",
                     requirement.missing,
                 )
+
+    def test_the_mobile_rows_cite_the_tests_that_prove_them(self):
+        # Chaque preuve mobile d'un requis est citée par son texte, et plus
+        # aucun requis mobile ne dit qu'une preuve reste à trouver ou à lier.
+        rows = self.requirements.filtered(
+            lambda r: r.category_id.code in MOBILE_DOMAINS
+        )
+        for requirement in rows:
+            with self.subTest(code=requirement.code):
+                text = "%s %s" % (
+                    requirement.achievement or "",
+                    requirement.missing or "",
+                )
+                self.assertNotIn("Proof to find", text)
+                self.assertNotIn("not yet linked as a proof", text)
+                for reference in requirement.test_ids.mapped("reference"):
+                    if reference.startswith("erplibre_home_mobile:"):
+                        self.assertIn(reference, requirement.achievement)
+        cases = {
+            "SD-MOBPLUG-R02": (
+                "erplibre_home_mobile:android/app/src/test/java/ca/erplibre/"
+                "home/streamdeck/DeckRegistryTest.java::DeckRegistryTest"
+                "::every_model_matches_its_reference_spec"
+            ),
+            "SD-BUNDLE-R40": (
+                "erplibre_home_mobile:src/__tests__/bundleBuild.test.ts"
+                "::bundleManifestProject > gives two projects of one URL two "
+                "slugs and two archives"
+            ),
+        }
+        for code, reference in cases.items():
+            with self.subTest(code=code):
+                requirement = self._requirement(code)
+                self.assertTrue(requirement.done)
+                self.assertEqual(requirement.devsecops_stage, "test")
+                self.assertIn(
+                    reference, requirement.test_ids.mapped("reference")
+                )
+
+    def test_a_phone_check_names_its_steps(self):
+        # Ce qu'aucun test JVM ni vitest ne mène reste à faire, et Ce qui
+        # manque dit comment le mener à la main sur un téléphone.
+        for code in PHONE_CHECKS:
+            with self.subTest(code=code):
+                requirement = self._requirement(code)
+                self.assertFalse(requirement.done)
+                self.assertTrue(
+                    requirement.missing.startswith("Manual check on a phone")
+                )
+        # Ce que seule une branche de l'application porte encore nomme
+        # cette branche.
+        broken_link = self._requirement("SD-BUNDLE-R07")
+        self.assertFalse(broken_link.done)
+        self.assertIn("dev/mobile_chat", broken_link.missing)
 
     def test_the_registry_only_rows_cite_what_holds_them(self):
         # Le test des jeux qui borne les imports refuse aussi sys.path dans

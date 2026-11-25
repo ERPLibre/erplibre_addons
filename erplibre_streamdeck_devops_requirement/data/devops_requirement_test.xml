@@ -5,11 +5,35 @@
      qu'un lanceur envoie à record_result_by_reference : un verdict
      atteint toutes les lignes qui portent cette référence. -->
 <odoo noupdate="1">
+    <record id="test_sd_bundle_r01_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r01" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; writes exactly one archive and one index per project, no loose files</field>
+    </record>
     <record id="test_sd_bundle_r01b_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_bundle_r01b" />
         <field name="sequence" eval="10" />
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre:test/test_mobile_bundle_transfer.py::TestTheThreeFailures::test_a_missing_pack_is_named</field>
+    </record>
+    <record id="test_sd_bundle_r02_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r02" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; leaves binaries, build dirs and oversized files out, and removes its stage</field>
+    </record>
+    <record id="test_sd_bundle_r03_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r03" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; ships index.json inside the archive, equal to the sidecar</field>
+    </record>
+    <record id="test_sd_bundle_r04_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r04" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; returns the manifest.json entry with exactly the ManifestProject fields</field>
     </record>
     <record id="test_sd_bundle_r05_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_bundle_r05" />
@@ -47,11 +71,635 @@
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre:test/test_mobile_bundle_transfer.py::TestTheAnnouncedFileCount::test_a_matching_file_count_is_accepted</field>
     </record>
+    <record id="test_sd_bundle_r06_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r06" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; returns null for a project absent from disk and writes nothing</field>
+    </record>
+    <record id="test_sd_bundle_r07_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r07" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::copyDirToBundle and a dangling symlink &gt; skips the link and keeps walking</field>
+    </record>
+    <record id="test_sd_bundle_r08_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r08" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::removeDirRobust &gt; removes with retries, then once more with a longer delay</field>
+    </record>
+    <record id="test_sd_bundle_r08_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r08" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::removeDirRobust &gt; propagates the second failure</field>
+    </record>
+    <record id="test_sd_bundle_r09_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r09" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::readRootEntries &gt; retries a failed listing once</field>
+    </record>
+    <record id="test_sd_bundle_r09_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r09" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::readRootEntries &gt; fails the build when the retry fails too</field>
+    </record>
+    <record id="test_sd_bundle_r10_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r10" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; with a stamp directory &gt; keeps the archive when revision and content are unchanged</field>
+    </record>
+    <record id="test_sd_bundle_r10_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r10" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; with a stamp directory &gt; rebuilds when a file changes without changing the file list</field>
+    </record>
+    <record id="test_sd_bundle_r10_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r10" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; with a stamp directory &gt; rebuilds when the revision changes</field>
+    </record>
+    <record id="test_sd_bundle_r11_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r11" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::createTarGzAsync &gt; falls back to node-tar when the tar binary is missing</field>
+    </record>
+    <record id="test_sd_bundle_r12_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r12" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; extracts an archive on first call</field>
+    </record>
+    <record id="test_sd_bundle_r13_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r13" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; extracts an archive on first call</field>
+    </record>
+    <record id="test_sd_bundle_r14_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r14" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; extracts an archive on first call</field>
+    </record>
+    <record id="test_sd_bundle_r14_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r14" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; is idempotent on second call (sentinel hit)</field>
+    </record>
+    <record id="test_sd_bundle_r15_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r15" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; extracts an archive on first call</field>
+    </record>
+    <record id="test_sd_bundle_r15_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r15" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::extraction happens on view, never at startup &gt; ensureExtracted is called only by the services that open a repository</field>
+    </record>
+    <record id="test_sd_bundle_r15_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r15" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::extraction happens on view, never at startup &gt; the boot code never extracts, opens nor promotes a repository</field>
+    </record>
+    <record id="test_sd_bundle_r15_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r15" />
+        <field name="sequence" eval="40" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::extraction happens on view, never at startup &gt; forceReextract is called only from the Code tool, on a user action</field>
+    </record>
+    <record id="test_sd_bundle_r16_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r16" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a sentinel that no longer matches the Cache copy &gt; a sentinel over an otherwise empty directory counts as an eviction</field>
+    </record>
+    <record id="test_sd_bundle_r17_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r17" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; dedupes concurrent extractions for the same slug</field>
+    </record>
+    <record id="test_sd_bundle_r18_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r18" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; rejects when archive download fails</field>
+    </record>
+    <record id="test_sd_bundle_r19_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r19" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a missing archive tells the user to rebuild the app</field>
+    </record>
+    <record id="test_sd_bundle_r20_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r20" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a failure mid-extraction never writes the sentinel &gt; a truncated gzip rejects with BundleCorruptError</field>
+    </record>
+    <record id="test_sd_bundle_r20_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r20" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a failure mid-extraction never writes the sentinel &gt; a valid gzip of a corrupt tar rejects with BundleCorruptError</field>
+    </record>
+    <record id="test_sd_bundle_r21_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r21" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a failure mid-extraction never writes the sentinel &gt; a writeFile failure (disk full) rejects with BundleCorruptError</field>
+    </record>
+    <record id="test_sd_bundle_r22_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r22" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; forceReextract removes the Cache copy, then fetches the archive again</field>
+    </record>
+    <record id="test_sd_bundle_r22_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r22" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::the Code tool re-extracts and shows extraction progress &gt; a Re-extract button, shown only for a read-only manifest repo, runs onReextract</field>
+    </record>
+    <record id="test_sd_bundle_r22_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r22" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::the Code tool re-extracts and shows extraction progress &gt; onReextract forces the extraction, then rebuilds the reader and reloads the tree</field>
+    </record>
+    <record id="test_sd_bundle_r23_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r23" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; emits one progress event per file with {slug, written, total, currentPath}</field>
+    </record>
+    <record id="test_sd_bundle_r23_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r23" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleCodeService.test.ts::BundleCodeService &gt; archive mode &gt; initializes via index.json sidecar + extractor</field>
+    </record>
+    <record id="test_sd_bundle_r23_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r23" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::the Code tool re-extracts and shows extraction progress &gt; subscribes to extraction progress, unsubscribes on destroy, and draws a progress bar</field>
+    </record>
+    <record id="test_sd_bundle_r24_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r24" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; creates each directory once and writes in parallel batches of 16</field>
+    </record>
+    <record id="test_sd_bundle_r25_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r25" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; joins the ustar prefix field and the name with a slash</field>
+    </record>
+    <record id="test_sd_bundle_r25_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r25" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; reads the octal mode field</field>
+    </record>
+    <record id="test_sd_bundle_r25_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r25" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; yields a zero-byte file with no data block</field>
+    </record>
+    <record id="test_sd_bundle_r25_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r25" />
+        <field name="sequence" eval="40" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; streams an entry over 512 bytes split across chunk boundaries</field>
+    </record>
+    <record id="test_sd_bundle_r25_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r25" />
+        <field name="sequence" eval="50" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; parseTarStream rejects a stream that ends inside a header</field>
+    </record>
+    <record id="test_sd_bundle_r25_6" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r25" />
+        <field name="sequence" eval="60" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; parseTarStream rejects a stream that ends inside a file's content</field>
+    </record>
+    <record id="test_sd_bundle_r25_7" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r25" />
+        <field name="sequence" eval="70" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; parseTarStream rejects a stream with no end-of-archive marker</field>
+    </record>
+    <record id="test_sd_bundle_r25_8" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r25" />
+        <field name="sequence" eval="80" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; rejects truncated input</field>
+    </record>
+    <record id="test_sd_bundle_r26_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r26" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/decompressGzip.test.ts::decompressGzip &gt; gunzipBytes round-trips simple data</field>
+    </record>
+    <record id="test_sd_bundle_r26_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r26" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/decompressGzip.test.ts::decompressGzip &gt; gunzipStream feeds a ReadableStream through DecompressionStream</field>
+    </record>
+    <record id="test_sd_bundle_r27_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r27" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::bundle runtime dependencies &gt; ships no pako nor fflate: gunzip goes through the WebView's DecompressionStream</field>
+    </record>
+    <record id="test_sd_bundle_r28_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r28" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::bundle runtime dependencies &gt; loads isomorphic-git only through a dynamic import()</field>
+    </record>
+    <record id="test_sd_bundle_r29_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r29" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::promotion to edit mode is a user action only &gt; promoteToEditable is called only inside onPromoteEdit of the Code tool</field>
+    </record>
+    <record id="test_sd_bundle_r29_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r29" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::promotion to edit mode is a user action only &gt; onPromoteEdit runs only from the Edit button and onRepromoteBaseline</field>
+    </record>
+    <record id="test_sd_bundle_r30_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r30" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; promoteToEditable writes the copy to Directory.Data, skips .extracted, stages '.' and commits the baseline</field>
+    </record>
+    <record id="test_sd_bundle_r31_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r31" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; promoteToEditable writes the copy to Directory.Data, skips .extracted, stages '.' and commits the baseline</field>
+    </record>
+    <record id="test_sd_bundle_r32_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r32" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; promoteToEditable copies Cache → Documents, runs git init+add+commit, persists row</field>
+    </record>
+    <record id="test_sd_bundle_r33_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r33" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; promoteToEditable is idempotent (returns existing baseline)</field>
+    </record>
+    <record id="test_sd_bundle_r34_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r34" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; promotion rollback &gt; a write failing mid-copy removes the partial Documents copy</field>
+    </record>
+    <record id="test_sd_bundle_r35_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r35" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; promotion rollback &gt; git commit failing removes the copy and its .git, and inserts no row</field>
+    </record>
+    <record id="test_sd_bundle_r35_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r35" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; promotion rollback &gt; git init failing removes the copy too</field>
+    </record>
+    <record id="test_sd_bundle_r36_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r36" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoFsFactory.test.ts::getRepoFs &gt; returns EditableCodeService when the slug is editable</field>
+    </record>
+    <record id="test_sd_bundle_r36_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r36" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoFsFactory.test.ts::getRepoFs &gt; returns initialized BundleCodeService for read-only repos</field>
+    </record>
+    <record id="test_sd_bundle_r36_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r36" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoFsFactory.test.ts::getRepoFs &gt; calls initialize on the bundle before returning</field>
+    </record>
+    <record id="test_sd_bundle_r37_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r37" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; writeFile persists to Documents</field>
+    </record>
+    <record id="test_sd_bundle_r37_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r37" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; listDir filters .git out</field>
+    </record>
+    <record id="test_sd_bundle_r37_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r37" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; readFile decodes base64 to UTF-8</field>
+    </record>
+    <record id="test_sd_bundle_r38_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r38" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; status returns parsed matrix from isomorphic-git</field>
+    </record>
+    <record id="test_sd_bundle_r39_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r39" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; commit returns SHA</field>
+    </record>
+    <record id="test_sd_bundle_r40_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r40" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::bundleManifestProject &gt; gives two projects of one URL two slugs and two archives</field>
+    </record>
+    <record id="test_sd_bundle_r40_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r40" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::project slugs &gt; refuses a manifest where two paths give one slug</field>
+    </record>
+    <record id="test_sd_bundle_r40_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r40" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::project slugs &gt; derives a filesystem-safe slug from the workspace path</field>
+    </record>
+    <record id="test_sd_bundle_r41_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r41" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; commit records the new SHA as head_sha of the editable row</field>
+    </record>
+    <record id="test_sd_bundle_r42_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r42" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; commit, writeFile and deleteFile reject on a slug that is not editable</field>
+    </record>
+    <record id="test_sd_bundle_r43_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r43" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleCodeService.test.ts::BundleCodeService &gt; writes &gt; writeFile and deleteFile throw ReadOnlyError</field>
+    </record>
+    <record id="test_sd_bundle_r44_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r44" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; unpromote removes Documents copy and SQLite row</field>
+    </record>
+    <record id="test_sd_bundle_r44_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r44" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; unpromote with uncommitted edits &gt; refuses without force, and deletes nothing</field>
+    </record>
+    <record id="test_sd_bundle_r44_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r44" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; unpromote with uncommitted edits &gt; goes through with force</field>
+    </record>
+    <record id="test_sd_bundle_r44_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r44" />
+        <field name="sequence" eval="40" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; unpromote with uncommitted edits &gt; hasUncommittedChanges reads the git status of the Documents copy</field>
+    </record>
+    <record id="test_sd_bundle_r44_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r44" />
+        <field name="sequence" eval="50" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleRuntimeDeps.test.ts::leaving edit mode asks only when edits would be lost &gt; onUnpromote reads the git status first and confirms only when it is dirty</field>
+    </record>
+    <record id="test_sd_bundle_r45_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r45" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; diff against HEAD over a working tree held in memory &gt; diff('a.txt') is a unified patch with ---/+++ headers and 3 lines of context</field>
+    </record>
+    <record id="test_sd_bundle_r45_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r45" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; diff against HEAD over a working tree held in memory &gt; diff() covers every changed file, untracked ones included</field>
+    </record>
+    <record id="test_sd_bundle_r47_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r47" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; log calls git.log with depth 50 by default, {limit} otherwise, and maps each entry</field>
+    </record>
+    <record id="test_sd_bundle_r48_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r48" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; resetFile checks the one filepath out of HEAD, forced</field>
+    </record>
+    <record id="test_sd_bundle_r48_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r48" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; resetAll checks HEAD out, forced, then deletes the untracked files</field>
+    </record>
+    <record id="test_sd_bundle_r48_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r48" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; deleteFile removes repos/{slug}/f from Directory.Data</field>
+    </record>
+    <record id="test_sd_bundle_r49_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r49" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/capacitorFsAdapter.test.ts::capacitorFsAdapter &gt; unlink deletes the file in Directory.Data with the leading '/' stripped</field>
+    </record>
+    <record id="test_sd_bundle_r49_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r49" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/capacitorFsAdapter.test.ts::capacitorFsAdapter &gt; mkdir creates recursively in Directory.Data unless told otherwise</field>
+    </record>
+    <record id="test_sd_bundle_r49_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r49" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/capacitorFsAdapter.test.ts::capacitorFsAdapter &gt; rmdir removes recursively in Directory.Data</field>
+    </record>
+    <record id="test_sd_bundle_r49_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r49" />
+        <field name="sequence" eval="40" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/capacitorFsAdapter.test.ts::capacitorFsAdapter &gt; lstat answers like stat, against Directory.Data</field>
+    </record>
+    <record id="test_sd_bundle_r49_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r49" />
+        <field name="sequence" eval="50" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/capacitorFsAdapter.test.ts::capacitorFsAdapter &gt; readFile, writeFile, readdir and stat strip the leading '/' and use Directory.Data</field>
+    </record>
+    <record id="test_sd_bundle_r51_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r51" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/databaseService.test.ts::DatabaseService &gt; createEditableReposTable &gt; creates editable_repos with its columns and constraints</field>
+    </record>
+    <record id="test_sd_bundle_r52_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r52" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::computeBuildId &gt; starts with the short commit inside git</field>
+    </record>
+    <record id="test_sd_bundle_r52_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r52" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::computeBuildId &gt; falls back to the package version outside git</field>
+    </record>
+    <record id="test_sd_bundle_r52_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r52" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleBuild.test.ts::computeBuildId &gt; says unknown with neither git nor a version</field>
+    </record>
+    <record id="test_sd_bundle_r53_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r53" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoEditService.test.ts::RepoEditService &gt; isBaselineStale &gt; is true only for an editable repo whose build id differs from a known shipped one</field>
+    </record>
+    <record id="test_sd_bundle_r57_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r57" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleCodeService.test.ts::BundleCodeService &gt; archive mode &gt; initializes via index.json sidecar + extractor</field>
+    </record>
+    <record id="test_sd_bundle_r57_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r57" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleCodeService.test.ts::BundleCodeService &gt; archive mode &gt; readFile reads the extracted copy from the Cache as UTF-8</field>
+    </record>
+    <record id="test_sd_bundle_r57_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r57" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/bundleCodeService.test.ts::BundleCodeService &gt; archive mode &gt; readFile throws when the Filesystem returns a non-string</field>
+    </record>
     <record id="test_sd_bundle_r62_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_bundle_r62" />
         <field name="sequence" eval="10" />
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre:test/test_mobile_bundle_transfer.py::TestAGoodTransfer::test_it_counts_repos_files_and_packs</field>
+    </record>
+    <record id="test_sd_bundle_r63_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r63" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a sentinel that no longer matches the Cache copy &gt; a sentinel from another build re-extracts the newly shipped archive</field>
+    </record>
+    <record id="test_sd_bundle_r63_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r63" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a sentinel that no longer matches the Cache copy &gt; a sentinel written before build ids were recorded re-extracts</field>
+    </record>
+    <record id="test_sd_bundle_r63_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r63" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a sentinel that no longer matches the Cache copy &gt; keeps the copy when the shipped build id is unknown</field>
+    </record>
+    <record id="test_sd_bundle_r63_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r63" />
+        <field name="sequence" eval="40" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; is idempotent on second call (sentinel hit)</field>
+    </record>
+    <record id="test_sd_bundle_r64_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r64" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; yields a zero-byte file with no data block</field>
+    </record>
+    <record id="test_sd_bundle_r64_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r64" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/tarParser.test.ts::tarParser &gt; streams an entry over 512 bytes split across chunk boundaries</field>
+    </record>
+    <record id="test_sd_bundle_r64_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r64" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; emits one progress event per file with {slug, written, total, currentPath}</field>
+    </record>
+    <record id="test_sd_bundle_r64_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r64" />
+        <field name="sequence" eval="40" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; a failure mid-extraction never writes the sentinel &gt; a valid gzip of a corrupt tar rejects with BundleCorruptError</field>
+    </record>
+    <record id="test_sd_bundle_r64_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r64" />
+        <field name="sequence" eval="50" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/editableCodeService.test.ts::EditableCodeService &gt; diff against HEAD over a working tree held in memory &gt; write, diff, commit, then an unchanged tree diffs to ''</field>
+    </record>
+    <record id="test_sd_bundle_r64_6" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r64" />
+        <field name="sequence" eval="60" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/capacitorFsAdapter.test.ts::capacitorFsAdapter &gt; readFile, writeFile, readdir and stat strip the leading '/' and use Directory.Data</field>
+    </record>
+    <record id="test_sd_bundle_r64_7" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r64" />
+        <field name="sequence" eval="70" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/capacitorFsAdapter.test.ts::capacitorFsAdapter &gt; symlink throws ENOSYS</field>
+    </record>
+    <record id="test_sd_bundle_r66_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r66" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; extracts an archive on first call</field>
+    </record>
+    <record id="test_sd_bundle_r66_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_bundle_r66" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/repoExtractorService.test.ts::RepoExtractorService &gt; writes a zero-byte entry as an empty file</field>
     </record>
     <record id="test_sd_defects_r02_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_defects_r02" />
@@ -6208,6 +6856,1224 @@
         <field name="sequence" eval="50" />
         <field name="kind">repo_unittest</field>
         <field name="reference">erplibre:test/test_erplibre_home_status.py::LeDiagnostic::test_diagnosis_names_an_unknown_games_value</field>
+    </record>
+    <record id="test_sd_mobplug_r01_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r01" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::all_eight_models_present</field>
+    </record>
+    <record id="test_sd_mobplug_r01_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r01" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/UsbDeviceFilterTest.java::UsbDeviceFilterTest::the_filter_lists_exactly_the_known_decks</field>
+    </record>
+    <record id="test_sd_mobplug_r01_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r01" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::other_devices_are_independent</field>
+    </record>
+    <record id="test_sd_mobplug_r01_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r01" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::decks_are_counted_apart</field>
+    </record>
+    <record id="test_sd_mobplug_r02_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r02" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::every_model_matches_its_reference_spec</field>
+    </record>
+    <record id="test_sd_mobplug_r03_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r03" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::every_model_matches_its_reference_spec</field>
+    </record>
+    <record id="test_sd_mobplug_r04_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r04" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::every_model_matches_its_reference_spec</field>
+    </record>
+    <record id="test_sd_mobplug_r05_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r05" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::original_v1_uses_bmp_rot180</field>
+    </record>
+    <record id="test_sd_mobplug_r05_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r05" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::mini_uses_bmp_rot270</field>
+    </record>
+    <record id="test_sd_mobplug_r05_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r05" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::mk2_lookup_returns_correct_spec</field>
+    </record>
+    <record id="test_sd_mobplug_r06_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r06" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::every_model_matches_its_reference_spec</field>
+    </record>
+    <record id="test_sd_mobplug_r07_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r07" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/transport/TransportV1Test.java::TransportV1Test::single_page_smaller_than_payload</field>
+    </record>
+    <record id="test_sd_mobplug_r07_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r07" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/transport/TransportV1Test.java::TransportV1Test::multi_page_splits_correctly</field>
+    </record>
+    <record id="test_sd_mobplug_r07_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r07" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/transport/TransportV1Test.java::TransportV1Test::empty_image_yields_no_pages</field>
+    </record>
+    <record id="test_sd_mobplug_r08_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r08" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/transport/TransportV2Test.java::TransportV2Test::single_page_image_when_smaller_than_payload</field>
+    </record>
+    <record id="test_sd_mobplug_r08_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r08" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/transport/TransportV2Test.java::TransportV2Test::multi_page_image_splits_correctly</field>
+    </record>
+    <record id="test_sd_mobplug_r08_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r08" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/transport/TransportV2Test.java::TransportV2Test::exact_multiple_payload_creates_full_pages_with_last_flag_on_final</field>
+    </record>
+    <record id="test_sd_mobplug_r08_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r08" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/transport/TransportV2Test.java::TransportV2Test::last_page_payload_zero_padded</field>
+    </record>
+    <record id="test_sd_mobplug_r09_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r09" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::plus_has_dials_and_lcd</field>
+    </record>
+    <record id="test_sd_mobplug_r09_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r09" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::only_the_neo_has_an_info_screen</field>
+    </record>
+    <record id="test_sd_mobplug_r10_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r10" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::neo_has_infobars_and_touchpoints</field>
+    </record>
+    <record id="test_sd_mobplug_r10_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r10" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::only_the_neo_has_an_info_screen</field>
+    </record>
+    <record id="test_sd_mobplug_r11_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r11" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::jpeg_key_rotation_matches_the_python_library_flip</field>
+    </record>
+    <record id="test_sd_mobplug_r11_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r11" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::bmp_models_leave_rotation_to_the_encoder</field>
+    </record>
+    <record id="test_sd_mobplug_r11_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r11" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/RgbaRotatorTest.java::RgbaRotatorTest::two_by_two_no_rotation</field>
+    </record>
+    <record id="test_sd_mobplug_r11_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r11" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/RgbaRotatorTest.java::RgbaRotatorTest::two_by_two_rotated_180</field>
+    </record>
+    <record id="test_sd_mobplug_r11_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r11" />
+        <field name="sequence" eval="50" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/RgbaRotatorTest.java::RgbaRotatorTest::two_by_three_rotated_270</field>
+    </record>
+    <record id="test_sd_mobplug_r12_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r12" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::xl_v2_is_the_xl_under_another_product_id</field>
+    </record>
+    <record id="test_sd_mobplug_r12_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r12" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/streamDeckCameraStreamer.test.ts::StreamDeckCameraStreamer default border ratio &gt; gives the XL v2 the XL's ratio, not the generic fallback</field>
+    </record>
+    <record id="test_sd_mobplug_r13_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r13" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/UsbDeviceFilterTest.java::UsbDeviceFilterTest::the_filter_lists_exactly_the_known_decks</field>
+    </record>
+    <record id="test_sd_mobplug_r14_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r14" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/AndroidManifestUsbTest.java::AndroidManifestUsbTest::usb_host_is_used_but_not_required</field>
+    </record>
+    <record id="test_sd_mobplug_r14_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r14" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/AndroidManifestUsbTest.java::AndroidManifestUsbTest::an_activity_answers_usb_attach_with_the_deck_filter</field>
+    </record>
+    <record id="test_sd_mobplug_r15_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r15" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReportsTest.java::FeatureReportsTest::v2_brightness_is_03_08_percent</field>
+    </record>
+    <record id="test_sd_mobplug_r15_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r15" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReportsTest.java::FeatureReportsTest::brightness_is_clamped_to_0_100</field>
+    </record>
+    <record id="test_sd_mobplug_r15_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r15" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReportsTest.java::FeatureReportsTest::v2_reset_is_03_02</field>
+    </record>
+    <record id="test_sd_mobplug_r15_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r15" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReportsTest.java::FeatureReportsTest::v1_brightness_is_05_55_aa_d1_01_percent</field>
+    </record>
+    <record id="test_sd_mobplug_r15_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r15" />
+        <field name="sequence" eval="50" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReportsTest.java::FeatureReportsTest::v1_reset_is_0b_63</field>
+    </record>
+    <record id="test_sd_mobplug_r15_6" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r15" />
+        <field name="sequence" eval="60" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReportsTest.java::FeatureReportsTest::every_report_is_a_hid_set_report_on_the_feature_type</field>
+    </record>
+    <record id="test_sd_mobplug_r16_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r16" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReadsTest.java::FeatureReadsTest::v1_reads_its_own_report_ids_and_headers</field>
+    </record>
+    <record id="test_sd_mobplug_r16_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r16" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReadsTest.java::FeatureReadsTest::a_deck_that_answers_gives_firmware_then_serial</field>
+    </record>
+    <record id="test_sd_mobplug_r16_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r16" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReadsTest.java::FeatureReadsTest::a_failed_serial_keeps_the_firmware</field>
+    </record>
+    <record id="test_sd_mobplug_r17_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r17" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReadsTest.java::FeatureReadsTest::deck_id_is_the_usb_serial_whatever_the_probe_did</field>
+    </record>
+    <record id="test_sd_mobplug_r17_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r17" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReadsTest.java::FeatureReadsTest::deck_id_falls_back_to_the_feature_serial_then_unknown</field>
+    </record>
+    <record id="test_sd_mobplug_r18_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r18" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::every_model_matches_its_reference_spec</field>
+    </record>
+    <record id="test_sd_mobplug_r19_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r19" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::WriterQueueTest::second_offer_same_slot_drops_first</field>
+    </record>
+    <record id="test_sd_mobplug_r19_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r19" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::WriterQueueTest::different_slots_do_not_coalesce</field>
+    </record>
+    <record id="test_sd_mobplug_r19_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r19" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::WriterQueueTest::single_offer_then_take_returns_same_job</field>
+    </record>
+    <record id="test_sd_mobplug_r20_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r20" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::WriterQueueTest::take_blocks_until_offer</field>
+    </record>
+    <record id="test_sd_mobplug_r20_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r20" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::WriterQueueTest::different_slots_do_not_coalesce</field>
+    </record>
+    <record id="test_sd_mobplug_r21_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r21" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteJobSlotTest.java::WriteJobSlotTest::a_key_image_takes_the_slot_of_its_key</field>
+    </record>
+    <record id="test_sd_mobplug_r21_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r21" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteJobSlotTest.java::WriteJobSlotTest::an_info_screen_image_takes_the_slot_of_its_index</field>
+    </record>
+    <record id="test_sd_mobplug_r21_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r21" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteJobSlotTest.java::WriteJobSlotTest::the_full_lcd_has_one_slot_and_each_region_its_own</field>
+    </record>
+    <record id="test_sd_mobplug_r21_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r21" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteJobSlotTest.java::WriteJobSlotTest::an_lcd_job_keeps_the_slot_it_was_given</field>
+    </record>
+    <record id="test_sd_mobplug_r22_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r22" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::WriterQueueTest::second_offer_same_slot_drops_first</field>
+    </record>
+    <record id="test_sd_mobplug_r23_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r23" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/Base64ArgTest.java::Base64ArgTest::malformed_base64_is_bad_base64</field>
+    </record>
+    <record id="test_sd_mobplug_r23_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r23" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/Base64ArgTest.java::Base64ArgTest::valid_base64_gives_its_bytes</field>
+    </record>
+    <record id="test_sd_mobplug_r23_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r23" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/Base64ArgTest.java::Base64ArgTest::a_missing_argument_is_missing_bytes</field>
+    </record>
+    <record id="test_sd_mobplug_r23_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r23" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/Base64ArgTest.java::Base64ArgTest::the_plugin_decodes_through_base64_arg</field>
+    </record>
+    <record id="test_sd_mobplug_r23_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r23" />
+        <field name="sequence" eval="50" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/streamDeckPlugin.test.ts::StreamDeckPlugin TS bridge &gt; setKeyImage forwards base64 + format to native</field>
+    </record>
+    <record id="test_sd_mobplug_r24_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r24" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/streamDeckController.test.ts::StreamDeckController &gt; tile encoding &gt; sends PNG to a BMP deck, whose encoder refuses anything else</field>
+    </record>
+    <record id="test_sd_mobplug_r24_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r24" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/streamDeckController.test.ts::StreamDeckController &gt; tile encoding &gt; sends JPEG to a JPEG deck</field>
+    </record>
+    <record id="test_sd_mobplug_r25_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r25" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/JpegEncoderTest.java::JpegEncoderTest::jpeg_goes_through_unchanged</field>
+    </record>
+    <record id="test_sd_mobplug_r26_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r26" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::BmpEncoderTest::original_v1_matches_the_python_library_byte_for_byte</field>
+    </record>
+    <record id="test_sd_mobplug_r26_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r26" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::BmpEncoderTest::mini_matches_the_python_library_byte_for_byte</field>
+    </record>
+    <record id="test_sd_mobplug_r26_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r26" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::BmpEncoderTest::header_is_the_pillow_bitmapinfoheader</field>
+    </record>
+    <record id="test_sd_mobplug_r26_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r26" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::BmpEncoderTest::first_pixel_on_the_wire_is_the_top_right_of_the_drawing</field>
+    </record>
+    <record id="test_sd_mobplug_r27_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r27" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::BmpEncoderTest::jpeg_on_a_bmp_model_says_the_model_wants_png</field>
+    </record>
+    <record id="test_sd_mobplug_r28_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r28" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/JpegEncoderTest.java::JpegEncoderTest::png_on_a_jpeg_model_says_the_model_wants_jpeg</field>
+    </record>
+    <record id="test_sd_mobplug_r28_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r28" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/JpegEncoderTest.java::JpegEncoderTest::bytes_of_no_known_format_say_the_model_wants_jpeg</field>
+    </record>
+    <record id="test_sd_mobplug_r29_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r29" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::BmpEncoderTest::empty_or_truncated_input_is_a_decode_failure</field>
+    </record>
+    <record id="test_sd_mobplug_r29_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r29" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/JpegEncoderTest.java::JpegEncoderTest::empty_or_truncated_input_is_a_decode_failure</field>
+    </record>
+    <record id="test_sd_mobplug_r30_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r30" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::jpeg_larger_than_the_key_is_oversized</field>
+    </record>
+    <record id="test_sd_mobplug_r30_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r30" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::jpeg_wider_only_is_oversized</field>
+    </record>
+    <record id="test_sd_mobplug_r30_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r30" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::jpeg_at_or_below_key_size_fits</field>
+    </record>
+    <record id="test_sd_mobplug_r30_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r30" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::png_larger_than_the_key_is_oversized</field>
+    </record>
+    <record id="test_sd_mobplug_r30_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r30" />
+        <field name="sequence" eval="50" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::unreadable_header_is_left_to_the_encoder</field>
+    </record>
+    <record id="test_sd_mobplug_r30_6" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r30" />
+        <field name="sequence" eval="60" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/ImageHeaderTest.java::ImageHeaderTest::reads_png_ihdr</field>
+    </record>
+    <record id="test_sd_mobplug_r30_7" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r30" />
+        <field name="sequence" eval="70" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/ImageHeaderTest.java::ImageHeaderTest::reads_jpeg_sof0_after_other_segments</field>
+    </record>
+    <record id="test_sd_mobplug_r30_8" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r30" />
+        <field name="sequence" eval="80" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/ImageHeaderTest.java::ImageHeaderTest::unknown_or_truncated_input_has_no_dimensions</field>
+    </record>
+    <record id="test_sd_mobplug_r31_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r31" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::a_batch_queues_valid_entries_and_counts_the_others_as_dropped</field>
+    </record>
+    <record id="test_sd_mobplug_r31_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r31" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::an_entry_without_a_key_is_dropped</field>
+    </record>
+    <record id="test_sd_mobplug_r31_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r31" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::an_empty_batch_queues_nothing</field>
+    </record>
+    <record id="test_sd_mobplug_r33_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r33" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionLookupTest.java::SessionLookupTest::a_missing_deck_id_is_refused</field>
+    </record>
+    <record id="test_sd_mobplug_r33_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r33" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionLookupTest.java::SessionLookupTest::an_unknown_deck_id_is_refused_by_name</field>
+    </record>
+    <record id="test_sd_mobplug_r33_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r33" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionLookupTest.java::SessionLookupTest::a_registered_deck_is_found_by_its_serial</field>
+    </record>
+    <record id="test_sd_mobplug_r33_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r33" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionLookupTest.java::SessionLookupTest::a_deck_still_being_opened_is_not_found</field>
+    </record>
+    <record id="test_sd_mobplug_r33_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r33" />
+        <field name="sequence" eval="50" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionLookupTest.java::SessionLookupTest::the_plugin_looks_sessions_up_through_session_lookup</field>
+    </record>
+    <record id="test_sd_mobplug_r34_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r34" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::missing_key_is_rejected</field>
+    </record>
+    <record id="test_sd_mobplug_r34_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r34" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::key_out_of_range_is_rejected</field>
+    </record>
+    <record id="test_sd_mobplug_r34_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r34" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::every_model_has_a_blank_at_its_native_size_and_format</field>
+    </record>
+    <record id="test_sd_mobplug_r34_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r34" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/KeyImagesTest.java::KeyImagesTest::blank_fits_the_size_check_of_its_own_model</field>
+    </record>
+    <record id="test_sd_mobplug_r34_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r34" />
+        <field name="sequence" eval="50" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/encoder/BmpEncoderTest.java::BmpEncoderTest::blank_v1_key_is_the_python_blank_key_image</field>
+    </record>
+    <record id="test_sd_mobplug_r34_6" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r34" />
+        <field name="sequence" eval="60" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ImageWriteJobTest.java::ImageWriteJobTest::a_pre_encoded_image_skips_the_encoder</field>
+    </record>
+    <record id="test_sd_mobplug_r35_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r35" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckSessionConstantsTest.java::DeckSessionConstantsTest::a_bulk_write_times_out_after_500_ms</field>
+    </record>
+    <record id="test_sd_mobplug_r36_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r36" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterStepTest.java::WriterStepTest::three_failed_transfers_in_a_row_close_the_session</field>
+    </record>
+    <record id="test_sd_mobplug_r36_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r36" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterStepTest.java::WriterStepTest::one_failed_transfer_keeps_the_session_open</field>
+    </record>
+    <record id="test_sd_mobplug_r36_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r36" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterStepTest.java::WriterStepTest::consecutive_failed_transfers_close_the_session_as_usb_lost</field>
+    </record>
+    <record id="test_sd_mobplug_r36_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r36" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterStepTest.java::WriterStepTest::a_transfer_that_goes_through_resets_the_count</field>
+    </record>
+    <record id="test_sd_mobplug_r37_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r37" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteFailureReporterTest.java::WriteFailureReporterTest::first_failure_is_reported</field>
+    </record>
+    <record id="test_sd_mobplug_r37_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r37" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteFailureReporterTest.java::WriteFailureReporterTest::same_failure_repeated_is_reported_once</field>
+    </record>
+    <record id="test_sd_mobplug_r37_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r37" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteFailureReporterTest.java::WriteFailureReporterTest::a_success_rearms_the_same_failure</field>
+    </record>
+    <record id="test_sd_mobplug_r37_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r37" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriteFailureReporterTest.java::WriteFailureReporterTest::each_key_is_reported_on_its_own</field>
+    </record>
+    <record id="test_sd_mobplug_r38_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r38" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::WriterQueueTest::close_drains_remaining_with_dropped</field>
+    </record>
+    <record id="test_sd_mobplug_r38_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r38" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterStepTest.java::WriterStepTest::job_taken_after_close_is_resolved_as_dropped</field>
+    </record>
+    <record id="test_sd_mobplug_r39_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r39" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PluginCallLifetimeTest.java::PluginCallLifetimeTest::no_call_is_kept_alive_for_a_single_resolve</field>
+    </record>
+    <record id="test_sd_mobplug_r41_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r41" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::second_attach_of_a_device_being_opened_is_refused</field>
+    </record>
+    <record id="test_sd_mobplug_r41_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r41" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::attach_of_a_device_with_an_open_session_reuses_it</field>
+    </record>
+    <record id="test_sd_mobplug_r41_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r41" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::register_without_reservation_is_refused</field>
+    </record>
+    <record id="test_sd_mobplug_r41_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r41" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::released_reservation_lets_a_later_attach_through</field>
+    </record>
+    <record id="test_sd_mobplug_r42_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r42" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::connected_is_announced_once_registered</field>
+    </record>
+    <record id="test_sd_mobplug_r42_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r42" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::refused_registration_announces_nothing</field>
+    </record>
+    <record id="test_sd_mobplug_r42_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r42" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/streamDeckController.test.ts::StreamDeckController &gt; start &gt; caches a deck from the deckConnected info without getDeckInfo</field>
+    </record>
+    <record id="test_sd_mobplug_r43_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r43" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::disconnected_is_announced_once_with_the_close_reason</field>
+    </record>
+    <record id="test_sd_mobplug_r43_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r43" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::session_never_registered_is_never_announced</field>
+    </record>
+    <record id="test_sd_mobplug_r43_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r43" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::stale_session_close_announces_nothing</field>
+    </record>
+    <record id="test_sd_mobplug_r43_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r43" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::newest_session_closing_first_hands_the_serial_back</field>
+    </record>
+    <record id="test_sd_mobplug_r43_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r43" />
+        <field name="sequence" eval="50" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::unregister_happens_once</field>
+    </record>
+    <record id="test_sd_mobplug_r45_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r45" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PermissionRequestPlanTest.java::PermissionRequestPlanTest::without_a_deck_id_every_attached_stream_deck_is_targeted</field>
+    </record>
+    <record id="test_sd_mobplug_r45_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r45" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PermissionRequestPlanTest.java::PermissionRequestPlanTest::outcomes_name_themselves_on_the_wire</field>
+    </record>
+    <record id="test_sd_mobplug_r45_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r45" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PermissionRequestPlanTest.java::PermissionRequestPlanTest::the_call_is_granted_only_when_every_deck_is</field>
+    </record>
+    <record id="test_sd_mobplug_r45_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r45" />
+        <field name="sequence" eval="40" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/streamDeckPlugin.test.ts::StreamDeckPlugin TS bridge &gt; requestPermission without a deckId asks for every attached deck</field>
+    </record>
+    <record id="test_sd_mobplug_r46_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r46" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/usb/UsbPermissionRequesterTest.java::UsbPermissionRequesterTest::a_permission_nobody_answers_fails_after_30_seconds</field>
+    </record>
+    <record id="test_sd_mobplug_r47_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r47" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::ReattachPlanTest::a_deck_whose_attach_lacked_the_permission_is_opened_once_granted</field>
+    </record>
+    <record id="test_sd_mobplug_r47_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r47" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::ReattachPlanTest::a_deck_given_up_for_its_permission_is_opened_once_granted</field>
+    </record>
+    <record id="test_sd_mobplug_r47_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r47" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::ReattachPlanTest::a_deck_granted_after_its_attach_timed_out_is_opened_on_resume</field>
+    </record>
+    <record id="test_sd_mobplug_r48_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r48" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::sessions_lists_registered_sessions_only_never_a_reservation</field>
+    </record>
+    <record id="test_sd_mobplug_r50_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r50" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/usb/PermissionWaitsTest.java::PermissionWaitsTest::a_refusal_completes_an_asked_entry_false</field>
+    </record>
+    <record id="test_sd_mobplug_r50_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r50" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/streamDeckEventLog.test.ts::streamDeckEventLog &gt; permissionDeniedText &gt; tells a missing grant from an unanswered and a refused dialog</field>
+    </record>
+    <record id="test_sd_mobplug_r51_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r51" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckRegistryTest.java::DeckRegistryTest::unknown_pid_returns_null</field>
+    </record>
+    <record id="test_sd_mobplug_r52_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r52" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::interface_busy_is_retried_once_after_500_ms</field>
+    </record>
+    <record id="test_sd_mobplug_r52_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r52" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::a_deck_registered_again_gets_its_busy_retry_back</field>
+    </record>
+    <record id="test_sd_mobplug_r52_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r52" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::a_detach_cancels_the_busy_retry</field>
+    </record>
+    <record id="test_sd_mobplug_r52_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r52" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::other_attach_failures_outside_a_retry_are_not_retried</field>
+    </record>
+    <record id="test_sd_mobplug_r54_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r54" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::a_healthy_session_lasts_sixty_seconds</field>
+    </record>
+    <record id="test_sd_mobplug_r54_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r54" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::self_closed_session_is_retried_after_2_then_4_then_8_seconds</field>
+    </record>
+    <record id="test_sd_mobplug_r54_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r54" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::fourth_failure_gives_up_once_and_then_stays_silent</field>
+    </record>
+    <record id="test_sd_mobplug_r54_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r54" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::sixty_seconds_of_healthy_session_resets_the_count</field>
+    </record>
+    <record id="test_sd_mobplug_r55_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r55" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/RequestReaderTest.java::RequestReaderTest::timeouts_keep_waiting_on_the_same_request</field>
+    </record>
+    <record id="test_sd_mobplug_r55_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r55" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/RequestReaderTest.java::RequestReaderTest::a_burst_of_empty_completions_ends_the_reader</field>
+    </record>
+    <record id="test_sd_mobplug_r55_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r55" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/RequestReaderTest.java::RequestReaderTest::failed_waits_in_a_row_end_the_reader</field>
+    </record>
+    <record id="test_sd_mobplug_r55_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r55" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::reader_and_write_failures_are_self_closes_the_owner_reasons_are_not</field>
+    </record>
+    <record id="test_sd_mobplug_r56_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r56" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::v1_keys_start_at_offset_1</field>
+    </record>
+    <record id="test_sd_mobplug_r56_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r56" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::v2_keys_start_at_offset_4</field>
+    </record>
+    <record id="test_sd_mobplug_r56_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r56" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::only_transitions_are_reported</field>
+    </record>
+    <record id="test_sd_mobplug_r56_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r56" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::plus_dial_press_reports_every_dial</field>
+    </record>
+    <record id="test_sd_mobplug_r56_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r56" />
+        <field name="sequence" eval="50" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::plus_dial_rotation_is_a_signed_delta_and_zero_is_skipped</field>
+    </record>
+    <record id="test_sd_mobplug_r56_6" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r56" />
+        <field name="sequence" eval="60" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::plus_lcd_short_and_long_touch_carry_x_and_y</field>
+    </record>
+    <record id="test_sd_mobplug_r56_7" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r56" />
+        <field name="sequence" eval="70" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::plus_lcd_drag_carries_its_end</field>
+    </record>
+    <record id="test_sd_mobplug_r56_8" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r56" />
+        <field name="sequence" eval="80" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::neo_touch_points_follow_the_bitmask_of_byte_5</field>
+    </record>
+    <record id="test_sd_mobplug_r56_9" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r56" />
+        <field name="sequence" eval="90" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/InputReportParserTest.java::InputReportParserTest::a_deck_without_subtypes_reads_any_byte_1_as_keys</field>
+    </record>
+    <record id="test_sd_mobplug_r58_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r58" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PluginDestroySourceTest.java::PluginDestroySourceTest::destroy_closes_every_session_as_app_destroyed</field>
+    </record>
+    <record id="test_sd_mobplug_r58_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r58" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PluginDestroySourceTest.java::PluginDestroySourceTest::destroy_detaches_hotplug_and_closes_the_permission_waits</field>
+    </record>
+    <record id="test_sd_mobplug_r58_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r58" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/PluginDestroySourceTest.java::PluginDestroySourceTest::app_destroyed_is_an_owner_close_never_retried</field>
+    </record>
+    <record id="test_sd_mobplug_r59_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r59" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::ReattachPlanTest::other_usb_devices_are_skipped</field>
+    </record>
+    <record id="test_sd_mobplug_r60_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r60" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/UsbDeviceFilterTest.java::UsbDeviceFilterTest::the_filter_lists_exactly_the_known_decks</field>
+    </record>
+    <record id="test_sd_mobplug_r60_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r60" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/AndroidManifestUsbTest.java::AndroidManifestUsbTest::an_activity_answers_usb_attach_with_the_deck_filter</field>
+    </record>
+    <record id="test_sd_mobplug_r61_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r61" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::both_options_are_off_by_default</field>
+    </record>
+    <record id="test_sd_mobplug_r61_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r61" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::options_are_read_back_from_the_store</field>
+    </record>
+    <record id="test_sd_mobplug_r61_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r61" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::options_are_independent</field>
+    </record>
+    <record id="test_sd_mobplug_r61_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r61" />
+        <field name="sequence" eval="40" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/streamDeckPowerOptions.test.ts::Stream Deck power options &gt; are both off by default</field>
+    </record>
+    <record id="test_sd_mobplug_r61_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r61" />
+        <field name="sequence" eval="50" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/streamDeckPowerOptions.test.ts::Stream Deck power options &gt; read back what the plugin stores</field>
+    </record>
+    <record id="test_sd_mobplug_r62_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r62" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckSessionConstantsTest.java::DeckSessionConstantsTest::the_heartbeat_runs_every_700_ms</field>
+    </record>
+    <record id="test_sd_mobplug_r62_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r62" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::wake_lock_needs_the_option_and_an_open_deck</field>
+    </record>
+    <record id="test_sd_mobplug_r62_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r62" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::heartbeat_follows_keep_awake</field>
+    </record>
+    <record id="test_sd_mobplug_r62_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r62" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPolicyTest.java::ReattachPolicyTest::reopening_holds_from_the_self_close_until_the_deck_registers</field>
+    </record>
+    <record id="test_sd_mobplug_r63_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r63" />
+        <field name="sequence" eval="10" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/deckSleepCoupling.test.ts::restoreDeckSleepAtBoot &gt; journals nothing when the stored pair is coupled</field>
+    </record>
+    <record id="test_sd_mobplug_r63_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r63" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/deckSleepCoupling.test.ts::restoreDeckSleepAtBoot &gt; re-arms the plugin from storage, keepAwake on</field>
+    </record>
+    <record id="test_sd_mobplug_r63_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r63" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/deckSleepCoupling.test.ts::restoreDeckSleepSettings &gt; turns wake-on-key-press stored on without keepAwake off, and says so</field>
+    </record>
+    <record id="test_sd_mobplug_r63_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r63" />
+        <field name="sequence" eval="40" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/deckSleepPanels.test.ts::Options › Sleep › keep the deck lit &gt; turns keepAwake on with it, and says so</field>
+    </record>
+    <record id="test_sd_mobplug_r63_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r63" />
+        <field name="sequence" eval="50" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre_home_mobile:src/__tests__/deckSleepPanels.test.ts::Options › Stream Deck › keepAwake &gt; turns the Sleep section's deck-lit option off with it, and says so</field>
+    </record>
+    <record id="test_sd_mobplug_r64_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r64" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::key_press_wakes_the_screen_only_with_wake_on_key_press_and_lock_screen_option</field>
+    </record>
+    <record id="test_sd_mobplug_r64_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r64" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::key_press_brings_the_app_forward_over_a_lit_screen_or_with_the_lock_option</field>
+    </record>
+    <record id="test_sd_mobplug_r64_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r64" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::key_press_never_wakes_the_screen_while_the_app_is_in_front</field>
+    </record>
+    <record id="test_sd_mobplug_r64_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r64" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckPowerOptionsTest.java::DeckPowerOptionsTest::key_press_never_relaunches_the_app_in_front</field>
+    </record>
+    <record id="test_sd_mobplug_r65_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r65" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/WriterQueueTest.java::WriterQueueTest::drop_pending_resolves_every_queued_job_dropped_and_returns_the_count</field>
+    </record>
+    <record id="test_sd_mobplug_r66_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r66" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckSessionReaderModeTest.java::DeckSessionReaderModeTest::the_three_modes_are_accepted</field>
+    </record>
+    <record id="test_sd_mobplug_r66_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r66" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckSessionReaderModeTest.java::DeckSessionReaderModeTest::anything_else_leaves_the_mode_unchanged</field>
+    </record>
+    <record id="test_sd_mobplug_r66_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r66" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckSessionReaderModeTest.java::DeckSessionReaderModeTest::the_old_boolean_maps_to_bulk_or_userequest</field>
+    </record>
+    <record id="test_sd_mobplug_r67_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r67" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckArgsTest.java::DeckArgsTest::a_deck_without_info_screen_refuses_set_info_bar</field>
+    </record>
+    <record id="test_sd_mobplug_r67_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r67" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckArgsTest.java::DeckArgsTest::the_neo_needs_an_index_within_its_single_screen</field>
+    </record>
+    <record id="test_sd_mobplug_r68_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r68" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckArgsTest.java::DeckArgsTest::only_the_plus_has_an_lcd</field>
+    </record>
+    <record id="test_sd_mobplug_r68_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r68" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckArgsTest.java::DeckArgsTest::an_lcd_region_needs_all_four_sides</field>
+    </record>
+    <record id="test_sd_mobplug_r68_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r68" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/lcd/LcdEncoderTest.java::LcdEncoderTest::plus_full_lcd_paginates_with_correct_command_byte</field>
+    </record>
+    <record id="test_sd_mobplug_r68_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r68" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/lcd/LcdEncoderTest.java::LcdEncoderTest::plus_lcd_rejects_oversized_region</field>
+    </record>
+    <record id="test_sd_mobplug_r81_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r81" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckInfoTest.java::DeckInfoTest::every_field_of_a_key_deck</field>
+    </record>
+    <record id="test_sd_mobplug_r81_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r81" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckInfoTest.java::DeckInfoTest::key_image_formats_name_themselves_on_the_wire</field>
+    </record>
+    <record id="test_sd_mobplug_r81_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r81" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckInfoTest.java::DeckInfoTest::lcd_only_on_the_plus</field>
+    </record>
+    <record id="test_sd_mobplug_r81_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r81" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckInfoTest.java::DeckInfoTest::info_bars_only_on_the_neo</field>
+    </record>
+    <record id="test_sd_mobplug_r81_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r81" />
+        <field name="sequence" eval="50" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/DeckInfoTest.java::DeckInfoTest::capabilities_list_the_spec_in_order</field>
+    </record>
+    <record id="test_sd_mobplug_r82_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r82" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ImageWriteJobTest.java::ImageWriteJobTest::an_encoder_failure_rejects_with_its_reason_and_is_not_rethrown</field>
+    </record>
+    <record id="test_sd_mobplug_r82_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r82" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ImageWriteJobTest.java::ImageWriteJobTest::a_failed_transfer_rejects_with_its_reason_and_is_rethrown</field>
+    </record>
+    <record id="test_sd_mobplug_r82_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r82" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ImageWriteJobTest.java::ImageWriteJobTest::a_fire_and_forget_failure_reports_through_write_failed</field>
+    </record>
+    <record id="test_sd_mobplug_r82_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r82" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ImageWriteJobTest.java::ImageWriteJobTest::a_fire_and_forget_transfer_failure_reports_and_is_rethrown</field>
+    </record>
+    <record id="test_sd_mobplug_r85_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r85" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/LcdImageSizeTest.java::LcdImageSizeTest::an_image_larger_than_the_whole_lcd_is_oversized</field>
+    </record>
+    <record id="test_sd_mobplug_r85_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r85" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/LcdImageSizeTest.java::LcdImageSizeTest::an_image_larger_than_its_region_is_oversized</field>
+    </record>
+    <record id="test_sd_mobplug_r85_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r85" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/LcdImageSizeTest.java::LcdImageSizeTest::an_image_larger_than_the_info_screen_is_oversized</field>
+    </record>
+    <record id="test_sd_mobplug_r85_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r85" />
+        <field name="sequence" eval="40" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/LcdImageSizeTest.java::LcdImageSizeTest::an_exact_fit_passes</field>
+    </record>
+    <record id="test_sd_mobplug_r87_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r87" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::ReattachPlanTest::no_limit_opens_every_idle_deck</field>
+    </record>
+    <record id="test_sd_mobplug_r87_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r87" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::ReattachPlanTest::deck_whose_session_closed_itself_is_opened_again</field>
+    </record>
+    <record id="test_sd_mobplug_r87_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r87" />
+        <field name="sequence" eval="30" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/ReattachPlanTest.java::ReattachPlanTest::a_restart_limited_to_some_devices_opens_only_those</field>
+    </record>
+    <record id="test_sd_mobplug_r88_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r88" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/SessionRegistryTest.java::SessionRegistryTest::disconnected_is_announced_once_with_the_close_reason</field>
+    </record>
+    <record id="test_sd_mobplug_r89_1" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r89" />
+        <field name="sequence" eval="10" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReportsTest.java::FeatureReportsTest::v2_reset_is_03_02</field>
+    </record>
+    <record id="test_sd_mobplug_r89_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_mobplug_r89" />
+        <field name="sequence" eval="20" />
+        <field name="kind">repo_unittest</field>
+        <field name="reference">erplibre_home_mobile:android/app/src/test/java/ca/erplibre/home/streamdeck/FeatureReportsTest.java::FeatureReportsTest::v1_reset_is_0b_63</field>
     </record>
     <record id="test_sd_plugin_r01_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_plugin_r01" />
