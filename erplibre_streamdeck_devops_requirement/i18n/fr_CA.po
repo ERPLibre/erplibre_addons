@@ -3379,12 +3379,12 @@ msgstr "Indicateurs de l'extension GNOME"
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r13
 msgid ""
 "GSettings defaults for the catalogues, terminal-claude-cmd, erplibre-*, "
-"network-*, device-auto-refresh-sec, icon-overrides, git sync, schema-version"
-" 1 and migration-done false"
+"network-*, device-auto-refresh-sec (unused), icon-overrides, git sync, "
+"schema-version 1 and migration-done false"
 msgstr ""
 "Valeurs par défaut GSettings des catalogues, de terminal-claude-cmd, "
-"erplibre-*, network-*, device-auto-refresh-sec, icon-overrides, de la "
-"synchronisation git, de schema-version 1 et de migration-done false"
+"erplibre-*, network-*, device-auto-refresh-sec (inutilisée), icon-overrides,"
+" de la synchronisation git, de schema-version 1 et de migration-done false"
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_service_r48
@@ -4896,6 +4896,26 @@ msgstr ""
 " et commit de la révision"
 
 #. module: erplibre_streamdeck_devops_requirement
+#: model:devops.requirement,description:erplibre_streamdeck_devops_requirement.req_sd_ext_r92
+msgid ""
+"The device menu of the panel lists the decks and follows a deck plugged or "
+"unplugged through the USB watch of the inventory service (udev events, else "
+"its lsusb poll), and Re-scan USB scans at once (SD-EXT-R86). A preferences "
+"page that repeated that list let nothing be done with it, and the device-"
+"auto-refresh-sec timer it set showed nothing the watch did not already show:"
+" both are removed. The key stays in the schema, unread, so that an older "
+"settings file still imports."
+msgstr ""
+"Le menu « Périphérique » du panneau liste les decks et suit un deck branché "
+"ou débranché par la surveillance USB du service d'inventaire (événements "
+"udev, sinon son sondage lsusb), et Re-scan USB balaie aussitôt (SD-EXT-R86)."
+" Une page de préférences qui répétait cette liste ne permettait d'en rien "
+"faire, et la minuterie device-auto-refresh-sec qu'elle réglait ne montrait "
+"rien que la surveillance ne montrait déjà : les deux sont retirées. La clé "
+"reste au schéma, non lue, pour qu'un ancien fichier de réglages s'importe "
+"encore."
+
+#. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,description:erplibre_streamdeck_devops_requirement.req_sd_grepo_r46
 msgid ""
 "The games are a project of repo: repo sync leaves a new project on a "
@@ -5460,10 +5480,11 @@ msgstr ""
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r86
 msgid ""
-"Re-scan USB and the device-auto-refresh-sec timer refresh the deck list"
+"Re-scan USB rescans the deck list, and the device menu holds no timer of its"
+" own"
 msgstr ""
-"Re-scan USB et la minuterie device-auto-refresh-sec rafraîchissent la liste "
-"des decks"
+"Re-scan USB balaie de nouveau la liste des decks, et le menu « Périphérique "
+"» n'a aucune minuterie à lui"
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_bundle_r12
@@ -6242,10 +6263,12 @@ msgstr ""
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r92
-msgid "The Device preferences page lists the decks and has a refresh button"
+msgid ""
+"Out of scope: a Device preferences page that lists the decks, and a timer "
+"that refreshes the device menu"
 msgstr ""
-"La page de préférences « Périphérique » liste les decks et a un bouton de "
-"rafraîchissement"
+"Hors périmètre : une page de préférences « Périphérique » qui liste les "
+"decks, et une minuterie qui rafraîchit le menu « Périphérique »"
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r63
@@ -6406,8 +6429,12 @@ msgstr ""
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r94
-msgid "The Sync preferences page has a Sync now button"
-msgstr "La page de préférences Sync a un bouton Sync now"
+msgid ""
+"The Sync preferences page has a Sync now button and a Browse… folder chooser"
+" for the sync repository path"
+msgstr ""
+"La page de préférences Sync a un bouton Sync now et un sélecteur de dossier "
+"Browse… pour le chemin du dépôt de synchronisation"
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_plugin_r108
@@ -7811,10 +7838,8 @@ msgstr ""
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r90
-msgid "The preferences bind the Pencil, ERPLibre, Network and Device settings"
-msgstr ""
-"Les préférences lient les réglages « Crayon », ERPLibre, « Réseau » et « "
-"Périphérique »"
+msgid "The preferences bind the Pencil, ERPLibre and Network settings"
+msgstr "Les préférences lient les réglages « Crayon », ERPLibre et « Réseau »"
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r91

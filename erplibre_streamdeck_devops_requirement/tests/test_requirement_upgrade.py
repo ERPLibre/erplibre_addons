@@ -1025,6 +1025,139 @@ class TestRequirementUpgrade(TransactionCase):
         }
         self.assertEqual(loaded, self._proofs_in_files())
 
+    def test_an_upgrade_to_1_6_puts_the_device_page_out_of_scope(self):
+        # Le menu device suit les decks par la surveillance USB du service
+        # d'inventaire : une base de la version 18.0.1.5.0 qui tient la page
+        # Device des préférences et la minuterie device-auto-refresh-sec
+        # pour faites les reçoit hors périmètre, leur raison dans la
+        # description, dans les deux langues, et sans preuve. Les sélecteurs
+        # de dossiers des pages Pencil et Sync reçoivent leurs preuves, et
+        # les preuves des tests renommés suivent leur nouveau nom.
+        self.env["res.lang"]._activate_lang("fr_CA")
+        french = {
+            entry.msgid: entry.msgstr
+            for entry in polib.pofile(file_path("%s/i18n/fr_CA.po" % MODULE))
+        }
+        page = self.env.ref("%s.req_sd_ext_r92" % MODULE)
+        page.with_context(lang="en_US").write(
+            {
+                "name": "The Device preferences page lists the decks",
+                "description": False,
+                "moscow": "must",
+                "devsecops_stage": "test",
+                "done": True,
+                "achievement": "An outdated way",
+            }
+        )
+        page.with_context(lang="fr_CA").write(
+            {"name": "La page Périphérique liste les decks"}
+        )
+        self.assertFalse(self._carried("test_sd_ext_r92_1"))
+        removed = self.env["devops.requirement.test"].create(
+            {
+                "requirement_id": page.id,
+                "kind": "node_test",
+                "reference": "erplibre-home-gnome-extension:test/unit/"
+                "prefs.test.js::the Device page lists the decks",
+            }
+        )
+        self.env["ir.model.data"].create(
+            {
+                "module": MODULE,
+                "name": "test_sd_ext_r92_1",
+                "model": removed._name,
+                "res_id": removed.id,
+                "noupdate": True,
+            }
+        )
+        renamed = ("req_sd_ext_r13", "req_sd_ext_r86", "req_sd_ext_r90")
+        renamed += ("req_sd_ext_r94",)
+        for xmlid in renamed:
+            requirement = self.env.ref("%s.%s" % (MODULE, xmlid))
+            requirement.with_context(lang="en_US").write(
+                {"name": "An outdated name", "achievement": "An outdated way"}
+            )
+            requirement.with_context(lang="fr_CA").write(
+                {"name": "Un nom dépassé"}
+            )
+        self.env.ref("%s.req_sd_ext_r91" % MODULE).write(
+            {"achievement": "An outdated way"}
+        )
+        added = (
+            "test_sd_ext_r86_2",
+            "test_sd_ext_r91_3",
+            "test_sd_ext_r91_4",
+            "test_sd_ext_r94_3",
+        )
+        for xmlid in added:
+            self.env.ref("%s.%s" % (MODULE, xmlid)).unlink()
+        stale = {
+            "test_sd_ext_r86_1": AUDIT_PROOFS,
+            "test_sd_ext_r90_1": AUDIT_PROOFS,
+            "test_sd_inv_r12_2": INVENTORY,
+        }
+        for xmlid in stale:
+            self.env.ref("%s.%s" % (MODULE, xmlid)).write(
+                {
+                    "reference": "erplibre-home-gnome-extension:test/unit/"
+                    "prefs.test.js::a test renamed since"
+                }
+            )
+        self._migrate("18.0.1.5.0", MIGRATION_1_6)
+        self.env["ir.module.module"]._load_module_terms([MODULE], ["fr_CA"])
+        self.env.invalidate_all()
+        for field in ("name", "description"):
+            text = self._in_file("req_sd_ext_r92", field, REQUIREMENTS)
+            self.assertEqual(page.with_context(lang="en_US")[field], text)
+            self.assertEqual(
+                page.with_context(lang="fr_CA")[field], french[text]
+            )
+        self.assertEqual(page.moscow, "wont")
+        self.assertEqual(page.devsecops_stage, "plan")
+        self.assertTrue(page.done)
+        self.assertFalse(page.achievement)
+        self.assertFalse(page.missing)
+        self.assertFalse(page.test_ids)
+        self.assertFalse(
+            self.env.ref(
+                "%s.test_sd_ext_r92_1" % MODULE, raise_if_not_found=False
+            )
+        )
+        for xmlid in renamed:
+            with self.subTest(xmlid=xmlid):
+                requirement = self.env.ref("%s.%s" % (MODULE, xmlid))
+                name = self._in_file(xmlid, "name", REQUIREMENTS)
+                self.assertEqual(
+                    requirement.with_context(lang="en_US").name, name
+                )
+                self.assertEqual(
+                    requirement.with_context(lang="fr_CA").name, french[name]
+                )
+        for xmlid in ("req_sd_ext_r86", "req_sd_ext_r91", "req_sd_ext_r94"):
+            with self.subTest(xmlid=xmlid):
+                self.assertEqual(
+                    self.env.ref("%s.%s" % (MODULE, xmlid)).achievement,
+                    self._in_file(xmlid, "achievement", REQUIREMENTS),
+                )
+        proofs = dict.fromkeys(added, AUDIT_PROOFS)
+        proofs.update(stale)
+        for xmlid, data in proofs.items():
+            with self.subTest(xmlid=xmlid):
+                proof = self.env.ref("%s.%s" % (MODULE, xmlid))
+                self.assertEqual(
+                    proof.reference, self._in_file(xmlid, "reference", data)
+                )
+                self.assertEqual(
+                    proof.requirement_id,
+                    self.env.ref(
+                        "%s.%s"
+                        % (
+                            MODULE,
+                            self._in_file_ref(xmlid, "requirement_id", data),
+                        )
+                    ),
+                )
+
     def test_an_upgrade_from_1_5_brings_the_base_to_the_data_files(self):
         # Une base installée du premier 18.0.1.5.0 poussé ne repasse jamais
         # par la migration 18.0.1.5.0, qui a grandi depuis : la migration

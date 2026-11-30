@@ -1226,7 +1226,7 @@
         <field name="requirement_id" ref="req_sd_inv_r12" />
         <field name="sequence" eval="20" />
         <field name="kind">node_test</field>
-        <field name="reference">erplibre-home-gnome-extension:test/unit/inventory-prefs.test.js::prefs.js shows the inventory page after the device page</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/inventory-prefs.test.js::prefs.js shows the inventory page after the network page</field>
     </record>
     <record id="test_sd_inv_r12_3" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_inv_r12" />

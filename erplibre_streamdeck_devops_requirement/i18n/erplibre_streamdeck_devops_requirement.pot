@@ -2619,8 +2619,8 @@ msgstr ""
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r13
 msgid ""
 "GSettings defaults for the catalogues, terminal-claude-cmd, erplibre-*, "
-"network-*, device-auto-refresh-sec, icon-overrides, git sync, schema-version"
-" 1 and migration-done false"
+"network-*, device-auto-refresh-sec (unused), icon-overrides, git sync, "
+"schema-version 1 and migration-done false"
 msgstr ""
 
 #. module: erplibre_streamdeck_devops_requirement
@@ -3784,6 +3784,18 @@ msgid ""
 msgstr ""
 
 #. module: erplibre_streamdeck_devops_requirement
+#: model:devops.requirement,description:erplibre_streamdeck_devops_requirement.req_sd_ext_r92
+msgid ""
+"The device menu of the panel lists the decks and follows a deck plugged or "
+"unplugged through the USB watch of the inventory service (udev events, else "
+"its lsusb poll), and Re-scan USB scans at once (SD-EXT-R86). A preferences "
+"page that repeated that list let nothing be done with it, and the device-"
+"auto-refresh-sec timer it set showed nothing the watch did not already show:"
+" both are removed. The key stays in the schema, unread, so that an older "
+"settings file still imports."
+msgstr ""
+
+#. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,description:erplibre_streamdeck_devops_requirement.req_sd_grepo_r46
 msgid ""
 "The games are a project of repo: repo sync leaves a new project on a "
@@ -4210,7 +4222,8 @@ msgstr ""
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r86
 msgid ""
-"Re-scan USB and the device-auto-refresh-sec timer refresh the deck list"
+"Re-scan USB rescans the deck list, and the device menu holds no timer of its"
+" own"
 msgstr ""
 
 #. module: erplibre_streamdeck_devops_requirement
@@ -4810,7 +4823,9 @@ msgstr ""
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r92
-msgid "The Device preferences page lists the decks and has a refresh button"
+msgid ""
+"Out of scope: a Device preferences page that lists the decks, and a timer "
+"that refreshes the device menu"
 msgstr ""
 
 #. module: erplibre_streamdeck_devops_requirement
@@ -4940,7 +4955,9 @@ msgstr ""
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r94
-msgid "The Sync preferences page has a Sync now button"
+msgid ""
+"The Sync preferences page has a Sync now button and a Browse… folder chooser"
+" for the sync repository path"
 msgstr ""
 
 #. module: erplibre_streamdeck_devops_requirement
@@ -6031,7 +6048,7 @@ msgstr ""
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r90
-msgid "The preferences bind the Pencil, ERPLibre, Network and Device settings"
+msgid "The preferences bind the Pencil, ERPLibre and Network settings"
 msgstr ""
 
 #. module: erplibre_streamdeck_devops_requirement

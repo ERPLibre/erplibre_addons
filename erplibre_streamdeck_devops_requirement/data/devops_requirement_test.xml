@@ -4713,7 +4713,13 @@
         <field name="requirement_id" ref="req_sd_ext_r86" />
         <field name="sequence" eval="10" />
         <field name="kind">node_test</field>
-        <field name="reference">erplibre-home-gnome-extension:test/unit/device.test.js::Re-scan USB and the auto-refresh timer rescan the decks</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/device.test.js::Re-scan USB rescans the decks; a changed inventory rebuilds the menu</field>
+    </record>
+    <record id="test_sd_ext_r86_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r86" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/device.test.js::the indicator holds no timer, whatever device-auto-refresh-sec says</field>
     </record>
     <record id="test_sd_ext_r87_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r87" />
@@ -4749,7 +4755,7 @@
         <field name="requirement_id" ref="req_sd_ext_r90" />
         <field name="sequence" eval="10" />
         <field name="kind">node_test</field>
-        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::the Pencil, ERPLibre, Network and Device keys are bound</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::the Pencil, ERPLibre and Network keys are bound</field>
     </record>
     <record id="test_sd_ext_r91_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r91" />
@@ -4763,11 +4769,17 @@
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::Paths, Media and Remote instances list their entries to delete</field>
     </record>
-    <record id="test_sd_ext_r92_1" model="devops.requirement.test">
-        <field name="requirement_id" ref="req_sd_ext_r92" />
-        <field name="sequence" eval="10" />
+    <record id="test_sd_ext_r91_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r91" />
+        <field name="sequence" eval="30" />
         <field name="kind">node_test</field>
-        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::the Device page lists the decks and refreshes them</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::Paths: Add folders… adds one entry per chosen folder, none twice</field>
+    </record>
+    <record id="test_sd_ext_r91_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r91" />
+        <field name="sequence" eval="40" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/pencil-helpers.test.js::addFolderEntries: one entry per new folder, labelled by its name</field>
     </record>
     <record id="test_sd_ext_r93_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r93" />
@@ -4786,6 +4798,12 @@
         <field name="sequence" eval="20" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::a failed Sync now pull aborts the rebase and commits nothing</field>
+    </record>
+    <record id="test_sd_ext_r94_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r94" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::Sync: Browse… writes the chosen folder to git-sync-path</field>
     </record>
     <record id="test_sd_ext_r95_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r95" />

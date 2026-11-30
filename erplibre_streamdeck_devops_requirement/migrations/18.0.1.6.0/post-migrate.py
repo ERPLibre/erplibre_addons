@@ -20,6 +20,9 @@ records that migration loads again from its file.
 The requirements of MOBILE are rewritten too, with every proof that cites
 one of them in the proof file: none of these proofs exists below this
 version, so the file names them all.
+
+The proofs of DELETED, whose requirement this version puts out of scope,
+are removed after the records are loaded, with those of 18.0.1.5.0.
 """
 
 import importlib.util
@@ -89,6 +92,7 @@ REWRITTEN = {
         "test_sd_ext_r82_1",
         "test_sd_ext_r84b_1",
         "test_sd_ext_r86_1",
+        "test_sd_ext_r86_2",
         "test_sd_ext_r87_1",
         "test_sd_ext_r88_1",
         "test_sd_ext_r88_2",
@@ -97,10 +101,12 @@ REWRITTEN = {
         "test_sd_ext_r90_1",
         "test_sd_ext_r91_1",
         "test_sd_ext_r91_2",
-        "test_sd_ext_r92_1",
+        "test_sd_ext_r91_3",
+        "test_sd_ext_r91_4",
         "test_sd_ext_r93_1",
         "test_sd_ext_r94_1",
         "test_sd_ext_r94_2",
+        "test_sd_ext_r94_3",
         "test_sd_ext_r95_1",
         "test_sd_ext_r96_1",
         "test_sd_ext_r98_1",
@@ -162,6 +168,7 @@ REWRITTEN = {
         # The tests of the extension that close or narrow its SD-EXT rows,
         # and the identity rows SD-RENAME-R44, R66 and R68.
         "req_sd_ext_r09",
+        "req_sd_ext_r13",
         "req_sd_ext_r24",
         "req_sd_ext_r28",
         "req_sd_ext_r32",
@@ -255,6 +262,9 @@ REWRITTEN = {
         "req_sd_plugin_r112",
         "req_sd_service_r69",
     ),
+    # The inventory page of the preferences follows the network page, the
+    # Device page gone.
+    "data/requirement_inventory.xml": ("test_sd_inv_r12_2",),
     "data/requirement_control.xml": (
         # The sweep of the comments of the control, which proves part of
         # SD-CTL-R49.
@@ -266,6 +276,11 @@ REWRITTEN = {
     ),
 }
 
+
+# XML ids of the proofs removed from the data files in this version: the
+# Device page of the preferences is out of scope (SD-EXT-R92), and a
+# non-goal carries no proof.
+DELETED = ("test_sd_ext_r92_1",)
 
 # The requirements of the mobile application that its JVM and vitest tests
 # close or narrow, and those whose check on a phone names its steps.
@@ -412,6 +427,9 @@ def migrate(cr, version):
         {REQUIREMENTS: MOBILE, PROOFS: _proofs_of(MOBILE)},
     )
     previous.REWRITTEN = _merged(previous.REWRITTEN, rewritten)
+    previous.DELETED = previous.DELETED + tuple(
+        x for x in DELETED if x not in previous.DELETED
+    )
     previous.migrate(cr, version)
 
 

@@ -4089,7 +4089,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
     </record>
     <record id="req_sd_ext_r13" model="devops.requirement">
         <field name="code">SD-EXT-R13</field>
-        <field name="name">GSettings defaults for the catalogues, terminal-claude-cmd, erplibre-*, network-*, device-auto-refresh-sec, icon-overrides, git sync, schema-version 1 and migration-done false</field>
+        <field name="name">GSettings defaults for the catalogues, terminal-claude-cmd, erplibre-*, network-*, device-auto-refresh-sec (unused), icon-overrides, git sync, schema-version 1 and migration-done false</field>
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="130" />
         <field name="moscow">must</field>
@@ -5018,7 +5018,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
     </record>
     <record id="req_sd_ext_r86" model="devops.requirement">
         <field name="code">SD-EXT-R86</field>
-        <field name="name">Re-scan USB and the device-auto-refresh-sec timer refresh the deck list</field>
+        <field name="name">Re-scan USB rescans the deck list, and the device menu holds no timer of its own</field>
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="910" />
         <field name="moscow">must</field>
@@ -5026,7 +5026,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="True" />
-        <field name="achievement">erplibre-home-gnome-extension:test/unit/device.test.js::Re-scan USB and the auto-refresh timer rescan the decks.</field>
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/device.test.js::Re-scan USB rescans the decks; a changed inventory rebuilds the menu: the USB watch of the inventory service (udev events, else its lsusb poll) keeps the list current. erplibre-home-gnome-extension:test/unit/device.test.js::the indicator holds no timer, whatever device-auto-refresh-sec says: the key stays in the schema, unread (SD-EXT-R92).</field>
         <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r87" model="devops.requirement">
@@ -5070,7 +5070,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
     </record>
     <record id="req_sd_ext_r90" model="devops.requirement">
         <field name="code">SD-EXT-R90</field>
-        <field name="name">The preferences bind the Pencil, ERPLibre, Network and Device settings</field>
+        <field name="name">The preferences bind the Pencil, ERPLibre and Network settings</field>
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="950" />
         <field name="moscow">must</field>
@@ -5078,7 +5078,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="True" />
-        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::the Pencil, ERPLibre, Network and Device keys are bound.</field>
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::the Pencil, ERPLibre and Network keys are bound.</field>
         <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r91" model="devops.requirement">
@@ -5091,22 +5091,22 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::Network: the CIDR ranges are added and removed in the page; erplibre-home-gnome-extension:test/unit/prefs.test.js::Paths, Media and Remote instances list their entries to delete.</field>
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::Network: the CIDR ranges are added and removed in the page; erplibre-home-gnome-extension:test/unit/prefs.test.js::Paths, Media and Remote instances list their entries to delete. The Paths group adds several folders at once through a folder chooser, one entry per folder not listed yet, labelled by its name: erplibre-home-gnome-extension:test/unit/prefs.test.js::Paths: Add folders… adds one entry per chosen folder, none twice; erplibre-home-gnome-extension:test/unit/pencil-helpers.test.js::addFolderEntries: one entry per new folder, labelled by its name.</field>
         <field name="missing">The Paths, Media and Remote groups of erplibre-home-gnome-extension:prefs.js list their entries with a delete button only: they offer no edit and no drag to reorder, and an entry is edited in the dialogs of the indicators.</field>
         <field name="notes">Origin: violated.</field>
     </record>
     <record id="req_sd_ext_r92" model="devops.requirement">
         <field name="code">SD-EXT-R92</field>
-        <field name="name">The Device preferences page lists the decks and has a refresh button</field>
+        <field name="name">Out of scope: a Device preferences page that lists the decks, and a timer that refreshes the device menu</field>
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="970" />
-        <field name="moscow">must</field>
-        <field name="devsecops_stage">test</field>
+        <field name="moscow">wont</field>
+        <field name="devsecops_stage">plan</field>
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="True" />
-        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::the Device page lists the decks and refreshes them: the page reads the decks through ListDevices of the extension's D-Bus interface, and says so when the extension does not answer.</field>
-        <field name="notes">Origin: violated; a unit test pins it.</field>
+        <field name="description">The device menu of the panel lists the decks and follows a deck plugged or unplugged through the USB watch of the inventory service (udev events, else its lsusb poll), and Re-scan USB scans at once (SD-EXT-R86). A preferences page that repeated that list let nothing be done with it, and the device-auto-refresh-sec timer it set showed nothing the watch did not already show: both are removed. The key stays in the schema, unread, so that an older settings file still imports.</field>
+        <field name="notes">Origin: documented only.</field>
     </record>
     <record id="req_sd_ext_r93" model="devops.requirement">
         <field name="code">SD-EXT-R93</field>
@@ -5124,7 +5124,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
     </record>
     <record id="req_sd_ext_r94" model="devops.requirement">
         <field name="code">SD-EXT-R94</field>
-        <field name="name">The Sync preferences page has a Sync now button</field>
+        <field name="name">The Sync preferences page has a Sync now button and a Browse… folder chooser for the sync repository path</field>
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="990" />
         <field name="moscow">must</field>
@@ -5132,7 +5132,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="True" />
-        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::Sync now pulls, imports, then commits and pushes; erplibre-home-gnome-extension:test/unit/prefs.test.js::a failed Sync now pull aborts the rebase and commits nothing.</field>
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::Sync now pulls, imports, then commits and pushes; erplibre-home-gnome-extension:test/unit/prefs.test.js::a failed Sync now pull aborts the rebase and commits nothing; erplibre-home-gnome-extension:test/unit/prefs.test.js::Sync: Browse… writes the chosen folder to git-sync-path.</field>
         <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r95" model="devops.requirement">
@@ -5399,7 +5399,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="True" />
-        <field name="achievement">erplibre-home-gnome-extension:test/manual.md is the release gate of the extension and follows the menus and the preferences as they are: no About item in the controller menu, Custom… asks its command, Add path offers its folder chooser.</field>
+        <field name="achievement">erplibre-home-gnome-extension:test/manual.md is the release gate of the extension and follows the menus and the preferences as they are: no About item in the controller menu, Custom… asks its command, Add path offers its folder chooser, the window has no Device page and device-auto-refresh-sec changes nothing, Pencil › Add folders… adds several paths at once, Sync › Browse… fills the sync repository path.</field>
         <field name="notes">Origin: documented only.</field>
     </record>
     <record id="req_sd_ext_r116" model="devops.requirement">
