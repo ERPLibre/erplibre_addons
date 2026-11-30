@@ -1158,6 +1158,91 @@ class TestRequirementUpgrade(TransactionCase):
                     ),
                 )
 
+    def test_an_upgrade_to_1_6_scans_on_open_only_past_the_hour(self):
+        # Le menu réseau ne lance une analyse à l'ouverture que si la
+        # dernière date de plus d'une heure, et Refresh scan analyse
+        # toujours : une base de la version 18.0.1.5.0 qui tient
+        # SD-EXT-R73 pour une analyse à chaque ouverture reçoit son nouveau
+        # nom et sa description dans les deux langues, la preuve renommée
+        # suit son test, et les preuves des tests ajoutés sont créées.
+        self.env["res.lang"]._activate_lang("fr_CA")
+        french = {
+            entry.msgid: entry.msgstr
+            for entry in polib.pofile(file_path("%s/i18n/fr_CA.po" % MODULE))
+        }
+        scan = self.env.ref("%s.req_sd_ext_r73" % MODULE)
+        scan.with_context(lang="en_US").write(
+            {
+                "name": "The scan runs when the menu opens",
+                "description": False,
+                "achievement": "An outdated way",
+            }
+        )
+        scan.with_context(lang="fr_CA").write(
+            {"name": "L'analyse s'exécute à l'ouverture du menu"}
+        )
+        sync = self.env.ref("%s.req_sd_ext_r94" % MODULE)
+        sync.with_context(lang="en_US").write(
+            {"name": "An outdated name", "achievement": "An outdated way"}
+        )
+        sync.with_context(lang="fr_CA").write({"name": "Un nom dépassé"})
+        cited = ("req_sd_ext_r74", "req_sd_ext_r76", "req_sd_ext_r91")
+        cited += ("req_sd_ext_r115",)
+        for xmlid in cited:
+            self.env.ref("%s.%s" % (MODULE, xmlid)).write(
+                {"achievement": "An outdated way"}
+            )
+        self.env.ref("%s.test_sd_ext_r73_1" % MODULE).write(
+            {
+                "reference": "erplibre-home-gnome-extension:test/unit/"
+                "network.test.js::opening the menu starts a scan"
+            }
+        )
+        added = tuple("test_sd_ext_r73_%d" % i for i in range(2, 9))
+        added += (
+            "test_sd_ext_r74_2",
+            "test_sd_ext_r76_2",
+            "test_sd_ext_r91_5",
+            "test_sd_ext_r94_4",
+        )
+        for xmlid in added:
+            self.env.ref("%s.%s" % (MODULE, xmlid)).unlink()
+        self._migrate("18.0.1.5.0", MIGRATION_1_6)
+        self.env["ir.module.module"]._load_module_terms([MODULE], ["fr_CA"])
+        self.env.invalidate_all()
+        for field in ("name", "description"):
+            with self.subTest(field=field):
+                text = self._in_file("req_sd_ext_r73", field, REQUIREMENTS)
+                self.assertEqual(scan.with_context(lang="en_US")[field], text)
+                self.assertEqual(
+                    scan.with_context(lang="fr_CA")[field], french[text]
+                )
+        self.assertIn("hour", scan.name)
+        self.assertIn("network-open-scan-age-sec", scan.description)
+        name = self._in_file("req_sd_ext_r94", "name", REQUIREMENTS)
+        self.assertEqual(sync.with_context(lang="en_US").name, name)
+        self.assertEqual(sync.with_context(lang="fr_CA").name, french[name])
+        for xmlid in ("req_sd_ext_r73", "req_sd_ext_r94") + cited:
+            with self.subTest(xmlid=xmlid):
+                self.assertEqual(
+                    self.env.ref("%s.%s" % (MODULE, xmlid)).achievement,
+                    self._in_file(xmlid, "achievement", REQUIREMENTS),
+                )
+        for xmlid in ("test_sd_ext_r73_1",) + added:
+            with self.subTest(xmlid=xmlid):
+                proof = self.env.ref("%s.%s" % (MODULE, xmlid))
+                self.assertEqual(
+                    proof.reference,
+                    self._in_file(xmlid, "reference", AUDIT_PROOFS),
+                )
+                self.assertEqual(
+                    proof.requirement_id,
+                    self.env.ref(
+                        "%s.%s"
+                        % (MODULE, self._in_file_ref(xmlid, "requirement_id"))
+                    ),
+                )
+
     def test_an_upgrade_from_1_5_brings_the_base_to_the_data_files(self):
         # Une base installée du premier 18.0.1.5.0 poussé ne repasse jamais
         # par la migration 18.0.1.5.0, qui a grandi depuis : la migration

@@ -5092,6 +5092,18 @@ msgstr ""
 "d'instance, start_server compris"
 
 #. module: erplibre_streamdeck_devops_requirement
+#: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r73
+msgid ""
+"Opening the network menu scans only when no scan has run, the last one found"
+" no network or ended over an hour ago; otherwise it shows the kept results, "
+"and Refresh scan always scans"
+msgstr ""
+"L'ouverture du menu réseau lance une analyse seulement si aucune n'a eu "
+"lieu, si la dernière n'a trouvé aucun réseau ou s'est terminée il y a plus "
+"d'une heure ; sinon le menu montre les résultats gardés, et Refresh scan "
+"analyse toujours"
+
+#. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_deploy_r39
 msgid ""
 "Options --stream-deck --no-enable --extension-only --with-extras --uninstall"
@@ -6431,10 +6443,12 @@ msgstr ""
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r94
 msgid ""
 "The Sync preferences page has a Sync now button and a Browse… folder chooser"
-" for the sync repository path"
+" for the sync repository path, opening on the current git-sync-path when it "
+"is an existing folder"
 msgstr ""
 "La page de préférences Sync a un bouton Sync now et un sélecteur de dossier "
-"Browse… pour le chemin du dépôt de synchronisation"
+"Browse… pour le chemin du dépôt de synchronisation, qui s'ouvre sur le git-"
+"sync-path courant quand c'est un dossier existant"
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_plugin_r108
@@ -8059,11 +8073,22 @@ msgstr ""
 "quand elle change, sans déclencheur sur les couches"
 
 #. module: erplibre_streamdeck_devops_requirement
-#: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r73
-msgid "The scan runs asynchronously when the menu opens and on manual refresh"
+#: model:devops.requirement,description:erplibre_streamdeck_devops_requirement.req_sd_ext_r73
+msgid ""
+"The scan runs asynchronously. The hour is network-open-scan-age-sec, 3600 "
+"seconds by default, on the Network › Options page of the preferences; 0 "
+"scans on every opening. The time of the last scan is kept on the indicator, "
+"not on disk, like the hosts it found: the first opening after a restart of "
+"GNOME Shell scans. The network-auto-refresh-sec timer keeps its own period "
+"(SD-EXT-R75)."
 msgstr ""
-"L'analyse s'exécute de façon asynchrone à l'ouverture du menu et au "
-"rafraîchissement manuel"
+"L'analyse s'exécute de façon asynchrone. Le délai d'une heure est network-"
+"open-scan-age-sec, 3600 secondes par défaut, dans la page Network › Options "
+"des préférences ; 0 lance une analyse à chaque ouverture. L'heure de la "
+"dernière analyse est gardée sur l'indicateur, pas sur le disque, comme les "
+"hôtes trouvés : la première ouverture après un redémarrage de GNOME Shell "
+"lance une analyse. La minuterie network-auto-refresh-sec garde sa propre "
+"période (SD-EXT-R75)."
 
 #. module: erplibre_streamdeck_devops_requirement
 #: model:devops.requirement,name:erplibre_streamdeck_devops_requirement.req_sd_ext_r70

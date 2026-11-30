@@ -4863,7 +4863,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
     </record>
     <record id="req_sd_ext_r73" model="devops.requirement">
         <field name="code">SD-EXT-R73</field>
-        <field name="name">The scan runs asynchronously when the menu opens and on manual refresh</field>
+        <field name="name">Opening the network menu scans only when no scan has run, the last one found no network or ended over an hour ago; otherwise it shows the kept results, and Refresh scan always scans</field>
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="770" />
         <field name="moscow">must</field>
@@ -4871,7 +4871,8 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="True" />
-        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::opening the menu starts a scan.</field>
+        <field name="description">The scan runs asynchronously. The hour is network-open-scan-age-sec, 3600 seconds by default, on the Network › Options page of the preferences; 0 scans on every opening. The time of the last scan is kept on the indicator, not on disk, like the hosts it found: the first opening after a restart of GNOME Shell scans. The network-auto-refresh-sec timer keeps its own period (SD-EXT-R75).</field>
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::the first opening of the menu starts a scan; erplibre-home-gnome-extension:test/unit/network.test.js::an opening within the hour starts no scan and keeps the results; erplibre-home-gnome-extension:test/unit/network.test.js::an opening an hour after the last scan starts one; erplibre-home-gnome-extension:test/unit/network.test.js::network-open-scan-age-sec bounds the age; 0 scans on every open; erplibre-home-gnome-extension:test/unit/network.test.js::Refresh scan scans even within the hour; erplibre-home-gnome-extension:test/unit/network.test.js::after a scan that found no network, an opening tries again. The key is bound on the Network page and defaults to 3600: erplibre-home-gnome-extension:test/unit/prefs.test.js::the Pencil, ERPLibre and Network keys are bound; erplibre-home-gnome-extension:test/unit/settings.test.js::the catalogue, indicator, sync and migration defaults.</field>
         <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r74" model="devops.requirement">
@@ -4884,7 +4885,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="True" />
-        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::the header shows the subnet, the last scan and the scanning state.</field>
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::the header shows the subnet, the last scan and the scanning state. An opening that starts no scan keeps the subnet and the time of the last scan in the header: erplibre-home-gnome-extension:test/unit/network.test.js::an opening within the hour starts no scan and keeps the results.</field>
         <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r75" model="devops.requirement">
@@ -4910,7 +4911,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="True" />
-        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::one scan at a time; destroy cancels the running one: a cancelled scan kills its nmap.</field>
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/network.test.js::one scan at a time; destroy cancels the running one: a cancelled scan kills its nmap. An opening of the menu during a scan starts no second one: erplibre-home-gnome-extension:test/unit/network.test.js::an opening during a scan starts no second one.</field>
         <field name="notes">Origin: long test needed; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r77" model="devops.requirement">
@@ -5091,7 +5092,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="False" />
-        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::Network: the CIDR ranges are added and removed in the page; erplibre-home-gnome-extension:test/unit/prefs.test.js::Paths, Media and Remote instances list their entries to delete. The Paths group adds several folders at once through a folder chooser, one entry per folder not listed yet, labelled by its name: erplibre-home-gnome-extension:test/unit/prefs.test.js::Paths: Add folders… adds one entry per chosen folder, none twice; erplibre-home-gnome-extension:test/unit/pencil-helpers.test.js::addFolderEntries: one entry per new folder, labelled by its name.</field>
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::Network: the CIDR ranges are added and removed in the page; erplibre-home-gnome-extension:test/unit/prefs.test.js::Paths, Media and Remote instances list their entries to delete. The Paths group adds several folders at once through a folder chooser, one entry per folder not listed yet, labelled by its name: erplibre-home-gnome-extension:test/unit/prefs.test.js::Paths: Add folders… adds one entry per chosen folder, none twice; erplibre-home-gnome-extension:test/unit/pencil-helpers.test.js::addFolderEntries: one entry per new folder, labelled by its name. The Paths group description says that Add folders… adds several folders labelled by their names and that Add path… in the Pencil menu adds one with a label: erplibre-home-gnome-extension:test/unit/prefs.test.js::Paths: the group says what Add folders… and Add path… add.</field>
         <field name="missing">The Paths, Media and Remote groups of erplibre-home-gnome-extension:prefs.js list their entries with a delete button only: they offer no edit and no drag to reorder, and an entry is edited in the dialogs of the indicators.</field>
         <field name="notes">Origin: violated.</field>
     </record>
@@ -5124,7 +5125,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
     </record>
     <record id="req_sd_ext_r94" model="devops.requirement">
         <field name="code">SD-EXT-R94</field>
-        <field name="name">The Sync preferences page has a Sync now button and a Browse… folder chooser for the sync repository path</field>
+        <field name="name">The Sync preferences page has a Sync now button and a Browse… folder chooser for the sync repository path, opening on the current git-sync-path when it is an existing folder</field>
         <field name="category_id" ref="cat_sd_ext" />
         <field name="sequence" eval="990" />
         <field name="moscow">must</field>
@@ -5132,7 +5133,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="True" />
-        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::Sync now pulls, imports, then commits and pushes; erplibre-home-gnome-extension:test/unit/prefs.test.js::a failed Sync now pull aborts the rebase and commits nothing; erplibre-home-gnome-extension:test/unit/prefs.test.js::Sync: Browse… writes the chosen folder to git-sync-path.</field>
+        <field name="achievement">erplibre-home-gnome-extension:test/unit/prefs.test.js::Sync now pulls, imports, then commits and pushes; erplibre-home-gnome-extension:test/unit/prefs.test.js::a failed Sync now pull aborts the rebase and commits nothing; erplibre-home-gnome-extension:test/unit/prefs.test.js::Sync: Browse… writes the chosen folder to git-sync-path; erplibre-home-gnome-extension:test/unit/prefs.test.js::Sync: Browse… opens on the current git-sync-path, if a folder.</field>
         <field name="notes">Origin: violated; a unit test pins it.</field>
     </record>
     <record id="req_sd_ext_r95" model="devops.requirement">
@@ -5399,7 +5400,7 @@ erplibre-home-gnome-extension:metadata.json declares shell-version 45 to 51, and
         <field name="accepted" eval="True" />
         <field name="approved" eval="True" />
         <field name="done" eval="True" />
-        <field name="achievement">erplibre-home-gnome-extension:test/manual.md is the release gate of the extension and follows the menus and the preferences as they are: no About item in the controller menu, Custom… asks its command, Add path offers its folder chooser, the window has no Device page and device-auto-refresh-sec changes nothing, Pencil › Add folders… adds several paths at once, Sync › Browse… fills the sync repository path.</field>
+        <field name="achievement">erplibre-home-gnome-extension:test/manual.md is the release gate of the extension and follows the menus and the preferences as they are: no About item in the controller menu, Custom… asks its command, Add path offers its folder chooser, the window has no Device page and device-auto-refresh-sec changes nothing, Pencil › Add folders… adds several paths at once, Sync › Browse… fills the sync repository path; the network menu scans on its first opening and not again within the hour, Refresh scan always scans, Paths shows the Add folders… / Add path… text, Sync › Browse… opens on the current path.</field>
         <field name="notes">Origin: documented only.</field>
     </record>
     <record id="req_sd_ext_r116" model="devops.requirement">

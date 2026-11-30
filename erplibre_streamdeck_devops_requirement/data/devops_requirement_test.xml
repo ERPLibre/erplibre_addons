@@ -4623,13 +4623,61 @@
         <field name="requirement_id" ref="req_sd_ext_r73" />
         <field name="sequence" eval="10" />
         <field name="kind">node_test</field>
-        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::opening the menu starts a scan</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::the first opening of the menu starts a scan</field>
+    </record>
+    <record id="test_sd_ext_r73_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r73" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::an opening within the hour starts no scan and keeps the results</field>
+    </record>
+    <record id="test_sd_ext_r73_3" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r73" />
+        <field name="sequence" eval="30" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::an opening an hour after the last scan starts one</field>
+    </record>
+    <record id="test_sd_ext_r73_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r73" />
+        <field name="sequence" eval="40" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::network-open-scan-age-sec bounds the age; 0 scans on every open</field>
+    </record>
+    <record id="test_sd_ext_r73_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r73" />
+        <field name="sequence" eval="50" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::Refresh scan scans even within the hour</field>
+    </record>
+    <record id="test_sd_ext_r73_6" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r73" />
+        <field name="sequence" eval="60" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::after a scan that found no network, an opening tries again</field>
+    </record>
+    <record id="test_sd_ext_r73_7" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r73" />
+        <field name="sequence" eval="70" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::the Pencil, ERPLibre and Network keys are bound</field>
+    </record>
+    <record id="test_sd_ext_r73_8" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r73" />
+        <field name="sequence" eval="80" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/settings.test.js::the catalogue, indicator, sync and migration defaults</field>
     </record>
     <record id="test_sd_ext_r74_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r74" />
         <field name="sequence" eval="10" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::the header shows the subnet, the last scan and the scanning state</field>
+    </record>
+    <record id="test_sd_ext_r74_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r74" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::an opening within the hour starts no scan and keeps the results</field>
     </record>
     <record id="test_sd_ext_r75_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r75" />
@@ -4642,6 +4690,12 @@
         <field name="sequence" eval="10" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::one scan at a time; destroy cancels the running one</field>
+    </record>
+    <record id="test_sd_ext_r76_2" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r76" />
+        <field name="sequence" eval="20" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/network.test.js::an opening during a scan starts no second one</field>
     </record>
     <record id="test_sd_ext_r77_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r77" />
@@ -4781,6 +4835,12 @@
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/pencil-helpers.test.js::addFolderEntries: one entry per new folder, labelled by its name</field>
     </record>
+    <record id="test_sd_ext_r91_5" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r91" />
+        <field name="sequence" eval="50" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::Paths: the group says what Add folders… and Add path… add</field>
+    </record>
     <record id="test_sd_ext_r93_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r93" />
         <field name="sequence" eval="10" />
@@ -4804,6 +4864,12 @@
         <field name="sequence" eval="30" />
         <field name="kind">node_test</field>
         <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::Sync: Browse… writes the chosen folder to git-sync-path</field>
+    </record>
+    <record id="test_sd_ext_r94_4" model="devops.requirement.test">
+        <field name="requirement_id" ref="req_sd_ext_r94" />
+        <field name="sequence" eval="40" />
+        <field name="kind">node_test</field>
+        <field name="reference">erplibre-home-gnome-extension:test/unit/prefs.test.js::Sync: Browse… opens on the current git-sync-path, if a folder</field>
     </record>
     <record id="test_sd_ext_r95_1" model="devops.requirement.test">
         <field name="requirement_id" ref="req_sd_ext_r95" />
