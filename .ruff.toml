@@ -1,0 +1,40 @@
+# Norme de formatage de ce dépôt : celle d'OCA (gabarit oca-addons-repo-template),
+# que script/maintenance/format_addon.py d'ERPLibre applique à ce dépôt.
+
+# La version du gabarit OCA : une autre version écrit un autre style, et ruff
+# refuse de charger ce fichier sous une autre version plutôt que de reformater.
+required-version = "==0.6.8"
+line-length = 88
+# Aucune target-version : la cible suit la série Odoo de la branche.
+
+[format]
+exclude = ["setup/*"]
+
+[lint]
+exclude = ["setup/*"]
+extend-select = ["B", "C90", "E501", "I", "UP"]
+
+[lint.per-file-ignores]
+# Un __init__.py d'addon liste ses modules : ni inutilisés, ni à trier.
+"__init__.py" = ["F401", "I001"]
+# Un manifeste est un dictionnaire nu, que bugbear prend pour une expression
+# sans effet.
+"__manifest__.py" = ["B018"]
+
+[lint.isort]
+section-order = [
+  "future",
+  "standard-library",
+  "third-party",
+  "odoo",
+  "odoo-addons",
+  "first-party",
+  "local-folder",
+]
+
+[lint.isort.sections]
+"odoo" = ["odoo"]
+"odoo-addons" = ["odoo.addons"]
+
+[lint.mccabe]
+max-complexity = 16
