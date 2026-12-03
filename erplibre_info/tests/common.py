@@ -695,11 +695,14 @@ class ErplibreInfoCase(TransactionCase):
         developer mode, and ``--dev``, which erplibre_info_git_fetch adds
         to them. ``["all"]`` is a ``dev_mode`` value no Odoo code reads
         once the options are parsed."""
-        with patch.dict(
-            config.options,
-            {
-                "erplibre_info_allow_server_actions": str(flag),
-                "dev_mode": ["all"] if dev else [],
-            },
-        ), patch.object(type(self.Run), "_is_debug_mode", lambda self_: debug):
+        with (
+            patch.dict(
+                config.options,
+                {
+                    "erplibre_info_allow_server_actions": str(flag),
+                    "dev_mode": ["all"] if dev else [],
+                },
+            ),
+            patch.object(type(self.Run), "_is_debug_mode", lambda self_: debug),
+        ):
             yield

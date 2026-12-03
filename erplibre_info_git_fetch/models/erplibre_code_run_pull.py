@@ -20,10 +20,12 @@ import json
 import os
 
 from markupsafe import Markup
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 from odoo.addons.erplibre_info import runner
+
 from .erplibre_code_run import EXIT_PLAN_CHANGED
 
 # Exit codes of « repo_pull.py ».

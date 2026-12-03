@@ -1,6 +1,7 @@
 # Copyright 2026 TechnoLibre - Mathieu Benoit
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 """Precheck, diagnostics and proven lower bounds. See 01 §4."""
+
 import math
 from math import comb
 
@@ -74,14 +75,11 @@ def _tau(n, m, w2, w3, avoid_repeat_table):
     if not avoid_repeat_table:
         return w2 * pair_floor(n, m)
     return min(
-        w3 * k + w2 * (comb(k, 2) + pair_floor(n - k, m - 1))
-        for k in range(n + 1)
+        w3 * k + w2 * (comb(k, 2) + pair_floor(n - k, m - 1)) for k in range(n + 1)
     )
 
 
-def precheck(
-    problem, options
-) -> tuple[int, tuple[Diagnostic, ...], tuple[int, ...]]:
+def precheck(problem, options) -> tuple[int, tuple[Diagnostic, ...], tuple[int, ...]]:
     """Return the weighted lower bound, the diagnostics and the targets.
 
     Blocking checks come first, in the only order that leaves all three
@@ -94,9 +92,7 @@ def precheck(
     """
     n = len(problem.persons)
     if n < 2:
-        diagnostic = Diagnostic(
-            "too_few_participants", "blocking", 0, {"persons": n}
-        )
+        diagnostic = Diagnostic("too_few_participants", "blocking", 0, {"persons": n})
         return (0, (diagnostic,), ())
 
     if not problem.tables:
@@ -149,8 +145,7 @@ def precheck(
         # Same sum with w1 = w2 = w3 = 1: the diagnostic below reports a
         # count of repeated meetings and returns, never a weighted cost.
         lbt_u = comb(rounds, 2) * sum(
-            _tau(target, m, 1, 1, options.avoid_repeat_table)
-            for target in open_targets
+            _tau(target, m, 1, 1, options.avoid_repeat_table) for target in open_targets
         )
 
     lower_bound = w1 * lb1 + max(w2 * lb2 + w3 * lb3, lbt)
@@ -170,14 +165,10 @@ def precheck(
                 )
     if options.avoid_repeat_neighbors and lb2 > 0:
         diagnostics.append(
-            Diagnostic(
-                "pairs_exhausted", "unavoidable", lb2, {"rounds": rounds}
-            )
+            Diagnostic("pairs_exhausted", "unavoidable", lb2, {"rounds": rounds})
         )
     if options.avoid_repeat_neighbors and lbt > w2 * lb2 + w3 * lb3:
-        diagnostics.append(
-            Diagnostic("tables_too_full", "unavoidable", lbt_u, {})
-        )
+        diagnostics.append(Diagnostic("tables_too_full", "unavoidable", lbt_u, {}))
     if options.avoid_repeat_table and lb3 > 0:
         diagnostics.append(
             Diagnostic(
@@ -193,14 +184,10 @@ def precheck(
         and (rounds - 1) * n_max / m >= 2
         and not design_applicable(problem, options, targets)
     ):
-        suggested = _suggested_tables(
-            m, n, rounds, capacities, options.min_table_size
-        )
+        suggested = _suggested_tables(m, n, rounds, capacities, options.min_table_size)
         if suggested is not None:
             diagnostics.append(
-                Diagnostic(
-                    "tight", "warning", 0, {"suggested_tables": suggested}
-                )
+                Diagnostic("tight", "warning", 0, {"suggested_tables": suggested})
             )
 
     return (lower_bound, tuple(diagnostics), tuple(targets))

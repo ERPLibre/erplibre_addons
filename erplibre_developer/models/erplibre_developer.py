@@ -3,13 +3,15 @@
 
 import os
 
-import odoo
 from lxml import etree
+
+import odoo
 from odoo import api, models
-from odoo.addons.erplibre_info import runner
-from odoo.addons.erplibre_info_git.models.erplibre_code_snapshot import safe_version
 from odoo.exceptions import AccessError, UserError
 from odoo.modules.module import get_manifest, get_module_path
+
+from odoo.addons.erplibre_info import runner
+from odoo.addons.erplibre_info_git.models.erplibre_code_snapshot import safe_version
 
 from .. import code, introspection
 

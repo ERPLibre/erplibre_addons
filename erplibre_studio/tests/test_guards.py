@@ -263,8 +263,9 @@ class TestGuards(StudioCase):
             {"change_ids": [(5, 0, 0)]},
             {"group_line_ids": [(5, 0, 0)]},
         ):
-            with self.subTest(vals=vals), self.assertRaisesRegex(
-                UserError, "developer mode"
+            with (
+                self.subTest(vals=vals),
+                self.assertRaisesRegex(UserError, "developer mode"),
             ):
                 project.write(vals)
         with self.assertRaisesRegex(UserError, "developer mode"):

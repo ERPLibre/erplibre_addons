@@ -18,9 +18,7 @@ class TestDevopsDockerImage(TransactionCase):
         self.assertEqual(image.name, "odoo:18.0")
 
     def test_name_with_different_repo_tag(self):
-        image = self._create_image(
-            {"repository": "postgres", "tag": "16"}
-        )
+        image = self._create_image({"repository": "postgres", "tag": "16"})
         self.assertEqual(image.name, "postgres:16")
 
     def test_name_updates_on_tag_change(self):
@@ -38,7 +36,5 @@ class TestDevopsDockerImage(TransactionCase):
         self.assertTrue(image.active)
 
     def test_name_with_empty_values(self):
-        image = self._create_image(
-            {"repository": False, "tag": False}
-        )
+        image = self._create_image({"repository": False, "tag": False})
         self.assertEqual(image.name, "False:False")

@@ -3,8 +3,9 @@ import os
 import shutil
 from unittest import mock
 
-from odoo.addons.code_generator import code_generator_data
 from odoo.tests.common import TransactionCase
+
+from odoo.addons.code_generator import code_generator_data
 
 
 class TestSyncWriterEmits(TransactionCase):
@@ -25,9 +26,7 @@ class TestSyncWriterEmits(TransactionCase):
         self.addCleanup(patcher.stop)
 
     def _generate(self):
-        dv_module = self.env["devops.cg.module"].create(
-            {"name": "test_sync_writer"}
-        )
+        dv_module = self.env["devops.cg.module"].create({"name": "test_sync_writer"})
         dv_model = self.env["devops.cg.model"].create(
             {
                 "name": "test.sync.entry",
@@ -60,9 +59,7 @@ class TestSyncWriterEmits(TransactionCase):
                 "model_id": dv_model.id,
                 "target_model": "project.project",
                 "bind_field_reverse": "project_id",
-                "binding_ids": [
-                    (0, 0, {"field_name": "name", "is_sync": True})
-                ],
+                "binding_ids": [(0, 0, {"field_name": "name", "is_sync": True})],
             }
         )
         cg_module = self.env["code.generator.module"].create(
@@ -113,9 +110,7 @@ class TestSyncWriterEmits(TransactionCase):
         self.assertIn("project.project", sync_xml)
 
         transform_py = self._read(writer, "models/sync_data_transform.py")
-        self.assertTrue(
-            transform_py, "models/sync_data_transform.py was not emitted"
-        )
+        self.assertTrue(transform_py, "models/sync_data_transform.py was not emitted")
         self.assertIn('_inherit = "sync.data.transform"', transform_py)
         self.assertIn("selection_add", transform_py)
         # ondelete fix: must be "set null", never "set default"

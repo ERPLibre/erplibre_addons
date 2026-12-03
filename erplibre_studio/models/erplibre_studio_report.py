@@ -5,6 +5,7 @@ import hashlib
 import json
 
 from markupsafe import Markup, escape
+
 from odoo import models
 from odoo.exceptions import UserError
 from odoo.tools import sql

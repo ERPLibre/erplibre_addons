@@ -28,12 +28,8 @@ class RotationState:
         indices whose target is nonzero. Finally allocates the counters.
         """
         sorted_persons = sorted(problem.persons, key=lambda person: person.key)
-        self.keys: tuple[int, ...] = tuple(
-            person.key for person in sorted_persons
-        )
-        self.numbers: tuple[int, ...] = tuple(
-            table.number for table in problem.tables
-        )
+        self.keys: tuple[int, ...] = tuple(person.key for person in sorted_persons)
+        self.numbers: tuple[int, ...] = tuple(table.number for table in problem.tables)
         self.targets: tuple[int, ...] = tuple(targets)
         self.open_tables: tuple[int, ...] = tuple(
             index for index, target in enumerate(self.targets) if target > 0
@@ -69,9 +65,7 @@ class RotationState:
         ]
         self.pos: list[list[int]] = [[-1] * self.N for _ in range(self.R)]
         self.meet: list[bytearray] = [bytearray(self.N) for _ in range(self.N)]
-        self.visits: list[bytearray] = [
-            bytearray(self.T) for _ in range(self.N)
-        ]
+        self.visits: list[bytearray] = [bytearray(self.T) for _ in range(self.N)]
 
     def place(self, r: int, p: int, t: int) -> None:
         """Seat p at table t in round r. O(table size).
@@ -149,14 +143,8 @@ class RotationState:
         Precondition: len(members[r][t]) == len(members[r][u]).
         """
         return self.w3 * (
-            sum(
-                self.visits[p][u] - self.visits[p][t] + 1
-                for p in self.members[r][t]
-            )
-            + sum(
-                self.visits[q][t] - self.visits[q][u] + 1
-                for q in self.members[r][u]
-            )
+            sum(self.visits[p][u] - self.visits[p][t] + 1 for p in self.members[r][t])
+            + sum(self.visits[q][t] - self.visits[q][u] + 1 for q in self.members[r][u])
         )
 
     def apply_label(self, r: int, t: int, u: int) -> None:

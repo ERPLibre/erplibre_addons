@@ -107,9 +107,10 @@ class TestServerActions(ErplibreInfoGitFetchCase):
             self.Run._cron_process()
         apply_run = self.Run.search([("run_type", "=", "apply")])
         self.assertEqual(apply_run.state, "done", apply_run.log)
-        with self.server_actions_allowed(dev=False), patch(
-            "odoo.service.server.restart"
-        ) as restart:
+        with (
+            self.server_actions_allowed(dev=False),
+            patch("odoo.service.server.restart") as restart,
+        ):
             action = apply_run.action_restart_upgrade()
             wizard = self.env["erplibre.code.confirm.wizard"].browse(action["res_id"])
             wizard.write(

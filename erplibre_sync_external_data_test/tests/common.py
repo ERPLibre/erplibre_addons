@@ -4,6 +4,7 @@ import os
 from unittest import mock
 
 import orjson
+
 from odoo.tests.common import TransactionCase
 
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
@@ -50,7 +51,6 @@ def load_file_b64(filename):
 
 
 class SyncTestBase(TransactionCase):
-
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -84,9 +84,7 @@ class SyncTestBase(TransactionCase):
         # enqueues the transform via with_delay() and the job never runs
         # inside a TransactionCase. Force synchronous execution so the
         # transform phase runs inline and its created records are asserted.
-        self.env = self.env(
-            context=dict(self.env.context, queue_job__no_delay=True)
-        )
+        self.env = self.env(context=dict(self.env.context, queue_job__no_delay=True))
         # _link_tracking_values in the parent module calls env.cr.commit()
         # which is forbidden inside TransactionCase (raises AssertionError).
         # Replace with no-op for test isolation.
@@ -113,9 +111,7 @@ class SyncTestBase(TransactionCase):
             {
                 "name": f"Test {filetype.upper()}",
                 "model_name": self.mirror_model,
-                "spreadsheet_extraction_metadata": orjson.dumps(
-                    metadata
-                ).decode(),
+                "spreadsheet_extraction_metadata": orjson.dumps(metadata).decode(),
             }
         )
 
@@ -135,9 +131,7 @@ class SyncTestBase(TransactionCase):
 
     def _assert_all_entities_linked(self, entries):
         for entry in entries:
-            self.assertTrue(
-                entry.partner_id, f"{entry.project_code}: missing partner"
-            )
+            self.assertTrue(entry.partner_id, f"{entry.project_code}: missing partner")
             self.assertTrue(
                 entry.crm_lead_id, f"{entry.project_code}: missing crm.lead"
             )
@@ -145,9 +139,5 @@ class SyncTestBase(TransactionCase):
                 entry.sale_order_id,
                 f"{entry.project_code}: missing sale.order",
             )
-            self.assertTrue(
-                entry.project_id, f"{entry.project_code}: missing project"
-            )
-            self.assertTrue(
-                entry.invoice_id, f"{entry.project_code}: missing invoice"
-            )
+            self.assertTrue(entry.project_id, f"{entry.project_code}: missing project")
+            self.assertTrue(entry.invoice_id, f"{entry.project_code}: missing invoice")

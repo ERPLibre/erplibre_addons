@@ -75,9 +75,7 @@ class TestDevopsExecBundle(TransactionCase):
 
     def test_parent_child_relation(self):
         parent = self._create_bundle({"description": "Parent"})
-        child = self._create_bundle(
-            {"description": "Child", "parent_id": parent.id}
-        )
+        child = self._create_bundle({"description": "Child", "parent_id": parent.id})
         self.assertEqual(child.parent_id, parent)
         self.assertIn(child, parent.child_ids)
 
@@ -87,12 +85,8 @@ class TestDevopsExecBundle(TransactionCase):
 
     def test_get_parent_root_nested(self):
         root = self._create_bundle({"description": "Root"})
-        mid = self._create_bundle(
-            {"description": "Mid", "parent_id": root.id}
-        )
-        leaf = self._create_bundle(
-            {"description": "Leaf", "parent_id": mid.id}
-        )
+        mid = self._create_bundle({"description": "Mid", "parent_id": root.id})
+        leaf = self._create_bundle({"description": "Leaf", "parent_id": mid.id})
         self.assertEqual(leaf.get_parent_root(), root)
 
     # ── get_last_exec ──

@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from lxml import etree
+
 from odoo.tests import new_test_user, tagged
 
 from ..models.erplibre_studio_project import EXCLUDE_KEY, PREVIEW_KEY

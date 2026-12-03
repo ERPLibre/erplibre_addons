@@ -1,7 +1,7 @@
 # Part of TechnoLibre. See LICENSE file for full copyright and licensing details.
 import logging
 
-from odoo import api, fields, models, _
+from odoo import _, api, fields, models
 
 _logger = logging.getLogger(__name__)
 
@@ -93,13 +93,21 @@ class ErplibreSmsDispatch(models.Model):
     batch_id = fields.Char("Lot d'envoi", index=True, readonly=True)
     number = fields.Char("Numero", required=True, readonly=True)
     body = fields.Text("Contenu", readonly=True)
-    partner_id = fields.Many2one("res.partner", "Destinataire", readonly=True, ondelete="set null")
+    partner_id = fields.Many2one(
+        "res.partner", "Destinataire", readonly=True, ondelete="set null"
+    )
     company_id = fields.Many2one("res.company", "Societe", required=True, readonly=True)
-    gateway_id = fields.Many2one("erplibre.sms.gateway", "Passerelle", readonly=True, ondelete="set null")
+    gateway_id = fields.Many2one(
+        "erplibre.sms.gateway", "Passerelle", readonly=True, ondelete="set null"
+    )
 
     # Audit : conserve ici parce que `sms.sms` ne survit pas.
-    requested_by_uid = fields.Many2one("res.users", "Demande par", readonly=True, ondelete="set null")
-    requested_at = fields.Datetime("Demande le", readonly=True, default=fields.Datetime.now)
+    requested_by_uid = fields.Many2one(
+        "res.users", "Demande par", readonly=True, ondelete="set null"
+    )
+    requested_at = fields.Datetime(
+        "Demande le", readonly=True, default=fields.Datetime.now
+    )
 
     state = fields.Selection(
         [
@@ -110,7 +118,11 @@ class ErplibreSmsDispatch(models.Model):
             ("failed", "Echec"),
             ("expired", "Expire sans envoi"),
         ],
-        "Etat", default="queued", required=True, readonly=True, index=True,
+        "Etat",
+        default="queued",
+        required=True,
+        readonly=True,
+        index=True,
     )
     #: Numero de sequence du dernier rapport applique, attribue par le telephone.
     #: Un rapport dont la sequence n'est pas strictement superieure est ignore :
@@ -122,9 +134,11 @@ class ErplibreSmsDispatch(models.Model):
 
     published_at = fields.Datetime("Remis au telephone le", readonly=True)
     send_deadline = fields.Datetime(
-        "Echeance d'envoi", readonly=True, index=True,
+        "Echeance d'envoi",
+        readonly=True,
+        index=True,
         help="Passe cette date sans confirmation du telephone, l'envoi est declare expire "
-             "et une alerte est levee. C'est le seul filet qui empeche un silence indefini.",
+        "et une alerte est levee. C'est le seul filet qui empeche un silence indefini.",
     )
     submitted_at = fields.Datetime("Remis au reseau le", readonly=True)
     delivered_at = fields.Datetime("Recu le", readonly=True)
@@ -132,15 +146,18 @@ class ErplibreSmsDispatch(models.Model):
 
     segments_total = fields.Integer("Segments", readonly=True, default=0)
     encoding = fields.Selection(
-        [("gsm7", "GSM-7"), ("ucs2", "UCS-2")], "Encodage", readonly=True,
+        [("gsm7", "GSM-7"), ("ucs2", "UCS-2")],
+        "Encodage",
+        readonly=True,
         help="Un message contenant un caractere hors alphabet GSM 03.38 -- dont "
-             "le « c » cedille minuscule -- bascule en UCS-2 et tombe a "
-             "70 caracteres par segment au lieu de 160.",
+        "le « c » cedille minuscule -- bascule en UCS-2 et tombe a "
+        "70 caracteres par segment au lieu de 160.",
     )
     android_code = fields.Char(
-        "Code Android", readonly=True,
+        "Code Android",
+        readonly=True,
         help="Code brut renvoye par le telephone. Conserve ici parce que le cœur "
-             "d'Odoo aplatit tout code inconnu en « Unknown error ».",
+        "d'Odoo aplatit tout code inconnu en « Unknown error ».",
     )
     failure_reason = fields.Char("Detail de l'echec", readonly=True)
     device_id = fields.Char("Appareil", readonly=True, index=True)
@@ -152,8 +169,15 @@ class ErplibreSmsDispatch(models.Model):
     # ------------------------------------------------------------------
     # Machine a etats
     # ------------------------------------------------------------------
-    def _apply_event(self, state, seq=None, android_code=None, reason=None,
-                     device_id=None, event_time=None):
+    def _apply_event(
+        self,
+        state,
+        seq=None,
+        android_code=None,
+        reason=None,
+        device_id=None,
+        event_time=None,
+    ):
         """Applique un rapport de la passerelle, si et seulement s'il progresse.
 
         Retourne True si l'evenement a ete applique, False s'il a ete ignore.
@@ -174,13 +198,17 @@ class ErplibreSmsDispatch(models.Model):
         """
         self.ensure_one()
         if state not in STATE_RANK:
-            _logger.warning("erplibre_mobile_gateway: etat inconnu %r pour %s", state, self.sms_uuid)
+            _logger.warning(
+                "erplibre_mobile_gateway: etat inconnu %r pour %s", state, self.sms_uuid
+            )
             return False
 
         if self.state in TERMINAL_STATES:
             _logger.info(
                 "erplibre_mobile_gateway: rapport %r ignore pour %s, deja terminal en %r",
-                state, self.sms_uuid, self.state,
+                state,
+                self.sms_uuid,
+                self.state,
             )
             return False
 
@@ -190,14 +218,19 @@ class ErplibreSmsDispatch(models.Model):
         elif seq <= self.report_seq:
             _logger.info(
                 "erplibre_mobile_gateway: rapport %r ignore pour %s, sequence %s <= %s",
-                state, self.sms_uuid, seq, self.report_seq,
+                state,
+                self.sms_uuid,
+                seq,
+                self.report_seq,
             )
             return False
 
         if STATE_RANK[state] < STATE_RANK[self.state]:
             _logger.info(
                 "erplibre_mobile_gateway: rapport %r ignore pour %s, regression depuis %r",
-                state, self.sms_uuid, self.state,
+                state,
+                self.sms_uuid,
+                self.state,
             )
             return False
 
@@ -228,7 +261,9 @@ class ErplibreSmsDispatch(models.Model):
         ce qui rend la mise a jour asynchrone possible.
         """
         self.ensure_one()
-        tracker = self.env["sms.tracker"].search([("sms_uuid", "=", self.sms_uuid)], limit=1)
+        tracker = self.env["sms.tracker"].search(
+            [("sms_uuid", "=", self.sms_uuid)], limit=1
+        )
         if not tracker:
             return
         if state == "submitted":
@@ -240,7 +275,9 @@ class ErplibreSmsDispatch(models.Model):
                 android_code or "", "expired" if state == "expired" else "not_delivered"
             )
             tracker.with_context(
-                sms_known_failure_reason=reason or android_code or _("Passerelle mobile")
+                sms_known_failure_reason=reason
+                or android_code
+                or _("Passerelle mobile")
             )._action_update_from_provider_error(provider_error)
 
     # ------------------------------------------------------------------
@@ -253,10 +290,13 @@ class ErplibreSmsDispatch(models.Model):
         Sans ce cron, un telephone eteint produit un silence indefini : Odoo
         croit avoir envoye, personne n'a rien recu, et rien ne l'indique.
         """
-        stale = self.search([
-            ("state", "in", ["queued", "published"]),
-            ("send_deadline", "<=", fields.Datetime.now()),
-        ], limit=1000)
+        stale = self.search(
+            [
+                ("state", "in", ["queued", "published"]),
+                ("send_deadline", "<=", fields.Datetime.now()),
+            ],
+            limit=1000,
+        )
         for dispatch in stale:
             dispatch._apply_event(
                 "expired",
@@ -298,9 +338,7 @@ class ErplibreSmsDispatch(models.Model):
 
         orphelins = stale.filtered(lambda d: not d.gateway_id)
         for societe in orphelins.company_id:
-            concernes = orphelins.filtered(
-                lambda d, s=societe: d.company_id == s
-            )
+            concernes = orphelins.filtered(lambda d, s=societe: d.company_id == s)
             passerelle = self.env["erplibre.sms.gateway"]._for_company(societe)
             if not passerelle:
                 # Rien a alerter : le dire, plutot que de choisir une

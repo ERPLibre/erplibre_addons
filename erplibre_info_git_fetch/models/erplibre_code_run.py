@@ -15,6 +15,7 @@ import json
 import logging
 
 from markupsafe import Markup
+
 from odoo import api, fields, models, release
 from odoo.exceptions import UserError
 from odoo.tools import config

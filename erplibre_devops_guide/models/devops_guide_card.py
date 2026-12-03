@@ -104,8 +104,7 @@ class DevopsGuideCard(models.Model):
         ondelete="set null",
         index=True,
         help=(
-            "The card shows this requirement's code, level, stage and test "
-            "state."
+            "The card shows this requirement's code, level, stage and test " "state."
         ),
     )
     tour_name = fields.Char(
@@ -182,9 +181,7 @@ class DevopsGuideCard(models.Model):
             return True
         if self.action_xmlid:
             try:
-                action = self.env.ref(
-                    self.action_xmlid, raise_if_not_found=False
-                )
+                action = self.env.ref(self.action_xmlid, raise_if_not_found=False)
             except ValueError:
                 # Identifiant sans module (« action » au lieu de
                 # « module.action ») : `env.ref` le refuse en levant.
@@ -192,18 +189,12 @@ class DevopsGuideCard(models.Model):
             if not action or not action._name.startswith("ir.actions."):
                 return False
             action = action.sudo()
-            groups = (
-                action.groups_id if "groups_id" in action._fields else None
-            )
+            groups = action.groups_id if "groups_id" in action._fields else None
             if groups and not (groups & self.env.user.groups_id):
                 return False
-            res_model = (
-                action.res_model if "res_model" in action._fields else False
-            )
+            res_model = action.res_model if "res_model" in action._fields else False
             if res_model:
-                return res_model in self.env and self.env[
-                    res_model
-                ].has_access("read")
+                return res_model in self.env and self.env[res_model].has_access("read")
             return True
         if self.count_model:
             return self.count_model in self.env and self.env[
@@ -227,9 +218,7 @@ class DevopsGuideCard(models.Model):
             requirement._fields["moscow"]._description_selection(self.env)
         )
         stage_labels = dict(
-            requirement._fields["devsecops_stage"]._description_selection(
-                self.env
-            )
+            requirement._fields["devsecops_stage"]._description_selection(self.env)
         )
         state_labels = dict(
             requirement._fields["test_state"]._description_selection(self.env)

@@ -65,9 +65,7 @@ class TestGuideRequirement(TransactionCase):
             {"guide_id": cls.guide.id, "kind": "cards", "title": "S"}
         )
         cls.card_req = cls._card("Linked", requirement_id=cls.requirement.id)
-        cls.card_bare = cls._card(
-            "Bare", requirement_id=cls.bare_requirement.id
-        )
+        cls.card_bare = cls._card("Bare", requirement_id=cls.bare_requirement.id)
         cls.card_plain = cls._card("Plain")
         cls.internal = new_test_user(
             cls.env, login="zz_guide_internal", groups="base.group_user"
@@ -104,9 +102,7 @@ class TestGuideRequirement(TransactionCase):
 
     def test_card_without_requirement_has_empty_keys(self):
         card = self._page_cards(self.internal)["Plain"]
-        self.assertEqual(
-            card["requirement"], dict.fromkeys(REQUIREMENT_KEYS, "")
-        )
+        self.assertEqual(card["requirement"], dict.fromkeys(REQUIREMENT_KEYS, ""))
 
     def test_bare_requirement_renders_strings(self):
         requirement = self._page_cards(self.internal)["Bare"]["requirement"]
@@ -146,9 +142,7 @@ class TestGuideRequirement(TransactionCase):
         self.assertEqual(requirement["stage_label"], "Operate")
 
     def test_has_guide_follows_the_guide_field(self):
-        detail = self.env["devops.guide"].create(
-            {"name": "Detail", "title": "Detail"}
-        )
+        detail = self.env["devops.guide"].create({"name": "Detail", "title": "Detail"})
         self.requirement.guide_id = detail
         requirement = self._page_cards(self.internal)["Linked"]["requirement"]
         self.assertIs(requirement["has_guide"], True)
@@ -169,9 +163,7 @@ class TestGuideRequirement(TransactionCase):
         lead_group = self.env["res.groups"].create(
             {"name": "zz_lead", "implied_ids": [(4, reader_group.id)]}
         )
-        lead = new_test_user(
-            self.env, login="zz_guide_lead", groups="base.group_user"
-        )
+        lead = new_test_user(self.env, login="zz_guide_lead", groups="base.group_user")
         lead.groups_id = [(4, lead_group.id)]
         self.card_plain.groups_id = reader_group
         self.assertIn("Plain", self._page_cards(lead))
@@ -218,18 +210,14 @@ class TestGuideRequirement(TransactionCase):
             }
         )
         card = self._page_cards(self.internal)["Linked"]
-        self.assertEqual(
-            card["requirement"], dict.fromkeys(REQUIREMENT_KEYS, "")
-        )
+        self.assertEqual(card["requirement"], dict.fromkeys(REQUIREMENT_KEYS, ""))
         self.assertEqual(card["tour_name"], "")
         self.card_req.tour_name = "zz_card_tour"
         card = self._page_cards(self.internal)["Linked"]
         self.assertEqual(card["tour_name"], "zz_card_tour")
 
     def test_no_tour_renders_an_empty_string(self):
-        self.assertEqual(
-            self._page_cards(self.internal)["Plain"]["tour_name"], ""
-        )
+        self.assertEqual(self._page_cards(self.internal)["Plain"]["tour_name"], "")
 
     def test_tour_label_falls_back_to_a_default(self):
         cards = self._page_cards(self.internal)
@@ -300,27 +288,17 @@ class TestGuideRequirement(TransactionCase):
             "devops.guide",
             self.env.ref("base.group_system"),
         )
-        self.assertEqual(
-            self._button(self.internal, action_xmlid=xmlid), ("", "")
-        )
-        self.assertEqual(
-            self._button(self.admin, action_xmlid=xmlid), (xmlid, "Open")
-        )
+        self.assertEqual(self._button(self.internal, action_xmlid=xmlid), ("", ""))
+        self.assertEqual(self._button(self.admin, action_xmlid=xmlid), (xmlid, "Open"))
 
     def test_action_on_an_unreadable_model_removes_the_button(self):
         # L'utilisateur interne ne lit pas les paramètres système.
         xmlid = self._action("zz_action_params", "ir.config_parameter")
-        self.assertEqual(
-            self._button(self.internal, action_xmlid=xmlid), ("", "")
-        )
-        self.assertEqual(
-            self._button(self.admin, action_xmlid=xmlid), (xmlid, "Open")
-        )
+        self.assertEqual(self._button(self.internal, action_xmlid=xmlid), ("", ""))
+        self.assertEqual(self._button(self.admin, action_xmlid=xmlid), (xmlid, "Open"))
 
     def test_unreadable_counted_model_removes_the_button(self):
-        label = self._button(self.internal, count_model="ir.config_parameter")[
-            1
-        ]
+        label = self._button(self.internal, count_model="ir.config_parameter")[1]
         self.assertEqual(label, "")
 
     def test_removed_action_does_not_fall_back_to_the_counted_model(self):
@@ -402,8 +380,6 @@ class TestGuideRequirementFrCA(TransactionCase):
         card = page["sections"][0]["cards"][0]
         self.assertEqual(page["tour_label"], "Lancer la visite")
         self.assertEqual(card["tour_label"], "Me montrer")
-        self.assertEqual(
-            card["requirement"]["moscow_label"], "Doit (essentiel)"
-        )
+        self.assertEqual(card["requirement"]["moscow_label"], "Doit (essentiel)")
         self.assertEqual(card["requirement"]["stage_label"], "Planification")
         self.assertEqual(card["requirement"]["test_state_label"], "Aucun test")

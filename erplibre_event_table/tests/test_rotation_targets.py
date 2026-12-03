@@ -1,5 +1,7 @@
 # Copyright 2026 TechnoLibre - Mathieu Benoit
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
+from odoo.tests.common import BaseCase
+
 from odoo.addons.erplibre_event_table.rotation import (
     Options,
     Person,
@@ -10,7 +12,6 @@ from odoo.addons.erplibre_event_table.rotation import (
     table_targets,
     validate_problem,
 )
-from odoo.tests.common import BaseCase
 
 
 class TestRotationTargets(BaseCase):
@@ -66,9 +67,7 @@ class TestRotationTargets(BaseCase):
 
     def test_normalize_company_gives_one_key_to_two_spellings(self):
         self.assertEqual(normalize_company("ACME Inc."), "acme inc")
-        self.assertEqual(
-            normalize_company("ACME Inc."), normalize_company("acme  inc")
-        )
+        self.assertEqual(normalize_company("ACME Inc."), normalize_company("acme  inc"))
 
     def test_normalize_company_turns_an_empty_label_into_none(self):
         self.assertIsNone(normalize_company(None))

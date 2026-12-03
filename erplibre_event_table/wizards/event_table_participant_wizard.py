@@ -54,9 +54,7 @@ class EventTableParticipantWizard(models.TransientModel):
         self.ensure_one()
         plan = self.plan_id
         if not plan:
-            plan = self.env["event.table.plan"].create(
-                {"event_id": self.event_id.id}
-            )
+            plan = self.env["event.table.plan"].create({"event_id": self.event_id.id})
         states = self._registration_states()
         # event.registration orders "id desc": sorting ascending restores
         # booking order, so the earliest registration of a shared booker

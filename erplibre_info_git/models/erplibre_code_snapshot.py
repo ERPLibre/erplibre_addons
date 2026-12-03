@@ -13,6 +13,7 @@ from odoo.exceptions import UserError
 from odoo.modules.module import adapt_version, get_module_path
 
 from odoo.addons.erplibre_info import runner
+
 from .erplibre_code_run import TRIGGERS
 
 _logger = logging.getLogger(__name__)

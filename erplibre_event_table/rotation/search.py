@@ -4,6 +4,7 @@
 
 See 01 S7 and recherche/algorithme.md S7.
 """
+
 import random
 import time
 
@@ -13,21 +14,14 @@ from .state import RotationState
 def _conflict_pool(state: RotationState) -> list[tuple[int, int]]:
     """Return every (round, person) pair with a nonzero local cost."""
     return [
-        (r, p)
-        for r in range(state.R)
-        for p in range(state.N)
-        if state.local_cost(r, p)
+        (r, p) for r in range(state.R) for p in range(state.N) if state.local_cost(r, p)
     ]
 
 
 def _same_size_open_tables(state: RotationState, r: int, t: int) -> list[int]:
     """Return the open tables of round r seating as many people as t."""
     size = len(state.members[r][t])
-    return [
-        u
-        for u in state.open_tables
-        if u != t and len(state.members[r][u]) == size
-    ]
+    return [u for u in state.open_tables if u != t and len(state.members[r][u]) == size]
 
 
 def _accept(delta: int, rng: random.Random) -> bool:
@@ -91,9 +85,7 @@ def _try_swap_move(
     return best_delta, u
 
 
-def _kick(
-    state: RotationState, rng: random.Random, count: int, cost: int
-) -> int:
+def _kick(state: RotationState, rng: random.Random, count: int, cost: int) -> int:
     """Apply `count` random person swaps and return the resulting cost.
 
     Meant to shake the plan out of a stall. A draw that would swap a
@@ -170,12 +162,7 @@ def search(
 
         t = state.table_of[r][p]
         same_size = _same_size_open_tables(state, r, t)
-        if (
-            state.w3
-            and state.visits[p][t] >= 2
-            and same_size
-            and rng.randrange(2)
-        ):
+        if state.w3 and state.visits[p][t] >= 2 and same_size and rng.randrange(2):
             move = _try_label_move(state, rng, r, t, same_size)
         else:
             move = _try_swap_move(state, rng, r, p, t, sample)

@@ -8,9 +8,7 @@ class TestDevopsSystem(TransactionCase):
     Does not test SSH/subprocess methods to avoid side effects."""
 
     def test_create_local(self):
-        system = self.env["devops.system"].create(
-            {"method": "local"}
-        )
+        system = self.env["devops.system"].create({"method": "local"})
         self.assertEqual(system.method, "local")
         self.assertTrue(system.active)
 
@@ -42,22 +40,16 @@ class TestDevopsSystem(TransactionCase):
             self.assertEqual(local.method, "local")
 
     def test_system_nginx_conf_relation(self):
-        system = self.env["devops.system"].create(
-            {"method": "local"}
-        )
+        system = self.env["devops.system"].create({"method": "local"})
         # Verify the one2many relation exists
         self.assertFalse(system.system_nginx_site_conf_ids)
 
     def test_system_workspace_relation(self):
-        system = self.env["devops.system"].create(
-            {"method": "local"}
-        )
+        system = self.env["devops.system"].create({"method": "local"})
         self.assertFalse(system.devops_workspace_ids)
 
     def test_system_docker_fields_defaults(self):
-        system = self.env["devops.system"].create(
-            {"method": "local"}
-        )
+        system = self.env["devops.system"].create({"method": "local"})
         # Docker fields should be False by default
         self.assertFalse(system.docker_is_installed)
         self.assertFalse(system.docker_daemon_is_running)

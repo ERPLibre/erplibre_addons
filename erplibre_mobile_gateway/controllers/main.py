@@ -8,11 +8,12 @@ protegee du rejeu par un nonce a usage unique.
 C'est volontairement plus strict que la route `/sms/status` du module coeur, qui
 est `auth="public"` et n'a AUCUNE verification de signature.
 """
+
 import json
 import logging
 import time
 
-from odoo import http, fields, _
+from odoo import _, fields, http
 from odoo.http import request
 
 from ..tools import signature
@@ -25,7 +26,6 @@ def _fail(status, message):
 
 
 class ErplibreSmsController(http.Controller):
-
     def _authenticate(self):
         """Verifie signature, fraicheur et nonce. Retourne (payload, gateway) ou (None, reponse)."""
         raw = request.httprequest.get_data()
@@ -33,8 +33,10 @@ class ErplibreSmsController(http.Controller):
 
         try:
             if not signature.verify(raw, header):
-                _logger.warning("erplibre_mobile_gateway: signature invalide depuis %s",
-                                request.httprequest.remote_addr)
+                _logger.warning(
+                    "erplibre_mobile_gateway: signature invalide depuis %s",
+                    request.httprequest.remote_addr,
+                )
                 return None, _fail(403, "invalid signature")
         except signature.MissingSecret as exc:
             _logger.error("erplibre_mobile_gateway: %s", exc)
@@ -51,15 +53,23 @@ class ErplibreSmsController(http.Controller):
         except (TypeError, ValueError):
             return None, _fail(400, "missing ts")
         if skew > signature.MAX_CLOCK_SKEW:
-            _logger.warning("erplibre_mobile_gateway: horodatage hors fenetre (%ss)", int(skew))
+            _logger.warning(
+                "erplibre_mobile_gateway: horodatage hors fenetre (%ss)", int(skew)
+            )
             return None, _fail(403, "stale timestamp")
 
         device_id = payload.get("device")
-        if not request.env["erplibre.sms.nonce"].sudo()._consume(payload.get("nonce"), device_id):
+        if (
+            not request.env["erplibre.sms.nonce"]
+            .sudo()
+            ._consume(payload.get("nonce"), device_id)
+        ):
             return None, _fail(409, "replayed nonce")
 
-        gateway = request.env["erplibre.sms.gateway"].sudo().search(
-            [("device_id", "=", device_id)], limit=1
+        gateway = (
+            request.env["erplibre.sms.gateway"]
+            .sudo()
+            .search([("device_id", "=", device_id)], limit=1)
         )
         if not gateway:
             _logger.warning("erplibre_mobile_gateway: appareil inconnu %r", device_id)
@@ -67,7 +77,9 @@ class ErplibreSmsController(http.Controller):
         return (payload, gateway), None
 
     # ------------------------------------------------------------------
-    @http.route("/erplibre_sms/report", type="http", auth="public", methods=["POST"], csrf=False)
+    @http.route(
+        "/erplibre_sms/report", type="http", auth="public", methods=["POST"], csrf=False
+    )
     def report(self, **kwargs):
         """Rapports d'etat d'envoi remontes par le telephone."""
         authenticated, error = self._authenticate()
@@ -133,11 +145,17 @@ class ErplibreSmsController(http.Controller):
             # Le telephone envoie a nouveau : la panne est terminee.
             gateway._clear_alarm()
 
-        return request.make_json_response({
-            "ok": True, "applied": applied, "ignored": ignored,
-            "unknown": unknown, "malformed": malformed,
-            "calls_applied": calls_applied, "calls_created": calls_created,
-        })
+        return request.make_json_response(
+            {
+                "ok": True,
+                "applied": applied,
+                "ignored": ignored,
+                "unknown": unknown,
+                "malformed": malformed,
+                "calls_applied": calls_applied,
+                "calls_created": calls_created,
+            }
+        )
 
     # ------------------------------------------------------------------
     def _apply_call_events(self, events, gateway):
@@ -167,16 +185,18 @@ class ErplibreSmsController(http.Controller):
                 numero = (event.get("number") or "").strip()
                 if not numero:
                     continue
-                appel = Call.create({
-                    "call_uuid": uuid,
-                    "number": numero,
-                    "direction": "in" if event.get("direction") == "in" else "out",
-                    "source": event.get("source") or "manual",
-                    "company_id": gateway.company_id.id,
-                    "gateway_id": gateway.id,
-                    "device_id": gateway.device_id,
-                    "state": "queued",
-                })
+                appel = Call.create(
+                    {
+                        "call_uuid": uuid,
+                        "number": numero,
+                        "direction": "in" if event.get("direction") == "in" else "out",
+                        "source": event.get("source") or "manual",
+                        "company_id": gateway.company_id.id,
+                        "gateway_id": gateway.id,
+                        "device_id": gateway.device_id,
+                        "state": "queued",
+                    }
+                )
                 created += 1
                 # A la NAISSANCE de l'appel, pas a sa fin : l'interet d'afficher
                 # la fiche de l'appelant est de l'avoir sous les yeux pendant
@@ -211,7 +231,9 @@ class ErplibreSmsController(http.Controller):
         return applied, created
 
     # ------------------------------------------------------------------
-    @http.route("/erplibre_sms/poll", type="http", auth="public", methods=["POST"], csrf=False)
+    @http.route(
+        "/erplibre_sms/poll", type="http", auth="public", methods=["POST"], csrf=False
+    )
     def poll(self, **kwargs):
         """Le telephone demande s'il y a des SMS a envoyer.
 
@@ -238,7 +260,8 @@ class ErplibreSmsController(http.Controller):
         if dispatches:
             _logger.info(
                 "erplibre_mobile_gateway: %s SMS remis a la passerelle %s",
-                len(dispatches), gateway.device_id,
+                len(dispatches),
+                gateway.device_id,
             )
 
         # Les appels voyagent par le MEME echange que les SMS : un telephone
@@ -247,25 +270,33 @@ class ErplibreSmsController(http.Controller):
         calls = request.env["erplibre.mobile.call"].sudo()._claim_pending(gateway)
         if calls:
             _logger.info(
-                "erplibre_mobile_gateway: %s appel(s) remis a la"
-                " passerelle %s",
-                len(calls), gateway.device_id,
+                "erplibre_mobile_gateway: %s appel(s) remis a la" " passerelle %s",
+                len(calls),
+                gateway.device_id,
             )
 
-        return request.make_json_response({
-            "ok": True,
-            "server_time": int(time.time()),
-            # Le serveur pilote le rythme : on peut ralentir une passerelle
-            # bavarde ou l'accelerer, sans toucher au telephone.
-            "poll_interval": gateway.poll_interval_seconds,
-            "segments_per_minute": gateway.segments_per_minute,
-            "expires": int(deadline.timestamp()) if deadline else 0,
-            "groups": groups,
-            "calls": calls._payload(),
-        })
+        return request.make_json_response(
+            {
+                "ok": True,
+                "server_time": int(time.time()),
+                # Le serveur pilote le rythme : on peut ralentir une passerelle
+                # bavarde ou l'accelerer, sans toucher au telephone.
+                "poll_interval": gateway.poll_interval_seconds,
+                "segments_per_minute": gateway.segments_per_minute,
+                "expires": int(deadline.timestamp()) if deadline else 0,
+                "groups": groups,
+                "calls": calls._payload(),
+            }
+        )
 
     # ------------------------------------------------------------------
-    @http.route("/erplibre_sms/inbound", type="http", auth="public", methods=["POST"], csrf=False)
+    @http.route(
+        "/erplibre_sms/inbound",
+        type="http",
+        auth="public",
+        methods=["POST"],
+        csrf=False,
+    )
     def inbound(self, **kwargs):
         """SMS recus par le telephone, dont les desabonnements."""
         authenticated, error = self._authenticate()
@@ -281,9 +312,13 @@ class ErplibreSmsController(http.Controller):
                 recorded += 1
                 if record.is_opt_out:
                     opt_outs += 1
-        return request.make_json_response({
-            "ok": True, "recorded": recorded, "opt_outs": opt_outs,
-        })
+        return request.make_json_response(
+            {
+                "ok": True,
+                "recorded": recorded,
+                "opt_outs": opt_outs,
+            }
+        )
 
     # ------------------------------------------------------------------
     @http.route(

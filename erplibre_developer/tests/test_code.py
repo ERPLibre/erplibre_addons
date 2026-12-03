@@ -8,11 +8,12 @@ import tempfile
 from unittest.mock import patch
 
 from odoo import Command
+from odoo.exceptions import UserError
+from odoo.tests import tagged
+
 from odoo.addons.erplibre_info import runner
 from odoo.addons.erplibre_info.tests.common import REPO, SERIES
 from odoo.addons.erplibre_info_git.tests.common import ErplibreInfoGitCase
-from odoo.exceptions import UserError
-from odoo.tests import tagged
 
 from .. import code
 from .common import DeveloperCase, DeveloperMixin
@@ -219,10 +220,13 @@ class TestModuleCommits(DeveloperCase):
     def test_not_a_clone(self):
         outside = tempfile.mkdtemp(prefix="erplibre_developer_plain_")
         self.addCleanup(shutil.rmtree, outside, True)
-        with patch(
-            f"{MODEL_MODULE}.get_module_path",
-            lambda name, display_warning=False: outside,
-        ), patch.object(code, "repository_of", lambda path, stop=None: None):
+        with (
+            patch(
+                f"{MODEL_MODULE}.get_module_path",
+                lambda name, display_warning=False: outside,
+            ),
+            patch.object(code, "repository_of", lambda path, stop=None: None),
+        ):
             res = self.Dev.get_module_commits("my_module")
         self.assertTrue(res["error"])
 

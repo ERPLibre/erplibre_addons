@@ -6,7 +6,9 @@ import os
 
 from lxml import etree as ET
 from lxml.builder import E
+
 from odoo import api, fields, models
+
 from odoo.addons.code_generator import code_generator_data
 
 BREAK_LINE_OFF = "\n"
@@ -32,9 +34,7 @@ class CodeGeneratorWriter(models.Model):
             lst_field = []
 
             lst_field.append(E.field({"name": "name"}, model_name_underscore))
-            lst_field.append(
-                E.field({"name": "model_name"}, devops_cg_model_id.name)
-            )
+            lst_field.append(E.field({"name": "model_name"}, devops_cg_model_id.name))
             if devops_cg_model_id.sync_external_scenario:
                 lst_field.append(
                     E.field(
@@ -70,9 +70,7 @@ class CodeGeneratorWriter(models.Model):
             lst_field.append(ET.Comment(" prettier-ignore-end "))
 
             str_id = f"sync_model_{model_name_underscore}"
-            record_xml = E.record(
-                {"model": "sync.model", "id": str_id}, *lst_field
-            )
+            record_xml = E.record({"model": "sync.model", "id": str_id}, *lst_field)
             lst_record_xml.append(record_xml)
 
         odoo_data = {"noupdate": "1"}
@@ -104,8 +102,7 @@ class CodeGeneratorWriter(models.Model):
                 E.field(
                     {
                         "name": "model_id",
-                        "ref": "erplibre_sync_external_data"
-                        ".model_sync_data_exec",
+                        "ref": "erplibre_sync_external_data" ".model_sync_data_exec",
                     }
                 ),
                 E.field({"name": "state"}, "code"),

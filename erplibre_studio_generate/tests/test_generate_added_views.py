@@ -7,8 +7,10 @@ import tempfile
 from unittest.mock import patch
 
 from lxml import etree
-from odoo.addons.erplibre_studio.tests.common import StudioCase
+
 from odoo.tests import tagged
+
+from odoo.addons.erplibre_studio.tests.common import StudioCase
 
 MODULE = "studio_test_generate_added"
 

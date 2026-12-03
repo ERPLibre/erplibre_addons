@@ -13,16 +13,12 @@ class TestDevopsTestFramework(TransactionCase):
         cls.workspace = cls.env["devops.workspace"].search(
             [("is_me", "=", True)], limit=1
         )
-        cls.test_plan = cls.env["devops.test.plan"].create(
-            {"name": "Test Plan A"}
-        )
+        cls.test_plan = cls.env["devops.test.plan"].create({"name": "Test Plan A"})
 
     # ── Test Plan ──
 
     def test_plan_create(self):
-        plan = self.env["devops.test.plan"].create(
-            {"name": "My Plan"}
-        )
+        plan = self.env["devops.test.plan"].create({"name": "My Plan"})
         self.assertEqual(plan.name, "My Plan")
 
     def test_plan_with_cases(self):
@@ -37,15 +33,11 @@ class TestDevopsTestFramework(TransactionCase):
     # ── Test Case ──
 
     def test_case_default_active(self):
-        case = self.env["devops.test.case"].create(
-            {"name": "Active Case"}
-        )
+        case = self.env["devops.test.case"].create({"name": "Active Case"})
         self.assertTrue(case.active)
 
     def test_case_system_test_default_false(self):
-        case = self.env["devops.test.case"].create(
-            {"name": "Normal Case"}
-        )
+        case = self.env["devops.test.case"].create({"name": "Normal Case"})
         self.assertFalse(case.is_system_test)
 
     # ── Test Case Exec ──
@@ -53,9 +45,7 @@ class TestDevopsTestFramework(TransactionCase):
     def test_case_exec_is_pass_no_results(self):
         if not self.workspace:
             self.skipTest("No 'me' workspace")
-        case = self.env["devops.test.case"].create(
-            {"name": "Exec Case"}
-        )
+        case = self.env["devops.test.case"].create({"name": "Exec Case"})
         case_exec = self.env["devops.test.case.exec"].create(
             {
                 "name": "Exec 1",
@@ -68,9 +58,7 @@ class TestDevopsTestFramework(TransactionCase):
     def test_case_exec_is_pass_all_pass(self):
         if not self.workspace:
             self.skipTest("No 'me' workspace")
-        case = self.env["devops.test.case"].create(
-            {"name": "Pass Case"}
-        )
+        case = self.env["devops.test.case"].create({"name": "Pass Case"})
         case_exec = self.env["devops.test.case.exec"].create(
             {
                 "name": "Exec Pass",
@@ -99,9 +87,7 @@ class TestDevopsTestFramework(TransactionCase):
     def test_case_exec_is_pass_one_fails(self):
         if not self.workspace:
             self.skipTest("No 'me' workspace")
-        case = self.env["devops.test.case"].create(
-            {"name": "Fail Case"}
-        )
+        case = self.env["devops.test.case"].create({"name": "Fail Case"})
         case_exec = self.env["devops.test.case.exec"].create(
             {
                 "name": "Exec Fail",
@@ -130,9 +116,7 @@ class TestDevopsTestFramework(TransactionCase):
     def test_case_exec_has_devops_action_false(self):
         if not self.workspace:
             self.skipTest("No 'me' workspace")
-        case = self.env["devops.test.case"].create(
-            {"name": "No Action"}
-        )
+        case = self.env["devops.test.case"].create({"name": "No Action"})
         case_exec = self.env["devops.test.case.exec"].create(
             {
                 "name": "Exec No Action",
@@ -181,7 +165,5 @@ class TestDevopsTestFramework(TransactionCase):
         self.assertTrue(result.is_finish)
 
     def test_result_default_active(self):
-        result = self.env["devops.test.result"].create(
-            {"name": "Active result"}
-        )
+        result = self.env["devops.test.result"].create({"name": "Active result"})
         self.assertTrue(result.active)

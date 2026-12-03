@@ -55,9 +55,7 @@ class TestFloorPlanData(TransactionCase):
                 },
             ]
         )
-        cls.ada, cls.bob, cls.cora, cls.dan = cls.env[
-            "event.table.participant"
-        ].create(
+        cls.ada, cls.bob, cls.cora, cls.dan = cls.env["event.table.participant"].create(
             [
                 {
                     "plan_id": cls.plan.id,
@@ -151,8 +149,7 @@ class TestFloorPlanData(TransactionCase):
 
         self.assertEqual([r["round"] for r in data["rounds"]], [1, 2])
         seats = {
-            (s["participant_id"], s["table_id"])
-            for s in data["rounds"][0]["seats"]
+            (s["participant_id"], s["table_id"]) for s in data["rounds"][0]["seats"]
         }
         self.assertEqual(
             seats,
@@ -163,9 +160,7 @@ class TestFloorPlanData(TransactionCase):
                 (self.dan.id, self.table_2.id),
             },
         )
-        self.assertTrue(
-            all(s["seat"] == 0 for s in data["rounds"][0]["seats"])
-        )
+        self.assertTrue(all(s["seat"] == 0 for s in data["rounds"][0]["seats"]))
         self.assertEqual(data["rounds"][0]["unseated"], [])
         self.assertEqual(data["rounds"][1]["unseated"], [])
 
@@ -182,9 +177,7 @@ class TestFloorPlanData(TransactionCase):
         self.assertEqual(
             indicators["table_returns"], self.combination.table_return_count
         )
-        self.assertEqual(
-            indicators["lower_bound"], self.combination.lower_bound
-        )
+        self.assertEqual(indicators["lower_bound"], self.combination.lower_bound)
         self.assertFalse(indicators["is_adjusted"])
 
     def test_conflicts_are_listed_table_by_table(self):
@@ -322,9 +315,7 @@ class TestFloorPlanData(TransactionCase):
         data = plan.get_floor_plan_data()
         round_1, round_2 = data["rounds"]
 
-        self.assertNotIn(
-            table.id, [c["table_id"] for c in round_1["conflicts"]]
-        )
+        self.assertNotIn(table.id, [c["table_id"] for c in round_1["conflicts"]])
         self.assertEqual(
             round_2["conflicts"],
             [
@@ -360,9 +351,7 @@ class TestFloorPlanData(TransactionCase):
                 for number in (1, 2, 3)
             ]
         )
-        ida, jon, kira, leo, mina, noel = self.env[
-            "event.table.participant"
-        ].create(
+        ida, jon, kira, leo, mina, noel = self.env["event.table.participant"].create(
             [
                 {"plan_id": plan.id, "name": name}
                 for name in (
@@ -423,8 +412,7 @@ class TestFloorPlanData(TransactionCase):
         self.assertEqual(data["combination"]["rank"], 2)
         self.assertFalse(data["combination"]["is_chosen"])
         seats = {
-            (s["participant_id"], s["table_id"])
-            for s in data["rounds"][0]["seats"]
+            (s["participant_id"], s["table_id"]) for s in data["rounds"][0]["seats"]
         }
         self.assertEqual(
             seats,
@@ -440,8 +428,7 @@ class TestFloorPlanData(TransactionCase):
         # Ada in round 1. One record is never shown two different ways.
         chosen = self.plan.get_floor_plan_data()
         chosen_seats = {
-            (s["participant_id"], s["table_id"])
-            for s in chosen["rounds"][0]["seats"]
+            (s["participant_id"], s["table_id"]) for s in chosen["rounds"][0]["seats"]
         }
         self.assertIn((self.bob.id, self.table_1.id), chosen_seats)
 

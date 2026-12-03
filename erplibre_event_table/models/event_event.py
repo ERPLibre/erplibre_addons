@@ -33,9 +33,7 @@ class EventEvent(models.Model):
                 event.event_type_id
                 and event.event_type_id != event._origin.event_type_id
             ):
-                event.use_rotating_tables = (
-                    event.event_type_id.use_rotating_tables
-                )
+                event.use_rotating_tables = event.event_type_id.use_rotating_tables
             elif not event.use_rotating_tables:
                 event.use_rotating_tables = False
 

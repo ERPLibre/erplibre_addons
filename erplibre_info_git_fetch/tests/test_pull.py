@@ -121,8 +121,9 @@ class TestPull(ErplibreInfoGitFetchCase):
                 entry(self.env)
             with self.server_actions_allowed(debug=False), self.assertRaises(UserError):
                 entry(self.env)
-            with self.server_actions_allowed(dev=False), self.assertRaisesRegex(
-                UserError, "--dev"
+            with (
+                self.server_actions_allowed(dev=False),
+                self.assertRaisesRegex(UserError, "--dev"),
             ):
                 entry(self.env)
             with self.server_actions_allowed(), self.assertRaises(AccessError):

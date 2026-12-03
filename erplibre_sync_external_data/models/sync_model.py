@@ -3,9 +3,7 @@ from odoo import fields, models
 
 class SyncModel(models.Model):
     _name = "sync.model"
-    _description = (
-        "Synchronisation model data to guide the sync and transform."
-    )
+    _description = "Synchronisation model data to guide the sync and transform."
     _inherit = ["mail.activity.mixin", "mail.thread"]
     _order = "sequence, name, id"
 

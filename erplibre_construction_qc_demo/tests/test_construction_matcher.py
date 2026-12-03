@@ -7,9 +7,7 @@ from odoo.tests.common import TransactionCase
 class TestConstructionMatcher(TransactionCase):
     def setUp(self):
         super().setUp()
-        self.env = self.env(
-            context=dict(self.env.context, queue_job__no_delay=True)
-        )
+        self.env = self.env(context=dict(self.env.context, queue_job__no_delay=True))
         patcher = mock.patch(
             "odoo.addons.mail.tools.mail_validation.mail_validate",
             return_value=True,

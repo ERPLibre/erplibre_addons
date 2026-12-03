@@ -12,9 +12,7 @@ class EventTableCombination(models.Model):
     plan_id = fields.Many2one(
         "event.table.plan", required=True, ondelete="cascade", index=True
     )
-    event_id = fields.Many2one(
-        related="plan_id.event_id", store=True, index=True
-    )
+    event_id = fields.Many2one(related="plan_id.event_id", store=True, index=True)
     plan_state = fields.Selection(related="plan_id.state")
     rank = fields.Integer(required=True)
     name = fields.Char(compute="_compute_name")
@@ -23,22 +21,12 @@ class EventTableCombination(models.Model):
     # required=True: the database would refuse an empty list with an
     # unreadable message, so emptiness is checked in Python.
     placement_data = fields.Json()
-    company_pair_count = fields.Integer(
-        string="Colleague Pairs", readonly=True
-    )
-    repeated_pair_count = fields.Integer(
-        string="Repeated Meetings", readonly=True
-    )
-    extra_meeting_count = fields.Integer(
-        string="Extra Meetings", readonly=True
-    )
-    max_pair_meetings = fields.Integer(
-        string="Most Meetings of a Pair", readonly=True
-    )
+    company_pair_count = fields.Integer(string="Colleague Pairs", readonly=True)
+    repeated_pair_count = fields.Integer(string="Repeated Meetings", readonly=True)
+    extra_meeting_count = fields.Integer(string="Extra Meetings", readonly=True)
+    max_pair_meetings = fields.Integer(string="Most Meetings of a Pair", readonly=True)
     table_return_count = fields.Integer(string="Table Returns", readonly=True)
-    met_distinct_min = fields.Integer(
-        string="People Met (Minimum)", readonly=True
-    )
+    met_distinct_min = fields.Integer(string="People Met (Minimum)", readonly=True)
     met_distinct_avg = fields.Float(
         string="People Met (Average)", digits=(16, 1), readonly=True
     )
@@ -136,8 +124,7 @@ class EventTableCombination(models.Model):
         tables = {table.number: table.id for table in plan.table_ids}
         participants = set(plan.participant_ids.ids)
         if not placements or any(
-            placement.table not in tables
-            or placement.person not in participants
+            placement.table not in tables or placement.person not in participants
             for placement in placements
         ):
             raise UserError(
@@ -149,9 +136,7 @@ class EventTableCombination(models.Model):
         lines = self.env["event.table.assignment"].with_context(
             event_table_assignment_write=True
         )
-        plan.assignment_ids.with_context(
-            event_table_assignment_write=True
-        ).unlink()
+        plan.assignment_ids.with_context(event_table_assignment_write=True).unlink()
         lines.create(
             [
                 {
@@ -167,6 +152,4 @@ class EventTableCombination(models.Model):
         )
         plan.write({"state": "chosen", "chosen_combination_id": self.id})
         self.is_adjusted = False
-        plan.message_post(
-            body=_("%(combination)s chosen.", combination=self.name)
-        )
+        plan.message_post(body=_("%(combination)s chosen.", combination=self.name))

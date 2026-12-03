@@ -16,9 +16,7 @@ class EventTablePinGenerateWizard(models.TransientModel):
     _name = "event.table.pin.generate.wizard"
     _description = "Generate Combinations Around Pins"
 
-    plan_id = fields.Many2one(
-        "event.table.plan", required=True, ondelete="cascade"
-    )
+    plan_id = fields.Many2one("event.table.plan", required=True, ondelete="cascade")
     mode = fields.Selection(
         [
             ("keep", "Reserve the pinned places and fill around them"),

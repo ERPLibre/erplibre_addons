@@ -16,8 +16,7 @@ _HEADER_ENTRY = ["Coordonnées", "coordonnees_gps"]
 @openupgrade.migrate()
 def migrate(env, version):
     sync_model = env.ref(
-        "erplibre_construction_qc_demo"
-        ".sync_model_construction_doc_soumission",
+        "erplibre_construction_qc_demo" ".sync_model_construction_doc_soumission",
         raise_if_not_found=False,
     )
     if not sync_model:

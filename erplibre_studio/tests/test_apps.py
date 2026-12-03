@@ -5,7 +5,6 @@ from unittest.mock import patch
 
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
-
 from odoo.tools.misc import file_path
 
 from ..models.erplibre_studio_project import DEFAULT_APP_ICON

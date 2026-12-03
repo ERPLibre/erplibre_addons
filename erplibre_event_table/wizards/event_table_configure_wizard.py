@@ -10,9 +10,7 @@ class EventTableConfigureWizard(models.TransientModel):
     _name = "event.table.configure.wizard"
     _description = "Configure Rotating Tables"
 
-    plan_id = fields.Many2one(
-        "event.table.plan", required=True, ondelete="cascade"
-    )
+    plan_id = fields.Many2one("event.table.plan", required=True, ondelete="cascade")
     mode = fields.Selection(
         [
             ("replace", "Replace the tables"),
@@ -24,9 +22,7 @@ class EventTableConfigureWizard(models.TransientModel):
         readonly=False,
         required=True,
     )
-    seats_per_table = fields.Integer(
-        string="Seats per Table", default=8, required=True
-    )
+    seats_per_table = fields.Integer(string="Seats per Table", default=8, required=True)
     table_count = fields.Integer(
         string="Number of Tables",
         compute="_compute_table_count",
@@ -43,9 +39,7 @@ class EventTableConfigureWizard(models.TransientModel):
     # existing tables will be deleted.", wrong at count == 1 in both
     # languages, and the two surrounding fragments extracted as unrelated
     # msgid, out of the glossary's reach.
-    existing_table_warning = fields.Char(
-        compute="_compute_existing_table_warning"
-    )
+    existing_table_warning = fields.Char(compute="_compute_existing_table_warning")
 
     @api.depends("plan_id")
     def _compute_mode(self):
@@ -56,9 +50,7 @@ class EventTableConfigureWizard(models.TransientModel):
     def _compute_existing_table_warning(self):
         for wizard in self:
             if wizard.existing_table_count == 1:
-                wizard.existing_table_warning = _(
-                    "The existing table will be deleted."
-                )
+                wizard.existing_table_warning = _("The existing table will be deleted.")
             elif wizard.existing_table_count > 1:
                 wizard.existing_table_warning = _(
                     "The %(count)s existing tables will be deleted.",
@@ -78,9 +70,7 @@ class EventTableConfigureWizard(models.TransientModel):
         for wizard in self:
             seats = wizard.seats_per_table or 1
             if wizard.mode == "append":
-                needed = max(
-                    0, wizard.participant_count - wizard.plan_id.seat_count
-                )
+                needed = max(0, wizard.participant_count - wizard.plan_id.seat_count)
             else:
                 needed = wizard.participant_count
             wizard.table_count = max(1, math.ceil(needed / seats))
@@ -131,8 +121,7 @@ class EventTableConfigureWizard(models.TransientModel):
             plan.action_rearrange_tables()
         plan.message_post(
             body=_(
-                "Tables %(first)s to %(last)s created, %(seats)s seats"
-                " each.",
+                "Tables %(first)s to %(last)s created, %(seats)s seats" " each.",
                 first=first_number,
                 last=first_number + self.table_count - 1,
                 seats=self.seats_per_table,

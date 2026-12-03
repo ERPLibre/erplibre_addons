@@ -238,9 +238,7 @@ class EventTablePlanGeneration(models.Model):
             replace(
                 combination,
                 distance_to_first=(
-                    0.0
-                    if not index
-                    else distance(first, combination.placements)
+                    0.0 if not index else distance(first, combination.placements)
                 ),
             )
             for index, combination in enumerate(held)
@@ -355,8 +353,7 @@ class EventTablePlanGeneration(models.Model):
             )
         if code == "fewer_combinations":
             return _(
-                "Distinct combinations found: %(count)s of %(requested)s"
-                " requested.",
+                "Distinct combinations found: %(count)s of %(requested)s" " requested.",
                 **params,
             )
         return ""
@@ -382,9 +379,9 @@ class EventTablePlanGeneration(models.Model):
         """
         for plan in self:
             # precheck returns (lower bound, diagnostics, targets).
-            diagnostics = precheck(
-                plan._rotation_problem(), plan._rotation_options()
-            )[1]
+            diagnostics = precheck(plan._rotation_problem(), plan._rotation_options())[
+                1
+            ]
             plan.diagnostic_message = "\n".join(
                 plan._diagnostic_message_text(d) for d in diagnostics
             )
@@ -465,9 +462,7 @@ class EventTablePlanGeneration(models.Model):
             time_budget=self._search_time_budget(),
         )
         duration = time.monotonic() - started
-        blocking = [
-            d for d in generation.diagnostics if d.severity == "blocking"
-        ]
+        blocking = [d for d in generation.diagnostics if d.severity == "blocking"]
         if blocking:
             raise UserError(
                 "\n".join(self._diagnostic_message_text(d) for d in blocking)

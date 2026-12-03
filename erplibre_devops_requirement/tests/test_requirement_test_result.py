@@ -5,9 +5,7 @@ from odoo.tests.common import TransactionCase, new_test_user, tagged
 
 from ..models.devops_requirement_test import LOG_MAX_LENGTH, LOG_TRUNCATED_MARK
 
-LOGGER = (
-    "odoo.addons.erplibre_devops_requirement.models.devops_requirement_test"
-)
+LOGGER = "odoo.addons.erplibre_devops_requirement.models.devops_requirement_test"
 
 
 @tagged("post_install", "-at_install")
@@ -42,9 +40,7 @@ class TestRequirementTestResult(TransactionCase):
         cls.runner = new_test_user(
             cls.env,
             login="zz_runner",
-            groups=(
-                "erplibre_devops_requirement.group_devops_requirement_runner"
-            ),
+            groups=("erplibre_devops_requirement.group_devops_requirement_runner"),
         )
 
     def _record(self, user, result="passed", **kwargs):
@@ -55,11 +51,7 @@ class TestRequirementTestResult(TransactionCase):
             result=result,
         )
         args.update(kwargs)
-        return (
-            self.env["devops.requirement.test"]
-            .with_user(user)
-            .record_result(**args)
-        )
+        return self.env["devops.requirement.test"].with_user(user).record_result(**args)
 
     def test_internal_user_is_refused(self):
         with self.assertRaises(AccessError):
@@ -87,26 +79,20 @@ class TestRequirementTestResult(TransactionCase):
             self.line.with_user(self.runner).write({"reference": "zz_other"})
 
     def test_admin_records_a_result(self):
-        self.assertTrue(
-            self._record(self.env.ref("base.user_admin"), "failed")
-        )
+        self.assertTrue(self._record(self.env.ref("base.user_admin"), "failed"))
         self.assertEqual(self.requirement.test_state, "failed")
 
     def test_unknown_line_creates_nothing(self):
         before = self.env["devops.requirement.test"].search_count([])
         with self.assertLogs(LOGGER, "WARNING"):
             self.assertFalse(self._record(self.runner, reference="zz_missing"))
-        self.assertEqual(
-            self.env["devops.requirement.test"].search_count([]), before
-        )
+        self.assertEqual(self.env["devops.requirement.test"].search_count([]), before)
 
     def test_unknown_requirement_creates_nothing(self):
         before = self.env["devops.requirement"].search_count([])
         with self.assertLogs(LOGGER, "WARNING"):
             self.assertFalse(self._record(self.runner, code="ZZ-404"))
-        self.assertEqual(
-            self.env["devops.requirement"].search_count([]), before
-        )
+        self.assertEqual(self.env["devops.requirement"].search_count([]), before)
 
     def test_invalid_result_is_refused(self):
         with self.assertRaises(ValidationError):
@@ -181,9 +167,7 @@ class TestRequirementTestResult(TransactionCase):
                 )
         self.assertEqual(self.requirement.test_state, "failed")
         # Les autres champs restent ouverts à l'utilisateur interne.
-        self.requirement.with_user(self.internal).write(
-            {"devsecops_stage": "test"}
-        )
+        self.requirement.with_user(self.internal).write({"devsecops_stage": "test"})
         self.assertEqual(self.requirement.devsecops_stage, "test")
 
 
@@ -237,9 +221,7 @@ class TestRecordResultByReference(TransactionCase):
         cls.runner = new_test_user(
             cls.env,
             login="zz_ref_runner",
-            groups=(
-                "erplibre_devops_requirement.group_devops_requirement_runner"
-            ),
+            groups=("erplibre_devops_requirement.group_devops_requirement_runner"),
         )
 
     def _record(self, user, result="passed", **kwargs):
@@ -283,24 +265,16 @@ class TestRecordResultByReference(TransactionCase):
                 self.assertEqual(self._record(self.runner, reference=empty), 0)
             with self.assertLogs(LOGGER, "WARNING"):
                 self.assertEqual(self._record(self.runner, kind=empty), 0)
-        self.assertEqual(
-            self.env["devops.requirement.test"].search_count([]), before
-        )
-        self.assertEqual(
-            set(self._all_lines().mapped("last_result")), {"not_run"}
-        )
+        self.assertEqual(self.env["devops.requirement.test"].search_count([]), before)
+        self.assertEqual(set(self._all_lines().mapped("last_result")), {"not_run"})
 
     def test_internal_user_is_refused(self):
         with self.assertRaises(AccessError):
             self._record(self.internal)
-        self.assertEqual(
-            set(self._all_lines().mapped("last_result")), {"not_run"}
-        )
+        self.assertEqual(set(self._all_lines().mapped("last_result")), {"not_run"})
 
     def test_admin_records_a_result(self):
-        self.assertEqual(
-            self._record(self.env.ref("base.user_admin"), "failed"), 2
-        )
+        self.assertEqual(self._record(self.env.ref("base.user_admin"), "failed"), 2)
         self.assertEqual(
             set(self.shared_lines.requirement_id.mapped("test_state")),
             {"failed"},
@@ -309,9 +283,7 @@ class TestRecordResultByReference(TransactionCase):
     def test_unknown_result_is_refused(self):
         with self.assertRaises(ValidationError):
             self._record(self.runner, result="green")
-        self.assertEqual(
-            set(self._all_lines().mapped("last_result")), {"not_run"}
-        )
+        self.assertEqual(set(self._all_lines().mapped("last_result")), {"not_run"})
 
     def test_log_is_truncated_keeping_the_end(self):
         log = "x" * LOG_MAX_LENGTH + "AssertionError: zz_end"
@@ -322,13 +294,9 @@ class TestRecordResultByReference(TransactionCase):
             self.assertTrue(stored.endswith("AssertionError: zz_end"))
 
     def test_new_kinds_are_offered(self):
-        kinds = dict(
-            self.env["devops.requirement.test"]._fields["kind"].selection
-        )
+        kinds = dict(self.env["devops.requirement.test"]._fields["kind"].selection)
         self.assertEqual(kinds.get("repo_unittest"), "Repository unit test")
         self.assertEqual(kinds.get("node_test"), "Node test")
         self.assertEqual(kinds.get("long_test"), "Long test")
         # Les quatre sortes d'origine restent en tête, dans leur ordre.
-        self.assertEqual(
-            list(kinds)[:4], ["python", "tour", "selenium", "manual"]
-        )
+        self.assertEqual(list(kinds)[:4], ["python", "tour", "selenium", "manual"])

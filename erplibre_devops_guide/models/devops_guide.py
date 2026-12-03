@@ -42,12 +42,8 @@ class DevopsGuide(models.Model):
     footer = fields.Text(string="Footer", translate=True)
     footer_small = fields.Char(string="Footer note", translate=True)
     active = fields.Boolean(default=True)
-    section_ids = fields.One2many(
-        "devops.guide.section", "guide_id", string="Sections"
-    )
-    stat_ids = fields.One2many(
-        "devops.guide.stat", "guide_id", string="Statistics"
-    )
+    section_ids = fields.One2many("devops.guide.section", "guide_id", string="Sections")
+    stat_ids = fields.One2many("devops.guide.stat", "guide_id", string="Statistics")
 
     def _resolve_from_context(self):
         """Rend le guide désigné par le contexte, ou un recordset vide.
@@ -129,8 +125,7 @@ class DevopsGuide(models.Model):
                     "title": section.title or "",
                     "intro": section.intro or "",
                     "cards": [
-                        card._get_page_card()
-                        for card in cards_by_section[section.id]
+                        card._get_page_card() for card in cards_by_section[section.id]
                     ],
                 }
                 for section in self.section_ids

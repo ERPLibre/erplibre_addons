@@ -31,9 +31,10 @@ class TestRestart(ErplibreInfoCase):
         return wizard
 
     def test_restart_requires_the_database_name(self):
-        with self.server_actions_allowed(), patch(
-            "odoo.service.server.restart"
-        ) as restart:
+        with (
+            self.server_actions_allowed(),
+            patch("odoo.service.server.restart") as restart,
+        ):
             wizard = self._wizard("restart", typed="other_database")
             with self.assertRaises(UserError):
                 wizard.action_confirm()
@@ -54,9 +55,10 @@ class TestRestart(ErplibreInfoCase):
     def test_restart_guarded_at_confirmation(self):
         with self.server_actions_allowed():
             wizard = self._wizard("restart")
-        with self.server_actions_allowed(flag=False), patch(
-            "odoo.service.server.restart"
-        ) as restart:
+        with (
+            self.server_actions_allowed(flag=False),
+            patch("odoo.service.server.restart") as restart,
+        ):
             with self.assertRaises(UserError):
                 wizard.action_confirm()
             self.env.cr.postcommit.run()
@@ -75,9 +77,10 @@ class TestRestart(ErplibreInfoCase):
 
     def test_without_dev(self):
         """A server started without --dev restarts all the same."""
-        with self.server_actions_allowed(dev=False), patch(
-            "odoo.service.server.restart"
-        ) as restart:
+        with (
+            self.server_actions_allowed(dev=False),
+            patch("odoo.service.server.restart") as restart,
+        ):
             action = (
                 self.env["res.config.settings"].create({}).action_erplibre_restart()
             )

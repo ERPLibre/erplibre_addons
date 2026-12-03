@@ -84,6 +84,4 @@ class TestSuggestion(BaseCase):
                 self.assertEqual(caught.exception.code, "unreadable")
             with open(path, "w") as fh:
                 json.dump({"odoo1.0_base": {}}, fh)
-            self.assertEqual(
-                suggestion.read_config(root), {"odoo1.0_base": {}}
-            )
+            self.assertEqual(suggestion.read_config(root), {"odoo1.0_base": {}})

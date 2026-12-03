@@ -9,9 +9,7 @@ class TestDevopsDeployVm(TransactionCase):
         super().setUpClass()
         cls.system = cls.env["devops.system"].search([], limit=1)
         if not cls.system:
-            cls.system = cls.env["devops.system"].create(
-                {"method": "local"}
-            )
+            cls.system = cls.env["devops.system"].create({"method": "local"})
 
     def _create_vm(self, vals=None):
         defaults = {
@@ -47,9 +45,7 @@ class TestDevopsDeployVm(TransactionCase):
         self.assertIn(snapshot, vm.vm_snapshot_ids)
 
     def test_workspace_association(self):
-        workspace = self.env["devops.workspace"].search(
-            [("is_me", "=", True)], limit=1
-        )
+        workspace = self.env["devops.workspace"].search([("is_me", "=", True)], limit=1)
         if not workspace:
             self.skipTest("No 'me' workspace")
         vm = self._create_vm()

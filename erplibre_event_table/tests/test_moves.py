@@ -53,8 +53,7 @@ class TestMoves(TransactionCase):
 
     def _line(self, plan, round_number, participant):
         return plan.assignment_ids.filtered(
-            lambda a: a.round_number == round_number
-            and a.participant_id == participant
+            lambda a: a.round_number == round_number and a.participant_id == participant
         )
 
     def _occupants(self, plan, round_number, table):
@@ -70,9 +69,7 @@ class TestMoves(TransactionCase):
         payload = plan.action_move_participant(1, mover.id, spare.id)
         self.assertEqual(self._line(plan, 1, mover).table_id, spare)
         self.assertEqual(len(self._occupants(plan, 1, spare)), before + 1)
-        self.assertEqual(
-            len(self._occupants(plan, 1, self._table(plan, 1))), 2
-        )
+        self.assertEqual(len(self._occupants(plan, 1, self._table(plan, 1))), 2)
         self.assertEqual(len(plan.assignment_ids), 36)
         self.assertEqual(payload["plan"]["id"], plan.id)
         self.assertIn(
@@ -142,12 +139,9 @@ class TestMoves(TransactionCase):
             plan.action_move_participant(1, mover.id, second_table.id)
         self.assertEqual(
             str(caught.exception),
-            "Table 2 is full in round 1. Drop the person onto someone to"
-            " swap them.",
+            "Table 2 is full in round 1. Drop the person onto someone to" " swap them.",
         )
-        self.assertEqual(
-            self._line(plan, 1, mover).table_id, self._table(plan, 1)
-        )
+        self.assertEqual(self._line(plan, 1, mover).table_id, self._table(plan, 1))
 
     def test_a_seat_outside_the_table_is_refused(self):
         plan = self._chosen_plan(assign_seats=True)
@@ -164,26 +158,20 @@ class TestMoves(TransactionCase):
         occupant = self._occupants(plan, 1, spare)[0]
         taken_seat = self._line(plan, 1, occupant).seat_number
         with self.assertRaises(UserError) as caught:
-            plan.action_move_participant(
-                1, mover.id, spare.id, seat_number=taken_seat
-            )
+            plan.action_move_participant(1, mover.id, spare.id, seat_number=taken_seat)
         self.assertEqual(
             str(caught.exception),
             "Seat %s at table 4 is taken by %s. Drop the person onto them"
             " to swap." % (taken_seat, occupant.name),
         )
-        self.assertEqual(
-            self._line(plan, 1, mover).table_id, self._table(plan, 1)
-        )
+        self.assertEqual(self._line(plan, 1, mover).table_id, self._table(plan, 1))
 
     def test_a_round_outside_the_plan_is_refused(self):
         plan = self._chosen_plan()
         mover = plan.participant_ids[0]
         with self.assertRaises(UserError) as caught:
             plan.action_move_participant(4, mover.id, self._table(plan, 4).id)
-        self.assertEqual(
-            str(caught.exception), "Round 4 does not exist in this plan."
-        )
+        self.assertEqual(str(caught.exception), "Round 4 does not exist in this plan.")
 
     def test_swapping_with_someone_seated_elsewhere_is_refused(self):
         plan = self._chosen_plan()
@@ -219,9 +207,7 @@ class TestMoves(TransactionCase):
         plan = self._chosen_plan()
         unknown_id = max(plan.participant_ids.ids) + 1000
         with self.assertRaises(UserError) as caught:
-            plan.action_move_participant(
-                1, unknown_id, self._table(plan, 4).id
-            )
+            plan.action_move_participant(1, unknown_id, self._table(plan, 4).id)
         self.assertEqual(
             str(caught.exception),
             "%s does not take part in this plan." % unknown_id,
@@ -246,16 +232,12 @@ class TestMoves(TransactionCase):
         data = plan.get_floor_plan_data()
         self.assertTrue(data["plan"]["draws_pins"])
         seats = data["rounds"][0]["seats"]
-        self.assertEqual(
-            [s["participant_id"] for s in seats], [participant.id]
-        )
+        self.assertEqual([s["participant_id"] for s in seats], [participant.id])
 
     def test_unseating_before_a_combination_drops_the_reservation(self):
         plan = self._make_plan()
         participant = plan.participant_ids[0]
-        plan.action_move_participant(
-            1, participant.id, self._table(plan, 4).id
-        )
+        plan.action_move_participant(1, participant.id, self._table(plan, 4).id)
         plan.action_unseat_participant(1, participant.id)
         self.assertFalse(plan.pin_ids)
 
@@ -272,9 +254,7 @@ class TestMoves(TransactionCase):
             1, first.id, table_b.id, swap_participant_id=second.id
         )
         pin_first = plan.pin_ids.filtered(lambda p: p.participant_id == first)
-        pin_second = plan.pin_ids.filtered(
-            lambda p: p.participant_id == second
-        )
+        pin_second = plan.pin_ids.filtered(lambda p: p.participant_id == second)
         self.assertEqual(pin_first.table_id, table_b)
         self.assertEqual(pin_first.seat_number, 3)
         self.assertEqual(pin_second.table_id, table_a)
@@ -286,9 +266,7 @@ class TestMoves(TransactionCase):
         for participant in plan.participant_ids[:3]:
             plan.action_move_participant(1, participant.id, table.id)
         with self.assertRaises(UserError) as caught:
-            plan.action_move_participant(
-                1, plan.participant_ids[3].id, table.id
-            )
+            plan.action_move_participant(1, plan.participant_ids[3].id, table.id)
         self.assertIn("is full in round 1", str(caught.exception))
 
     def test_retaining_a_placement_seats_everyone_around_the_pins(self):

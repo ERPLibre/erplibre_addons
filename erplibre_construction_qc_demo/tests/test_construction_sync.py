@@ -19,9 +19,7 @@ class TestConstructionSync(TransactionCase):
         # Run the transform inline (queue_job is server_wide) and avoid
         # the env.cr.commit done by _link_tracking_values + the live DNS
         # MX lookup in crm.lead email validation. (Phase 0 lessons.)
-        self.env = self.env(
-            context=dict(self.env.context, queue_job__no_delay=True)
-        )
+        self.env = self.env(context=dict(self.env.context, queue_job__no_delay=True))
         self.env.cr.commit = lambda: None
         patcher = mock.patch(
             "odoo.addons.mail.tools.mail_validation.mail_validate",
@@ -46,20 +44,15 @@ class TestConstructionSync(TransactionCase):
     def test_xlsx_soumission_import_and_bind(self):
         self._run(
             "Suivi-Chantiers.xlsx",
-            "erplibre_construction_qc_demo"
-            ".sync_model_construction_doc_soumission",
+            "erplibre_construction_qc_demo" ".sync_model_construction_doc_soumission",
         )
         soumissions = self.env["construction.doc_soumission"].search([])
         self.assertEqual(len(soumissions), 15)
         sou1 = soumissions.filtered(lambda s: s.numero_soumission == "SOU-001")
-        self.assertEqual(
-            sou1.nom_chantier, "Réfection pont de la Rivière-aux-Cailloux"
-        )
+        self.assertEqual(sou1.nom_chantier, "Réfection pont de la Rivière-aux-Cailloux")
         self.assertTrue(sou1.actif)
         self.assertFalse(
-            soumissions.filtered(
-                lambda s: s.numero_soumission == "SOU-002"
-            ).actif
+            soumissions.filtered(lambda s: s.numero_soumission == "SOU-002").actif
         )
         # Coordonnée géographique importée puis parsée en lat/lon
         # (prête pour une carte Leaflet).
@@ -74,32 +67,26 @@ class TestConstructionSync(TransactionCase):
     def test_csv_facture_import(self):
         self._run(
             "Factures.csv",
-            "erplibre_construction_qc_demo"
-            ".sync_model_construction_doc_facture",
+            "erplibre_construction_qc_demo" ".sync_model_construction_doc_facture",
         )
         factures = self.env["construction.doc_facture"].search([])
         self.assertEqual(len(factures), 22)
         self.assertEqual(
-            factures.filtered(
-                lambda f: f.no_facture == "FAC-001"
-            ).numero_soumission,
+            factures.filtered(lambda f: f.no_facture == "FAC-001").numero_soumission,
             "SOU-001",
         )
 
     def test_transform_creates_chantier(self):
         exec_rec = self._run(
             "Suivi-Chantiers.xlsx",
-            "erplibre_construction_qc_demo"
-            ".sync_model_construction_doc_soumission",
+            "erplibre_construction_qc_demo" ".sync_model_construction_doc_soumission",
         )
         exec_rec.action_process_transform({})
         # The declarative bind_field_model path stages sync.data.transform.exec
         # rows (dry run); action_write_all applies them. (The method_call path
         # would create directly, but this example uses the declarative bind.)
         exec_rec.transform_id.action_write_all()
-        projects = self.env["project.project"].search(
-            [("is_chantier", "=", True)]
-        )
+        projects = self.env["project.project"].search([("is_chantier", "=", True)])
         self.assertTrue(projects)
         # The bind sets no_chantier from code_projet (is_sync key).
         self.assertIn("CH-2026-01", projects.mapped("no_chantier"))

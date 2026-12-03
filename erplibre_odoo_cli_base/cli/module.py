@@ -41,9 +41,7 @@ class Module(Command):
         uninstall.add_argument(
             "-d", "--database", required=True, help="database to change"
         )
-        uninstall.add_argument(
-            "modules", help="comma-separated module names, like a,b"
-        )
+        uninstall.add_argument("modules", help="comma-separated module names, like a,b")
         uninstall.set_defaults(handler=self._uninstall)
 
         args = parser.parse_args(cmdargs)
@@ -70,8 +68,7 @@ class Module(Command):
                 _common.eprint(f"Module(s) not installed: {','.join(names)}")
                 return
             _logger.info(
-                "Uninstalling modules (including all dependencies"
-                " installed) %s",
+                "Uninstalling modules (including all dependencies" " installed) %s",
                 (modules + modules.downstream_dependencies()).mapped("name"),
             )
             try:

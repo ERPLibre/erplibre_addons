@@ -129,8 +129,7 @@ class EventTablePlanPlacement(models.Model):
                 other = self.participant_ids.browse(int(swap_participant_id))
                 raise UserError(
                     _(
-                        "%(name)s is not at table %(table)s in round"
-                        " %(round)s.",
+                        "%(name)s is not at table %(table)s in round" " %(round)s.",
                         name=other.name,
                         table=table.number,
                         round=round_number,
@@ -238,9 +237,7 @@ class EventTablePlanPlacement(models.Model):
         self.action_generate_combinations(honour_pins=True)
         fresh = self.combination_ids.filtered(lambda c: c.id not in known)
         if not fresh:
-            raise UserError(
-                _("The generation produced no combination to retain.")
-            )
+            raise UserError(_("The generation produced no combination to retain."))
         fresh.sorted(key=lambda c: c.rank)[0].action_choose()
 
     def action_move_participant(
@@ -293,11 +290,7 @@ class EventTablePlanPlacement(models.Model):
             raise UserError(
                 _(
                     "Table %(table)s does not belong to this plan.",
-                    table=(
-                        other_table.number
-                        if other_table.exists()
-                        else table_id
-                    ),
+                    table=(other_table.number if other_table.exists() else table_id),
                 )
             )
         participant = self.participant_ids.filtered(
@@ -319,12 +312,9 @@ class EventTablePlanPlacement(models.Model):
                     ),
                 )
             )
-        lines = self.assignment_ids.with_context(
-            event_table_assignment_write=True
-        )
+        lines = self.assignment_ids.with_context(event_table_assignment_write=True)
         line = lines.filtered(
-            lambda a: a.round_number == round_number
-            and a.participant_id == participant
+            lambda a: a.round_number == round_number and a.participant_id == participant
         )
         occupants = lines.filtered(
             lambda a: a.round_number == round_number and a.table_id == table
@@ -338,8 +328,7 @@ class EventTablePlanPlacement(models.Model):
                 other = self.participant_ids.browse(int(swap_participant_id))
                 raise UserError(
                     _(
-                        "%(name)s is not at table %(table)s in round"
-                        " %(round)s.",
+                        "%(name)s is not at table %(table)s in round" " %(round)s.",
                         name=other.name,
                         table=table.number,
                         round=round_number,
@@ -375,9 +364,7 @@ class EventTablePlanPlacement(models.Model):
                 # The table itself may still have room: naming it "full"
                 # would be false, and the taken seat's occupant is who
                 # actually blocks this move.
-                occupant = (occupants - line).filtered(
-                    lambda a: a.seat_number == seat
-                )
+                occupant = (occupants - line).filtered(lambda a: a.seat_number == seat)
                 raise UserError(
                     _(
                         "Seat %(seat)s at table %(table)s is taken by"
@@ -398,9 +385,7 @@ class EventTablePlanPlacement(models.Model):
             origin_table, origin_seat = line.table_id, line.seat_number
             target_seat = seat or swap_line.seat_number
             line.write({"seat_number": 0})
-            swap_line.write(
-                {"table_id": origin_table.id, "seat_number": origin_seat}
-            )
+            swap_line.write({"table_id": origin_table.id, "seat_number": origin_seat})
             line.write({"table_id": table.id, "seat_number": target_seat})
             body = _(
                 "Round %(round)s: %(name)s and %(other)s swapped places.",
@@ -464,9 +449,7 @@ class EventTablePlanPlacement(models.Model):
         self._lock()
         self._check_not_locked()
         if not self.assignment_ids:
-            return self._unseat_pinned_participant(
-                round_number, participant_id
-            )
+            return self._unseat_pinned_participant(round_number, participant_id)
         round_number = int(round_number)
         if not 1 <= round_number <= self.round_count:
             raise UserError(
@@ -493,11 +476,8 @@ class EventTablePlanPlacement(models.Model):
                     ),
                 )
             )
-        self.assignment_ids.with_context(
-            event_table_assignment_write=True
-        ).filtered(
-            lambda a: a.round_number == round_number
-            and a.participant_id == participant
+        self.assignment_ids.with_context(event_table_assignment_write=True).filtered(
+            lambda a: a.round_number == round_number and a.participant_id == participant
         ).unlink()
         self._recompute_chosen_indicators()
         self.message_post(
@@ -573,9 +553,7 @@ class EventTablePlanPlacement(models.Model):
                     for index, person in enumerate(members):
                         for other in members[index + 1 :]:
                             pair = (
-                                (person, other)
-                                if person < other
-                                else (other, person)
+                                (person, other) if person < other else (other, person)
                             )
                             if pair in met_before:
                                 repeated_pairs += 1
@@ -602,11 +580,7 @@ class EventTablePlanPlacement(models.Model):
             for table_number, members in round_groups.items():
                 for index, person in enumerate(members):
                     for other in members[index + 1 :]:
-                        pair = (
-                            (person, other)
-                            if person < other
-                            else (other, person)
-                        )
+                        pair = (person, other) if person < other else (other, person)
                         met_before.add(pair)
                 for person in members:
                     visited_before[(person, table_number)] = (
@@ -630,9 +604,7 @@ class EventTablePlanPlacement(models.Model):
             if combination_id
             else self.chosen_combination_id
         )
-        is_preview = (
-            bool(combination_id) and combination != self.chosen_combination_id
-        )
+        is_preview = bool(combination_id) and combination != self.chosen_combination_id
         # With nothing assigned, the pins ARE the seating on screen:
         # hand placement has to be visible while it is being done, and
         # the same gesture that moves someone in a chosen plan reserves
@@ -647,9 +619,7 @@ class EventTablePlanPlacement(models.Model):
         # A brand-new line has name = False, and comparing that to a string
         # raises the same TypeError as an unsorted NewId above; "" sorts
         # first among real names instead of failing.
-        included = self._included_participants().sorted(
-            key=lambda p: p.name or ""
-        )
+        included = self._included_participants().sorted(key=lambda p: p.name or "")
         # included.ids holds NewId objects before the plan is saved, same as
         # the two sorts above; p._origin.id keeps this comparable with the
         # placements' real participant ids in every case.
@@ -668,9 +638,7 @@ class EventTablePlanPlacement(models.Model):
         # table could name anyone. An empty round states that plainly —
         # no seats taken, everyone included still waiting.
         rounds = []
-        conflicts_by_round = (
-            self._conflicts_by_round(placements) if placements else {}
-        )
+        conflicts_by_round = self._conflicts_by_round(placements) if placements else {}
         for round_number in range(1, self.round_count + 1):
             seated_ids = set()
             seats = []
@@ -749,9 +717,7 @@ class EventTablePlanPlacement(models.Model):
                     # placements this payload draws, so a preview of
                     # another combination reserves for the names that
                     # preview seats and not for the chosen one's.
-                    "wrapping_label_count": wrapping_counts.get(
-                        table.number, 0
-                    ),
+                    "wrapping_label_count": wrapping_counts.get(table.number, 0),
                 }
                 for table in self.table_ids.sorted("number")
             ],
@@ -828,9 +794,7 @@ class EventTablePlanPlacement(models.Model):
             participant._origin.id: participant.name or ""
             for participant in self._included_participants()
         }
-        seats_by_number = {
-            table.number: table.seat_count for table in self.table_ids
-        }
+        seats_by_number = {table.number: table.seat_count for table in self.table_ids}
         per_round = {}
         for placement in placements:
             name = names.get(placement.person)
@@ -876,11 +840,7 @@ class EventTablePlanPlacement(models.Model):
                     self.show_company,
                 )
                 for table in self.table_ids
-            ] or [
-                visual_table_size(
-                    "round", 8, self.assign_seats, self.show_company
-                )
-            ]
+            ] or [visual_table_size("round", 8, self.assign_seats, self.show_company)]
             table_width = max(size[0] for size in sizes)
             table_height = max(size[1] for size in sizes)
         else:
@@ -936,7 +896,5 @@ class EventTablePlanPlacement(models.Model):
             tables = plan.table_ids.sorted("number")
             positions = plan._grid_positions(0, len(tables))
             for table, position in zip(tables, positions):
-                table.write(
-                    {"position_h": position[0], "position_v": position[1]}
-                )
+                table.write({"position_h": position[0], "position_v": position[1]})
             plan.message_post(body=_("Tables rearranged on the floor plan."))

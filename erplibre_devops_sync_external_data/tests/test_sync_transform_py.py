@@ -8,9 +8,7 @@ class TestSyncTransformPy(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.module = cls.env["devops.cg.module"].create(
-            {"name": "test_sync_transform"}
-        )
+        cls.module = cls.env["devops.cg.module"].create({"name": "test_sync_transform"})
 
     def _make_model(self, vals=None, fields_vals=None):
         defaults = {
@@ -22,9 +20,7 @@ class TestSyncTransformPy(TransactionCase):
             defaults.update(vals)
         model = self.env["devops.cg.model"].create(defaults)
         for field_vals in fields_vals or []:
-            self.env["devops.cg.field"].create(
-                dict(field_vals, model_id=model.id)
-            )
+            self.env["devops.cg.field"].create(dict(field_vals, model_id=model.id))
         return model
 
     def test_empty_when_nothing_configured(self):
@@ -56,9 +52,7 @@ class TestSyncTransformPy(TransactionCase):
         self.assertIn("ondelete={'QC - update': \"set null\"}", src)
         self.assertIn("def _compute_context_name(self):", src)
         self.assertIn("super()._compute_context_name()", src)
-        self.assertIn(
-            "rec.default_option_no_match = '{\"ignore_x\": true}'", src
-        )
+        self.assertIn("rec.default_option_no_match = '{\"ignore_x\": true}'", src)
 
     def test_method_call_stub_emitted(self):
         model = self._make_model(
@@ -118,6 +112,4 @@ class TestSyncTransformPy(TransactionCase):
                 "sync_external_cron_code": "model.do_link()",
             }
         )
-        self.assertEqual(
-            model.build_sync_external_cron_code(), "model.do_link()"
-        )
+        self.assertEqual(model.build_sync_external_cron_code(), "model.do_link()")

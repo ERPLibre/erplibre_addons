@@ -38,12 +38,8 @@ class ProjectProject(models.Model):
     @api.depends("doc_soumission_ids.montant", "doc_facture_ids.montant_paye")
     def _compute_chantier_totals(self):
         for rec in self:
-            rec.montant_soumis_total = sum(
-                rec.doc_soumission_ids.mapped("montant")
-            )
-            rec.montant_paye_total = sum(
-                rec.doc_facture_ids.mapped("montant_paye")
-            )
+            rec.montant_soumis_total = sum(rec.doc_soumission_ids.mapped("montant"))
+            rec.montant_paye_total = sum(rec.doc_facture_ids.mapped("montant_paye"))
             rec.chantier_analyze = "%s soumission(s), %s facture(s)" % (
                 len(rec.doc_soumission_ids),
                 len(rec.doc_facture_ids),

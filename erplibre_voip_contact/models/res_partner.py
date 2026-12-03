@@ -11,6 +11,7 @@ L'historique appartient au CORRESPONDANT et non a l'appel : il se consulte
 aussi apres avoir raccroche, et pendant qu'on compose un numero, deux moments
 ou aucun appel n'existe.
 """
+
 from odoo import api, fields, models
 from odoo.osv import expression
 

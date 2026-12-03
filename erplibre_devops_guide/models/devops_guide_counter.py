@@ -46,9 +46,7 @@ class DevopsGuideCounterMixin(models.AbstractModel):
             _logger.warning("Guide counter: unreadable domain %r", domain_text)
             return 0
         if not isinstance(domain, list):
-            _logger.warning(
-                "Guide counter: domain is not a list %r", domain_text
-            )
+            _logger.warning("Guide counter: domain is not a list %r", domain_text)
             return 0
         try:
             # Le point de sauvegarde est indispensable : une erreur SQL
@@ -81,6 +79,4 @@ class DevopsGuideCounterMixin(models.AbstractModel):
             return []
         if not isinstance(domain, list):
             return []
-        return [
-            list(item) if isinstance(item, tuple) else item for item in domain
-        ]
+        return [list(item) if isinstance(item, tuple) else item for item in domain]

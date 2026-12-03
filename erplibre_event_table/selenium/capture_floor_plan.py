@@ -39,9 +39,7 @@ from script.selenium import selenium_lib, web_login  # noqa: E402
 # do_screenshot du cadre, qui les nomme d'apres config.scenario et les range
 # relativement au repertoire courant : un chemin absolu ancre sur ce fichier
 # donne le meme resultat d'ou qu'on lance le scenario.
-DOSSIER = os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "screenshots"
-)
+DOSSIER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "screenshots")
 
 
 def capture(selenium_tool, nom):
@@ -113,12 +111,8 @@ def _recoupe(a, b):
     """Ampleur du recoupement de deux boites, ou None si elles sont
     disjointes. Un contact exact (dx ou dy nul) n'est pas un
     recouvrement."""
-    dx = min(a["x"] + a["largeur"], b["x"] + b["largeur"]) - max(
-        a["x"], b["x"]
-    )
-    dy = min(a["y"] + a["hauteur"], b["y"] + b["hauteur"]) - max(
-        a["y"], b["y"]
-    )
+    dx = min(a["x"] + a["largeur"], b["x"] + b["largeur"]) - max(a["x"], b["x"])
+    dy = min(a["y"] + a["hauteur"], b["y"] + b["hauteur"]) - max(a["y"], b["y"])
     return (round(dx), round(dy)) if dx > 0 and dy > 0 else None
 
 
@@ -129,9 +123,7 @@ def chevauchements(boites):
         for j in range(i + 1, len(boites)):
             ampleur = _recoupe(boites[i], boites[j])
             if ampleur:
-                trouves.append(
-                    (boites[i]["texte"], boites[j]["texte"], *ampleur)
-                )
+                trouves.append((boites[i]["texte"], boites[j]["texte"], *ampleur))
     return trouves
 
 
@@ -147,8 +139,7 @@ def empietements(puces, obstacles):
                 trouves.append(
                     (
                         puce["texte"],
-                        f"{obstacle['genre']} de la table"
-                        f" {obstacle['table']}",
+                        f"{obstacle['genre']} de la table" f" {obstacle['table']}",
                         *ampleur,
                     )
                 )
@@ -185,9 +176,7 @@ def run(config, selenium_tool):
         onglet.click()
         time.sleep(config.attente)
     except Exception as erreur:  # noqa: BLE001
-        print(
-            f"  (onglet Floor Plan non clique : {erreur.__class__.__name__})"
-        )
+        print(f"  (onglet Floor Plan non clique : {erreur.__class__.__name__})")
 
     # Mesure CE QUE L'OUVERTURE DONNE, sans rien cliquer. Cliquer « Fit to
     # window » d'abord reparait le cadrage avant de le mesurer : un plan qui
@@ -251,9 +240,7 @@ def run(config, selenium_tool):
         """
     )
     if debords:
-        print(
-            f"\n  cadre du plan : {debords['cadre']} (x, y, largeur, hauteur)"
-        )
+        print(f"\n  cadre du plan : {debords['cadre']} (x, y, largeur, hauteur)")
         print(f"  {len(debords['debords'])} puce(s) sortent du cadre :")
         for item in debords["debords"]:
             print(f"    \"{item['texte']}\" : {', '.join(item['dehors'])}")
@@ -282,9 +269,7 @@ def run(config, selenium_tool):
         )
 
     recoupes = chevauchements(boites)
-    print(
-        f"\n  {len(recoupes)} paire(s) de puces qui se chevauchent REELLEMENT :"
-    )
+    print(f"\n  {len(recoupes)} paire(s) de puces qui se chevauchent REELLEMENT :")
     for texte_a, texte_b, dx, dy in recoupes:
         print(
             f'    "{texte_a}" / "{texte_b}" : {dx} px horizontalement, {dy} px verticalement'
@@ -316,9 +301,7 @@ def run(config, selenium_tool):
 
 def fill_parser(parser):
     groupe = parser.add_argument_group(title="Plan de salle")
-    groupe.add_argument(
-        "--plan_id", default="3", help="Identifiant du plan a ouvrir."
-    )
+    groupe.add_argument("--plan_id", default="3", help="Identifiant du plan a ouvrir.")
     groupe.add_argument(
         "--action_ref",
         default="erplibre_event_table.action_event_table_plan",

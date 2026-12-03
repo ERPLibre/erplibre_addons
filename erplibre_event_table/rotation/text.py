@@ -16,9 +16,7 @@ def normalize_company(label: str | None) -> str | None:
         return None
 
     decomposed = unicodedata.normalize("NFKD", label)
-    without_marks = "".join(
-        c for c in decomposed if not unicodedata.combining(c)
-    )
+    without_marks = "".join(c for c in decomposed if not unicodedata.combining(c))
     spaced = "".join(c if c.isalnum() else " " for c in without_marks)
     value = " ".join(spaced.casefold().split())
     return value or None

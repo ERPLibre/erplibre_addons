@@ -8,6 +8,7 @@ from unittest.mock import patch
 from odoo.tests import HttpCase, tagged
 
 from odoo.addons.erplibre_info import runner
+
 from .test_pull_real import CLONE, RealRepositoriesMixin, _git
 
 

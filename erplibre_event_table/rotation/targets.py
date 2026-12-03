@@ -3,9 +3,7 @@
 from typing import Sequence
 
 
-def table_targets(
-    capacities: Sequence[int], n: int, min_size: int = 2
-) -> list[int]:
+def table_targets(capacities: Sequence[int], n: int, min_size: int = 2) -> list[int]:
     """Return the target occupancy of each table, in the given order.
 
     The "equalise, never alone" rule of 01 §2. The result has the length

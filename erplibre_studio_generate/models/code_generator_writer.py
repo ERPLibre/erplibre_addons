@@ -33,14 +33,16 @@ import os
 import re
 
 from lxml import etree
+
 from odoo import models
+from odoo.tools import file_open
+
 from odoo.addons.code_generator import code_generator_data
 from odoo.addons.erplibre_studio import arch as studio_arch
 from odoo.addons.erplibre_studio.models.erplibre_studio_project import (
     MODEL_VIEW_PRIORITY,
     STUDIO_PRIORITY,
 )
-from odoo.tools import file_open
 
 VIEWS_FILE = "views/erplibre_studio_views.xml"
 GROUPS_FILE = "security/erplibre_studio_groups.xml"

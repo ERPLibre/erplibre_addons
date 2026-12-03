@@ -36,9 +36,7 @@ for m in MODELS:
         raise RuntimeError("Model %r not found — demo not installed?" % m)
     print("  OK", m, "id=", rec.id)
 
-print(
-    "=== STEP 1: unlink pre-existing views + act_windows (+ their xmlids) ==="
-)
+print("=== STEP 1: unlink pre-existing views + act_windows (+ their xmlids) ===")
 # Unlink (not blacklist) so regenerated list/form do not collide with the
 # hand-written demo views' names/xmlids. All rolled back at the end.
 pre_views = env["ir.ui.view"].search([("model", "in", MODELS)])

@@ -41,9 +41,7 @@ class TestAfterChoice(TransactionCase):
             ]
         )
         self.plan.action_generate_combinations()
-        self.plan.combination_ids.filtered(
-            lambda c: c.rank == 1
-        ).action_choose()
+        self.plan.combination_ids.filtered(lambda c: c.rank == 1).action_choose()
 
     def _add(self, name):
         return self.env["event.table.participant"].create(
@@ -59,13 +57,9 @@ class TestAfterChoice(TransactionCase):
             "The plan no longer matches its participants. Not seated: 1.",
         )
         self.assertFalse(
-            self.plan.assignment_ids.filtered(
-                lambda a: a.participant_id == latecomer
-            )
+            self.plan.assignment_ids.filtered(lambda a: a.participant_id == latecomer)
         )
-        self.assertIn(
-            "Person 13 added to the plan.", self.plan.message_ids[0].body
-        )
+        self.assertIn("Person 13 added to the plan.", self.plan.message_ids[0].body)
         self.assertTrue(self.plan.chosen_combination_id.is_adjusted)
 
     def test_seating_the_latecomer_creates_one_line(self):
@@ -84,14 +78,10 @@ class TestAfterChoice(TransactionCase):
         self.assertFalse(self.plan.sync_message)
 
     def test_excluding_someone_empties_every_round(self):
-        victim = self.plan.participant_ids.filtered(
-            lambda p: p.name == "Person 01"
-        )
+        victim = self.plan.participant_ids.filtered(lambda p: p.name == "Person 01")
         victim.excluded = True
         self.assertFalse(
-            self.plan.assignment_ids.filtered(
-                lambda a: a.participant_id == victim
-            )
+            self.plan.assignment_ids.filtered(lambda a: a.participant_id == victim)
         )
         self.assertEqual(len(self.plan.assignment_ids), 33)
         self.assertEqual(self.plan.participant_count, 11)
@@ -102,15 +92,11 @@ class TestAfterChoice(TransactionCase):
         )
 
     def test_including_someone_again_leaves_them_unseated(self):
-        victim = self.plan.participant_ids.filtered(
-            lambda p: p.name == "Person 01"
-        )
+        victim = self.plan.participant_ids.filtered(lambda p: p.name == "Person 01")
         victim.excluded = True
         victim.excluded = False
         self.assertFalse(
-            self.plan.assignment_ids.filtered(
-                lambda a: a.participant_id == victim
-            )
+            self.plan.assignment_ids.filtered(lambda a: a.participant_id == victim)
         )
         self.assertEqual(self.plan.participant_count, 12)
         self.assertEqual(self.plan.unseated_count, 1)
@@ -124,9 +110,7 @@ class TestAfterChoice(TransactionCase):
         )
 
     def test_removing_someone_drops_their_lines(self):
-        victim = self.plan.participant_ids.filtered(
-            lambda p: p.name == "Person 01"
-        )
+        victim = self.plan.participant_ids.filtered(lambda p: p.name == "Person 01")
         victim.unlink()
         self.assertEqual(len(self.plan.assignment_ids), 33)
         self.assertEqual(self.plan.participant_count, 11)

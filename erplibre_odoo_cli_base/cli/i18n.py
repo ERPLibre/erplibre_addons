@@ -29,9 +29,7 @@ class I18n(Command):
             description=self.__doc__.strip(),
         )
         parser.add_option("-c", "--config", help="configuration file")
-        parser.add_option(
-            "-d", "--database", dest="database", help="database to read"
-        )
+        parser.add_option("-d", "--database", dest="database", help="database to read")
         parser.add_option(
             "--lang",
             default="fr_CA",

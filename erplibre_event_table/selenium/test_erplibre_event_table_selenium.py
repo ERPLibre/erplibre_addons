@@ -21,6 +21,7 @@ Example::
         --url http://localhost:8069 --db test_erplibre_event_table \\
         --login admin --password admin --headless
 """
+
 import argparse
 import os
 import sys
@@ -239,9 +240,7 @@ class FloorPlanUi:
 
     def click_button_name(self, name, timeout=20):
         WebDriverWait(self.d, timeout).until(
-            EC.element_to_be_clickable(
-                (By.CSS_SELECTOR, f"button[name='{name}']")
-            )
+            EC.element_to_be_clickable((By.CSS_SELECTOR, f"button[name='{name}']"))
         ).click()
 
     def toolbar_button(self, label, timeout=20):
@@ -260,9 +259,7 @@ class FloorPlanUi:
         time.sleep(0.5)
 
     def blocks(self):
-        return self.d.find_elements(
-            By.CSS_SELECTOR, f"{FLOOR} .o_event_table_block"
-        )
+        return self.d.find_elements(By.CSS_SELECTOR, f"{FLOOR} .o_event_table_block")
 
     def badges(self):
         """Name badges, as (participant id, table id, element)."""
@@ -346,9 +343,7 @@ def run(args):
 
         # Scenario 1 - the plan form draws every table of the floor plan.
         ui.open_action(ids["plan_action"], ids["plan_id"], FLOOR)
-        WebDriverWait(driver, 20).until(
-            lambda d: len(ui.blocks()) == TABLE_COUNT
-        )
+        WebDriverWait(driver, 20).until(lambda d: len(ui.blocks()) == TABLE_COUNT)
         ui.shot("plan_form")
         print(f"Scenario 1: {len(ui.blocks())} table blocks drawn")
 
@@ -388,9 +383,7 @@ def run(args):
             f"Scenario 4: {len(moved)} table(s) moved -> {after.get(moved[0]) if moved else None}"
         )
         if len(moved) != 1:
-            failures.append(
-                f"{len(moved)} tables changed position, expected exactly 1"
-            )
+            failures.append(f"{len(moved)} tables changed position, expected exactly 1")
         ui.toolbar_button("Done").click()
         time.sleep(0.5)
 
@@ -436,8 +429,7 @@ def run(args):
         print(f"Scenario 6: assignment list shows {len(rows)} row(s)")
         if len(rows) != ROUND_COUNT:
             failures.append(
-                f"assignment list has {len(rows)} rows "
-                f"for {ROUND_COUNT} rounds"
+                f"assignment list has {len(rows)} rows " f"for {ROUND_COUNT} rounds"
             )
 
         try:

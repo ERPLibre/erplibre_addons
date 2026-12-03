@@ -100,9 +100,7 @@ class DevopsRequirementTest(models.Model):
             line.display_name = line.name or line.reference or ""
 
     @api.model
-    def record_result(
-        self, code, kind, reference, result, log=None, duration=None
-    ):
+    def record_result(self, code, kind, reference, result, log=None, duration=None):
         """Enregistre le résultat d'un test déclaré ; ne crée rien.
 
         Point d'écriture d'un lanceur externe, en XML-RPC ou en JSON-RPC.
@@ -135,14 +133,10 @@ class DevopsRequirementTest(models.Model):
             return False
         self._check_result_value(result)
         requirement = (
-            self.env["devops.requirement"]
-            .sudo()
-            .search([("code", "=", code)], limit=1)
+            self.env["devops.requirement"].sudo().search([("code", "=", code)], limit=1)
         )
         if not requirement:
-            _logger.warning(
-                "Requirement test result ignored: no requirement %r", code
-            )
+            _logger.warning("Requirement test result ignored: no requirement %r", code)
             return False
         line = self.sudo().search(
             [
@@ -187,16 +181,13 @@ class DevopsRequirementTest(models.Model):
         # l'avertissement signale comme une référence inconnue.
         if not (kind and reference):
             _logger.warning(
-                "Requirement test result ignored: empty kind or reference "
-                "(%r, %r)",
+                "Requirement test result ignored: empty kind or reference " "(%r, %r)",
                 kind,
                 reference,
             )
             return 0
         self._check_result_value(result)
-        lines = self.sudo().search(
-            [("kind", "=", kind), ("reference", "=", reference)]
-        )
+        lines = self.sudo().search([("kind", "=", kind), ("reference", "=", reference)])
         if not lines:
             _logger.warning(
                 "Requirement test result ignored: no %s test %r is declared",

@@ -18,10 +18,10 @@ class ResCompany(models.Model):
         "Passerelle mobile",
         ondelete="set null",
         help="Materiel qui envoie les SMS de cette societe : un telephone, un "
-             "modem, ou tout autre appareil declare ici. Laisser vide reprend "
-             "l'ancien comportement, la premiere passerelle active par "
-             "sequence -- suffisant tant qu'il n'y en a qu'une, arbitraire des "
-             "qu'il y en a deux.",
+        "modem, ou tout autre appareil declare ici. Laisser vide reprend "
+        "l'ancien comportement, la premiere passerelle active par "
+        "sequence -- suffisant tant qu'il n'y en a qu'une, arbitraire des "
+        "qu'il y en a deux.",
     )
 
     #: Champ PROPRE, et non un `selection_add` sur `res.company.sms_provider`
@@ -37,7 +37,7 @@ class ResCompany(models.Model):
         default=AUCUN,
         required=True,
         help="Qui envoie les SMS de cette societe. « Aucun » laisse le choix "
-             "au coeur d'Odoo et a ses connecteurs.",
+        "au coeur d'Odoo et a ses connecteurs.",
     )
 
     @api.model
@@ -85,11 +85,14 @@ class ResCompany(models.Model):
         for company in self:
             gateway = company.erplibre_gateway_id
             if gateway and gateway.company_id != company:
-                raise ValidationError(_(
-                    "La passerelle « %(gateway)s » appartient a une autre "
-                    "societe. Une passerelle envoie depuis SA carte SIM : "
-                    "elle ne se prete pas.", gateway=gateway.display_name,
-                ))
+                raise ValidationError(
+                    _(
+                        "La passerelle « %(gateway)s » appartient a une autre "
+                        "societe. Une passerelle envoie depuis SA carte SIM : "
+                        "elle ne se prete pas.",
+                        gateway=gateway.display_name,
+                    )
+                )
 
     @api.constrains("erplibre_sms_provider")
     def _check_erplibre_sms_provider_exclusif(self):
@@ -111,15 +114,18 @@ class ResCompany(models.Model):
                 continue
             if company.sms_provider in (False, "iap"):
                 continue
-            raise ValidationError(_(
-                "Deux fournisseurs de SMS sont choisis pour « %(company)s » : "
-                "%(autre)s cote Odoo et %(notre)s ici. Ramenez le fournisseur "
-                "d'Odoo a l'envoi par Odoo, ou mettez celui-ci a « Aucun ».",
-                company=company.display_name,
-                autre=company.sms_provider,
-                notre=dict(self._selection_erplibre_sms_provider())[
-                    company.erplibre_sms_provider],
-            ))
+            raise ValidationError(
+                _(
+                    "Deux fournisseurs de SMS sont choisis pour « %(company)s » : "
+                    "%(autre)s cote Odoo et %(notre)s ici. Ramenez le fournisseur "
+                    "d'Odoo a l'envoi par Odoo, ou mettez celui-ci a « Aucun ».",
+                    company=company.display_name,
+                    autre=company.sms_provider,
+                    notre=dict(self._selection_erplibre_sms_provider())[
+                        company.erplibre_sms_provider
+                    ],
+                )
+            )
 
     def _get_sms_api_class(self):
         self.ensure_one()

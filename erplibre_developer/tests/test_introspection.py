@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from lxml import etree
+
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 
@@ -477,9 +478,7 @@ class TestFieldIntrospection(DeveloperCase):
             "    sample_open = fields.Char(",
         ]
         source = introspection.declaration_source
-        self.assertEqual(
-            source(lines, 2), "fields.Char('Sample code', index=True)"
-        )
+        self.assertEqual(source(lines, 2), "fields.Char('Sample code', index=True)")
         self.assertEqual(
             source(lines, 3),
             "fields.Selection([('low', 'Low'), ('high', 'High')], string='Level')",

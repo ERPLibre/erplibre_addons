@@ -169,9 +169,7 @@ class TestGuidePage(TransactionCase):
         # Une vue du module existe, mais n'est pas un `devops.guide`.
         found = (
             self.env["devops.guide"]
-            .with_context(
-                guide_xmlid="erplibre_devops_guide.view_devops_guide_form"
-            )
+            .with_context(guide_xmlid="erplibre_devops_guide.view_devops_guide_form")
             ._resolve_from_context()
         )
         self.assertFalse(found)
@@ -221,9 +219,7 @@ class TestGuidePage(TransactionCase):
             }
         )
         page = self.guide.get_page()
-        self.assertEqual(
-            page["sections"][-1]["cards"][0]["badge"], "Priority 1"
-        )
+        self.assertEqual(page["sections"][-1]["cards"][0]["badge"], "Priority 1")
 
     def test_a_card_without_a_badge_reads_as_a_string(self):
         """Un Char vide se relit False, que le navigateur afficherait."""

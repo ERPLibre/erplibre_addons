@@ -1,6 +1,7 @@
 # Copyright 2026 TechnoLibre - Mathieu Benoit
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 """Measuring a plan after the fact. See 01 S3 and S10."""
+
 from math import comb
 from typing import Sequence
 
@@ -55,14 +56,10 @@ def _check_known_tables(
     known = {table.number for table in problem.tables}
     for _, table in groups:
         if table not in known:
-            raise ValueError(
-                f"placement names table {table}, not part of the problem"
-            )
+            raise ValueError(f"placement names table {table}, not part of the problem")
 
 
-def _company_pairs(
-    members: Sequence[int], company_of: dict[int, str | None]
-) -> int:
+def _company_pairs(members: Sequence[int], company_of: dict[int, str | None]) -> int:
     """Return C(a, 2) summed over the companies seated at one table."""
     counts: dict[str, int] = {}
     for person in members:
@@ -161,17 +158,13 @@ def table_conflicts(
         if options.avoid_repeat_neighbors:
             for index, person in enumerate(members):
                 for other in members[index + 1 :]:
-                    pair = (
-                        (person, other) if person < other else (other, person)
-                    )
+                    pair = (person, other) if person < other else (other, person)
                     if meet[pair] >= 2:
                         repeated_pairs += 1
 
         table_returns = 0
         if options.avoid_repeat_table:
-            table_returns = sum(
-                1 for person in members if visits[(person, table)] >= 2
-            )
+            table_returns = sum(1 for person in members if visits[(person, table)] >= 2)
 
         if company_pairs or repeated_pairs or table_returns:
             conflicts.append(
@@ -196,9 +189,9 @@ def signature(placements: Sequence[Placement]) -> tuple:
     """
     by_round: dict[int, dict[int, list[int]]] = {}
     for placement in placements:
-        by_round.setdefault(placement.round, {}).setdefault(
-            placement.table, []
-        ).append(placement.person)
+        by_round.setdefault(placement.round, {}).setdefault(placement.table, []).append(
+            placement.person
+        )
 
     round_signatures = [
         tuple(sorted(tuple(sorted(members)) for members in tables.values()))
@@ -232,12 +225,8 @@ def distance_from_meetings(
     that already holds both maps does not pay to rebuild them.
     """
     pairs = set(meet_a) | set(meet_b)
-    numerator = sum(
-        min(meet_a.get(pair, 0), meet_b.get(pair, 0)) for pair in pairs
-    )
-    denominator = sum(
-        max(meet_a.get(pair, 0), meet_b.get(pair, 0)) for pair in pairs
-    )
+    numerator = sum(min(meet_a.get(pair, 0), meet_b.get(pair, 0)) for pair in pairs)
+    denominator = sum(max(meet_a.get(pair, 0), meet_b.get(pair, 0)) for pair in pairs)
     if denominator == 0:
         return 0.0
     return 1 - numerator / denominator

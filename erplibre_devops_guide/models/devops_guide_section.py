@@ -42,9 +42,7 @@ class DevopsGuideSection(models.Model):
     # Html et non Text : un texte d'introduction porte de la mise en forme
     # en ligne, qu'un champ Text perdrait.
     intro = fields.Html(string="Intro", translate=True, sanitize=True)
-    card_ids = fields.One2many(
-        "devops.guide.card", "section_id", string="Cards"
-    )
+    card_ids = fields.One2many("devops.guide.card", "section_id", string="Cards")
 
     @api.constrains("kind")
     def _check_lead_has_no_cards(self):

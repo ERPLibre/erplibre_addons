@@ -6,6 +6,7 @@ Les numeros de ces essais sont INVENTES, dans la plage 555-01xx reservee a la
 fiction. Un numero pris dans le parc figerait pour toujours une donnee reelle
 dans un fichier suivi par le depot.
 """
+
 from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase

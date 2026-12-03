@@ -82,8 +82,7 @@ class SyncDataTransform(models.Model):
     def _compute_has_data_to_write(self):
         for rec in self:
             rec.has_data_to_write = (
-                bool(rec.sync_data_transform_exec_ids)
-                and not rec.data_was_wrote
+                bool(rec.sync_data_transform_exec_ids) and not rec.data_was_wrote
             )
 
     mail_activity_default_user_ids = fields.Many2many(
@@ -93,9 +92,7 @@ class SyncDataTransform(models.Model):
 
     mail_activity_ids = fields.Many2many(comodel_name="mail.activity")
 
-    mail_activity_count = fields.Integer(
-        compute="_compute_mail_activity_count"
-    )
+    mail_activity_count = fields.Integer(compute="_compute_mail_activity_count")
 
     filter_search_ids = fields.Many2many(
         comodel_name="sync.data.transform.filter_search",
@@ -123,9 +120,7 @@ class SyncDataTransform(models.Model):
     @api.depends("sync_data_transform_exec_ids")
     def _compute_sync_data_transform_exec_count(self):
         for rec in self:
-            rec.sync_data_transform_exec_count = len(
-                rec.sync_data_transform_exec_ids
-            )
+            rec.sync_data_transform_exec_count = len(rec.sync_data_transform_exec_ids)
 
     @api.depends("context_name")
     def _compute_name(self):
@@ -148,10 +143,8 @@ class SyncDataTransform(models.Model):
                     lambda r: "#REPLACE." not in r.modification_text
                 )
             )
-            transform_exec_with_depend_ids = (
-                rec.sync_data_transform_exec_ids.filtered(
-                    lambda r: "#REPLACE." in r.modification_text
-                )
+            transform_exec_with_depend_ids = rec.sync_data_transform_exec_ids.filtered(
+                lambda r: "#REPLACE." in r.modification_text
             )
 
             transform_exec_without_depend_ids.action_write_modification()
@@ -188,9 +181,7 @@ class SyncDataTransform(models.Model):
 
         return {}
 
-    def action_transform_default(
-        self, sync_model_ids, do_link, force_all_data=False
-    ):
+    def action_transform_default(self, sync_model_ids, do_link, force_all_data=False):
         for rec in self:
             sync_data_exec_ids = self.env["sync.data.exec"].search(
                 [("transform_id", "=", rec.id)]
@@ -200,9 +191,7 @@ class SyncDataTransform(models.Model):
                 metadata = sync_model_id.spreadsheet_extraction_metadata
                 if not metadata:
                     continue
-                metadata = json.loads(
-                    metadata, object_hook=self.json_object_hook
-                )
+                metadata = json.loads(metadata, object_hook=self.json_object_hook)
                 bindings = metadata.get("bind")
                 if not bindings:
                     continue
@@ -370,9 +359,7 @@ class SyncDataTransform(models.Model):
                                         },
                                         default=self.json_default_serializer,
                                     )
-                                elif not getattr(
-                                    mirror_id, bind_field_reverse
-                                ):
+                                elif not getattr(mirror_id, bind_field_reverse):
                                     modification_json = json.dumps(
                                         {bind_field_reverse: model_id.id},
                                         default=self.json_default_serializer,
@@ -391,9 +378,7 @@ class SyncDataTransform(models.Model):
                                         transform_values["depend_ids"] = [
                                             (6, 0, transform_exec_id.ids)
                                         ]
-                                    transform_exec_batch.append(
-                                        transform_values
-                                    )
+                                    transform_exec_batch.append(transform_values)
 
                         # Create link to mirror from data if exist
                         if bind_field_reverse and hasattr(
@@ -513,9 +498,7 @@ class SyncDataTransform(models.Model):
                         if isinstance(vvalue, dict):
                             modification_value = vvalue
                         else:
-                            modification_value = {
-                                related_model._rec_name: vvalue
-                            }
+                            modification_value = {related_model._rec_name: vvalue}
                         modification_json = json.dumps(
                             modification_value,
                             default=self.json_default_serializer,
@@ -545,18 +528,11 @@ class SyncDataTransform(models.Model):
                             if model_id:
                                 # TODO support to unlinks old value
                                 for id_to_validate in value_id.ids:
-                                    if (
-                                        id_to_validate
-                                        not in getattr(model_id, key).ids
-                                    ):
-                                        values_to_insert.append(
-                                            (4, id_to_validate)
-                                        )
+                                    if id_to_validate not in getattr(model_id, key).ids:
+                                        values_to_insert.append((4, id_to_validate))
                             else:
                                 for value_id_id in value_id:
-                                    values_to_insert.append(
-                                        (4, value_id_id.id)
-                                    )
+                                    values_to_insert.append((4, value_id_id.id))
                         elif default_field.type == "many2one":
                             if model_id:
                                 if getattr(model_id, key).ids != value_id.ids:
@@ -564,9 +540,7 @@ class SyncDataTransform(models.Model):
                             else:
                                 model_value[key] = value_id.id
                         elif default_field.type == "one2many":
-                            _logger.warning(
-                                "one2many write-back not yet implemented"
-                            )
+                            _logger.warning("one2many write-back not yet implemented")
                         else:
                             model_value[key] = value_id
                 if values_to_insert:
@@ -647,9 +621,7 @@ class SyncDataTransform(models.Model):
         if not transform_exec_id:
             # TODO need for all?
             if transform_depends and mode_b:
-                transform_exec_values["depend_ids"] = [
-                    (6, 0, transform_depends)
-                ]
+                transform_exec_values["depend_ids"] = [(6, 0, transform_depends)]
             transform_exec_values["hash_generic_value"] = hash_transform
             transform_exec_id = self.env["sync.data.transform.exec"].create(
                 [transform_exec_values]
@@ -679,9 +651,7 @@ class SyncDataTransform(models.Model):
                 "modification_history": modification_history,
             }
             if dependency_links:
-                transform_exec_values_modification["depend_ids"] = (
-                    dependency_links
-                )
+                transform_exec_values_modification["depend_ids"] = dependency_links
             transform_exec_id.write(transform_exec_values_modification)
 
         if not mode_b:
@@ -694,9 +664,7 @@ class SyncDataTransform(models.Model):
             elif target_field.type == "many2one":
                 model_value[key] = replace_key
             elif target_field.type == "one2many":
-                _logger.warning(
-                    "one2many not yet implemented in _add_transform"
-                )
+                _logger.warning("one2many not yet implemented in _add_transform")
         return transform_exec_id
 
     def _bind_transform_model(
@@ -721,9 +689,7 @@ class SyncDataTransform(models.Model):
                 lst_value_rec_name = [
                     getattr(mirror_id, a) for a in rec_name.get("vars")
                 ]
-                rec_name_value = rec_name.get("string") % tuple(
-                    lst_value_rec_name
-                )
+                rec_name_value = rec_name.get("string") % tuple(lst_value_rec_name)
 
             if rec_name_value:
                 model_value[rec_field_name] = rec_name_value
@@ -751,9 +717,7 @@ class SyncDataTransform(models.Model):
         )
         return transform_exec_id
 
-    @api.depends(
-        "time_execution_transform_start", "time_execution_transform_end"
-    )
+    @api.depends("time_execution_transform_start", "time_execution_transform_end")
     def _compute_time_duration_extract(self):
         sync_data_exec = self.env["sync.data.exec"]
         for rec in self:
@@ -765,9 +729,7 @@ class SyncDataTransform(models.Model):
                 not rec.time_execution_transform_start
                 and rec.time_execution_transform_end
             ):
-                rec.time_execution_transform_start = (
-                    rec.time_execution_transform_end
-                )
+                rec.time_execution_transform_start = rec.time_execution_transform_end
             rec.time_duration_extract = duration
             rec.time_duration_extract_fr = label
 

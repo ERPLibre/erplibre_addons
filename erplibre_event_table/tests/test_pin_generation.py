@@ -2,6 +2,9 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 from collections import Counter
 
+from odoo.exceptions import UserError
+from odoo.tests.common import BaseCase
+
 from odoo.addons.erplibre_event_table.models.pin_reconcile import (
     PinReconcileError,
     PinRequest,
@@ -16,8 +19,6 @@ from odoo.addons.erplibre_event_table.rotation import (
     Table,
     evaluate,
 )
-from odoo.exceptions import UserError
-from odoo.tests.common import BaseCase
 
 from .test_pins import PinCommon
 
@@ -41,9 +42,7 @@ _PROBLEM = Problem(
 )
 _PLACEMENTS = tuple(
     Placement(round=1, person=person, table=table, seat=seat)
-    for table, (left, right) in enumerate(
-        [(1, 3), (2, 4), (5, 7), (6, 8)], start=1
-    )
+    for table, (left, right) in enumerate([(1, 3), (2, 4), (5, 7), (6, 8)], start=1)
     for person, seat in ((left, 1), (right, 2))
 )
 
@@ -57,9 +56,7 @@ def _seat_numbers(placements):
     """The seat numbers each (round, table) hands out, sorted."""
     seats = {}
     for placement in placements:
-        seats.setdefault((placement.round, placement.table), []).append(
-            placement.seat
-        )
+        seats.setdefault((placement.round, placement.table), []).append(placement.seat)
     return {key: sorted(value) for key, value in seats.items()}
 
 
@@ -142,10 +139,7 @@ class TestReconcile(BaseCase):
         with self.assertRaises(PinReconcileError) as caught:
             reconcile(
                 _PLACEMENTS,
-                [
-                    PinRequest(round=1, person=person, table=2)
-                    for person in (1, 3, 5)
-                ],
+                [PinRequest(round=1, person=person, table=2) for person in (1, 3, 5)],
             )
         self.assertEqual(caught.exception.code, "table_full")
         self.assertEqual(
@@ -231,9 +225,7 @@ class TestGenerationHoldsPins(PinCommon):
         plan.action_generate_combinations()
         placements = plan._combination_placements(plan.combination_ids[0])
         self.assertEqual(len(placements), 12 * 3)
-        self.assertEqual(
-            len({(p.round, p.person) for p in placements}), 12 * 3
-        )
+        self.assertEqual(len({(p.round, p.person) for p in placements}), 12 * 3)
         # Four tables of three seats, three rounds: every table is full
         # in every round, before as after the pin is held.
         self.assertEqual(
@@ -252,9 +244,7 @@ class TestGenerationHoldsPins(PinCommon):
         self.assertFalse(plan.action_generate_combinations())
         self.assertEqual(plan.state, "proposed")
         self.assertEqual(len(plan.combination_ids), 1)
-        self.assertFalse(
-            any(plan.combination_ids.mapped("is_pin_constrained"))
-        )
+        self.assertFalse(any(plan.combination_ids.mapped("is_pin_constrained")))
 
     def test_starting_over_ignores_the_pins_and_keeps_them(self):
         plan = self._pin_plan()
@@ -262,14 +252,10 @@ class TestGenerationHoldsPins(PinCommon):
         # Every table but this one, for every round: whatever the
         # generator draws, holding the pins would have to move somebody.
         for round_number in (1, 2, 3):
-            self._pin(
-                plan, person, plan.table_ids[2], round_number=round_number
-            )
+            self._pin(plan, person, plan.table_ids[2], round_number=round_number)
         plan.action_generate_combinations(honour_pins=False)
         self.assertEqual(len(plan.pin_ids), 3)
-        self.assertFalse(
-            any(plan.combination_ids.mapped("is_pin_constrained"))
-        )
+        self.assertFalse(any(plan.combination_ids.mapped("is_pin_constrained")))
 
     def test_a_pinned_table_that_closed_is_named(self):
         # Ten tables of three for twelve people: the "never alone" rule
@@ -295,9 +281,7 @@ class TestGenerationHoldsPins(PinCommon):
 
     def test_a_pin_past_the_last_round_is_named(self):
         plan = self._pin_plan()
-        self._pin(
-            plan, plan.participant_ids[0], plan.table_ids[0], round_number=9
-        )
+        self._pin(plan, plan.participant_ids[0], plan.table_ids[0], round_number=9)
         with self.assertRaises(UserError) as caught:
             plan.action_generate_combinations()
         self.assertIn("round 9", str(caught.exception))
@@ -324,9 +308,7 @@ class TestGenerationQuestion(PinCommon):
         plan = self._pin_plan()
         self._pin(plan, plan.participant_ids[0], plan.table_ids[2])
         action = plan.action_request_generation()
-        self.assertEqual(
-            action["res_model"], "event.table.pin.generate.wizard"
-        )
+        self.assertEqual(action["res_model"], "event.table.pin.generate.wizard")
         self.assertEqual(action["context"]["default_plan_id"], plan.id)
         self.assertEqual(plan.state, "draft")
 

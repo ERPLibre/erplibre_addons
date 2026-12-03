@@ -4,6 +4,7 @@
 
 See 01 S8 and recherche/algorithme.md S7.
 """
+
 import random
 import time
 from dataclasses import dataclass
@@ -78,9 +79,7 @@ def select_diverse(
     signature straight from the Candidate, never rederiving them from
     placements.
     """
-    ordered = sorted(
-        candidates, key=lambda candidate: (candidate.cost, candidate.rank)
-    )
+    ordered = sorted(candidates, key=lambda candidate: (candidate.cost, candidate.rank))
     chosen: list[Candidate] = []
     chosen_signatures: set = set()
     close_variant: list[bool] = []
@@ -116,9 +115,7 @@ def select_diverse(
     return chosen, tuple(close_variant)
 
 
-def diverse_enough(
-    candidates: Sequence[Candidate], count: int, d_min: float
-) -> bool:
+def diverse_enough(candidates: Sequence[Candidate], count: int, d_min: float) -> bool:
     """Return whether select_diverse already fills the quota outright.
 
     True only when count candidates are accepted without falling back
@@ -129,9 +126,7 @@ def diverse_enough(
     return len(chosen) == count and not any(close_variant)
 
 
-def fewer_if_needed(
-    chosen: Sequence[Candidate], count: int
-) -> tuple[Diagnostic, ...]:
+def fewer_if_needed(chosen: Sequence[Candidate], count: int) -> tuple[Diagnostic, ...]:
     """Return a fewer_combinations warning when chosen falls short of count."""
     if len(chosen) < count:
         return (
@@ -166,9 +161,7 @@ def to_combination(
     """
     placements = candidate.placements
     if options.assign_seats:
-        placements = assign_seats(
-            problem, placements, options, seed=candidate.seed
-        )
+        placements = assign_seats(problem, placements, options, seed=candidate.seed)
         placements = tuple(
             sorted(
                 placements,
@@ -253,9 +246,7 @@ def generate(
         deadline = None
         if time_budget is not None:
             deadline = start + time_budget * min(1, (k + 1) / count)
-        cost, stopped_by = search(
-            state, lower_bound, rng, max_iterations, deadline
-        )
+        cost, stopped_by = search(state, lower_bound, rng, max_iterations, deadline)
         placements = state.placements()
         candidates.append(
             Candidate(
@@ -297,7 +288,6 @@ def generate(
         )
 
     all_targets = tuple(
-        (table.number, target)
-        for table, target in zip(problem.tables, targets)
+        (table.number, target) for table, target in zip(problem.tables, targets)
     )
     return Generation(all_targets, diagnostics, tuple(combinations))

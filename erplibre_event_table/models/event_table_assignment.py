@@ -13,9 +13,7 @@ class EventTableAssignment(models.Model):
     plan_id = fields.Many2one(
         "event.table.plan", required=True, ondelete="cascade", index=True
     )
-    event_id = fields.Many2one(
-        related="plan_id.event_id", store=True, index=True
-    )
+    event_id = fields.Many2one(related="plan_id.event_id", store=True, index=True)
     combination_id = fields.Many2one(
         "event.table.combination",
         required=True,
@@ -36,9 +34,7 @@ class EventTableAssignment(models.Model):
     partner_id = fields.Many2one(
         related="participant_id.partner_id", store=True, index=True
     )
-    seat_number = fields.Integer(
-        string="Seat", help="0 when seats are not assigned."
-    )
+    seat_number = fields.Integer(string="Seat", help="0 when seats are not assigned.")
 
     _sql_constraints = [
         (
@@ -51,23 +47,17 @@ class EventTableAssignment(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         if not self.env.context.get("event_table_assignment_write"):
-            raise UserError(
-                _("Assignments change only through the floor plan.")
-            )
+            raise UserError(_("Assignments change only through the floor plan."))
         return super().create(vals_list)
 
     def write(self, vals):
         if not self.env.context.get("event_table_assignment_write"):
-            raise UserError(
-                _("Assignments change only through the floor plan.")
-            )
+            raise UserError(_("Assignments change only through the floor plan."))
         return super().write(vals)
 
     def unlink(self):
         if not self.env.context.get("event_table_assignment_write"):
-            raise UserError(
-                _("Assignments change only through the floor plan.")
-            )
+            raise UserError(_("Assignments change only through the floor plan."))
         return super().unlink()
 
     @api.constrains("seat_number", "table_id", "round_number")

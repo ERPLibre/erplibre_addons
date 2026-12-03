@@ -32,8 +32,7 @@ class DevopsCgModel(models.Model):
 
     is_to_remove = fields.Boolean(
         help=(
-            "Active to tell the code generator to remove by refactoring this"
-            " model."
+            "Active to tell the code generator to remove by refactoring this" " model."
         )
     )
 

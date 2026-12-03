@@ -1,9 +1,10 @@
 # Copyright 2026 TechnoLibre - Mathieu Benoit
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
+from psycopg2 import IntegrityError
+
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests.common import new_test_user
 from odoo.tools import mute_logger
-from psycopg2 import IntegrityError
 
 from .common import EventTableCommon
 
@@ -225,16 +226,12 @@ class TestPinDuplication(PinCommon):
         partners = self.env["res.partner"].create(
             [{"name": "Dominique Roy"}, {"name": "Dominique Roy"}]
         )
-        pinned = self._add_participant(
-            plan, "Dominique Roy", partner_id=partners[0].id
-        )
+        pinned = self._add_participant(plan, "Dominique Roy", partner_id=partners[0].id)
         self._add_participant(plan, "Dominique Roy", partner_id=partners[1].id)
         self._pin(plan, pinned, plan.table_ids[0])
         duplicate = plan.copy()
         self.assertEqual(len(duplicate.pin_ids), 1)
-        self.assertEqual(
-            duplicate.pin_ids.participant_id.partner_id, partners[0]
-        )
+        self.assertEqual(duplicate.pin_ids.participant_id.partner_id, partners[0])
 
     def test_two_guests_of_one_name_leave_their_pin_behind(self):
         plan = self._pin_plan(persons=10)
@@ -256,15 +253,11 @@ class TestPinDuplication(PinCommon):
         pinned = self._add_participant(
             plan, "Camille Tremblay", email="camille1@example.com"
         )
-        self._add_participant(
-            plan, "Camille Tremblay", email="camille2@example.com"
-        )
+        self._add_participant(plan, "Camille Tremblay", email="camille2@example.com")
         self._pin(plan, pinned, plan.table_ids[0])
         duplicate = plan.copy()
         self.assertEqual(len(duplicate.pin_ids), 1)
-        self.assertEqual(
-            duplicate.pin_ids.participant_id.email, "camille1@example.com"
-        )
+        self.assertEqual(duplicate.pin_ids.participant_id.email, "camille1@example.com")
 
 
 class TestPinRights(PinCommon):
@@ -289,9 +282,7 @@ class TestPinRights(PinCommon):
 
     def test_desk_reads_the_pin(self):
         pin = self._a_pin()
-        self.assertEqual(
-            pin.with_user(self.desk_user).round_number, pin.round_number
-        )
+        self.assertEqual(pin.with_user(self.desk_user).round_number, pin.round_number)
 
     def test_desk_cannot_write_the_pin(self):
         pin = self._a_pin()

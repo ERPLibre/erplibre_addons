@@ -5,6 +5,7 @@ import json
 from unittest.mock import patch
 
 from lxml import etree
+
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 

@@ -8,6 +8,5 @@ class EventType(models.Model):
 
     use_rotating_tables = fields.Boolean(
         string="Rotating Tables",
-        help="Events created from this template start with rotating "
-        "tables enabled.",
+        help="Events created from this template start with rotating " "tables enabled.",
     )

@@ -70,8 +70,7 @@ class DevopsCgSyncBind(models.Model):
     )
     ignore = fields.Boolean(help="Emit but skip this binding at runtime")
     bind_condition = fields.Char(
-        help="Optional Odoo domain (Python list literal) filtering mirror"
-        " rows",
+        help="Optional Odoo domain (Python list literal) filtering mirror" " rows",
     )
     bind_group_by = fields.Char(help="Mirror field to group rows by")
     sync_by_mirror_field = fields.Char(
@@ -135,9 +134,7 @@ class DevopsCgSyncBind(models.Model):
                 try:
                     config.update(json.loads(self.method_extra_json))
                 except (ValueError, TypeError):
-                    _logger.warning(
-                        "Invalid method_extra_json on bind %s", self.id
-                    )
+                    _logger.warning("Invalid method_extra_json on bind %s", self.id)
         else:
             target = (
                 self.target_model_other
@@ -145,9 +142,7 @@ class DevopsCgSyncBind(models.Model):
                 else self.target_model
             )
             model_cfg = {
-                "binding": [
-                    b._build_binding_entry() for b in self.binding_ids
-                ],
+                "binding": [b._build_binding_entry() for b in self.binding_ids],
                 "default_field": {
                     d.key: d._coerce_value() for d in self.default_ids if d.key
                 },
@@ -168,9 +163,7 @@ class DevopsCgSyncBind(models.Model):
         if self.sync_by_mirror_field:
             # Engine uses this as the sync-key list (like metadata["sync"]).
             config["sync_by_mirror_field"] = [
-                v.strip()
-                for v in self.sync_by_mirror_field.split(",")
-                if v.strip()
+                v.strip() for v in self.sync_by_mirror_field.split(",") if v.strip()
             ]
         return config
 
@@ -247,9 +240,7 @@ class DevopsCgSyncBindDefault(models.Model):
         ondelete="cascade",
     )
     sequence = fields.Integer(default=10)
-    key = fields.Char(
-        required=True, help="Field name on the bound model to default"
-    )
+    key = fields.Char(required=True, help="Field name on the bound model to default")
     value_type = fields.Selection(
         selection=[
             ("char", "Text"),

@@ -1,8 +1,9 @@
 # Copyright 2026 TechnoLibre - Mathieu Benoit
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
-from odoo.addons.erplibre_event_table.rotation import Diagnostic
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests.common import TransactionCase
+
+from odoo.addons.erplibre_event_table.rotation import Diagnostic
 
 
 class TestGeneration(TransactionCase):
@@ -60,20 +61,14 @@ class TestGeneration(TransactionCase):
         plan.action_generate_combinations()
         self.assertEqual(plan.state, "proposed")
         self.assertEqual(len(plan.combination_ids), 3)
-        self.assertEqual(
-            sorted(plan.combination_ids.mapped("rank")), [1, 2, 3]
-        )
+        self.assertEqual(sorted(plan.combination_ids.mapped("rank")), [1, 2, 3])
         first = plan.combination_ids.filtered(lambda c: c.rank == 1)
         self.assertEqual(first.name, "Combination 1")
         # 12 people x 3 rounds, one row each, no seat number.
         self.assertEqual(len(first.placement_data), 36)
-        self.assertEqual(
-            len({(row[0], row[1]) for row in first.placement_data}), 36
-        )
+        self.assertEqual(len({(row[0], row[1]) for row in first.placement_data}), 36)
         self.assertEqual({row[3] for row in first.placement_data}, {0})
-        self.assertEqual(
-            sorted({row[2] for row in first.placement_data}), [1, 2, 3, 4]
-        )
+        self.assertEqual(sorted({row[2] for row in first.placement_data}), [1, 2, 3, 4])
         # 4 tables of 3 over 3 rounds is an algebraic design: nobody meets
         # twice, and the search proves it.
         self.assertEqual(first.method, "design")
@@ -88,9 +83,7 @@ class TestGeneration(TransactionCase):
         self.assertTrue(plan.generation_seed)
         self.assertGreaterEqual(plan.generation_duration, 0.0)
         bodies = plan.message_ids.mapped("body")
-        self.assertTrue(
-            any("Combinations generated: 3" in body for body in bodies)
-        )
+        self.assertTrue(any("Combinations generated: 3" in body for body in bodies))
         self.assertTrue(any("Seed:" in body for body in bodies))
 
     def test_generating_again_adds_to_the_combinations(self):
@@ -104,9 +97,7 @@ class TestGeneration(TransactionCase):
         plan.action_generate_combinations()
         self.assertEqual(len(plan.combination_ids), 6)
         self.assertTrue(set(plan.combination_ids.ids) > set(former_ids))
-        self.assertEqual(
-            sorted(plan.combination_ids.mapped("rank")), list(range(1, 7))
-        )
+        self.assertEqual(sorted(plan.combination_ids.mapped("rank")), list(range(1, 7)))
 
     def test_diagnostic_text_names_the_company_and_the_minimum(self):
         plan = self._make_plan(seats=(6, 6), persons=12, rounds=2)
@@ -148,9 +139,7 @@ class TestGeneration(TransactionCase):
         plan = self._make_plan(
             seats=(8, 8), persons=12, rounds=4, avoid_repeat_table=True
         )
-        self.assertIn(
-            "More rounds (4) than open tables (2).", plan.diagnostic_message
-        )
+        self.assertIn("More rounds (4) than open tables (2).", plan.diagnostic_message)
 
     def test_seed_holds_a_value_beyond_32_bits(self):
         # The library composes a candidate's seed as top_level_seed *
@@ -236,8 +225,7 @@ class TestChoice(TransactionCase):
         for round_number in (1, 2, 3):
             for table in plan.table_ids:
                 seated = plan.assignment_ids.filtered(
-                    lambda a: a.round_number == round_number
-                    and a.table_id == table
+                    lambda a: a.round_number == round_number and a.table_id == table
                 )
                 self.assertLessEqual(len(seated), table.seat_count)
         self.assertEqual(plan.unseated_count, 0)
@@ -279,10 +267,7 @@ class TestChoice(TransactionCase):
         self.patch(self.env.cr, "execute", spy)
         plan.combination_ids.filtered(lambda c: c.rank == 1).action_choose()
         self.assertTrue(
-            any(
-                "event_table_plan" in q and "FOR UPDATE" in q
-                for q in statements
-            )
+            any("event_table_plan" in q and "FOR UPDATE" in q for q in statements)
         )
 
     def test_choosing_before_generating_is_refused(self):
@@ -311,8 +296,7 @@ class TestChoice(TransactionCase):
         with self.assertRaises(UserError) as caught:
             combination.action_choose()
         self.assertIn(
-            "Participants or tables changed since this combination was"
-            " generated.",
+            "Participants or tables changed since this combination was" " generated.",
             str(caught.exception),
         )
 
@@ -321,8 +305,7 @@ class TestChoice(TransactionCase):
         for round_number in (1, 2, 3):
             for table in plan.table_ids:
                 seats = plan.assignment_ids.filtered(
-                    lambda a: a.round_number == round_number
-                    and a.table_id == table
+                    lambda a: a.round_number == round_number and a.table_id == table
                 ).mapped("seat_number")
                 self.assertEqual(len(seats), len(set(seats)))
                 for seat in seats:

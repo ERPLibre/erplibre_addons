@@ -8,12 +8,14 @@ import tempfile
 from unittest.mock import patch
 
 from lxml import etree
+
+from odoo.tests import tagged
+
 from odoo.addons.erplibre_studio.tests.common import (
     PIVOT_ARCH,
     TIMELINE_ARCH,
     StudioCase,
 )
-from odoo.tests import tagged
 
 MODULE = "studio_test_generate_views"
 

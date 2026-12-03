@@ -48,9 +48,7 @@ class DevopsCgModel(models.Model):
 
     sync_external_sheet_name = fields.Char(help="Can be Sheet0 or Sheet1")
 
-    sync_external_scenario = fields.Char(
-        help="sync.model scenario name (optional)"
-    )
+    sync_external_scenario = fields.Char(help="sync.model scenario name (optional)")
 
     sync_external_context_name = fields.Char(
         help=(
@@ -59,9 +57,7 @@ class DevopsCgModel(models.Model):
         )
     )
 
-    sync_external_description = fields.Text(
-        help="sync.model description (optional)"
-    )
+    sync_external_description = fields.Text(help="sync.model description (optional)")
 
     sync_external_ignore_data = fields.Text(
         help="Values coerced to False during import, one per line"
@@ -139,8 +135,7 @@ class DevopsCgModel(models.Model):
             if field_id.name in self.IGNORE_SYNC_FIELD_NAME:
                 continue
             label = (
-                field_id.sync_external_associate_header_name
-                or field_id.name.title()
+                field_id.sync_external_associate_header_name or field_id.name.title()
             )
             entry = [label, field_id.name]
             if field_id.sync_external_value_map:
@@ -170,10 +165,7 @@ class DevopsCgModel(models.Model):
                 if line.strip()
             ],
             "filetype": self.sync_external_file_type,
-            "bind": [
-                bind._build_bind_config()
-                for bind in self.sync_external_bind_ids
-            ],
+            "bind": [bind._build_bind_config() for bind in self.sync_external_bind_ids],
             "sync": sync,
         }
         if self.sync_external_file_type == "xlsx":
@@ -208,9 +200,7 @@ class DevopsCgModel(models.Model):
             for bind in model.sync_external_bind_ids:
                 if bind.method_call and bind.method_call not in seen_method:
                     seen_method.add(bind.method_call)
-                    methods.append(
-                        (bind.method_call, model.name, bind.target_model)
-                    )
+                    methods.append((bind.method_call, model.name, bind.target_model))
             if model.sync_external_enable_queue_job:
                 enable_queue = True
         if not (contexts or methods or enable_queue):
@@ -260,8 +250,7 @@ class DevopsCgModel(models.Model):
                 " transform.",
                 "        action_write_all() materializes it later (resolving"
                 " #REPLACE",
-                "        parent->child dependencies) -- the validation step."
-                '"""',
+                "        parent->child dependencies) -- the validation step." '"""',
                 '        vals.setdefault("sync_data_transform_id", self.id)',
                 '        return self.env["sync.data.transform.exec"].create(',
                 "            [vals]",
@@ -288,8 +277,7 @@ class DevopsCgModel(models.Model):
                 " (chain child",
                 "        records through the parent row's id_depend_name"
                 " #REPLACE token).",
-                "        bind_config carries the bind metadata (e.g."
-                " order_lines).",
+                "        bind_config carries the bind metadata (e.g." " order_lines).",
                 '        """',
                 "        self.ensure_one()",
                 "        for entry in mirror_ids:",
@@ -303,15 +291,13 @@ class DevopsCgModel(models.Model):
                 '                    "modification_json": {},',
                 "                }",
                 "            )",
-                f'        _logger.info("Staged %s {name} rows",'
-                " len(mirror_ids))",
+                f'        _logger.info("Staged %s {name} rows",' " len(mirror_ids))",
                 "",
             ]
         if enable_queue:
             lines += [
                 "    def _queue_transform_worker(self, record_id):",
-                '        """TODO: per-record transform worker (runs via'
-                " queue_job).",
+                '        """TODO: per-record transform worker (runs via' " queue_job).",
                 "        Dispatch from action_transform with"
                 " self.delayable()._queue_transform_worker(rec).delay().",
                 '        """',

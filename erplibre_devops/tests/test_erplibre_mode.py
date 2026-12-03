@@ -21,9 +21,9 @@ class TestErplibreMode(TransactionCase):
         version_base = self.env["erplibre.mode.version.base"].create(
             {"name": "18.0", "value": "18.0"}
         )
-        version_erplibre = self.env[
-            "erplibre.mode.version.erplibre"
-        ].create({"name": "1.6.0", "value": "1.6.0"})
+        version_erplibre = self.env["erplibre.mode.version.erplibre"].create(
+            {"name": "1.6.0", "value": "1.6.0"}
+        )
         return self.env["erplibre.mode"].create(
             {
                 "mode_env": self.mode_env.id,
@@ -91,9 +91,9 @@ class TestErplibreMode(TransactionCase):
             [("value", "=", "99.0")]
         )
         self.assertTrue(version_base)
-        version_erplibre = self.env[
-            "erplibre.mode.version.erplibre"
-        ].search([("value", "=", "99.0.0")])
+        version_erplibre = self.env["erplibre.mode.version.erplibre"].search(
+            [("value", "=", "99.0.0")]
+        )
         self.assertTrue(version_erplibre)
 
     # ── Sub-models ──

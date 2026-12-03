@@ -46,12 +46,8 @@ class Theme(Command):
             ),
         )
         _common.add_global_options(apply)
-        apply.add_argument(
-            "-d", "--database", required=True, help="database to change"
-        )
-        apply.add_argument(
-            "theme_name", metavar="THEME", help="theme module name"
-        )
+        apply.add_argument("-d", "--database", required=True, help="database to change")
+        apply.add_argument("theme_name", metavar="THEME", help="theme module name")
         apply.set_defaults(handler=self._apply)
 
         args = parser.parse_args(cmdargs)

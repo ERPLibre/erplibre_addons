@@ -10,6 +10,7 @@ Le marqueur est un identifiant, pas un compteur : deux onglets ouverts sur la
 meme session ne peuvent pas se decrementer mutuellement, et rejouer la mise a
 jour est sans effet.
 """
+
 from odoo import api, fields, models
 
 
@@ -50,8 +51,6 @@ class ResUsers(models.Model):
         """Marque tous les appels actuels comme vus. Renvoie le nouveau seuil."""
         if not self._erplibre_call_autorise():
             return 0
-        dernier = self.env["erplibre.mobile.call"].search(
-            [], limit=1, order="id desc"
-        )
+        dernier = self.env["erplibre.mobile.call"].search([], limit=1, order="id desc")
         self.env.user.sudo().erplibre_call_seen_id = dernier.id or 0
         return dernier.id or 0

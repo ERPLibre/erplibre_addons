@@ -94,12 +94,8 @@ class Db(odoo_db.Db):
             help="delete `database` before creating it if it exists, after"
             " checking the master password (MASTER_PWD)",
         )
-        create.add_argument(
-            "--demo", action="store_true", help="load the demo data"
-        )
-        create.add_argument(
-            "--lang", default="fr_CA", help="language, default fr_CA"
-        )
+        create.add_argument("--demo", action="store_true", help="load the demo data")
+        create.add_argument("--lang", default="fr_CA", help="language, default fr_CA")
         create.add_argument(
             "--login", default="admin", help="admin login, default admin"
         )
@@ -120,8 +116,7 @@ class Db(odoo_db.Db):
             "list",
             help="List the databases, one name per line.",
             description=(
-                "Print the databases, one name per line on stdout, with"
-                " no log line."
+                "Print the databases, one name per line on stdout, with" " no log line."
             ),
         )
         listing.set_defaults(handler=self._list)
@@ -209,9 +204,7 @@ class Db(odoo_db.Db):
         if service_db.exp_drop(args.database):
             return
         if args.if_exists:
-            _common.eprint(
-                f"Database {args.database} does not exist, nothing to drop."
-            )
+            _common.eprint(f"Database {args.database} does not exist, nothing to drop.")
             return
         _common.fail(f"Database {args.database} does not exist.")
 
@@ -239,6 +232,5 @@ class Db(odoo_db.Db):
             service_db.check_super(password)
         except AccessDenied:
             _common.fail(
-                "AccessDenied: the master password is refused;"
-                " set MASTER_PWD."
+                "AccessDenied: the master password is refused;" " set MASTER_PWD."
             )

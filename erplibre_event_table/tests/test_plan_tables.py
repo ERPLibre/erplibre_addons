@@ -1,5 +1,11 @@
 # Copyright 2026 TechnoLibre - Mathieu Benoit
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
+from psycopg2 import IntegrityError
+
+from odoo.exceptions import UserError
+from odoo.tests import Form
+from odoo.tools import mute_logger
+
 from odoo.addons.erplibre_event_table.models.event_table import (
     CONNECTOR_WIDTH,
     GRID_GAP_X,
@@ -14,10 +20,6 @@ from odoo.addons.erplibre_event_table.models.event_table import (
     list_width,
     visual_table_size,
 )
-from odoo.exceptions import UserError
-from odoo.tests import Form
-from odoo.tools import mute_logger
-from psycopg2 import IntegrityError
 
 from .common import EventTableCommon
 
@@ -80,10 +82,7 @@ class TestPlanTables(EventTableCommon):
         for index, (x1, y1, w1, h1) in enumerate(boxes):
             for x2, y2, w2, h2 in boxes[index + 1 :]:
                 self.assertTrue(
-                    x1 + w1 <= x2
-                    or x2 + w2 <= x1
-                    or y1 + h1 <= y2
-                    or y2 + h2 <= y1,
+                    x1 + w1 <= x2 or x2 + w2 <= x1 or y1 + h1 <= y2 or y2 + h2 <= y1,
                     "two tables overlap on the floor plan",
                 )
 
@@ -141,8 +140,7 @@ class TestPlanTables(EventTableCommon):
         arch = self.env["event.event"].get_view(False, "form")["arch"]
         self.assertEqual(
             arch.count(
-                'invisible="not use_rotating_tables and not'
-                ' table_plan_count"'
+                'invisible="not use_rotating_tables and not' ' table_plan_count"'
             ),
             2,
         )
@@ -294,9 +292,7 @@ class TestPlanTables(EventTableCommon):
         )
         self.assertEqual(
             self._row_step(plan),
-            7 * list_line_pitch(False, False)
-            + list_line_pitch(False, True)
-            + 40.0,
+            7 * list_line_pitch(False, False) + list_line_pitch(False, True) + 40.0,
         )
         # Strictly between the two uniform states, and nearer the
         # short one: that gap is what this change buys.
@@ -341,12 +337,8 @@ class TestPlanTables(EventTableCommon):
         self._configure_tables(plan, 4, 8)
         self._seat_labels(plan, [LIST_FULL_NAME_ONE_LINE_CHARS + 1] * 32)
 
-        self.assertEqual(
-            sorted(plan._wrapping_label_counts().values()), [8] * 4
-        )
-        self.assertEqual(
-            self._row_step(plan), list_reserved_height(8, 8, False) + 40.0
-        )
+        self.assertEqual(sorted(plan._wrapping_label_counts().values()), [8] * 4)
+        self.assertEqual(self._row_step(plan), list_reserved_height(8, 8, False) + 40.0)
         plan.action_rearrange_tables()
         self._assert_no_overlap(plan.table_ids, plan)
 
@@ -359,9 +351,7 @@ class TestPlanTables(EventTableCommon):
         plan = self._make_plan(show_full_names=True, round_count=3)
         self._configure_tables(plan, 4, 8)
         over = LIST_FULL_NAME_ONE_LINE_CHARS + 1
-        self._seat_labels(
-            plan, [over] * 8 + [LIST_FULL_NAME_ONE_LINE_CHARS] * 24
-        )
+        self._seat_labels(plan, [over] * 8 + [LIST_FULL_NAME_ONE_LINE_CHARS] * 24)
         counts = plan._wrapping_label_counts()
 
         placements = plan._assignment_placements()
@@ -369,9 +359,7 @@ class TestPlanTables(EventTableCommon):
             participant.id: participant.name
             for participant in plan._included_participants()
         }
-        seats_by_number = {
-            table.number: table.seat_count for table in plan.table_ids
-        }
+        seats_by_number = {table.number: table.seat_count for table in plan.table_ids}
         per_round = {}
         for placement in placements:
             label = list_label_length(
@@ -403,9 +391,7 @@ class TestPlanTables(EventTableCommon):
         # Two seats, so a list numbers its lines with one digit: the
         # label is the name plus ". " plus that digit.
         fits = self._name_of_length(LIST_FULL_NAME_ONE_LINE_CHARS - 3)
-        self.assertEqual(
-            list_label_length(2, fits), LIST_FULL_NAME_ONE_LINE_CHARS
-        )
+        self.assertEqual(list_label_length(2, fits), LIST_FULL_NAME_ONE_LINE_CHARS)
         self._add_participant(plan, fits)
         self._add_participant(plan, fits + "x")
         plan.action_generate_combinations()
@@ -441,9 +427,7 @@ class TestPlanTables(EventTableCommon):
                 self._label_of_length(plan, LIST_FULL_NAME_ONE_LINE_CHARS + 1),
             )
         self.assertEqual(plan._wrapping_label_counts(), {})
-        self.assertEqual(
-            self._row_step(plan), list_reserved_height(8, 0, False) + 40.0
-        )
+        self.assertEqual(self._row_step(plan), list_reserved_height(8, 0, False) + 40.0)
 
     def test_the_overlap_check_measures_the_widened_column_too(self):
         """The spacing a plan WITHOUT the option gets puts one table
@@ -503,9 +487,7 @@ class TestPlanTables(EventTableCommon):
         self.assertEqual(before, after_on)
 
         plan.visual_tables = False
-        after_off = {
-            t.id: (t.position_h, t.position_v) for t in plan.table_ids
-        }
+        after_off = {t.id: (t.position_h, t.position_v) for t in plan.table_ids}
         self.assertEqual(before, after_off)
 
     def test_assigning_seats_no_longer_widens_the_grid_margin(self):
@@ -576,9 +558,7 @@ class TestPlanTables(EventTableCommon):
         first_ids = first.ids
         tables = self._configure_tables(plan, 2, 10)
         self.assertEqual(tables.mapped("number"), [1, 2])
-        self.assertFalse(
-            self.env["event.table"].search([("id", "in", first_ids)])
-        )
+        self.assertFalse(self.env["event.table"].search([("id", "in", first_ids)]))
 
     def test_rearranging_puts_every_table_back_on_one_grid(self):
         plan = self._make_plan()
@@ -634,9 +614,7 @@ class TestPlanTables(EventTableCommon):
     def test_the_wizard_defaults_to_appending_on_a_plan_with_tables(self):
         plan = self._make_plan()
         self._configure_tables(plan, 2, 8)
-        wizard = self.env["event.table.configure.wizard"].create(
-            {"plan_id": plan.id}
-        )
+        wizard = self.env["event.table.configure.wizard"].create({"plan_id": plan.id})
         self.assertEqual(wizard.mode, "append")
         self.assertEqual(wizard.existing_table_count, 2)
 
@@ -648,24 +626,18 @@ class TestPlanTables(EventTableCommon):
 
     def test_the_existing_table_warning_matches_the_count(self):
         plan = self._make_plan()
-        wizard = self.env["event.table.configure.wizard"].create(
-            {"plan_id": plan.id}
-        )
+        wizard = self.env["event.table.configure.wizard"].create({"plan_id": plan.id})
         self.assertFalse(wizard.existing_table_warning)
 
         self._configure_tables(plan, 1, 8)
-        wizard = self.env["event.table.configure.wizard"].create(
-            {"plan_id": plan.id}
-        )
+        wizard = self.env["event.table.configure.wizard"].create({"plan_id": plan.id})
         self.assertEqual(
             wizard.existing_table_warning,
             "The existing table will be deleted.",
         )
 
         self._configure_tables(plan, 2, 8)
-        wizard = self.env["event.table.configure.wizard"].create(
-            {"plan_id": plan.id}
-        )
+        wizard = self.env["event.table.configure.wizard"].create({"plan_id": plan.id})
         self.assertEqual(
             wizard.existing_table_warning,
             "The 2 existing tables will be deleted.",
@@ -751,9 +723,7 @@ class TestPlanTables(EventTableCommon):
         plan = self._make_plan()
         table = self._configure_tables(plan, 1, 8)
         plan.state = "proposed"
-        table.write(
-            {"position_h": 500.0, "position_v": 250.0, "shape": "square"}
-        )
+        table.write({"position_h": 500.0, "position_v": 250.0, "shape": "square"})
         self.assertEqual(table.position_h, 500.0)
         self.assertEqual(table.shape, "square")
 
@@ -833,9 +803,7 @@ class TestPlanTables(EventTableCommon):
         self._configure_tables(plan, 2, 8)
         self.assertEqual(plan.participant_count, 0)
         self.assertEqual(plan.seat_balance, 16)
-        self.assertEqual(
-            plan.capacity_message, "Participants: 0. Seats: 16. Free: 16."
-        )
+        self.assertEqual(plan.capacity_message, "Participants: 0. Seats: 16. Free: 16.")
 
     def test_the_search_budget_defaults_to_ten_seconds(self):
         self.assertEqual(self._make_plan()._search_time_budget(), 10.0)

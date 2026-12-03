@@ -7,9 +7,7 @@ class TestDevopsCgField(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.module = cls.env["devops.cg.module"].create(
-            {"name": "test_module"}
-        )
+        cls.module = cls.env["devops.cg.module"].create({"name": "test_module"})
         cls.model = cls.env["devops.cg.model"].create(
             {
                 "name": "test.model",
@@ -63,9 +61,7 @@ class TestDevopsCgField(TransactionCase):
         self.assertFalse(field.has_error)
 
     def test_many2many_without_relation_has_error(self):
-        field = self._create_field(
-            {"name": "tag_ids", "type": "many2many"}
-        )
+        field = self._create_field({"name": "tag_ids", "type": "many2many"})
         self.assertTrue(field.has_error)
 
     def test_many2many_with_relation_no_error(self):
@@ -82,9 +78,7 @@ class TestDevopsCgField(TransactionCase):
         self.assertFalse(field.has_error)
 
     def test_one2many_without_relation_has_error(self):
-        field = self._create_field(
-            {"name": "line_ids", "type": "one2many"}
-        )
+        field = self._create_field({"name": "line_ids", "type": "one2many"})
         self.assertTrue(field.has_error)
 
     def test_one2many_without_inverse_has_error(self):
@@ -139,9 +133,7 @@ class TestDevopsCgField(TransactionCase):
     # ── Error detection: monetary ──
 
     def test_monetary_without_currency_has_error(self):
-        field = self._create_field(
-            {"name": "amount", "type": "monetary"}
-        )
+        field = self._create_field({"name": "amount", "type": "monetary"})
         self.assertTrue(field.has_error)
         self.assertIn("Missing currency_field", field.has_error_msg)
 
@@ -219,9 +211,7 @@ class TestDevopsCgField(TransactionCase):
         self.assertEqual(dct["compute"], "_compute_full_name")
 
     def test_get_dct_with_tracking(self):
-        field = self._create_field(
-            {"name": "status", "type": "char", "tracking": True}
-        )
+        field = self._create_field({"name": "status", "type": "char", "tracking": True})
         dct = field.get_dct()
         self.assertTrue(dct["tracking"])
 
@@ -304,9 +294,7 @@ class TestDevopsCgField(TransactionCase):
         self.assertEqual(dct["currency_field"], "currency_id")
 
     def test_get_dct_sequence_in_output(self):
-        field = self._create_field(
-            {"name": "test_f", "type": "char", "sequence": 25}
-        )
+        field = self._create_field({"name": "test_f", "type": "char", "sequence": 25})
         dct = field.get_dct()
         self.assertEqual(dct["code_generator_list_view_sequence"], 25)
 
@@ -326,13 +314,23 @@ class TestDevopsCgField(TransactionCase):
 
     def test_all_field_types_creatable(self):
         types = [
-            "char", "boolean", "integer", "float", "text", "html",
-            "datetime", "date", "selection", "binary", "monetary",
-            "many2one", "many2onereference", "many2many", "one2many",
+            "char",
+            "boolean",
+            "integer",
+            "float",
+            "text",
+            "html",
+            "datetime",
+            "date",
+            "selection",
+            "binary",
+            "monetary",
+            "many2one",
+            "many2onereference",
+            "many2many",
+            "one2many",
             "json",
         ]
         for i, ftype in enumerate(types):
-            field = self._create_field(
-                {"name": f"field_{ftype}_{i}", "type": ftype}
-            )
+            field = self._create_field({"name": f"field_{ftype}_{i}", "type": ftype})
             self.assertEqual(field.type, ftype)

@@ -32,8 +32,6 @@ class TestEnableFastCreation(TransactionCase):
         # reintroduced, this mocked assertion fails.
         module_cls = type(self.env["ir.module.module"])
         wizard = self.env["devops.plan.action.wizard"].new({})
-        with patch.object(
-            module_cls, "button_immediate_install"
-        ) as mocked_install:
+        with patch.object(module_cls, "button_immediate_install") as mocked_install:
             wizard.action_enable_model_fast_creation()
         mocked_install.assert_not_called()

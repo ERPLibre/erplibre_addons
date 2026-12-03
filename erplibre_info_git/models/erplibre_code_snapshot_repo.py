@@ -4,10 +4,12 @@
 import json
 
 from markupsafe import Markup
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 from odoo.addons.erplibre_info import runner
+
 from .erplibre_code_snapshot import REPO_STATES
 
 BETWEEN_MAX = 200

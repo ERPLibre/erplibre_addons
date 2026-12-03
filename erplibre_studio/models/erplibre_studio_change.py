@@ -4,6 +4,7 @@
 import json
 
 from lxml import etree
+
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 

@@ -13,9 +13,7 @@ class EventTableParticipant(models.Model):
     plan_id = fields.Many2one(
         "event.table.plan", required=True, ondelete="cascade", index=True
     )
-    event_id = fields.Many2one(
-        related="plan_id.event_id", store=True, index=True
-    )
+    event_id = fields.Many2one(related="plan_id.event_id", store=True, index=True)
     name = fields.Char(required=True)
     email = fields.Char()
     partner_id = fields.Many2one("res.partner", string="Contact", index=True)
@@ -43,9 +41,7 @@ class EventTableParticipant(models.Model):
         help="People sharing this company are kept apart when colleagues"
         " are separated. Clear it to exempt this person.",
     )
-    company_key = fields.Char(
-        compute="_compute_company_key", store=True, index=True
-    )
+    company_key = fields.Char(compute="_compute_company_key", store=True, index=True)
     excluded = fields.Boolean(
         default=False,
         help="Keep the person in the list without seating them.",
@@ -111,8 +107,7 @@ class EventTableParticipant(models.Model):
                 if line.seat_number:
                     parts.append(
                         _(
-                            "Round %(round)s: table %(table)s, seat"
-                            " %(seat)s",
+                            "Round %(round)s: table %(table)s, seat" " %(seat)s",
                             round=line.round_number,
                             table=line.table_number,
                             seat=line.seat_number,

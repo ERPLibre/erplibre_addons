@@ -2,6 +2,8 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 import random
 
+from odoo.tests.common import BaseCase
+
 from odoo.addons.erplibre_event_table.rotation import (
     Options,
     Person,
@@ -15,7 +17,6 @@ from odoo.addons.erplibre_event_table.rotation import (
     is_prime_power,
     table_targets,
 )
-from odoo.tests.common import BaseCase
 
 C2C3 = Options(
     separate_companies=False,
@@ -32,8 +33,7 @@ ALL_OPTIONS = Options(
 def _uniform(count, tables, capacity, rounds, company_size=0):
     """count persons; the first company_size of them share company "a"."""
     persons = tuple(
-        Person(key, "a" if key <= company_size else None)
-        for key in range(1, count + 1)
+        Person(key, "a" if key <= company_size else None) for key in range(1, count + 1)
     )
     numbers = tuple(Table(number, capacity) for number in range(1, tables + 1))
     return Problem(persons, numbers, rounds)
@@ -158,9 +158,7 @@ class TestRotationConstruct(BaseCase):
             build_design(state, random.Random(11))
             self.assertEqual(state.full_cost(), 0, (count, tables))
             for r in range(rounds):
-                seated = [
-                    p for t in range(tables) for p in state.members[r][t]
-                ]
+                seated = [p for t in range(tables) for p in state.members[r][t]]
                 self.assertEqual(sorted(seated), list(range(count)))
                 sizes = [len(state.members[r][t]) for t in range(tables)]
                 self.assertEqual(sorted(sizes), sorted(targets))
@@ -215,9 +213,7 @@ class TestRotationConstruct(BaseCase):
 
     def test_the_greedy_construction_ignores_the_person_order(self):
         straight = _uniform(40, 8, 5, 4, company_size=7)
-        shuffled = Problem(
-            tuple(reversed(straight.persons)), straight.tables, 4
-        )
+        shuffled = Problem(tuple(reversed(straight.persons)), straight.tables, 4)
         first, _ = _state(straight, ALL_OPTIONS)
         build_greedy(first, random.Random(9))
         second, _ = _state(shuffled, ALL_OPTIONS)

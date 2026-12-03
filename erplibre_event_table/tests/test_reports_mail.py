@@ -184,19 +184,13 @@ class TestReports(TestReportsMailCommon):
             "erplibre_event_table.report_participant_card",
             self.plan._included_participants(),
         )
-        self.assertIn(
-            '<h3 class="o_event_table_card_name">Ana Bloom</h3>', html
-        )
-        self.assertIn(
-            '<h3 class="o_event_table_card_name">Eve Frost</h3>', html
-        )
+        self.assertIn('<h3 class="o_event_table_card_name">Ana Bloom</h3>', html)
+        self.assertIn('<h3 class="o_event_table_card_name">Eve Frost</h3>', html)
         self.assertIn("Spring Forum", html)
         self.assertIn("Bluecrest", html)
         # Four seated people over two rounds: eight table numbers, and no
         # ninth one for the participant who has no seat.
-        self.assertEqual(
-            html.count('<span class="o_event_table_card_number">'), 8
-        )
+        self.assertEqual(html.count('<span class="o_event_table_card_number">'), 8)
         self.assertIn('<span class="o_event_table_card_number">2</span>', html)
         self.assertIn('<span class="o_event_table_card_seat">2</span>', html)
         self.assertIn("No table assigned yet.", html)
@@ -224,12 +218,8 @@ class TestReports(TestReportsMailCommon):
             "erplibre_event_table.report_participant_card",
             self.plan._included_participants(),
         )
-        self.assertEqual(
-            html.count('<span class="o_event_table_card_seat">'), 0
-        )
-        self.assertEqual(
-            html.count('<span class="o_event_table_card_number">'), 8
-        )
+        self.assertEqual(html.count('<span class="o_event_table_card_seat">'), 0)
+        self.assertEqual(html.count('<span class="o_event_table_card_number">'), 8)
 
     def test_table_sheet_prints_one_page_per_table(self):
         html = self._render(
@@ -239,15 +229,9 @@ class TestReports(TestReportsMailCommon):
         self.assertIn('<h1 class="o_event_table_sheet_number">2</h1>', html)
         self.assertIn("Spring Forum", html)
         # Two tables, two rounds, two people each.
-        self.assertEqual(
-            html.count('<span class="o_event_table_sheet_name">'), 8
-        )
-        self.assertIn(
-            '<span class="o_event_table_sheet_name">Ana Bloom</span>', html
-        )
-        self.assertIn(
-            '<span class="o_event_table_sheet_name">Dev Ellis</span>', html
-        )
+        self.assertEqual(html.count('<span class="o_event_table_sheet_name">'), 8)
+        self.assertIn('<span class="o_event_table_sheet_name">Ana Bloom</span>', html)
+        self.assertIn('<span class="o_event_table_sheet_name">Dev Ellis</span>', html)
         self.assertIn("Marlow", html)
         self.assertEqual(html.count("page-break-after: always"), 2)
 
@@ -277,9 +261,7 @@ class TestReports(TestReportsMailCommon):
             action["report_name"],
             "erplibre_event_table.report_table_sheet",
         )
-        self.assertEqual(
-            action["context"]["active_ids"], self.plan.table_ids.ids
-        )
+        self.assertEqual(action["context"]["active_ids"], self.plan.table_ids.ids)
 
     def test_printing_refused_before_anyone_is_seated(self):
         # The refusal hangs on the seating, not on a state: a plan whose
@@ -328,9 +310,7 @@ class TestAssignmentEmails(TestReportsMailCommon):
         self.assertIn("Spring Forum", ana_mail.body_html)
         # Ana sits at table 1 in both rounds, seat 1 each time.
         self.assertEqual(
-            ana_mail.body_html.count(
-                '<span class="o_event_table_mail_number">'
-            ),
+            ana_mail.body_html.count('<span class="o_event_table_mail_number">'),
             2,
         )
         self.assertIn(
@@ -369,13 +349,9 @@ class TestAssignmentEmails(TestReportsMailCommon):
         self.event.organizer_id = organizer
         company_partner = self.event.company_id.partner_id
         company_partner.email = "tables@example.com"
-        template = self.env.ref(
-            "erplibre_event_table.mail_template_participant_tables"
-        )
+        template = self.env.ref("erplibre_event_table.mail_template_participant_tables")
         rendered = template._render_field("email_from", self.ana.ids)
-        self.assertEqual(
-            rendered[self.ana.id], company_partner.email_formatted
-        )
+        self.assertEqual(rendered[self.ana.id], company_partner.email_formatted)
         self.assertIn("tables@example.com", rendered[self.ana.id])
 
     def test_participant_without_a_seat_gets_no_table_promise(self):
@@ -392,11 +368,7 @@ class TestAssignmentEmails(TestReportsMailCommon):
             }
         )
         mails = self._sent_mails(self.plan.action_send_assignment_emails)
-        fay_mail = mails.filtered(
-            lambda mail: fay.email in (mail.email_to or "")
-        )
+        fay_mail = mails.filtered(lambda mail: fay.email in (mail.email_to or ""))
         self.assertEqual(len(fay_mail), 1)
         self.assertIn("No table assigned yet.", fay_mail.body_html)
-        self.assertNotIn(
-            '<span class="o_event_table_mail_number">', fay_mail.body_html
-        )
+        self.assertNotIn('<span class="o_event_table_mail_number">', fay_mail.body_html)

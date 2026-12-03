@@ -16,6 +16,7 @@ import re
 from xml.sax.saxutils import escape
 
 from lxml import etree
+
 from odoo.models import is_definition_class
 from odoo.tools.misc import file_path
 

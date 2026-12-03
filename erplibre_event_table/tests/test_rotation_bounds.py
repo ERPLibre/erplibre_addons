@@ -3,6 +3,8 @@
 import itertools
 import math
 
+from odoo.tests.common import BaseCase
+
 from odoo.addons.erplibre_event_table.rotation import (
     Options,
     Person,
@@ -12,7 +14,6 @@ from odoo.addons.erplibre_event_table.rotation import (
     pair_floor,
     precheck,
 )
-from odoo.tests.common import BaseCase
 
 C1 = Options(
     separate_companies=True,
@@ -51,9 +52,7 @@ def _by_code(diagnostics, code):
     for diagnostic in diagnostics:
         if diagnostic.code == code:
             return diagnostic
-    raise AssertionError(
-        "diagnostic %s missing from %s" % (code, _codes(diagnostics))
-    )
+    raise AssertionError("diagnostic %s missing from %s" % (code, _codes(diagnostics)))
 
 
 def _seatings(people, sizes):
@@ -181,9 +180,7 @@ class TestRotationBounds(BaseCase):
         self.assertEqual(_codes(diagnostics), ["capacity_short"])
         self.assertEqual(diagnostic.severity, "blocking")
         self.assertEqual(diagnostic.minimum, 1)
-        self.assertEqual(
-            diagnostic.params, {"persons": 9, "seats": 8, "missing": 1}
-        )
+        self.assertEqual(diagnostic.params, {"persons": 9, "seats": 8, "missing": 1})
 
     # --- known values ---
 
@@ -199,9 +196,7 @@ class TestRotationBounds(BaseCase):
         self.assertEqual(lower_bound, 750)
 
     def test_a_company_of_twelve_over_eight_tables(self):
-        persons = tuple(
-            Person(key, "a" if key <= 12 else None) for key in range(1, 41)
-        )
+        persons = tuple(Person(key, "a" if key <= 12 else None) for key in range(1, 41))
         tables = tuple(Table(number, 5) for number in range(1, 9))
         lower_bound, diagnostics, _ = precheck(Problem(persons, tables, 4), C1)
         diagnostic = _by_code(diagnostics, "company_exceeds_tables")
@@ -221,9 +216,7 @@ class TestRotationBounds(BaseCase):
         # stays 720, since it is what the search's stopping condition
         # compares against.
         self.assertEqual(_by_code(diagnostics, "pairs_exhausted").minimum, 48)
-        self.assertEqual(
-            _by_code(diagnostics, "pairs_exhausted").params, {"rounds": 3}
-        )
+        self.assertEqual(_by_code(diagnostics, "pairs_exhausted").params, {"rounds": 3})
         self.assertEqual(_by_code(diagnostics, "tables_too_full").minimum, 72)
         self.assertEqual(lower_bound, 720)
 
@@ -257,9 +250,7 @@ class TestRotationBounds(BaseCase):
             self.assertGreaterEqual(best, lower_bound)
 
     def test_bounds_hold_on_six_persons_three_tables_of_two(self):
-        persons = tuple(
-            Person(key, "a" if key <= 4 else None) for key in range(1, 7)
-        )
+        persons = tuple(Person(key, "a" if key <= 4 else None) for key in range(1, 7))
         problem = Problem(persons, tuple(Table(n, 2) for n in (1, 2, 3)), 2)
         for options in (C1, C2C3):
             lower_bound, _, targets = precheck(problem, options)
@@ -285,9 +276,7 @@ class TestRotationBounds(BaseCase):
         that no capacity-respecting occupation beats the bound — would
         fail on this exact instance.
         """
-        persons = tuple(
-            Person(key, "a" if key <= 4 else None) for key in range(1, 6)
-        )
+        persons = tuple(Person(key, "a" if key <= 4 else None) for key in range(1, 6))
         problem = Problem(persons, tuple(Table(n, 4) for n in (1, 2, 3)), 2)
 
         lower_bound, _, targets = precheck(problem, C1)
@@ -296,9 +285,7 @@ class TestRotationBounds(BaseCase):
 
         # The property LB1 actually proves: tight for the occupation
         # `targets` prescribes.
-        self.assertEqual(
-            _brute_force_minimum(problem, C1, targets), lower_bound
-        )
+        self.assertEqual(_brute_force_minimum(problem, C1, targets), lower_bound)
 
         # The property it does NOT prove, checked over every
         # capacity-respecting occupation rather than assumed: this

@@ -12,7 +12,7 @@ class ResConfigSettings(models.TransientModel):
         readonly=False,
         string="Fournisseur SMS ERPLibre",
         help="Qui envoie les SMS de cette societe. « Aucun » laisse le choix "
-             "au coeur d'Odoo et a ses connecteurs.",
+        "au coeur d'Odoo et a ses connecteurs.",
     )
     erplibre_gateway_id = fields.Many2one(
         "erplibre.sms.gateway",
@@ -20,18 +20,19 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.erplibre_gateway_id",
         readonly=False,
         help="Materiel qui envoie les SMS. Vide = la premiere passerelle "
-             "active par sequence, ce qui suffit tant qu'il n'y en a qu'une.",
+        "active par sequence, ce qui suffit tant qu'il n'y en a qu'une.",
     )
     erplibre_sms_daily_quota = fields.Integer(
         "Quota quotidien de SMS",
         config_parameter="erplibre_mobile_gateway.daily_quota",
         help="0 = pas de quota. Protege contre une boucle d'automatisation qui "
-             "viderait le forfait en une nuit.",
+        "viderait le forfait en une nuit.",
     )
     erplibre_sms_secret_present = fields.Boolean(
-        "Secret HMAC configure", compute="_compute_erplibre_sms_secret_present",
+        "Secret HMAC configure",
+        compute="_compute_erplibre_sms_secret_present",
         help="Le secret est lu dans l'environnement du processus Odoo, jamais en "
-             "base : le code de ce module est publie sous AGPL-3.",
+        "base : le code de ce module est publie sous AGPL-3.",
     )
 
     @api.depends_context("uid")

@@ -18,9 +18,7 @@ class TestPartnerTables(EventTableCommon):
 
     def _seat_everyone(self):
         self._configure_tables(self.plan, 2, 4)
-        self._add_participant(
-            self.plan, "Ada Brightwood", partner_id=self.partner.id
-        )
+        self._add_participant(self.plan, "Ada Brightwood", partner_id=self.partner.id)
         for index in range(5):
             self._add_participant(self.plan, "Guest %s" % index)
         self.plan.action_generate_combinations()
@@ -48,6 +46,4 @@ class TestPartnerTables(EventTableCommon):
     def test_the_contact_action_filters_on_the_contact(self):
         action = self.partner.action_view_table_assignments()
         self.assertEqual(action["res_model"], "event.table.assignment")
-        self.assertEqual(
-            action["domain"], [("partner_id", "=", self.partner.id)]
-        )
+        self.assertEqual(action["domain"], [("partner_id", "=", self.partner.id)])

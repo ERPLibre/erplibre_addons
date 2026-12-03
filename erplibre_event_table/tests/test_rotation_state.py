@@ -2,6 +2,8 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 import random
 
+from odoo.tests.common import BaseCase
+
 from odoo.addons.erplibre_event_table.rotation import (
     Options,
     Person,
@@ -10,7 +12,6 @@ from odoo.addons.erplibre_event_table.rotation import (
     RotationState,
     Table,
 )
-from odoo.tests.common import BaseCase
 
 ALL_OPTIONS = Options(
     separate_companies=True,
@@ -22,9 +23,7 @@ ALL_OPTIONS = Options(
 def _six_persons():
     """Keys 1..6; 1 and 2 at "a", 3 and 4 at "b", 5 and 6 without a company."""
     companies = ["a", "a", "b", "b", None, None]
-    return tuple(
-        Person(key, company) for key, company in zip(range(1, 7), companies)
-    )
+    return tuple(Person(key, company) for key, company in zip(range(1, 7), companies))
 
 
 def _two_tables_of_three():
@@ -156,9 +155,7 @@ class TestRotationState(BaseCase):
                 state.apply_swap(r, p, q)
             else:
                 t, u = rng.randrange(6), rng.randrange(6)
-                if t == u or len(state.members[r][t]) != len(
-                    state.members[r][u]
-                ):
+                if t == u or len(state.members[r][t]) != len(state.members[r][u]):
                     continue
                 delta = state.delta_label(r, t, u)
                 state.apply_label(r, t, u)
@@ -173,9 +170,7 @@ class TestRotationState(BaseCase):
         for r in range(2):
             seated = [p for t in range(2) for p in state.members[r][t]]
             self.assertEqual(sorted(seated), list(range(6)))
-            self.assertEqual(
-                sorted(len(state.members[r][t]) for t in range(2)), [3, 3]
-            )
+            self.assertEqual(sorted(len(state.members[r][t]) for t in range(2)), [3, 3])
         for r in range(2):
             for t in range(2):
                 for index, p in enumerate(state.members[r][t]):

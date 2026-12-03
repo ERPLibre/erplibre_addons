@@ -1,6 +1,8 @@
 import logging
 from collections import defaultdict
+
 from openupgradelib import openupgrade
+
 from odoo import SUPERUSER_ID, _, api, fields, models
 
 _logger = logging.getLogger(__name__)

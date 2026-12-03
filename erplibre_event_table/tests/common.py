@@ -12,9 +12,7 @@ class EventTableCommon(TransactionCase):
         cls.event_type_on = cls.env["event.type"].create(
             {"name": "Rotating Template", "use_rotating_tables": True}
         )
-        cls.event_type_off = cls.env["event.type"].create(
-            {"name": "Plain Template"}
-        )
+        cls.event_type_off = cls.env["event.type"].create({"name": "Plain Template"})
         cls.event = cls.env["event.event"].create(
             {
                 "name": "Networking Evening",
@@ -33,9 +31,7 @@ class EventTableCommon(TransactionCase):
         vals.update(kw)
         return self.env["event.table.plan"].create(vals)
 
-    def _configure_tables(
-        self, plan, table_count, seats_per_table, mode="replace"
-    ):
+    def _configure_tables(self, plan, table_count, seats_per_table, mode="replace"):
         wizard = self.env["event.table.configure.wizard"].create(
             {
                 "plan_id": plan.id,

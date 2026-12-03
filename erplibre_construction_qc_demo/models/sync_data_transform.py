@@ -8,9 +8,7 @@ class SyncDataTransform(models.Model):
     _inherit = "sync.data.transform"
 
     context_name = fields.Selection(
-        selection_add=[
-            ("QC-CONSTRUCTION - update", "QC construction - update")
-        ],
+        selection_add=[("QC-CONSTRUCTION - update", "QC construction - update")],
         ondelete={"QC-CONSTRUCTION - update": "set null"},
     )
 
@@ -97,8 +95,7 @@ class SyncDataTransform(models.Model):
                         "client_order_ref": entry.numero_devis,
                     },
                     "depend_ids": [(6, 0, partner_row.ids)],
-                    "associate_key": "sale.order.create.%s"
-                    % entry.numero_devis,
+                    "associate_key": "sale.order.create.%s" % entry.numero_devis,
                 }
             )
             for line in order_lines_cfg:
@@ -114,8 +111,7 @@ class SyncDataTransform(models.Model):
                                 "type": "service",
                                 "list_price": line.get("price_unit", 0.0),
                             },
-                            "associate_key": "product.product.create.%s"
-                            % pname,
+                            "associate_key": "product.product.create.%s" % pname,
                         }
                     )
                     product_rows[pname] = prod_row
@@ -146,11 +142,8 @@ class SyncDataTransform(models.Model):
                         lead_field: lead_row.id_depend_name,
                         "sale_order_id": order_row.id_depend_name,
                     },
-                    "depend_ids": [
-                        (6, 0, (partner_row + lead_row + order_row).ids)
-                    ],
-                    "associate_key": "%s.write.%s"
-                    % (model_name, entry.numero_devis),
+                    "depend_ids": [(6, 0, (partner_row + lead_row + order_row).ids)],
+                    "associate_key": "%s.write.%s" % (model_name, entry.numero_devis),
                 }
             )
 
@@ -176,9 +169,7 @@ class SyncDataTransform(models.Model):
                 continue
             existing = self.env["res.partner"]
             if entry.courriel:
-                existing = existing.search(
-                    [("email", "=", entry.courriel)], limit=1
-                )
+                existing = existing.search([("email", "=", entry.courriel)], limit=1)
             if existing:
                 self._stage_exec(
                     {
@@ -197,9 +188,7 @@ class SyncDataTransform(models.Model):
                     }
                 )
                 continue
-            partner_row = (
-                pending.get(entry.courriel) if entry.courriel else None
-            )
+            partner_row = pending.get(entry.courriel) if entry.courriel else None
             if not partner_row:
                 partner_row = self._stage_exec(
                     {
@@ -225,9 +214,7 @@ class SyncDataTransform(models.Model):
                     "to_model_name": model_name,
                     "to_id_ref": entry.id,
                     "method": "write",
-                    "modification_json": {
-                        partner_field: partner_row.id_depend_name
-                    },
+                    "modification_json": {partner_field: partner_row.id_depend_name},
                     "depend_ids": [(6, 0, partner_row.ids)],
                     "associate_key": "%s.write.%s.%s"
                     % (model_name, partner_field, entry.courriel or entry.id),
@@ -259,7 +246,7 @@ class SyncDataTransform(models.Model):
         text = " ".join(filter(None, [ticket.name, ticket.description or ""]))
         for no_chantier in no_chantiers:
             if no_chantier and no_chantier in text:
-                ticket.chantier_project_id = self.env[
-                    "project.project"
-                ].search([("no_chantier", "=", no_chantier)], limit=1)
+                ticket.chantier_project_id = self.env["project.project"].search(
+                    [("no_chantier", "=", no_chantier)], limit=1
+                )
                 break

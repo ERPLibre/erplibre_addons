@@ -65,9 +65,7 @@ def _from_digits(digits: list[int], base: int) -> int:
     return value
 
 
-def _reduce(
-    coefficients: list[int], modulus: tuple[int, ...], prime: int
-) -> list[int]:
+def _reduce(coefficients: list[int], modulus: tuple[int, ...], prime: int) -> list[int]:
     """Reduce a polynomial modulo a monic one, coefficients modulo prime.
 
     coefficients holds the product of two degree-(k-1) polynomials, so
@@ -120,9 +118,7 @@ def gf_tables(q: int) -> tuple[list[list[int]], list[list[int]]]:
                         continue
                     for j, b in enumerate(dy):
                         product[i + j] = (product[i + j] + a * b) % prime
-                mul[x][y] = _from_digits(
-                    _reduce(product, modulus, prime), prime
-                )
+                mul[x][y] = _from_digits(_reduce(product, modulus, prime), prime)
         return add, mul
     if _is_prime(q):
         add = [[(x + y) % q for y in range(q)] for x in range(q)]
