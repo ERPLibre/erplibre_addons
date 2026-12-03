@@ -18,16 +18,20 @@ class SmsSms(models.Model):
     #: meme besoin : les deux champs coexistent alors sans se redefinir, et
     #: portent la meme valeur.
     erplibre_company_id = fields.Many2one(
-        "res.company", "Societe a la creation", ondelete="set null",
+        "res.company",
+        "Societe a la creation",
+        ondelete="set null",
         readonly=True,
     )
 
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
-            societe = (vals.get("erplibre_company_id")
-                       or vals.get("record_company_id")
-                       or self.env.company.id)
+            societe = (
+                vals.get("erplibre_company_id")
+                or vals.get("record_company_id")
+                or self.env.company.id
+            )
             vals["erplibre_company_id"] = societe
             # `sms_twilio` couvre le meme besoin par son propre champ et sa
             # propre surcharge de `_get_sms_company`. Laisser les deux
@@ -40,9 +44,11 @@ class SmsSms(models.Model):
         return super().create(vals_list)
 
     def _get_sms_company(self):
-        return (self.mail_message_id.record_company_id
-                or self.erplibre_company_id
-                or super()._get_sms_company())
+        return (
+            self.mail_message_id.record_company_id
+            or self.erplibre_company_id
+            or super()._get_sms_company()
+        )
 
     def _split_by_api(self):
         """Route vers la passerelle les SMS des societes qui l'ont choisie.

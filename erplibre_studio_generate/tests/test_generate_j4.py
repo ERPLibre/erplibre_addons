@@ -11,10 +11,12 @@ import tempfile
 from unittest.mock import patch
 
 from lxml import etree
-from odoo.addons.erplibre_studio.tests.common import StudioCase
+
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tools import file_open
+
+from odoo.addons.erplibre_studio.tests.common import StudioCase
 
 from .. import upgrade
 
@@ -557,8 +559,9 @@ class TestGenerateJ4(StudioCase):
         )
         self.project.change_ids.invalidate_recordset()
         with patch.object(type(self.project), "_update_state", lambda p: None):
-            with self.server_actions(), self.assertRaisesRegex(
-                UserError, "not created yet"
+            with (
+                self.server_actions(),
+                self.assertRaisesRegex(UserError, "not created yet"),
             ):
                 self.project.action_generate()
 

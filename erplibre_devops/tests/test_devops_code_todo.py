@@ -16,21 +16,15 @@ class TestDevopsCodeTodo(TransactionCase):
         self.assertEqual(todo.lineno, 42)
 
     def test_default_active(self):
-        todo = self.env["devops.code.todo"].create(
-            {"name": "TODO something"}
-        )
+        todo = self.env["devops.code.todo"].create({"name": "TODO something"})
         self.assertTrue(todo.active)
 
     def test_default_sequence(self):
-        todo = self.env["devops.code.todo"].create(
-            {"name": "TODO ordered"}
-        )
+        todo = self.env["devops.code.todo"].create({"name": "TODO ordered"})
         self.assertEqual(todo.sequence, 10)
 
     def test_with_module(self):
-        module = self.env["devops.cg.module"].create(
-            {"name": "test_mod"}
-        )
+        module = self.env["devops.cg.module"].create({"name": "test_mod"})
         todo = self.env["devops.code.todo"].create(
             {
                 "name": "TODO in module",
@@ -40,9 +34,7 @@ class TestDevopsCodeTodo(TransactionCase):
         self.assertEqual(todo.module_id, module)
 
     def test_with_workspace(self):
-        workspace = self.env["devops.workspace"].search(
-            [("is_me", "=", True)], limit=1
-        )
+        workspace = self.env["devops.workspace"].search([("is_me", "=", True)], limit=1)
         if not workspace:
             self.skipTest("No 'me' workspace")
         todo = self.env["devops.code.todo"].create(
@@ -61,7 +53,5 @@ class TestDevopsCodeTodo(TransactionCase):
                 "path_module": "models/test.py",
             }
         )
-        self.assertEqual(
-            todo.path_absolute, "/home/user/project/models/test.py"
-        )
+        self.assertEqual(todo.path_absolute, "/home/user/project/models/test.py")
         self.assertEqual(todo.path_module, "models/test.py")

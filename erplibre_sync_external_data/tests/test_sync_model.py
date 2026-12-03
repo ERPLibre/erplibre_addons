@@ -33,9 +33,7 @@ class TestSyncModel(TransactionCase):
                 "model_name": "res.partner",
                 "spreadsheet_extraction_metadata": json.dumps(
                     metadata,
-                    default=self.env[
-                        "sync.data.transform"
-                    ].json_default_serializer,
+                    default=self.env["sync.data.transform"].json_default_serializer,
                 ),
             }
         )
@@ -109,37 +107,27 @@ class TestSyncDataTransformFilterSearch(TransactionCase):
         self.assertTrue(rec.active)
 
     def test_action_generate_all_no_keys(self):
-        rec = self.env["sync.data.transform.filter_search"].create(
-            {"name": "test"}
-        )
+        rec = self.env["sync.data.transform.filter_search"].create({"name": "test"})
         result = rec.action_generate_all()
         self.assertIsNone(result)
 
     def test_action_generate_all_creates_records(self):
-        rec = self.env["sync.data.transform.filter_search"].create(
-            {"name": "test"}
-        )
-        initial_count = self.env[
-            "sync.data.transform.filter_search"
-        ].search_count([])
+        rec = self.env["sync.data.transform.filter_search"].create({"name": "test"})
+        initial_count = self.env["sync.data.transform.filter_search"].search_count([])
         rec.action_generate_all(keys=["PRJ"])
-        new_count = self.env["sync.data.transform.filter_search"].search_count(
-            []
-        )
+        new_count = self.env["sync.data.transform.filter_search"].search_count([])
         self.assertGreater(new_count, initial_count)
 
     def test_action_generate_all_no_duplicates(self):
-        rec = self.env["sync.data.transform.filter_search"].create(
-            {"name": "test"}
+        rec = self.env["sync.data.transform.filter_search"].create({"name": "test"})
+        rec.action_generate_all(keys=["DUP"])
+        count_after_first = self.env["sync.data.transform.filter_search"].search_count(
+            []
         )
         rec.action_generate_all(keys=["DUP"])
-        count_after_first = self.env[
-            "sync.data.transform.filter_search"
-        ].search_count([])
-        rec.action_generate_all(keys=["DUP"])
-        count_after_second = self.env[
-            "sync.data.transform.filter_search"
-        ].search_count([])
+        count_after_second = self.env["sync.data.transform.filter_search"].search_count(
+            []
+        )
         self.assertEqual(count_after_first, count_after_second)
 
 
@@ -148,8 +136,6 @@ class TestMailTrackingValue(TransactionCase):
 
     def test_sync_data_exec_field_exists(self):
         """Verify the sync_data_exec_id field is available."""
-        field = self.env["mail.tracking.value"]._fields.get(
-            "sync_data_exec_id"
-        )
+        field = self.env["mail.tracking.value"]._fields.get("sync_data_exec_id")
         self.assertIsNotNone(field)
         self.assertEqual(field.comodel_name, "sync.data.exec")

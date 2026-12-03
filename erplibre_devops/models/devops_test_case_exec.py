@@ -4,6 +4,7 @@
 import logging
 
 from colorama import Fore, Style
+
 from odoo import _, api, exceptions, fields, models
 
 _logger = logging.getLogger(__name__)
@@ -255,9 +256,7 @@ class DevopsTestCaseExec(models.Model):
             "view_type": "form",
             "view_mode": "form",
             "res_model": "devops.plan.action.wizard",
-            "view_id": self.env.ref(
-                "erplibre_devops.devops_plan_action_form"
-            ).id,
+            "view_id": self.env.ref("erplibre_devops.devops_plan_action_form").id,
             "target": "new",
             "context": ctx,
         }

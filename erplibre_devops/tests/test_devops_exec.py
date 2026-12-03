@@ -26,9 +26,7 @@ class TestDevopsExec(TransactionCase):
     def test_name_contains_workspace_id(self):
         rec = self._create_exec()
         if self.workspace:
-            self.assertIn(
-                f"workspace {self.workspace.id}", rec.name
-            )
+            self.assertIn(f"workspace {self.workspace.id}", rec.name)
 
     def test_name_contains_module(self):
         rec = self._create_exec({"module": "sale"})
@@ -87,9 +85,7 @@ class TestDevopsExec(TransactionCase):
         self.assertEqual(rec.log_all, "error line")
 
     def test_log_all_combined(self):
-        rec = self._create_exec(
-            {"log_stdout": "out\n", "log_stderr": "err\n"}
-        )
+        rec = self._create_exec({"log_stdout": "out\n", "log_stderr": "err\n"})
         self.assertIn("out", rec.log_all)
         self.assertIn("err", rec.log_all)
 
@@ -102,11 +98,7 @@ class TestDevopsExec(TransactionCase):
             }
         )
         rec.compute_error()
-        self.assertTrue(
-            self.env["devops.log.error"].search(
-                [("exec_id", "=", rec.id)]
-            )
-        )
+        self.assertTrue(self.env["devops.log.error"].search([("exec_id", "=", rec.id)]))
 
     def test_compute_error_finds_warnings(self):
         rec = self._create_exec(
@@ -116,9 +108,7 @@ class TestDevopsExec(TransactionCase):
         )
         rec.compute_error()
         self.assertTrue(
-            self.env["devops.log.warning"].search(
-                [("exec_id", "=", rec.id)]
-            )
+            self.env["devops.log.warning"].search([("exec_id", "=", rec.id)])
         )
 
     def test_compute_error_ignores_known_errors(self):
@@ -128,9 +118,7 @@ class TestDevopsExec(TransactionCase):
             }
         )
         rec.compute_error()
-        errors = self.env["devops.log.error"].search(
-            [("exec_id", "=", rec.id)]
-        )
+        errors = self.env["devops.log.error"].search([("exec_id", "=", rec.id)])
         self.assertFalse(errors)
 
     def test_compute_error_ignores_known_warnings(self):
@@ -140,9 +128,7 @@ class TestDevopsExec(TransactionCase):
             }
         )
         rec.compute_error()
-        warnings = self.env["devops.log.warning"].search(
-            [("exec_id", "=", rec.id)]
-        )
+        warnings = self.env["devops.log.warning"].search([("exec_id", "=", rec.id)])
         self.assertFalse(warnings)
 
     def test_compute_error_strips_keyword_from_detection(self):
@@ -153,9 +139,7 @@ class TestDevopsExec(TransactionCase):
             }
         )
         rec.compute_error()
-        errors = self.env["devops.log.error"].search(
-            [("exec_id", "=", rec.id)]
-        )
+        errors = self.env["devops.log.error"].search([("exec_id", "=", rec.id)])
         # The keyword "error" was removed from line before detection
         self.assertFalse(errors)
 
@@ -166,31 +150,20 @@ class TestDevopsExec(TransactionCase):
             }
         )
         rec.compute_error()
-        errors = self.env["devops.log.error"].search(
-            [("exec_id", "=", rec.id)]
-        )
-        warnings = self.env["devops.log.warning"].search(
-            [("exec_id", "=", rec.id)]
-        )
+        errors = self.env["devops.log.error"].search([("exec_id", "=", rec.id)])
+        warnings = self.env["devops.log.warning"].search([("exec_id", "=", rec.id)])
         self.assertFalse(errors)
         self.assertFalse(warnings)
 
     def test_compute_error_both_error_and_warning(self):
         rec = self._create_exec(
             {
-                "log_stdout": (
-                    "ERROR critical fail\n"
-                    "WARNING deprecation notice\n"
-                ),
+                "log_stdout": ("ERROR critical fail\n" "WARNING deprecation notice\n"),
             }
         )
         rec.compute_error()
-        errors = self.env["devops.log.error"].search(
-            [("exec_id", "=", rec.id)]
-        )
-        warnings = self.env["devops.log.warning"].search(
-            [("exec_id", "=", rec.id)]
-        )
+        errors = self.env["devops.log.error"].search([("exec_id", "=", rec.id)])
+        warnings = self.env["devops.log.warning"].search([("exec_id", "=", rec.id)])
         self.assertTrue(errors)
         self.assertTrue(warnings)
 

@@ -9,9 +9,7 @@ class TestDevopsOperateLocalai(TransactionCase):
         super().setUpClass()
         cls.system = cls.env["devops.system"].search([], limit=1)
         if not cls.system:
-            cls.system = cls.env["devops.system"].create(
-                {"method": "local"}
-            )
+            cls.system = cls.env["devops.system"].create({"method": "local"})
 
     def _create_localai(self, vals=None):
         defaults = {
@@ -53,9 +51,7 @@ class TestDevopsOperateLocalai(TransactionCase):
         self.assertEqual(rec.prompt_compute, "A cat")
 
     def test_prompt_compute_with_detail(self):
-        detail = self.env["devops.gen.img.detail"].create(
-            {"name": "highly detailed"}
-        )
+        detail = self.env["devops.gen.img.detail"].create({"name": "highly detailed"})
         rec = self._create_localai(
             {
                 "prompt": "A cat",
@@ -66,9 +62,7 @@ class TestDevopsOperateLocalai(TransactionCase):
         self.assertIn("A cat", rec.prompt_compute)
 
     def test_prompt_compute_with_light(self):
-        light = self.env["devops.gen.img.light"].create(
-            {"name": "cinematic"}
-        )
+        light = self.env["devops.gen.img.light"].create({"name": "cinematic"})
         rec = self._create_localai(
             {
                 "prompt": "A sunset",
@@ -78,9 +72,7 @@ class TestDevopsOperateLocalai(TransactionCase):
         self.assertIn("cinematic", rec.prompt_compute)
 
     def test_prompt_compute_with_style_artist(self):
-        artist = self.env["devops.gen.img.style_artist"].create(
-            {"name": "Van Gogh"}
-        )
+        artist = self.env["devops.gen.img.style_artist"].create({"name": "Van Gogh"})
         rec = self._create_localai(
             {
                 "prompt": "Flowers",
@@ -90,9 +82,7 @@ class TestDevopsOperateLocalai(TransactionCase):
         self.assertIn("Van Gogh", rec.prompt_compute)
 
     def test_prompt_compute_with_style_type(self):
-        style = self.env["devops.gen.img.style_type"].create(
-            {"name": "watercolor"}
-        )
+        style = self.env["devops.gen.img.style_type"].create({"name": "watercolor"})
         rec = self._create_localai(
             {
                 "prompt": "Mountain",
@@ -102,9 +92,7 @@ class TestDevopsOperateLocalai(TransactionCase):
         self.assertIn("watercolor", rec.prompt_compute)
 
     def test_prompt_compute_with_texture(self):
-        texture = self.env["devops.gen.img.texture"].create(
-            {"name": "rough"}
-        )
+        texture = self.env["devops.gen.img.texture"].create({"name": "rough"})
         rec = self._create_localai(
             {
                 "prompt": "Wall",
@@ -114,21 +102,11 @@ class TestDevopsOperateLocalai(TransactionCase):
         self.assertIn("rough", rec.prompt_compute)
 
     def test_prompt_compute_all_options(self):
-        detail = self.env["devops.gen.img.detail"].create(
-            {"name": "ultra"}
-        )
-        light = self.env["devops.gen.img.light"].create(
-            {"name": "neon"}
-        )
-        artist = self.env["devops.gen.img.style_artist"].create(
-            {"name": "Monet"}
-        )
-        style = self.env["devops.gen.img.style_type"].create(
-            {"name": "impressionist"}
-        )
-        texture = self.env["devops.gen.img.texture"].create(
-            {"name": "smooth"}
-        )
+        detail = self.env["devops.gen.img.detail"].create({"name": "ultra"})
+        light = self.env["devops.gen.img.light"].create({"name": "neon"})
+        artist = self.env["devops.gen.img.style_artist"].create({"name": "Monet"})
+        style = self.env["devops.gen.img.style_type"].create({"name": "impressionist"})
+        texture = self.env["devops.gen.img.texture"].create({"name": "smooth"})
         rec = self._create_localai(
             {
                 "prompt": "Garden",
@@ -139,8 +117,7 @@ class TestDevopsOperateLocalai(TransactionCase):
                 "gen_img_texture_ids": [(4, texture.id)],
             }
         )
-        for word in ["Garden", "ultra", "neon", "Monet",
-                      "impressionist", "smooth"]:
+        for word in ["Garden", "ultra", "neon", "Monet", "impressionist", "smooth"]:
             self.assertIn(word, rec.prompt_compute)
 
     # ── Computed cmd ──
@@ -154,16 +131,12 @@ class TestDevopsOperateLocalai(TransactionCase):
         self.assertIn("mistral-openorca", rec.cmd)
 
     def test_cmd_generate_image(self):
-        rec = self._create_localai(
-            {"prompt": "A dog", "feature": "generate_image"}
-        )
+        rec = self._create_localai({"prompt": "A dog", "feature": "generate_image"})
         self.assertIn("/v1/images/generations", rec.cmd)
         self.assertIn("512x512", rec.cmd)
 
     def test_cmd_generate_sound(self):
-        rec = self._create_localai(
-            {"prompt": "Hello", "feature": "generate_son"}
-        )
+        rec = self._create_localai({"prompt": "Hello", "feature": "generate_son"})
         self.assertIn("/tts", rec.cmd)
         self.assertIn("test_generate_sound.wav", rec.cmd)
 
@@ -175,25 +148,19 @@ class TestDevopsOperateLocalai(TransactionCase):
         self.assertNotIn("'", rec.cmd.split("curl")[1])
 
     def test_cmd_empty_prompt(self):
-        rec = self._create_localai(
-            {"prompt": False, "feature": "generate_text"}
-        )
+        rec = self._create_localai({"prompt": False, "feature": "generate_text"})
         self.assertIn("curl", rec.cmd)
 
     # ── filename_from_url ──
 
     def test_filename_from_url(self):
         rec = self._create_localai()
-        name = rec._filename_from_url(
-            "http://example.com/images/photo.png"
-        )
+        name = rec._filename_from_url("http://example.com/images/photo.png")
         self.assertEqual(name, "photo.png")
 
     def test_filename_from_url_encoded(self):
         rec = self._create_localai()
-        name = rec._filename_from_url(
-            "http://example.com/my%20file.jpg"
-        )
+        name = rec._filename_from_url("http://example.com/my%20file.jpg")
         self.assertEqual(name, "my file.jpg")
 
     def test_filename_from_url_no_path(self):

@@ -45,9 +45,12 @@ class TestSettings(ErplibreInfoGitCase):
 
     @contextmanager
     def server(self, **kw):
-        with patch.object(
-            erplibre_code_run.odoo_server, "server", _Server(**kw), create=True
-        ), patch.object(erplibre_code_run, "_STARTUP_DONE", set()):
+        with (
+            patch.object(
+                erplibre_code_run.odoo_server, "server", _Server(**kw), create=True
+            ),
+            patch.object(erplibre_code_run, "_STARTUP_DONE", set()),
+        ):
             yield
 
     def _startup_on(self):
@@ -116,9 +119,10 @@ class TestSettings(ErplibreInfoGitCase):
             self.assertFalse(Run._schedule_startup_snapshot())
         with self.server(httpd=False):
             self.assertFalse(Run._schedule_startup_snapshot())
-        with patch.object(
-            erplibre_code_run.odoo_server, "server", None, create=True
-        ), patch.object(erplibre_code_run, "_STARTUP_DONE", set()):
+        with (
+            patch.object(erplibre_code_run.odoo_server, "server", None, create=True),
+            patch.object(erplibre_code_run, "_STARTUP_DONE", set()),
+        ):
             self.assertFalse(Run._schedule_startup_snapshot())
         self.assertFalse(self.Run.search_count([("trigger", "=", "startup")]))
 
@@ -191,9 +195,10 @@ class TestSettings(ErplibreInfoGitCase):
         run = self.Run.create({"run_type": "snapshot", "trigger": "manual"})
         run.write({"state": "running"})
         Cron = type(self.cron)
-        with patch.object(Cron, "try_write") as try_write, patch.object(
-            Cron, "write"
-        ) as write:
+        with (
+            patch.object(Cron, "try_write") as try_write,
+            patch.object(Cron, "write") as write,
+        ):
             self.Run._sync_cron()
             self._save(erplibre_snapshot_periodic=False)
         try_write.assert_not_called()
@@ -293,13 +298,14 @@ class TestSettings(ErplibreInfoGitCase):
             def _execute(self_):
                 delayed.append(run)
 
-        with patch.object(
-            type(self.Run), "_use_queue_job", lambda s: True
-        ), patch.object(
-            type(self.Run),
-            "with_delay",
-            lambda s, **kw: Delayed(),
-            create=True,
+        with (
+            patch.object(type(self.Run), "_use_queue_job", lambda s: True),
+            patch.object(
+                type(self.Run),
+                "with_delay",
+                lambda s, **kw: Delayed(),
+                create=True,
+            ),
         ):
             run._enqueue()
         self.assertEqual(delayed, [run])

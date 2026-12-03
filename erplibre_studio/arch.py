@@ -20,6 +20,7 @@ import re
 import unicodedata
 
 from lxml import etree
+
 from odoo.tools.template_inheritance import apply_inheritance_specs
 
 # « timeline » exists only when web_timeline adds it to ir.ui.view.type:

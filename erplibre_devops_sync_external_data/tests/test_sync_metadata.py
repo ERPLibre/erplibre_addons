@@ -7,9 +7,7 @@ class TestSyncExternalMetadata(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.module = cls.env["devops.cg.module"].create(
-            {"name": "test_sync_meta"}
-        )
+        cls.module = cls.env["devops.cg.module"].create({"name": "test_sync_meta"})
 
     def _make_model(self, vals=None, fields_vals=None):
         defaults = {
@@ -21,9 +19,7 @@ class TestSyncExternalMetadata(TransactionCase):
             defaults.update(vals)
         model = self.env["devops.cg.model"].create(defaults)
         for field_vals in fields_vals or []:
-            self.env["devops.cg.field"].create(
-                dict(field_vals, model_id=model.id)
-            )
+            self.env["devops.cg.field"].create(dict(field_vals, model_id=model.id))
         return model
 
     def test_csv_metadata_basic(self):
@@ -321,9 +317,7 @@ class TestSyncExternalMetadata(TransactionCase):
             }
         )
         cfg = model.build_sync_external_metadata()["bind"][0]
-        self.assertEqual(
-            cfg["sync_by_mirror_field"], ["numero_projet", "code_projet"]
-        )
+        self.assertEqual(cfg["sync_by_mirror_field"], ["numero_projet", "code_projet"])
 
     def test_bind_target_other_requires_other_model(self):
         model = self._make_model(

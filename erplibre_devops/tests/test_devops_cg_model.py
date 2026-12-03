@@ -7,9 +7,7 @@ class TestDevopsCgModel(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.module = cls.env["devops.cg.module"].create(
-            {"name": "test_module"}
-        )
+        cls.module = cls.env["devops.cg.module"].create({"name": "test_module"})
 
     def _create_model(self, vals=None):
         defaults = {"name": "test.model", "module_id": self.module.id}
@@ -152,6 +150,4 @@ class TestDevopsCgModel(TransactionCase):
         )
         field_id = field.id
         model.unlink()
-        self.assertFalse(
-            self.env["devops.cg.field"].search([("id", "=", field_id)])
-        )
+        self.assertFalse(self.env["devops.cg.field"].search([("id", "=", field_id)]))

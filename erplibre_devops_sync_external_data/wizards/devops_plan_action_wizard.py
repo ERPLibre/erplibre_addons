@@ -60,18 +60,14 @@ class DevopsPlanActionWizard(models.TransientModel):
                 ]
             )
 
-    def _generate_from_json_field(
-        self, field_id, dct_field, is_first_run=False
-    ):
+    def _generate_from_json_field(self, field_id, dct_field, is_first_run=False):
         super()._generate_from_json_field(field_id, dct_field)
         field_id.enable_sync_external = (
             self.model_fast_creation_field_enable_external_sync
         )
         # Header label: prefer an explicit csv_header_name, else the field's
         # string. Never clobber it with an empty value (B2).
-        header_name = dct_field.get("csv_header_name") or dct_field.get(
-            "string"
-        )
+        header_name = dct_field.get("csv_header_name") or dct_field.get("string")
         if header_name:
             field_id.sync_external_associate_header_name = header_name
         if is_first_run:

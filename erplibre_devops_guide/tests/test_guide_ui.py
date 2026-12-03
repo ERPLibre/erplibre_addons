@@ -89,9 +89,7 @@ class TestGuideUi(HttpCase):
             }
         )
         section = cls.env["devops.guide.section"]
-        grid = section.create(
-            {"guide_id": guide.id, "kind": "cards", "sequence": 1}
-        )
+        grid = section.create({"guide_id": guide.id, "kind": "cards", "sequence": 1})
         roadmap = section.create(
             {"guide_id": guide.id, "kind": "roadmap", "sequence": 2}
         )

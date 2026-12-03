@@ -21,10 +21,12 @@ import os
 import tempfile
 
 from markupsafe import Markup
+
 from odoo import fields, models
 from odoo.exceptions import UserError
 
 from odoo.addons.erplibre_info import runner
+
 from .erplibre_code_run import EXIT_PLAN_CHANGED
 from .erplibre_code_run_pull import _short
 

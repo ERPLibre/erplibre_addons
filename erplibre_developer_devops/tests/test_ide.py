@@ -9,9 +9,10 @@ import tempfile
 from contextlib import contextmanager
 from unittest.mock import MagicMock, patch
 
-from odoo.addons.erplibre_developer.tests.common import DeveloperCase
 from odoo.exceptions import UserError
 from odoo.tests import tagged
+
+from odoo.addons.erplibre_developer.tests.common import DeveloperCase
 
 
 class FakeWorkspace:
@@ -174,8 +175,9 @@ class TestDevopsIde(DeveloperCase):
             f"a`touch {marker}`.py",
         ):
             path = os.path.join(tmp, "src", name)
-            with self.subTest(name=name), patch.object(
-                Dev, "_ide_workspace", lambda self_: workspace
+            with (
+                self.subTest(name=name),
+                patch.object(Dev, "_ide_workspace", lambda self_: workspace),
             ):
                 with self.assertRaises(UserError) as caught:
                     self.Dev._ide_open(path, 4)

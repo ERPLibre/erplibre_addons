@@ -2,6 +2,8 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 import time
 
+from odoo.tests.common import BaseCase
+
 from odoo.addons.erplibre_event_table.rotation import (
     Options,
     Person,
@@ -10,7 +12,6 @@ from odoo.addons.erplibre_event_table.rotation import (
     generate,
     signature,
 )
-from odoo.tests.common import BaseCase
 
 ALL_OPTIONS = Options(
     separate_companies=True,
@@ -31,8 +32,7 @@ NOTHING = Options(
 
 def _uniform(count, tables, capacity, rounds, company_size=0):
     persons = tuple(
-        Person(key, "a" if key <= company_size else None)
-        for key in range(1, count + 1)
+        Person(key, "a" if key <= company_size else None) for key in range(1, count + 1)
     )
     numbers = tuple(Table(number, capacity) for number in range(1, tables + 1))
     return Problem(persons, numbers, rounds)
@@ -111,9 +111,7 @@ class TestRotationGenerate(BaseCase):
 
     def test_the_person_order_does_not_change_the_plan(self):
         straight = _uniform(40, 8, 5, 4, company_size=7)
-        reversed_order = Problem(
-            tuple(reversed(straight.persons)), straight.tables, 4
-        )
+        reversed_order = Problem(tuple(reversed(straight.persons)), straight.tables, 4)
         first = generate(
             straight,
             ALL_OPTIONS,
@@ -144,8 +142,7 @@ class TestRotationGenerate(BaseCase):
         )
         self.assertEqual(len(result.combinations), 3)
         signatures = {
-            signature(combination.placements)
-            for combination in result.combinations
+            signature(combination.placements) for combination in result.combinations
         }
         self.assertEqual(len(signatures), 3)
         self.assertEqual(result.combinations[0].distance_to_first, 0.0)
@@ -165,13 +162,10 @@ class TestRotationGenerate(BaseCase):
         )
         self.assertEqual(len(result.combinations), 3)
         signatures = {
-            signature(combination.placements)
-            for combination in result.combinations
+            signature(combination.placements) for combination in result.combinations
         }
         self.assertEqual(len(signatures), 3)
-        diagnostic = [
-            d for d in result.diagnostics if d.code == "fewer_combinations"
-        ]
+        diagnostic = [d for d in result.diagnostics if d.code == "fewer_combinations"]
         self.assertEqual(len(diagnostic), 1)
         self.assertEqual(diagnostic[0].severity, "warning")
         self.assertEqual(diagnostic[0].params, {"count": 3, "requested": 5})
@@ -244,9 +238,7 @@ class TestRotationGenerate(BaseCase):
         self.assertEqual(len(placements), 160)
         for round_number in range(1, 5):
             of_round = [p for p in placements if p.round == round_number]
-            self.assertEqual(
-                sorted(p.person for p in of_round), list(range(1, 41))
-            )
+            self.assertEqual(sorted(p.person for p in of_round), list(range(1, 41)))
             sizes = {}
             for placement in of_round:
                 sizes[placement.table] = sizes.get(placement.table, 0) + 1

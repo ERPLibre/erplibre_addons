@@ -11,6 +11,7 @@ from contextlib import contextmanager
 
 import psycopg2
 from lxml import etree
+
 from odoo import Command, fields, models
 from odoo.exceptions import UserError
 

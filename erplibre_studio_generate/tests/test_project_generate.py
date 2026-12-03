@@ -6,13 +6,15 @@ import shutil
 import tempfile
 from unittest.mock import patch
 
-import odoo
 from lxml import etree
+
+import odoo
+from odoo.exceptions import UserError, ValidationError
+from odoo.tests import new_test_user, tagged
+
 from odoo.addons.erplibre_info import runner
 from odoo.addons.erplibre_studio.arch import ArchError
 from odoo.addons.erplibre_studio.tests.common import StudioCase
-from odoo.exceptions import UserError, ValidationError
-from odoo.tests import new_test_user, tagged
 
 from .. import version as studio_version
 from ..models import erplibre_studio_project as project_module
@@ -92,9 +94,7 @@ class TestProjectGenerate(StudioCase):
                 "",
             ]
         )
-        self.env["ir.config_parameter"].sudo().set_param(
-            "erplibre_info.root", checkout
-        )
+        self.env["ir.config_parameter"].sudo().set_param("erplibre_info.root", checkout)
         with patch.dict(project_module.config.options, {"addons_path": addons_path}):
             self.assertEqual(
                 project_module.addons_path_dirs(),

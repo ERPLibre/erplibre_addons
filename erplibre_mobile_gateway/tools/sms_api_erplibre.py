@@ -4,7 +4,8 @@ import math
 import secrets
 from datetime import timedelta
 
-from odoo import fields, _
+from odoo import _, fields
+
 from odoo.addons.sms.tools.sms_api import SmsApiBase
 
 _logger = logging.getLogger(__name__)
@@ -50,7 +51,9 @@ def analyse_body(body):
 
 def non_gsm7_characters(body):
     """Caracteres qui font basculer un message en UCS-2. Sert a l'expliquer."""
-    return sorted({c for c in (body or "") if c not in GSM7_BASIC and c not in GSM7_EXTENDED})
+    return sorted(
+        {c for c in (body or "") if c not in GSM7_BASIC and c not in GSM7_EXTENDED}
+    )
 
 
 class SmsApiErplibre(SmsApiBase):
@@ -66,17 +69,25 @@ class SmsApiErplibre(SmsApiBase):
 
     def _get_sms_api_error_messages(self):
         messages = super()._get_sms_api_error_messages()
-        messages.update({
-            "gateway_missing": _("Aucune passerelle SMS n'est configuree pour cette societe."),
-            "gateway_inactive": _(
-                "La passerelle choisie pour cette societe est archivee ou "
-                "appartient a une autre societe. Aucune autre n'a ete prise a "
-                "sa place : le message serait parti depuis un autre numero."
-            ),
-            "gateway_down": _("La demande n'a pas pu etre publiee vers la passerelle SMS."),
-            "blacklisted": _("Ce numero s'est desabonne des SMS."),
-            "quota_exceeded": _("Le quota quotidien de SMS de la passerelle est atteint."),
-        })
+        messages.update(
+            {
+                "gateway_missing": _(
+                    "Aucune passerelle SMS n'est configuree pour cette societe."
+                ),
+                "gateway_inactive": _(
+                    "La passerelle choisie pour cette societe est archivee ou "
+                    "appartient a une autre societe. Aucune autre n'a ete prise a "
+                    "sa place : le message serait parti depuis un autre numero."
+                ),
+                "gateway_down": _(
+                    "La demande n'a pas pu etre publiee vers la passerelle SMS."
+                ),
+                "blacklisted": _("Ce numero s'est desabonne des SMS."),
+                "quota_exceeded": _(
+                    "Le quota quotidien de SMS de la passerelle est atteint."
+                ),
+            }
+        )
         return messages
 
     def _get_gateway(self):
@@ -104,7 +115,11 @@ class SmsApiErplibre(SmsApiBase):
         """
         gateway = self._get_gateway()
         flat = [
-            {"uuid": number["uuid"], "number": number["number"], "content": message["content"]}
+            {
+                "uuid": number["uuid"],
+                "number": number["number"],
+                "content": message["content"],
+            }
             for message in messages
             for number in message["numbers"]
         ]
@@ -120,25 +135,35 @@ class SmsApiErplibre(SmsApiBase):
             )
             _logger.error(
                 "erplibre_mobile_gateway: aucune passerelle utilisable pour %s (%s)",
-                self.company.display_name, etat,
+                self.company.display_name,
+                etat,
             )
             return [{"uuid": item["uuid"], "state": etat} for item in flat]
 
         blacklist = set(
-            self.env["phone.blacklist"].sudo().search([
-                ("number", "in", [item["number"] for item in flat]),
-                ("active", "=", True),
-            ]).mapped("number")
+            self.env["phone.blacklist"]
+            .sudo()
+            .search(
+                [
+                    ("number", "in", [item["number"] for item in flat]),
+                    ("active", "=", True),
+                ]
+            )
+            .mapped("number")
         )
 
         quota_left = self._quota_left(gateway)
         results, to_queue = [], []
         dispatch_values, batch_id = [], secrets.token_hex(12)
-        deadline = fields.Datetime.now() + timedelta(seconds=gateway.send_deadline_seconds or 900)
+        deadline = fields.Datetime.now() + timedelta(
+            seconds=gateway.send_deadline_seconds or 900
+        )
 
         sms_by_uuid = {
             sms.uuid: sms
-            for sms in self.env["sms.sms"].sudo().search([("uuid", "in", [i["uuid"] for i in flat])])
+            for sms in self.env["sms.sms"]
+            .sudo()
+            .search([("uuid", "in", [i["uuid"] for i in flat])])
         }
 
         for item in flat:
@@ -158,20 +183,22 @@ class SmsApiErplibre(SmsApiBase):
             encoding, segments = analyse_body(item["content"])
             to_queue.append(item["uuid"])
             sms = sms_by_uuid.get(item["uuid"])
-            dispatch_values.append({
-                "sms_uuid": item["uuid"],
-                "batch_id": batch_id,
-                "number": item["number"].strip(),
-                "body": item["content"],
-                "partner_id": sms.partner_id.id if sms else False,
-                "company_id": self.company.id,
-                "gateway_id": gateway.id,
-                "requested_by_uid": self.env.uid,
-                "state": "queued",
-                "send_deadline": deadline,
-                "segments_total": segments,
-                "encoding": encoding,
-            })
+            dispatch_values.append(
+                {
+                    "sms_uuid": item["uuid"],
+                    "batch_id": batch_id,
+                    "number": item["number"].strip(),
+                    "body": item["content"],
+                    "partner_id": sms.partner_id.id if sms else False,
+                    "company_id": self.company.id,
+                    "gateway_id": gateway.id,
+                    "requested_by_uid": self.env.uid,
+                    "state": "queued",
+                    "send_deadline": deadline,
+                    "segments_total": segments,
+                    "encoding": encoding,
+                }
+            )
 
         if not to_queue:
             return results
@@ -184,7 +211,10 @@ class SmsApiErplibre(SmsApiBase):
             # croirait son message parti.
             _logger.warning(
                 "erplibre_mobile_gateway: %s SMS mis en file alors que la passerelle %s est "
-                "en alerte : %s", len(to_queue), gateway.name, gateway.alarm_reason,
+                "en alerte : %s",
+                len(to_queue),
+                gateway.name,
+                gateway.alarm_reason,
             )
 
         results.extend({"uuid": uuid, "state": "processing"} for uuid in to_queue)
@@ -192,13 +222,23 @@ class SmsApiErplibre(SmsApiBase):
 
     def _quota_left(self, gateway):
         """Nombre de SMS encore autorises aujourd'hui, ou None si pas de quota."""
-        limit = int(self.env["ir.config_parameter"].sudo().get_param("erplibre_mobile_gateway.daily_quota", 0))
+        limit = int(
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_param("erplibre_mobile_gateway.daily_quota", 0)
+        )
         if limit <= 0:
             return None
         since = fields.Datetime.now().replace(hour=0, minute=0, second=0, microsecond=0)
-        used = self.env["erplibre.sms.dispatch"].sudo().search_count([
-            ("gateway_id", "=", gateway.id),
-            ("requested_at", ">=", since),
-            ("state", "!=", "failed"),
-        ])
+        used = (
+            self.env["erplibre.sms.dispatch"]
+            .sudo()
+            .search_count(
+                [
+                    ("gateway_id", "=", gateway.id),
+                    ("requested_at", ">=", since),
+                    ("state", "!=", "failed"),
+                ]
+            )
+        )
         return max(limit - used, 0)

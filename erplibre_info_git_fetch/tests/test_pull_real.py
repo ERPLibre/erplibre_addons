@@ -146,10 +146,13 @@ class RealRepositoriesMixin:
 
     @contextmanager
     def allowed(self):
-        with patch.dict(
-            config.options,
-            {"erplibre_info_allow_server_actions": "True", "dev_mode": ["all"]},
-        ), patch.object(type(self.Run), "_is_debug_mode", lambda self_: True):
+        with (
+            patch.dict(
+                config.options,
+                {"erplibre_info_allow_server_actions": "True", "dev_mode": ["all"]},
+            ),
+            patch.object(type(self.Run), "_is_debug_mode", lambda self_: True),
+        ):
             yield
 
     def _confirm(self, action, **kw):

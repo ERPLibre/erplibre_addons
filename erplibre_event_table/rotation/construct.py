@@ -4,6 +4,7 @@
 
 See 01 §6 and recherche/algorithme.md S7.
 """
+
 import random
 from typing import Sequence
 
@@ -143,9 +144,7 @@ def _company_size_by_person(state: RotationState) -> list[int]:
     return [sizes.get(c, 0) if c >= 0 else 0 for c in state.comp]
 
 
-def build_greedy(
-    state: RotationState, rng: random.Random, sample: int = 16
-) -> None:
+def build_greedy(state: RotationState, rng: random.Random, sample: int = 16) -> None:
     """Fill every round with a randomised greedy construction.
 
     Used when the algebraic design does not apply. Each round shuffles
@@ -177,8 +176,7 @@ def build_greedy(
                     state.w2 * state.meet[p][x]
                     + (
                         state.w1
-                        if state.comp[p] >= 0
-                        and state.comp[x] == state.comp[p]
+                        if state.comp[p] >= 0 and state.comp[x] == state.comp[p]
                         else 0
                     )
                     for x in state.members[r][t]

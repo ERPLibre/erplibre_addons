@@ -4,6 +4,7 @@
 import ast
 
 from lxml import etree
+
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 

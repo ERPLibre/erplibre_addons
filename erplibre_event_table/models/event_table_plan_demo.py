@@ -131,9 +131,7 @@ class EventTablePlanDemo(models.Model):
         self.action_rearrange_tables()
         self.env["event.table.participant"].create(
             [
-                self._demo_participant_values(
-                    name_offset + index, company_count
-                )
+                self._demo_participant_values(name_offset + index, company_count)
                 for index in range(participant_count)
             ]
         )

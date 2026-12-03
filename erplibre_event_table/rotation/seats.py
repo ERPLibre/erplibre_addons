@@ -1,6 +1,7 @@
 # Copyright 2026 TechnoLibre - Mathieu Benoit
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 """Seat numbers within a table: a post-processing pass. See 01 S9."""
+
 import random
 from dataclasses import replace
 from typing import Sequence
@@ -31,9 +32,7 @@ def _pair_cost(
 ) -> int:
     """Return the seating-adjacency penalty of putting p and q side by side."""
     cost = 0
-    if company_of.get(p) is not None and company_of.get(p) == company_of.get(
-        q
-    ):
+    if company_of.get(p) is not None and company_of.get(p) == company_of.get(q):
         cost += COLLEAGUE_WEIGHT
     pair = (p, q) if p < q else (q, p)
     if pair in met_before:
@@ -74,11 +73,7 @@ def _greedy_order(
             for candidate in remaining
         ]
         best = min(costs)
-        ties = [
-            candidate
-            for candidate, cost in zip(remaining, costs)
-            if cost == best
-        ]
+        ties = [candidate for candidate, cost in zip(remaining, costs) if cost == best]
         chosen = rng.choice(ties)
         remaining.remove(chosen)
         order.append(chosen)
@@ -124,9 +119,7 @@ def _check_capacities(
     capacity_of = {table.number: table.capacity for table in problem.tables}
     for (_, table), members in groups.items():
         if table not in capacity_of:
-            raise ValueError(
-                f"placement names table {table}, not part of the problem"
-            )
+            raise ValueError(f"placement names table {table}, not part of the problem")
         if len(members) > capacity_of[table]:
             raise ValueError(
                 f"table {table} seats {len(members)} people over its "
@@ -167,9 +160,7 @@ def _meetings_before_each_round(
                 continue
             for index, person in enumerate(members):
                 for other in members[index + 1 :]:
-                    pair = (
-                        (person, other) if person < other else (other, person)
-                    )
+                    pair = (person, other) if person < other else (other, person)
                     known.add(pair)
     return meet_before
 

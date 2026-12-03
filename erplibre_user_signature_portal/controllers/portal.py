@@ -12,10 +12,11 @@ alors une erreur d'accès au lieu de réussir.
 
 import binascii
 
-from odoo.addons.portal.controllers.portal import CustomerPortal
 from odoo.exceptions import UserError
 from odoo.http import request, route
 from odoo.tools.image import image_data_uri
+
+from odoo.addons.portal.controllers.portal import CustomerPortal
 
 
 class UserSignaturePortal(CustomerPortal):
@@ -46,11 +47,7 @@ class UserSignaturePortal(CustomerPortal):
             with request.env.cr.savepoint():
                 self._current_user().write({"digital_signature": signature})
         except (UserError, ValueError, binascii.Error):
-            return {
-                "error": request.env._(
-                    "The signature cannot be read as an image."
-                )
-            }
+            return {"error": request.env._("The signature cannot be read as an image.")}
         return {"force_refresh": True, "redirect_url": "/my/account"}
 
     @route("/my/signature/delete", type="http", auth="user", methods=["POST"])

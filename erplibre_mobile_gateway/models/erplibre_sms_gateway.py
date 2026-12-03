@@ -6,7 +6,7 @@ from datetime import timedelta
 
 import requests
 
-from odoo import api, fields, models, _
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
@@ -804,16 +804,16 @@ class ErplibreSmsGateway(models.Model):
                     _logger.error(
                         "erplibre_mobile_gateway: escalade refusee par le"
                         " point d'acces (%s) : %s",
-                        reponse.status_code, (reponse.text or "")[:200],
+                        reponse.status_code,
+                        (reponse.text or "")[:200],
                     )
                 else:
                     _logger.info(
                         "erplibre_mobile_gateway: escalade transmise au"
-                        " point d'acces (%s)", reponse.status_code,
+                        " point d'acces (%s)",
+                        reponse.status_code,
                     )
-            except (
-                Exception
-            ) as exc:  # noqa: BLE001 - une escalade ne doit jamais propager
+            except Exception as exc:  # noqa: BLE001 - une escalade ne doit jamais propager
                 _logger.error(
                     "erplibre_mobile_gateway: escalade par point d'acces echouee : %s",
                     exc,

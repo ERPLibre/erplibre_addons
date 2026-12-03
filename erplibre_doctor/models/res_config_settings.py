@@ -18,8 +18,7 @@ class ResConfigSettings(models.TransientModel):
 
     erplibre_doctor_daily = fields.Boolean(
         string="Daily analysis",
-        help="The scheduled action « ERPLibre: doctor » runs an analysis "
-        "every day.",
+        help="The scheduled action « ERPLibre: doctor » runs an analysis " "every day.",
     )
     erplibre_doctor_notify_user_ids = fields.Many2many(
         "res.users",
@@ -80,9 +79,7 @@ class ResConfigSettings(models.TransientModel):
         return status
 
     def _compute_erplibre_doctor(self):
-        self._erplibre_assign(
-            ["erplibre_doctor_report_id", "erplibre_doctor_summary"]
-        )
+        self._erplibre_assign(["erplibre_doctor_report_id", "erplibre_doctor_summary"])
 
     def action_erplibre_doctor_start(self):
         return self.env["erplibre.doctor.report"].action_new_analysis()

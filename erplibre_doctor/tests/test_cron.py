@@ -2,8 +2,9 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import fields
-from odoo.addons.erplibre_info import runner
 from odoo.tests import new_test_user, tagged
+
+from odoo.addons.erplibre_info import runner
 
 from ..models.erplibre_doctor_report import PARAM_NOTIFY
 from .common import MODULE_ABSENT, DoctorCase
@@ -99,9 +100,7 @@ class TestDailyAnalysis(DoctorCase):
         )
         settings = self.env["res.config.settings"].create({})
         self.assertFalse(settings.erplibre_doctor_daily)
-        self.assertEqual(
-            settings.erplibre_doctor_notify_user_ids, self.watcher
-        )
+        self.assertEqual(settings.erplibre_doctor_notify_user_ids, self.watcher)
         settings.erplibre_doctor_daily = True
         settings.set_values()
         self.assertTrue(self.cron.active)

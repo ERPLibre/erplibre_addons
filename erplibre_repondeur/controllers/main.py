@@ -10,6 +10,7 @@ contre le rejeu.
 Le secret est lu dans l'environnement du processus, jamais dans la base ni
 dans le depot : ce code est publie sous AGPL-3.
 """
+
 import json
 import logging
 import time
@@ -27,7 +28,6 @@ def _refus(code, motif):
 
 
 class RepondeurController(http.Controller):
-
     def _authentifier(self):
         """Signature, fraicheur, jeton. Rend (charge, None) ou (None, refus).
 

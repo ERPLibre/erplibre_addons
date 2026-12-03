@@ -62,9 +62,7 @@ def _own_entries(definition):
     The image therefore holds every entry up to the last one without
     ``pkg_name``.
     """
-    entries = [
-        e for e in definition.get("image_list") or [] if isinstance(e, dict)
-    ]
+    entries = [e for e in definition.get("image_list") or [] if isinstance(e, dict)]
     last = max(
         (i for i, entry in enumerate(entries) if not entry.get("pkg_name")),
         default=-1,
@@ -99,10 +97,6 @@ def image_modules(config, image):
             if entry.get("theme"):
                 names.append(entry["theme"])
             for module in names:
-                if (
-                    isinstance(module, str)
-                    and module
-                    and module not in modules
-                ):
+                if isinstance(module, str) and module and module not in modules:
                     modules.append(module)
     return modules

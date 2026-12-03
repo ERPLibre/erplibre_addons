@@ -8,9 +8,7 @@ class SyncDataCreate(models.Model):
 
     name = fields.Char(compute="_compute_name")
 
-    res_model = fields.Char(
-        "Related Document Model Name", required=True, index=True
-    )
+    res_model = fields.Char("Related Document Model Name", required=True, index=True)
 
     res_id = fields.Many2oneReference(
         "Related Document ID",

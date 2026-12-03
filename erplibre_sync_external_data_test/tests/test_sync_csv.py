@@ -3,7 +3,6 @@ from odoo.tests.common import TransactionCase
 
 from .common import SyncTestBase, load_file_b64
 
-
 # ---------------------------------------------------------------------------
 # Infrastructure tests (Tasks 3, 4, 5)
 # ---------------------------------------------------------------------------

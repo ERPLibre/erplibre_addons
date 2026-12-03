@@ -1,6 +1,7 @@
 # Copyright 2026 TechnoLibre - Mathieu Benoit
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 from lxml import etree
+
 from odoo.exceptions import UserError
 
 from .common import EventTableCommon
@@ -59,9 +60,7 @@ class TestPlanState(EventTableCommon):
         plan = self._seated_plan()
         plan.action_lock()
         plan.message_post(body="A note on the locked plan.")
-        self.assertIn(
-            "A note on the locked plan.", str(plan.message_ids[0].body)
-        )
+        self.assertIn("A note on the locked plan.", str(plan.message_ids[0].body))
 
     def test_unlocking_restores_the_state_that_fits_the_data(self):
         # The label comes back from what the plan holds rather than from
@@ -97,9 +96,7 @@ class TestPlanState(EventTableCommon):
         # locked is absent from the always-visible list, so it shows up
         # only while it IS the state, and the bar is readonly then: the
         # two buttons are the only way in and out of it.
-        self.assertEqual(
-            field.get("statusbar_visible"), "draft,proposed,chosen"
-        )
+        self.assertEqual(field.get("statusbar_visible"), "draft,proposed,chosen")
         self.assertIn("clickable", field.get("options"))
         self.assertEqual(field.get("readonly"), "state == 'locked'")
         self.assertFalse(arch.xpath("//button[@name='action_back_to_draft']"))
@@ -132,12 +129,7 @@ class TestPlanState(EventTableCommon):
         unguarded = []
         for node in nodes:
             field = fields.get(node.get("name"))
-            if (
-                field is None
-                or field.compute
-                or field.related
-                or field.readonly
-            ):
+            if field is None or field.compute or field.related or field.readonly:
                 continue
             if "locked" not in (node.get("readonly") or ""):
                 unguarded.append(node.get("name"))

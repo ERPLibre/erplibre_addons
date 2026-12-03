@@ -163,9 +163,7 @@ class DevopsRequirement(models.Model):
     test_ids = fields.One2many(
         "devops.requirement.test", "requirement_id", string="Tests"
     )
-    test_count = fields.Integer(
-        string="Test count", compute="_compute_test_count"
-    )
+    test_count = fields.Integer(string="Test count", compute="_compute_test_count")
     # Stocké : une page qui affiche l'état de dizaines de requis le lit en
     # une requête, sans recalculer les lignes de test de chacun.
     test_state = fields.Selection(
@@ -202,9 +200,7 @@ class DevopsRequirement(models.Model):
         if self.env.su:
             return
         for vals in vals_list:
-            written = [
-                name for name in self._TEST_SUMMARY_FIELDS if name in vals
-            ]
+            written = [name for name in self._TEST_SUMMARY_FIELDS if name in vals]
             if written:
                 raise AccessError(
                     _(

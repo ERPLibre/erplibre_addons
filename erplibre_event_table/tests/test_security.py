@@ -152,15 +152,11 @@ class TestMultiCompanyIsolation(EventTableCommon):
         # would pass whether the rule works or not.
         model = self.env[model_name]
         self.assertEqual(
-            model.with_user(self.user_company1).search(
-                [("id", "=", record.id)]
-            ),
+            model.with_user(self.user_company1).search([("id", "=", record.id)]),
             record,
         )
         self.assertFalse(
-            model.with_user(self.user_company2).search(
-                [("id", "=", record.id)]
-            )
+            model.with_user(self.user_company2).search([("id", "=", record.id)])
         )
 
     def test_the_plan_is_isolated_by_company(self):
@@ -170,16 +166,10 @@ class TestMultiCompanyIsolation(EventTableCommon):
         self._assert_visible_to_owner_only("event.table", self.table)
 
     def test_the_participant_is_isolated_by_company(self):
-        self._assert_visible_to_owner_only(
-            "event.table.participant", self.participant
-        )
+        self._assert_visible_to_owner_only("event.table.participant", self.participant)
 
     def test_the_combination_is_isolated_by_company(self):
-        self._assert_visible_to_owner_only(
-            "event.table.combination", self.combination
-        )
+        self._assert_visible_to_owner_only("event.table.combination", self.combination)
 
     def test_the_assignment_is_isolated_by_company(self):
-        self._assert_visible_to_owner_only(
-            "event.table.assignment", self.assignment
-        )
+        self._assert_visible_to_owner_only("event.table.assignment", self.assignment)

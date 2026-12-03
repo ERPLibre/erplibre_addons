@@ -59,8 +59,7 @@ class TestGuideCounter(TransactionCase):
             label="Done",
             count_model="devops.requirement",
             count_domain=(
-                f"[('category_id', '=', {self.category.id}),"
-                " ('done', '=', True)]"
+                f"[('category_id', '=', {self.category.id})," " ('done', '=', True)]"
             ),
             total_domain=f"[('category_id', '=', {self.category.id})]",
         )
@@ -176,9 +175,7 @@ class TestGuideCounter(TransactionCase):
         self.assertEqual(card.resolved_label, "")
 
     def test_card_label_without_marker_keeps_text(self):
-        card = self._card(
-            action_label="Open", count_model="devops.requirement"
-        )
+        card = self._card(action_label="Open", count_model="devops.requirement")
         self.assertEqual(card.resolved_label, "Open")
 
     def test_card_label_marker_without_model_is_untouched(self):
@@ -195,9 +192,7 @@ class TestGuideCounter(TransactionCase):
         self.assertFalse(stat.exists())
 
     def test_sections_are_ordered_by_sequence(self):
-        guide = self.env["devops.guide"].create(
-            {"name": "Ordered", "title": "Ordered"}
-        )
+        guide = self.env["devops.guide"].create({"name": "Ordered", "title": "Ordered"})
         for seq, title in ((30, "c"), (10, "a"), (20, "b")):
             self.env["devops.guide.section"].create(
                 {"guide_id": guide.id, "sequence": seq, "title": title}

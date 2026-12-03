@@ -10,6 +10,7 @@ second time."""
 import logging
 
 import psycopg2
+
 from odoo.exceptions import ValidationError
 from odoo.tools import sql
 

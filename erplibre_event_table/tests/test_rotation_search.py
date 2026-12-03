@@ -3,6 +3,8 @@
 import random
 import time
 
+from odoo.tests.common import BaseCase
+
 from odoo.addons.erplibre_event_table.rotation import (
     Options,
     Person,
@@ -15,7 +17,6 @@ from odoo.addons.erplibre_event_table.rotation import (
     precheck,
     search,
 )
-from odoo.tests.common import BaseCase
 
 ALL_OPTIONS = Options(
     separate_companies=True,
@@ -36,8 +37,7 @@ C2C3 = Options(
 
 def _uniform(count, tables, capacity, rounds, company_size=0):
     persons = tuple(
-        Person(key, "a" if key <= company_size else None)
-        for key in range(1, count + 1)
+        Person(key, "a" if key <= company_size else None) for key in range(1, count + 1)
     )
     numbers = tuple(Table(number, capacity) for number in range(1, tables + 1))
     return Problem(persons, numbers, rounds)
@@ -70,9 +70,7 @@ class TestRotationSearch(BaseCase):
         state, lower_bound, targets = _built(problem, C2C3, 1)
         self.assertEqual(lower_bound, 0)
         self.assertEqual(state.full_cost(), 0)
-        best, stopped_by = search(
-            state, lower_bound, random.Random(1), 10**6, None
-        )
+        best, stopped_by = search(state, lower_bound, random.Random(1), 10**6, None)
         self.assertEqual(best, 0)
         self.assertEqual(stopped_by, "lower_bound")
 
@@ -80,13 +78,9 @@ class TestRotationSearch(BaseCase):
         self,
     ):
         problem = _uniform(40, 8, 5, 4, company_size=7)
-        state, lower_bound, targets = _built(
-            problem, ALL_OPTIONS, 3, force_greedy=True
-        )
+        state, lower_bound, targets = _built(problem, ALL_OPTIONS, 3, force_greedy=True)
         self.assertEqual(lower_bound, 0)
-        best, stopped_by = search(
-            state, lower_bound, random.Random(3), 200000, None
-        )
+        best, stopped_by = search(state, lower_bound, random.Random(3), 200000, None)
         self.assertEqual(best, 0)
         self.assertEqual(stopped_by, "lower_bound")
         self.assertEqual(state.full_cost(), 0)
@@ -94,13 +88,9 @@ class TestRotationSearch(BaseCase):
 
     def test_search_reaches_zero_on_two_hundred_persons(self):
         problem = _uniform(200, 25, 8, 6, company_size=24)
-        state, lower_bound, targets = _built(
-            problem, ALL_OPTIONS, 5, force_greedy=True
-        )
+        state, lower_bound, targets = _built(problem, ALL_OPTIONS, 5, force_greedy=True)
         self.assertEqual(lower_bound, 0)
-        best, stopped_by = search(
-            state, lower_bound, random.Random(5), 200000, None
-        )
+        best, stopped_by = search(state, lower_bound, random.Random(5), 200000, None)
         self.assertEqual(best, 0)
         self.assertEqual(stopped_by, "lower_bound")
         self._assert_plan_is_valid(state, targets)
@@ -109,9 +99,7 @@ class TestRotationSearch(BaseCase):
         problem = _uniform(36, 6, 6, 3)
         state, lower_bound, targets = _built(problem, C2C3, 7)
         self.assertEqual(lower_bound, 18)
-        best, stopped_by = search(
-            state, lower_bound, random.Random(7), 200000, None
-        )
+        best, stopped_by = search(state, lower_bound, random.Random(7), 200000, None)
         self.assertEqual(best, 18)
         self.assertEqual(stopped_by, "lower_bound")
         self._assert_plan_is_valid(state, targets)
@@ -122,9 +110,7 @@ class TestRotationSearch(BaseCase):
         problem = _uniform(36, 6, 6, 4)
         state, lower_bound, targets = _built(problem, C2, 11)
         self.assertEqual(lower_bound, 0)
-        best, stopped_by = search(
-            state, lower_bound, random.Random(11), 500, None
-        )
+        best, stopped_by = search(state, lower_bound, random.Random(11), 500, None)
         self.assertEqual(stopped_by, "iterations")
         self.assertGreater(best, 0)
         self._assert_plan_is_valid(state, targets)
@@ -155,9 +141,7 @@ class TestRotationSearch(BaseCase):
 
     def test_search_is_deterministic_for_a_seed(self):
         problem = _uniform(40, 8, 5, 4, company_size=7)
-        first, lower_bound, _ = _built(
-            problem, ALL_OPTIONS, 19, force_greedy=True
-        )
+        first, lower_bound, _ = _built(problem, ALL_OPTIONS, 19, force_greedy=True)
         first_best, first_stop = search(
             first, lower_bound, random.Random(19), 4000, None
         )

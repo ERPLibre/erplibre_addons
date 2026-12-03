@@ -7,11 +7,13 @@ de deux minutes pese deux megaoctets, et cent messages dans la table
 alourdiraient chaque lecture de la liste, qui n'a pourtant besoin que des
 dates et des numeros.
 """
+
 import base64
 import logging
 from urllib.parse import urlencode
 
 from markupsafe import Markup
+
 from odoo import _, api, fields, models
 
 _logger = logging.getLogger(__name__)
@@ -30,12 +32,17 @@ class RepondeurMessage(models.Model):
     # y mettre le numero de la messagerie pretendrait le contraire.
     number = fields.Char("Numero", readonly=True, index=True)
     source = fields.Selection(
-        [("erplibre", "Repondeur ERPLibre"),
-         ("operateur", "Boite vocale de l'operateur")],
-        default="erplibre", required=True, readonly=True, index=True,
+        [
+            ("erplibre", "Repondeur ERPLibre"),
+            ("operateur", "Boite vocale de l'operateur"),
+        ],
+        default="erplibre",
+        required=True,
+        readonly=True,
+        index=True,
         help="Les deux ne se traitent pas pareil : un message de l'operateur "
-             "a deja ete efface chez lui au moment ou il arrive ici, et il "
-             "porte rarement le numero de l'appelant.",
+        "a deja ete efface chez lui au moment ou il arrive ici, et il "
+        "porte rarement le numero de l'appelant.",
     )
     partner_id = fields.Many2one(
         "res.partner",
@@ -145,8 +152,11 @@ class RepondeurMessage(models.Model):
         for message in self:
             # Sans contact ni numero, on nomme la SOURCE : « — 12:04 » ne dit
             # rien, et un message de l'operateur n'a souvent que cela.
-            qui = (message.partner_id.display_name or message.number
-                   or dict(self._fields["source"].selection)[message.source])
+            qui = (
+                message.partner_id.display_name
+                or message.number
+                or dict(self._fields["source"].selection)[message.source]
+            )
             message.display_name = "%s — %s" % (qui, message.received_at or "")
 
     @api.model_create_multi
@@ -174,8 +184,11 @@ class RepondeurMessage(models.Model):
             message.message_post(
                 body=_(
                     "Message sur le repondeur, de %(qui)s (%(duree)s s).",
-                    qui=(message.partner_id.display_name or message.number
-                         or _("appelant inconnu, annonce a la voix")),
+                    qui=(
+                        message.partner_id.display_name
+                        or message.number
+                        or _("appelant inconnu, annonce a la voix")
+                    ),
                     duree=message.duration_seconds,
                 ),
                 partner_ids=destinataires.partner_id.ids,
@@ -192,12 +205,16 @@ class RepondeurMessage(models.Model):
         son = charge.get("numero_audio_b64") or ""
         if not son or self.audio_numero:
             return False
-        self.sudo().write({
-            "audio_numero": son.encode("ascii"),
-            "audio_numero_filename": charge.get("numero_nom_fichier")
-            or "numero.wav",
-            "numero_duration_seconds": int(charge.get("numero_duree_secondes") or 0),
-        })
+        self.sudo().write(
+            {
+                "audio_numero": son.encode("ascii"),
+                "audio_numero_filename": charge.get("numero_nom_fichier")
+                or "numero.wav",
+                "numero_duration_seconds": int(
+                    charge.get("numero_duree_secondes") or 0
+                ),
+            }
+        )
         return True
 
     def action_marquer_ecoute(self):

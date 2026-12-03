@@ -1,7 +1,7 @@
 # Part of TechnoLibre. See LICENSE file for full copyright and licensing details.
 import logging
 
-from odoo import api, fields, models, _
+from odoo import _, api, fields, models
 
 _logger = logging.getLogger(__name__)
 
@@ -9,8 +9,17 @@ _logger = logging.getLogger(__name__)
 #: dans les dix jours ouvrables ; l'automatiser est la seule facon de le
 #: garantir sur un canal ou personne ne lit les reponses.
 OPT_OUT_KEYWORDS = {
-    "stop", "arret", "arrêt", "desabonnement", "désabonnement",
-    "unsubscribe", "cancel", "quit", "end", "fin", "non",
+    "stop",
+    "arret",
+    "arrêt",
+    "desabonnement",
+    "désabonnement",
+    "unsubscribe",
+    "cancel",
+    "quit",
+    "end",
+    "fin",
+    "non",
 }
 
 
@@ -27,22 +36,34 @@ class ErplibreSmsInbound(models.Model):
     _order = "received_at DESC, id DESC"
     _rec_name = "number"
 
-    gateway_id = fields.Many2one("erplibre.sms.gateway", "Passerelle", readonly=True, ondelete="set null")
+    gateway_id = fields.Many2one(
+        "erplibre.sms.gateway", "Passerelle", readonly=True, ondelete="set null"
+    )
     device_id = fields.Char("Appareil", readonly=True, index=True)
     number = fields.Char("Numero", required=True, readonly=True, index=True)
     body = fields.Text("Contenu", readonly=True)
     received_at = fields.Datetime("Recu le", required=True, readonly=True, index=True)
-    partner_id = fields.Many2one("res.partner", "Contact", readonly=True, ondelete="set null")
+    partner_id = fields.Many2one(
+        "res.partner", "Contact", readonly=True, ondelete="set null"
+    )
     is_opt_out = fields.Boolean("Desabonnement", readonly=True, index=True)
-    blacklist_id = fields.Many2one("phone.blacklist", "Liste noire", readonly=True, ondelete="set null")
+    blacklist_id = fields.Many2one(
+        "phone.blacklist", "Liste noire", readonly=True, ondelete="set null"
+    )
     external_id = fields.Char(
-        "Identifiant du telephone", readonly=True, index=True,
+        "Identifiant du telephone",
+        readonly=True,
+        index=True,
         help="Identifiant attribue par le telephone, utilise pour ne pas "
-             "enregistrer deux fois le meme message.",
+        "enregistrer deux fois le meme message.",
     )
 
     _sql_constraints = [
-        ("external_id_unique", "unique(external_id)", "Ce message entrant est deja enregistre."),
+        (
+            "external_id_unique",
+            "unique(external_id)",
+            "Ce message entrant est deja enregistre.",
+        ),
     ]
 
     @api.model
@@ -65,26 +86,36 @@ class ErplibreSmsInbound(models.Model):
 
         partner = self._rapprocher(number)
 
-        first_word = body.strip().split()[0].lower().strip(".,!;:") if body.strip() else ""
+        first_word = (
+            body.strip().split()[0].lower().strip(".,!;:") if body.strip() else ""
+        )
         is_opt_out = first_word in OPT_OUT_KEYWORDS
 
-        record = self.create({
-            "gateway_id": gateway.id if gateway else False,
-            "device_id": gateway.device_id if gateway else payload.get("device"),
-            "number": number or _("inconnu"),
-            "body": body,
-            "received_at": received_at,
-            "partner_id": partner.id,
-            "is_opt_out": is_opt_out,
-            "external_id": external_id or False,
-        })
+        record = self.create(
+            {
+                "gateway_id": gateway.id if gateway else False,
+                "device_id": gateway.device_id if gateway else payload.get("device"),
+                "number": number or _("inconnu"),
+                "body": body,
+                "received_at": received_at,
+                "partner_id": partner.id,
+                "is_opt_out": is_opt_out,
+                "external_id": external_id or False,
+            }
+        )
 
         if is_opt_out and number:
-            blacklist = self.env["phone.blacklist"].sudo().add(
-                number, message=_("Desabonnement recu par SMS le %s.", received_at)
+            blacklist = (
+                self.env["phone.blacklist"]
+                .sudo()
+                .add(
+                    number, message=_("Desabonnement recu par SMS le %s.", received_at)
+                )
             )
             record.blacklist_id = blacklist
-            _logger.info("erplibre_mobile_gateway: %s ajoute a la liste noire SMS", number)
+            _logger.info(
+                "erplibre_mobile_gateway: %s ajoute a la liste noire SMS", number
+            )
 
         record._notifier(gateway)
         return record
@@ -143,7 +174,9 @@ class ErplibreSmsInbound(models.Model):
         titre = _("Desabonnement recu par SMS") if self.is_opt_out else _("SMS recu")
         corps = _(
             "%(titre)s du %(number)s : %(body)s",
-            titre=titre, number=self.number, body=self.body or "",
+            titre=titre,
+            number=self.number,
+            body=self.body or "",
         )
         cible.sudo().message_post(
             body=corps,

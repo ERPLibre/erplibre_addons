@@ -3,9 +3,10 @@
 
 from unittest.mock import patch
 
-from odoo.addons.base.models.ir_module import Module
 from odoo.exceptions import UserError
 from odoo.tests import new_test_user, tagged
+
+from odoo.addons.base.models.ir_module import Module
 
 from .common import StudioCase
 

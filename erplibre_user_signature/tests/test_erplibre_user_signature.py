@@ -5,6 +5,7 @@
 import base64
 
 from lxml import etree
+
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import new_test_user, tagged
 from odoo.tests.common import HttpCase, TransactionCase
@@ -67,9 +68,7 @@ class TestErplibreUserSignature(TransactionCase):
         admin = self.env.ref("base.user_admin")
         self.assertIn(
             self.colleague,
-            users.with_user(admin).search(
-                [("digital_signature", "!=", False)]
-            ),
+            users.with_user(admin).search([("digital_signature", "!=", False)]),
         )
 
     def test_owner_cannot_store_an_svg(self):
@@ -112,9 +111,7 @@ class TestErplibreUserSignature(TransactionCase):
         )
         view = self.env.ref("base.view_users_form")
         arch = (
-            self.env["res.users"]
-            .with_user(manager)
-            .get_view(view.id, "form")["arch"]
+            self.env["res.users"].with_user(manager).get_view(view.id, "form")["arch"]
         )
         self.assertNotIn('name="digital_signature"', arch)
         self.assertNotIn('name="clear_digital_signature"', arch)
@@ -142,9 +139,7 @@ class TestErplibreUserSignature(TransactionCase):
 @tagged("post_install", "-at_install")
 class TestErplibreUserSignatureTour(HttpCase):
     def test_auto_mode_in_my_preferences(self):
-        new_test_user(
-            self.env, login="signature_tour", groups="base.group_user"
-        )
+        new_test_user(self.env, login="signature_tour", groups="base.group_user")
         self.start_tour(
             "/odoo",
             "erplibre_user_signature_auto",

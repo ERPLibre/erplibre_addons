@@ -13,6 +13,7 @@ telephone-passerelle qui compose, et quelqu'un doit etre a cote de LUI. Le
 message de retour le dit, plutot que de laisser attendre un combine qui ne
 sonnera jamais.
 """
+
 import logging
 import uuid
 
@@ -76,7 +77,9 @@ class PhoneCommon(models.AbstractModel):
                     _logger.warning(
                         "erplibre_mobile_gateway: %s fiches %s finissent"
                         " par %s, la premiere est retenue",
-                        len(lignes), objet._name, fin,
+                        len(lignes),
+                        objet._name,
+                        fin,
                     )
                 enregistrement = objet.browse(lignes[0][0])
                 return (objet._name, enregistrement.id, enregistrement.display_name)
@@ -115,13 +118,15 @@ class PhoneCommon(models.AbstractModel):
             #
             # Rien n'est cree ici : la trace de l'appel est celle du softphone,
             # et une seconde fiche pour le meme appel les ferait diverger.
-            result.update({
-                "dialed_number": numero,
-                "dialing_message": _(
-                    "Le softphone de votre navigateur compose par la carte SIM"
-                    " du modem : repondez ICI, pas sur un telephone."
-                ),
-            })
+            result.update(
+                {
+                    "dialed_number": numero,
+                    "dialing_message": _(
+                        "Le softphone de votre navigateur compose par la carte SIM"
+                        " du modem : repondez ICI, pas sur un telephone."
+                    ),
+                }
+            )
             return result
 
         if gateway.alarm_active:

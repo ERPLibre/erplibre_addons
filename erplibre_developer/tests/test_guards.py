@@ -160,9 +160,11 @@ class TestGuards(DeveloperCase):
 
     def test_open_in_ide_refuses_a_file_outside_the_code(self):
         Dev = type(self.Dev)
-        with tempfile.NamedTemporaryFile(suffix=".py") as outside, patch.object(
-            Dev, "_ide_available", lambda self_: True
-        ), patch.object(Dev, "_ide_open", lambda self_, path, line: (path, line)):
+        with (
+            tempfile.NamedTemporaryFile(suffix=".py") as outside,
+            patch.object(Dev, "_ide_available", lambda self_: True),
+            patch.object(Dev, "_ide_open", lambda self_, path, line: (path, line)),
+        ):
             with self.server_actions():
                 with self.assertRaises(UserError):
                     self.Dev.action_open_in_ide(outside.name, 1)

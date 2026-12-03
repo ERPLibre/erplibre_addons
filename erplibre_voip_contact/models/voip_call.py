@@ -15,6 +15,7 @@ n'est pas la, et la creation de l'appel echoue sur un champ obligatoire vide.
 On rapproche donc par les CHIFFRES, comme `base_phone` le fait deja pour
 annoncer un appel entrant, avant de laisser `voip_oca` tenter son egalite.
 """
+
 import logging
 
 from odoo import _, api, models

@@ -24,7 +24,9 @@ class ErplibreSmsNonce(models.Model):
 
     nonce = fields.Char("Nonce", required=True, index=True)
     device_id = fields.Char("Appareil", index=True)
-    seen_at = fields.Datetime("Vu le", required=True, default=fields.Datetime.now, index=True)
+    seen_at = fields.Datetime(
+        "Vu le", required=True, default=fields.Datetime.now, index=True
+    )
 
     _sql_constraints = [
         ("nonce_unique", "unique(nonce)", "Nonce deja utilise."),
@@ -38,7 +40,9 @@ class ErplibreSmsNonce(models.Model):
         # Pre-verification pour le cas courant : evite de faire echouer une
         # requete SQL, ce qui journalise une erreur a chaque rejeu.
         if self.sudo().search_count([("nonce", "=", nonce)], limit=1):
-            _logger.warning("erplibre_mobile_gateway: nonce rejoue depuis %s", device_id)
+            _logger.warning(
+                "erplibre_mobile_gateway: nonce rejoue depuis %s", device_id
+            )
             return False
         # Le savepoint reste la vraie garde : deux requetes concurrentes
         # pourraient passer la pre-verification en meme temps, et seule la
@@ -47,7 +51,9 @@ class ErplibreSmsNonce(models.Model):
             with self.env.cr.savepoint():
                 self.create({"nonce": nonce, "device_id": device_id})
         except Exception:  # noqa: BLE001 - violation de contrainte d'unicite
-            _logger.warning("erplibre_mobile_gateway: nonce concurrent depuis %s", device_id)
+            _logger.warning(
+                "erplibre_mobile_gateway: nonce concurrent depuis %s", device_id
+            )
             return False
         return True
 

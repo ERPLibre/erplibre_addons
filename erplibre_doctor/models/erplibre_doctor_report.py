@@ -4,11 +4,13 @@
 import logging
 import os
 
-import odoo
 from markupsafe import Markup
+
+import odoo
 from odoo import api, fields, models, release
-from odoo.addons.erplibre_info import runner
 from odoo.exceptions import UserError
+
+from odoo.addons.erplibre_info import runner
 
 from .. import suggestion
 
@@ -77,9 +79,7 @@ class ErplibreDoctorReport(models.Model):
     @api.depends("line_ids.can_install")
     def _compute_installable_count(self):
         for report in self:
-            report.installable_count = len(
-                report.line_ids.filtered("can_install")
-            )
+            report.installable_count = len(report.line_ids.filtered("can_install"))
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -122,9 +122,7 @@ class ErplibreDoctorReport(models.Model):
                 "UPDATE ir_sequence SET write_date = write_date WHERE id = %s",
                 (sequence.id,),
             )
-            Range.create(
-                {"sequence_id": sequence.id, "date_from": day, "date_to": day}
-            )
+            Range.create({"sequence_id": sequence.id, "date_from": day, "date_to": day})
         return sequence._next(sequence_date=day)
 
     # -- Analysis -----------------------------------------------------------
@@ -150,9 +148,7 @@ class ErplibreDoctorReport(models.Model):
                 except DoctorError as error:
                     errors.append(str(error))
                     continue
-                for sequence, vals in enumerate(
-                    vals_list, start=len(report.line_ids)
-                ):
+                for sequence, vals in enumerate(vals_list, start=len(report.line_ids)):
                     vals.setdefault("sequence", sequence)
                     vals["report_id"] = report.id
                 Line.create(vals_list)
@@ -168,14 +164,10 @@ class ErplibreDoctorReport(models.Model):
         """The ERPLibre checkout that holds the image configuration: the
         directory of the ``erplibre_info.root`` parameter when it is set,
         else the first parent of the running Odoo that holds the file."""
-        configured = (
-            self.env["ir.config_parameter"].sudo().get_param(runner.PARAM_ROOT)
-        )
+        configured = self.env["ir.config_parameter"].sudo().get_param(runner.PARAM_ROOT)
         if configured:
             return os.path.realpath(configured)
-        return runner.find_root(
-            os.path.dirname(odoo.__file__), suggestion.CONFIG_FILE
-        )
+        return runner.find_root(os.path.dirname(odoo.__file__), suggestion.CONFIG_FILE)
 
     def _suggestion_message(self, error):
         """The translated message of a SuggestionError."""
@@ -218,16 +210,12 @@ class ErplibreDoctorReport(models.Model):
                 )
             )
         try:
-            names = suggestion.image_modules(
-                suggestion.read_config(root), image
-            )
+            names = suggestion.image_modules(suggestion.read_config(root), image)
         except suggestion.SuggestionError as error:
             raise DoctorError(self._suggestion_message(error)) from error
         modules = {
             module.name: module
-            for module in self.env["ir.module.module"].search(
-                [("name", "in", names)]
-            )
+            for module in self.env["ir.module.module"].search([("name", "in", names)])
         }
         vals_list = []
         for name in names:
@@ -295,9 +283,7 @@ class ErplibreDoctorReport(models.Model):
         notify."""
         users = self._notify_users()
         for report in self:
-            if not users or not (
-                report.problem_count or report.state == "error"
-            ):
+            if not users or not (report.problem_count or report.state == "error"):
                 continue
             lines = [
                 report.env._(
@@ -308,19 +294,13 @@ class ErplibreDoctorReport(models.Model):
             ]
             if report.state == "error":
                 lines.append(
-                    report.env._(
-                        "It is incomplete: %(error)s", error=report.error
-                    )
+                    report.env._("It is incomplete: %(error)s", error=report.error)
                 )
-            body = Markup("").join(
-                Markup("<p>%s</p>") % line for line in lines
-            )
+            body = Markup("").join(Markup("<p>%s</p>") % line for line in lines)
             problems = report.line_ids.filtered("problem")
             if problems:
                 states = dict(
-                    problems._fields["state_found"]._description_selection(
-                        report.env
-                    )
+                    problems._fields["state_found"]._description_selection(report.env)
                 )
                 body += Markup("<ul>%s</ul>") % Markup("").join(
                     Markup("<li>%s: %s</li>")
@@ -361,10 +341,6 @@ class ErplibreDoctorReport(models.Model):
         modules = self.line_ids.filtered("can_install").module_id
         if not modules:
             raise UserError(
-                self.env._(
-                    "This report has no module left that can be installed."
-                )
+                self.env._("This report has no module left that can be installed.")
             )
-        return self.env["erplibre.doctor.report.line"]._action_install_modules(
-            modules
-        )
+        return self.env["erplibre.doctor.report.line"]._action_install_modules(modules)

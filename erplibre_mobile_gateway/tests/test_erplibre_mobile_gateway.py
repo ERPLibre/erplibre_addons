@@ -20,7 +20,9 @@ class TestErplibreSmsEncoding(TransactionCase):
     """Segmentation et encodage, alignes sur le widget du coeur."""
 
     def test_gsm7_basic(self):
-        self.assertEqual(analyse_body("Le rendez-vous de ce soir est annule"), ("gsm7", 1))
+        self.assertEqual(
+            analyse_body("Le rendez-vous de ce soir est annule"), ("gsm7", 1)
+        )
 
     def test_lowercase_cedilla_forces_ucs2(self):
         """Le piege qui double le temps d'envoi en francais du Quebec.
@@ -56,7 +58,6 @@ class TestErplibreSmsEncoding(TransactionCase):
 
 @tagged("post_install", "-at_install")
 class TestErplibreSmsSignature(TransactionCase):
-
     def setUp(self):
         super().setUp()
         self.patcher = patch.dict(
@@ -66,7 +67,9 @@ class TestErplibreSmsSignature(TransactionCase):
         self.addCleanup(self.patcher.stop)
 
     def test_round_trip(self):
-        body = json.dumps({"v": 1, "hello": "wörld"}, separators=(",", ":"), ensure_ascii=False)
+        body = json.dumps(
+            {"v": 1, "hello": "wörld"}, separators=(",", ":"), ensure_ascii=False
+        )
         header = signature.SIGNATURE_PREFIX + signature.compute(body)
         self.assertTrue(signature.verify(body.encode("utf-8"), header))
 
@@ -101,21 +104,25 @@ class TestErplibreSmsDispatch(TransactionCase):
         self.env["erplibre.sms.gateway"].search(
             [("company_id", "=", self.company.id)]
         ).write({"active": False})
-        self.gateway = self.env["erplibre.sms.gateway"].create({
-            "name": "Passerelle de test",
-            "company_id": self.company.id,
-        })
+        self.gateway = self.env["erplibre.sms.gateway"].create(
+            {
+                "name": "Passerelle de test",
+                "company_id": self.company.id,
+            }
+        )
 
     def _dispatch(self, uuid="uuid-0001", state="published", **values):
-        return self.env["erplibre.sms.dispatch"].create({
-            "sms_uuid": uuid,
-            "number": "+15145550123",
-            "body": "Cours annule",
-            "company_id": self.company.id,
-            "gateway_id": self.gateway.id,
-            "state": state,
-            **values,
-        })
+        return self.env["erplibre.sms.dispatch"].create(
+            {
+                "sms_uuid": uuid,
+                "number": "+15145550123",
+                "body": "Cours annule",
+                "company_id": self.company.id,
+                "gateway_id": self.gateway.id,
+                "state": state,
+                **values,
+            }
+        )
 
     def test_progression(self):
         dispatch = self._dispatch()
@@ -194,11 +201,13 @@ class TestErplibreSmsDispatch(TransactionCase):
         # sur elle. Sans cette sequence, il tombait par hasard sur la bonne
         # passerelle et le test passait aussi sur le code bogue — donc ne
         # prouvait rien.
-        passerelle_b = self.env["erplibre.sms.gateway"].create({
-            "name": "Passerelle de B",
-            "company_id": autre_societe.id,
-            "sequence": 1,
-        })
+        passerelle_b = self.env["erplibre.sms.gateway"].create(
+            {
+                "name": "Passerelle de B",
+                "company_id": autre_societe.id,
+                "sequence": 1,
+            }
+        )
         # L'envoi expire appartient a A et ne porte AUCUNE passerelle : c'est
         # exactement le cas qui declenchait le repli fautif.
         dispatch = self._dispatch(
@@ -228,11 +237,13 @@ class TestErplibreSmsDispatch(TransactionCase):
         que de ne rien faire : le journal le dit, et rien n'est bloque.
         """
         autre_societe = self.env["res.company"].create({"name": "Autre OBNL"})
-        passerelle_b = self.env["erplibre.sms.gateway"].create({
-            "name": "Passerelle de B",
-            "company_id": autre_societe.id,
-            "sequence": 1,
-        })
+        passerelle_b = self.env["erplibre.sms.gateway"].create(
+            {
+                "name": "Passerelle de B",
+                "company_id": autre_societe.id,
+                "sequence": 1,
+            }
+        )
         self.gateway.active = False
         dispatch = self._dispatch(
             uuid="uuid-orphelin",
@@ -256,10 +267,12 @@ class TestErplibreSmsDispatch(TransactionCase):
         et perdrait tout le diagnostic.
         """
         from ..models.erplibre_sms_dispatch import ANDROID_CODE_TO_PROVIDER_ERROR
+
         allowed = self.env["sms.sms"].DELIVERY_ERRORS
         for android_code, provider_error in ANDROID_CODE_TO_PROVIDER_ERROR.items():
             self.assertIn(
-                f"sms_{provider_error}", allowed,
+                f"sms_{provider_error}",
+                allowed,
                 f"{android_code} -> {provider_error} n'est pas dans DELIVERY_ERRORS",
             )
 
@@ -286,18 +299,22 @@ class TestErplibreSmsGuards(TransactionCase):
         self.env["erplibre.sms.gateway"].search(
             [("company_id", "=", self.company.id)]
         ).write({"active": False})
-        self.gateway = self.env["erplibre.sms.gateway"].create({
-            "name": "Passerelle de test",
-            "company_id": self.company.id,
-            "max_recipients_per_send": 2,
-        })
+        self.gateway = self.env["erplibre.sms.gateway"].create(
+            {
+                "name": "Passerelle de test",
+                "company_id": self.company.id,
+                "max_recipients_per_send": 2,
+            }
+        )
 
     def _composer(self, numbers):
-        return self.env["sms.composer"].create({
-            "body": "Cours annule",
-            "composition_mode": "numbers",
-            "numbers": numbers,
-        })
+        return self.env["sms.composer"].create(
+            {
+                "body": "Cours annule",
+                "composition_mode": "numbers",
+                "numbers": numbers,
+            }
+        )
 
     def test_api_class_is_selected(self):
         self.assertEqual(self.company._get_sms_api_class().__name__, "SmsApiErplibre")
@@ -334,18 +351,25 @@ class TestErplibreSmsGuards(TransactionCase):
 
 @tagged("post_install", "-at_install")
 class TestErplibreSmsInbound(TransactionCase):
-
     def setUp(self):
         super().setUp()
-        self.gateway = self.env["erplibre.sms.gateway"].create({
-            "name": "Passerelle de test",
-            "company_id": self.env.company.id,
-        })
+        self.gateway = self.env["erplibre.sms.gateway"].create(
+            {
+                "name": "Passerelle de test",
+                "company_id": self.env.company.id,
+            }
+        )
 
     def test_stop_feeds_blacklist(self):
-        record = self.env["erplibre.sms.inbound"]._record(self.gateway, {
-            "id": "in-0001", "from": "+15145559999", "body": "STOP", "at": 1754300000,
-        })
+        record = self.env["erplibre.sms.inbound"]._record(
+            self.gateway,
+            {
+                "id": "in-0001",
+                "from": "+15145559999",
+                "body": "STOP",
+                "at": 1754300000,
+            },
+        )
         self.assertTrue(record.is_opt_out)
         self.assertTrue(record.blacklist_id)
         self.assertTrue(record.blacklist_id.active)
@@ -353,28 +377,38 @@ class TestErplibreSmsInbound(TransactionCase):
     def test_french_keyword_recognised(self):
         for keyword in ("ARRET", "arrêt", "Desabonnement", "stop"):
             self.env["erplibre.sms.inbound"].search([]).unlink()
-            record = self.env["erplibre.sms.inbound"]._record(self.gateway, {
-                "id": "in-" + keyword, "from": "+15145559998", "body": keyword,
-            })
+            record = self.env["erplibre.sms.inbound"]._record(
+                self.gateway,
+                {
+                    "id": "in-" + keyword,
+                    "from": "+15145559998",
+                    "body": keyword,
+                },
+            )
             self.assertTrue(record.is_opt_out, keyword)
 
     def test_ordinary_reply_is_not_opt_out(self):
-        record = self.env["erplibre.sms.inbound"]._record(self.gateway, {
-            "id": "in-0002", "from": "+15145559997",
-            "body": "Merci, je serai là",
-        })
+        record = self.env["erplibre.sms.inbound"]._record(
+            self.gateway,
+            {
+                "id": "in-0002",
+                "from": "+15145559997",
+                "body": "Merci, je serai là",
+            },
+        )
         self.assertFalse(record.is_opt_out)
         self.assertFalse(record.blacklist_id)
 
     def test_duplicate_ignored(self):
         payload = {"id": "in-0003", "from": "+15145559996", "body": "STOP"}
         self.assertTrue(self.env["erplibre.sms.inbound"]._record(self.gateway, payload))
-        self.assertFalse(self.env["erplibre.sms.inbound"]._record(self.gateway, payload))
+        self.assertFalse(
+            self.env["erplibre.sms.inbound"]._record(self.gateway, payload)
+        )
 
 
 @tagged("post_install", "-at_install")
 class TestErplibreSmsNonce(TransactionCase):
-
     def test_single_use(self):
         model = self.env["erplibre.sms.nonce"]
         self.assertTrue(model._consume("nonce-1", "dev-1"))
@@ -388,7 +422,6 @@ class TestErplibreSmsNonce(TransactionCase):
 
 @tagged("post_install", "-at_install")
 class TestErplibreSmsCron(TransactionCase):
-
     def test_core_send_cron_was_retuned(self):
         """Le cron d'envoi du coeur est HORAIRE : inacceptable pour une alerte.
 
@@ -408,23 +441,27 @@ class TestErplibreSmsPolling(TransactionCase):
     def setUp(self):
         super().setUp()
         self.company = self.env.company
-        self.gateway = self.env["erplibre.sms.gateway"].create({
-            "name": "Passerelle de test",
-            "company_id": self.company.id,
-            "poll_interval_seconds": 60,
-            "redelivery_seconds": 300,
-        })
+        self.gateway = self.env["erplibre.sms.gateway"].create(
+            {
+                "name": "Passerelle de test",
+                "company_id": self.company.id,
+                "poll_interval_seconds": 60,
+                "redelivery_seconds": 300,
+            }
+        )
 
     def _queued(self, uuid, **values):
-        return self.env["erplibre.sms.dispatch"].create({
-            "sms_uuid": uuid,
-            "number": "+1514555" + uuid[-4:],
-            "body": "Cours annule",
-            "company_id": self.company.id,
-            "gateway_id": self.gateway.id,
-            "state": "queued",
-            **values,
-        })
+        return self.env["erplibre.sms.dispatch"].create(
+            {
+                "sms_uuid": uuid,
+                "number": "+1514555" + uuid[-4:],
+                "body": "Cours annule",
+                "company_id": self.company.id,
+                "gateway_id": self.gateway.id,
+                "state": "queued",
+                **values,
+            }
+        )
 
     def test_claim_marks_delivered_and_returns_once(self):
         dispatch = self._queued("uuid-p001")
@@ -445,18 +482,22 @@ class TestErplibreSmsPolling(TransactionCase):
         self.gateway._claim_pending()
         self.assertNotIn(dispatch, self.gateway._claim_pending())
         # On recule la remise au-dela du delai de reprise.
-        dispatch.write({
-            "published_at": fields.Datetime.now() - timedelta(seconds=600),
-        })
+        dispatch.write(
+            {
+                "published_at": fields.Datetime.now() - timedelta(seconds=600),
+            }
+        )
         self.assertIn(dispatch, self.gateway._claim_pending())
 
     def test_confirmed_job_is_never_offered_again(self):
         dispatch = self._queued("uuid-p003")
         self.gateway._claim_pending()
         dispatch._apply_event("submitted", seq=1)
-        dispatch.write({
-            "published_at": fields.Datetime.now() - timedelta(seconds=600),
-        })
+        dispatch.write(
+            {
+                "published_at": fields.Datetime.now() - timedelta(seconds=600),
+            }
+        )
         self.assertNotIn(dispatch, self.gateway._claim_pending())
 
     def test_claim_is_bounded(self):
@@ -477,9 +518,14 @@ class TestErplibreSmsPolling(TransactionCase):
 
     def test_poll_counts_as_liveness(self):
         self.assertFalse(self.gateway.last_poll_at)
-        self.gateway._record_poll({
-            "sms_permission": True, "sim_ready": True, "battery": 88, "charging": True,
-        })
+        self.gateway._record_poll(
+            {
+                "sms_permission": True,
+                "sim_ready": True,
+                "battery": 88,
+                "charging": True,
+            }
+        )
         self.assertTrue(self.gateway.last_poll_at)
         self.assertTrue(self.gateway.is_healthy)
 
@@ -494,9 +540,11 @@ class TestErplibreSmsPolling(TransactionCase):
         self.env["erplibre.sms.gateway"]._cron_check_heartbeat()
         self.assertFalse(self.gateway.alarm_active)
         # Trois intervalles manques : la passerelle est declaree muette.
-        self.gateway.write({
-            "last_poll_at": fields.Datetime.now() - timedelta(seconds=600),
-        })
+        self.gateway.write(
+            {
+                "last_poll_at": fields.Datetime.now() - timedelta(seconds=600),
+            }
+        )
         self.env["erplibre.sms.gateway"]._cron_check_heartbeat()
         self.assertTrue(self.gateway.alarm_active)
 
@@ -527,16 +575,20 @@ class TestErplibreSmsGatewayChoice(TransactionCase):
         ).write({"active": False})
         self.company.erplibre_gateway_id = False
         Gateway = self.env["erplibre.sms.gateway"]
-        self.premiere = Gateway.create({
-            "name": "Passerelle A",
-            "company_id": self.company.id,
-            "sequence": 10,
-        })
-        self.seconde = Gateway.create({
-            "name": "Passerelle B",
-            "company_id": self.company.id,
-            "sequence": 20,
-        })
+        self.premiere = Gateway.create(
+            {
+                "name": "Passerelle A",
+                "company_id": self.company.id,
+                "sequence": 10,
+            }
+        )
+        self.seconde = Gateway.create(
+            {
+                "name": "Passerelle B",
+                "company_id": self.company.id,
+                "sequence": 20,
+            }
+        )
 
     def _resoudre(self):
         return self.env["erplibre.sms.gateway"]._for_company(self.company)
@@ -558,20 +610,20 @@ class TestErplibreSmsGatewayChoice(TransactionCase):
     def test_le_refus_dit_lequel_des_deux_problemes(self):
         """« Aucune » et « celle choisie ne va plus » ne se reparent pas pareil."""
         api = self.company._get_sms_api_class()(self.env)
-        lot = [{"content": "Cours annule",
-                "numbers": [{"number": "+15145550142", "uuid": "uuid-choix-1"}]}]
+        lot = [
+            {
+                "content": "Cours annule",
+                "numbers": [{"number": "+15145550142", "uuid": "uuid-choix-1"}],
+            }
+        ]
 
         self.company.erplibre_gateway_id = self.seconde
         self.seconde.active = False
-        self.assertEqual(
-            api._send_sms_batch(lot)[0]["state"], "gateway_inactive"
-        )
+        self.assertEqual(api._send_sms_batch(lot)[0]["state"], "gateway_inactive")
 
         self.company.erplibre_gateway_id = False
         (self.premiere | self.seconde).write({"active": False})
-        self.assertEqual(
-            api._send_sms_batch(lot)[0]["state"], "gateway_missing"
-        )
+        self.assertEqual(api._send_sms_batch(lot)[0]["state"], "gateway_missing")
 
     def test_les_deux_etats_sont_traduits_et_classes(self):
         """Un etat sans message ni type d'echec ressortirait en « inconnu »."""
@@ -583,20 +635,24 @@ class TestErplibreSmsGatewayChoice(TransactionCase):
     def test_une_passerelle_etrangere_est_refusee_a_la_configuration(self):
         """Refuser au reglage ce que l'envoi refuserait plus tard, sans cause visible."""
         autre = self.env["res.company"].create({"name": "Autre organisme"})
-        etrangere = self.env["erplibre.sms.gateway"].create({
-            "name": "Passerelle d'ailleurs",
-            "company_id": autre.id,
-        })
+        etrangere = self.env["erplibre.sms.gateway"].create(
+            {
+                "name": "Passerelle d'ailleurs",
+                "company_id": autre.id,
+            }
+        )
         with self.assertRaises(ValidationError):
             self.company.erplibre_gateway_id = etrangere
 
     def test_le_compositeur_montre_la_passerelle_choisie(self):
         self.company.erplibre_gateway_id = self.seconde
-        composer = self.env["sms.composer"].create({
-            "body": "Cours annule",
-            "composition_mode": "numbers",
-            "numbers": "+15145550142",
-        })
+        composer = self.env["sms.composer"].create(
+            {
+                "body": "Cours annule",
+                "composition_mode": "numbers",
+                "numbers": "+15145550142",
+            }
+        )
         self.assertEqual(composer.erplibre_gateway_id, self.seconde)
 
     def test_une_seule_passerelle_porte_la_marque(self):
@@ -614,14 +670,16 @@ class TestErplibreSmsGatewayChoice(TransactionCase):
     def test_le_cron_dexpiration_alerte_la_passerelle_choisie(self):
         """Un envoi orphelin retombe sur la MEME passerelle que l'envoi aurait prise."""
         self.company.erplibre_gateway_id = self.seconde
-        self.env["erplibre.sms.dispatch"].create({
-            "sms_uuid": "uuid-orphelin-choix",
-            "number": "+15145550142",
-            "body": "Cours annule",
-            "company_id": self.company.id,
-            "state": "queued",
-            "send_deadline": fields.Datetime.now() - timedelta(seconds=60),
-        })
+        self.env["erplibre.sms.dispatch"].create(
+            {
+                "sms_uuid": "uuid-orphelin-choix",
+                "number": "+15145550142",
+                "body": "Cours annule",
+                "company_id": self.company.id,
+                "state": "queued",
+                "send_deadline": fields.Datetime.now() - timedelta(seconds=60),
+            }
+        )
         self.env["erplibre.sms.dispatch"]._cron_expire_stale()
         self.assertTrue(self.seconde.alarm_active)
         self.assertFalse(self.premiere.alarm_active)
@@ -640,16 +698,20 @@ class TestErplibreSmsMateriel(TransactionCase):
         super().setUp()
         self.company = self.env.company
         Gateway = self.env["erplibre.sms.gateway"]
-        self.telephone = Gateway.create({
-            "name": "Telephone de test",
-            "company_id": self.company.id,
-            "kind": "mobile",
-        })
-        self.modem = Gateway.create({
-            "name": "Modem de test",
-            "company_id": self.company.id,
-            "kind": "modem",
-        })
+        self.telephone = Gateway.create(
+            {
+                "name": "Telephone de test",
+                "company_id": self.company.id,
+                "kind": "mobile",
+            }
+        )
+        self.modem = Gateway.create(
+            {
+                "name": "Modem de test",
+                "company_id": self.company.id,
+                "kind": "modem",
+            }
+        )
 
     def _appeler(self, gateway):
         """Ce que « Appeler » rend, cette passerelle etant celle de la societe."""
@@ -663,15 +725,19 @@ class TestErplibreSmsMateriel(TransactionCase):
         pour un modem ne partirait donc jamais."""
         avant = self.env["erplibre.mobile.call"].search_count([])
         resultat = self._appeler(self.modem)
-        self.assertEqual(self.env["erplibre.mobile.call"].search_count([]), avant,
-                         "aucune fiche : la trace est celle du softphone")
+        self.assertEqual(
+            self.env["erplibre.mobile.call"].search_count([]),
+            avant,
+            "aucune fiche : la trace est celle du softphone",
+        )
         self.assertIn("softphone", resultat.get("dialing_message", "").lower())
 
     def test_le_telephone_met_toujours_l_appel_en_file(self):
         """C'est lui qui compose, a son tour d'interrogation."""
         resultat = self._appeler(self.telephone)
         appel = self.env["erplibre.mobile.call"].search(
-            [("gateway_id", "=", self.telephone.id)], order="id desc", limit=1)
+            [("gateway_id", "=", self.telephone.id)], order="id desc", limit=1
+        )
         self.assertTrue(appel)
         self.assertEqual(appel.state, "queued")
         self.assertEqual(appel.source, "click")
@@ -685,15 +751,18 @@ class TestErplibreSmsMateriel(TransactionCase):
         self.modem._raise_alarm("essai")
         with self.assertRaises(UserError):
             self._appeler(self.telephone)
-        self.assertIn("softphone",
-                      self._appeler(self.modem).get("dialing_message", "").lower())
+        self.assertIn(
+            "softphone", self._appeler(self.modem).get("dialing_message", "").lower()
+        )
 
     def test_le_materiel_par_defaut_est_le_telephone(self):
         """Les fiches d'avant ce champ ne doivent pas changer de comportement."""
-        sans_choix = self.env["erplibre.sms.gateway"].create({
-            "name": "Passerelle sans materiel",
-            "company_id": self.company.id,
-        })
+        sans_choix = self.env["erplibre.sms.gateway"].create(
+            {
+                "name": "Passerelle sans materiel",
+                "company_id": self.company.id,
+            }
+        )
         self.assertEqual(sans_choix.kind, "mobile")
 
     def test_le_cadencement_nest_juge_que_la_ou_le_systeme_le_degrade(self):
@@ -701,8 +770,9 @@ class TestErplibreSmsMateriel(TransactionCase):
         self.telephone._record_poll(etat)
         self.modem._record_poll(etat)
         self.assertTrue(self.telephone.pacing_degraded)
-        self.assertFalse(self.modem.pacing_degraded,
-                         "un modem n'a ni Doze ni permission d'alarme")
+        self.assertFalse(
+            self.modem.pacing_degraded, "un modem n'a ni Doze ni permission d'alarme"
+        )
 
     def test_le_plafond_dandroid_ne_bride_pas_le_modem(self):
         with self.assertRaises(UserError):
@@ -720,35 +790,56 @@ class TestErplibreSmsMateriel(TransactionCase):
     def test_ce_quun_materiel_na_pas_nest_pas_retenu(self):
         """Une fiche passee au modem ne doit pas garder la derniere batterie."""
         self.modem.write({"battery_percent": 42, "doze_exempt": True})
-        self.modem._record_poll({
-            "sms_permission": True, "sim_ready": True,
-            "battery": 88, "doze_exempt": True, "exact_alarms": True,
-        })
+        self.modem._record_poll(
+            {
+                "sms_permission": True,
+                "sim_ready": True,
+                "battery": 88,
+                "doze_exempt": True,
+                "exact_alarms": True,
+            }
+        )
         self.assertEqual(self.modem.battery_percent, 0)
         self.assertFalse(self.modem.doze_exempt)
 
     def test_un_telephone_retient_ce_quil_rapporte(self):
-        self.telephone._record_poll({
-            "sms_permission": True, "sim_ready": True,
-            "battery": 88, "doze_exempt": True, "exact_alarms": True,
-        })
+        self.telephone._record_poll(
+            {
+                "sms_permission": True,
+                "sim_ready": True,
+                "battery": 88,
+                "doze_exempt": True,
+                "exact_alarms": True,
+            }
+        )
         self.assertEqual(self.telephone.battery_percent, 88)
         self.assertTrue(self.telephone.pacing_degraded is False)
 
     def test_un_desaccord_de_materiel_se_dit_sans_rien_reecrire(self):
         avant = len(self.telephone.message_ids)
-        self.telephone._record_poll({
-            "sms_permission": True, "sim_ready": True, "kind": "modem",
-        })
-        self.assertEqual(self.telephone.kind, "mobile",
-                         "une fiche qui se reecrit seule est pire que le desaccord")
+        self.telephone._record_poll(
+            {
+                "sms_permission": True,
+                "sim_ready": True,
+                "kind": "modem",
+            }
+        )
+        self.assertEqual(
+            self.telephone.kind,
+            "mobile",
+            "une fiche qui se reecrit seule est pire que le desaccord",
+        )
         self.assertGreater(len(self.telephone.message_ids), avant)
 
     def test_un_materiel_accorde_ne_dit_rien(self):
         avant = len(self.modem.message_ids)
-        self.modem._record_poll({
-            "sms_permission": True, "sim_ready": True, "kind": "modem",
-        })
+        self.modem._record_poll(
+            {
+                "sms_permission": True,
+                "sim_ready": True,
+                "kind": "modem",
+            }
+        )
         self.assertEqual(len(self.modem.message_ids), avant)
 
     def test_la_fiche_ne_montre_que_ce_qui_existe(self):
@@ -769,36 +860,52 @@ class TestErplibreSmsEntrantVu(TransactionCase):
     def setUp(self):
         super().setUp()
         self.company = self.env.company
-        self.gateway = self.env["erplibre.sms.gateway"].create({
-            "name": "Passerelle de test",
-            "company_id": self.company.id,
-        })
-        self.contact = self.env["res.partner"].create({
-            "name": "Correspondant de test",
-            # Format humain : c'est celui que produisent la saisie et le
-            # formatage d'Odoo, et celui sur lequel l'egalite echouait.
-            "phone": "514 555-0142",
-        })
+        self.gateway = self.env["erplibre.sms.gateway"].create(
+            {
+                "name": "Passerelle de test",
+                "company_id": self.company.id,
+            }
+        )
+        self.contact = self.env["res.partner"].create(
+            {
+                "name": "Correspondant de test",
+                # Format humain : c'est celui que produisent la saisie et le
+                # formatage d'Odoo, et celui sur lequel l'egalite echouait.
+                "phone": "514 555-0142",
+            }
+        )
         # Un utilisateur BIEN A NOUS, actif et dans le groupe d'envoi.
         # `self.env.user` ne convient pas : les tests tournent sous OdooBot,
         # qui est archive — et un utilisateur archive est ecarte des
         # destinataires, a juste titre.
         # `base.group_user` est INDISPENSABLE : sans lui l'utilisateur est
         # externe, `share` vaut vrai, et il est ecarte des destinataires.
-        self.lecteur = self.env["res.users"].create({
-            "name": "Lecteur de SMS",
-            "login": "lecteur-sms-test",
-            "groups_id": [(4, self.env.ref("base.group_user").id),
-                          (4, self.env.ref(
-                              "erplibre_mobile_gateway.group_erplibre_sms_send"
-                          ).id)],
-        })
+        self.lecteur = self.env["res.users"].create(
+            {
+                "name": "Lecteur de SMS",
+                "login": "lecteur-sms-test",
+                "groups_id": [
+                    (4, self.env.ref("base.group_user").id),
+                    (
+                        4,
+                        self.env.ref(
+                            "erplibre_mobile_gateway.group_erplibre_sms_send"
+                        ).id,
+                    ),
+                ],
+            }
+        )
         self.gateway.notify_user_ids = self.lecteur
 
     def _recevoir(self, corps="Bonjour", numero="+15145550142", ident="in-1"):
-        return self.env["erplibre.sms.inbound"]._record(self.gateway, {
-            "id": ident, "from": numero, "body": corps,
-        })
+        return self.env["erplibre.sms.inbound"]._record(
+            self.gateway,
+            {
+                "id": ident,
+                "from": numero,
+                "body": corps,
+            },
+        )
 
     def test_le_contact_est_retrouve_malgre_le_format(self):
         """« 514 555-0142 » et « +15145550142 » designent la meme personne."""
@@ -833,14 +940,15 @@ class TestErplibreSmsEntrantVu(TransactionCase):
 
     def test_la_liste_explicite_lemporte_sur_le_groupe(self):
         """Nomme, on prend ceux-la ; vide, on prend le groupe d'envoi."""
-        hors_groupe = self.env["res.users"].create({
-            "name": "Sans le groupe", "login": "temoin-notification",
-            "groups_id": [(4, self.env.ref("base.group_user").id)],
-        })
-        self.gateway.notify_user_ids = hors_groupe
-        self.assertEqual(
-            self.gateway._destinataires_notification(), hors_groupe
+        hors_groupe = self.env["res.users"].create(
+            {
+                "name": "Sans le groupe",
+                "login": "temoin-notification",
+                "groups_id": [(4, self.env.ref("base.group_user").id)],
+            }
         )
+        self.gateway.notify_user_ids = hors_groupe
+        self.assertEqual(self.gateway._destinataires_notification(), hors_groupe)
         self.gateway.notify_user_ids = False
         par_le_groupe = self.gateway._destinataires_notification()
         self.assertIn(self.lecteur, par_le_groupe)
@@ -848,23 +956,29 @@ class TestErplibreSmsEntrantVu(TransactionCase):
 
     def test_un_utilisateur_archive_nest_pas_un_destinataire(self):
         """Le prevenir reviendrait a ne prevenir personne, sans le dire."""
-        dormeur = self.env["res.users"].create({
-            "name": "Parti", "login": "temoin-archive", "active": False,
-            "groups_id": [(4, self.env.ref("base.group_user").id)],
-        })
+        dormeur = self.env["res.users"].create(
+            {
+                "name": "Parti",
+                "login": "temoin-archive",
+                "active": False,
+                "groups_id": [(4, self.env.ref("base.group_user").id)],
+            }
+        )
         self.gateway.notify_user_ids = dormeur
         self.assertFalse(self.gateway._destinataires_notification())
 
     def test_les_appels_et_les_sms_previennent_les_memes_gens(self):
         """Deux regles pour un meme evenement finiraient par se contredire."""
-        appel = self.env["erplibre.mobile.call"].create({
-            "call_uuid": "uuid-notif-1",
-            "number": "+15145550142",
-            "direction": "in",
-            "company_id": self.company.id,
-            "gateway_id": self.gateway.id,
-            "state": "queued",
-        })
+        appel = self.env["erplibre.mobile.call"].create(
+            {
+                "call_uuid": "uuid-notif-1",
+                "number": "+15145550142",
+                "direction": "in",
+                "company_id": self.company.id,
+                "gateway_id": self.gateway.id,
+                "state": "queued",
+            }
+        )
         self.assertEqual(
             appel.gateway_id._destinataires_notification(appel.company_id),
             self.gateway._destinataires_notification(),
@@ -946,7 +1060,8 @@ class TestErplibreSmsFournisseur(TransactionCase):
         """Une dependance a un connecteur imposerait de l'installer pour
         envoyer par sa propre carte SIM."""
         module = self.env["ir.module.module"].search(
-            [("name", "=", "erplibre_mobile_gateway")], limit=1)
+            [("name", "=", "erplibre_mobile_gateway")], limit=1
+        )
         self.assertTrue(module)
         self.assertNotIn(
             "sms_twilio",
@@ -957,8 +1072,7 @@ class TestErplibreSmsFournisseur(TransactionCase):
         """Installer le module ne doit pas detourner les SMS : sans choix
         explicite, l'envoi reste celui d'avant."""
         self.company.erplibre_sms_provider = "aucun"
-        self.assertNotEqual(
-            self.company._get_sms_api_class(), SmsApiErplibre)
+        self.assertNotEqual(self.company._get_sms_api_class(), SmsApiErplibre)
         self.assertFalse(self.company._erplibre_uses_gateway())
 
     def test_la_passerelle_choisie_fournit_l_api(self):
@@ -971,8 +1085,7 @@ class TestErplibreSmsFournisseur(TransactionCase):
         toucher `_get_sms_api_class`."""
         classes = self.env["res.company"]._erplibre_sms_api_classes()
         self.assertEqual(classes.get("passerelle"), SmsApiErplibre)
-        valeurs = dict(
-            self.env["res.company"]._selection_erplibre_sms_provider())
+        valeurs = dict(self.env["res.company"]._selection_erplibre_sms_provider())
         for cle in classes:
             self.assertIn(cle, valeurs, cle)
 
@@ -984,8 +1097,10 @@ class TestErplibreSmsFournisseur(TransactionCase):
         if "sms_provider" not in self.env["res.company"]._fields:
             self.skipTest("aucun connecteur du coeur installe")
         selection = dict(
-            self.env["res.company"]._fields["sms_provider"]._description_selection(
-                self.env))
+            self.env["res.company"]
+            ._fields["sms_provider"]
+            ._description_selection(self.env)
+        )
         autre = [cle for cle in selection if cle not in ("iap", False)]
         if not autre:
             self.skipTest("le connecteur n'ajoute aucune valeur")
@@ -1017,10 +1132,13 @@ class TestErplibreSmsSociete(TransactionCase):
 
     def test_une_societe_donnee_n_est_pas_remplacee(self):
         autre = self.env["res.company"].create({"name": "Societe d'essai"})
-        sms = self.env["sms.sms"].create({
-            "number": "+15550002", "body": "x",
-            "erplibre_company_id": autre.id,
-        })
+        sms = self.env["sms.sms"].create(
+            {
+                "number": "+15550002",
+                "body": "x",
+                "erplibre_company_id": autre.id,
+            }
+        )
         self.assertEqual(sms._get_sms_company(), autre)
 
     def test_le_routage_suit_la_societe_du_message(self):
@@ -1029,10 +1147,13 @@ class TestErplibreSmsSociete(TransactionCase):
         self.env.company.erplibre_sms_provider = "passerelle"
         autre.erplibre_sms_provider = "aucun"
         a = self.env["sms.sms"].create({"number": "+15550003", "body": "x"})
-        b = self.env["sms.sms"].create({
-            "number": "+15550004", "body": "x",
-            "erplibre_company_id": autre.id,
-        })
+        b = self.env["sms.sms"].create(
+            {
+                "number": "+15550004",
+                "body": "x",
+                "erplibre_company_id": autre.id,
+            }
+        )
         routage = {}
         for api, messages in (a | b)._split_by_api():
             for message in messages:
@@ -1060,35 +1181,42 @@ class TestEscaladeDUneAlerte(TransactionCase):
 
     def setUp(self):
         super().setUp()
-        self.gateway = self.env["erplibre.sms.gateway"].create({
-            "name": "Passerelle d'essai",
-            "alarm_webhook_url": "http://127.0.0.1:8080/sujet-d-essai",
-        })
+        self.gateway = self.env["erplibre.sms.gateway"].create(
+            {
+                "name": "Passerelle d'essai",
+                "alarm_webhook_url": "http://127.0.0.1:8080/sujet-d-essai",
+            }
+        )
 
     def test_un_point_d_acces_qui_refuse_est_journalise_en_erreur(self):
         """Un POST refuse REND une reponse, il ne leve pas : sans lire le
         code, un rejet se lit comme une reussite."""
-        with patch("odoo.addons.erplibre_mobile_gateway.models"
-                   ".erplibre_sms_gateway.requests.post",
-                   return_value=self._Reponse(403, "forbidden")):
+        with patch(
+            "odoo.addons.erplibre_mobile_gateway.models"
+            ".erplibre_sms_gateway.requests.post",
+            return_value=self._Reponse(403, "forbidden"),
+        ):
             with self.assertLogs(
-                    "odoo.addons.erplibre_mobile_gateway.models"
-                    ".erplibre_sms_gateway", level="ERROR") as journal:
+                "odoo.addons.erplibre_mobile_gateway.models" ".erplibre_sms_gateway",
+                level="ERROR",
+            ) as journal:
                 self.gateway._escalate("essai")
-        self.assertTrue(any("403" in ligne for ligne in journal.output),
-                        journal.output)
+        self.assertTrue(any("403" in ligne for ligne in journal.output), journal.output)
 
     def test_un_point_d_acces_qui_accepte_ne_crie_pas(self):
         """L'invariant est l'ABSENCE d'erreur, pas la presence d'une trace :
         le niveau de journalisation du lanceur filtre les lignes
         d'information, et une epreuve qui en exige une mesurerait ce
         reglage-la."""
-        with patch("odoo.addons.erplibre_mobile_gateway.models"
-                   ".erplibre_sms_gateway.requests.post",
-                   return_value=self._Reponse(200)):
+        with patch(
+            "odoo.addons.erplibre_mobile_gateway.models"
+            ".erplibre_sms_gateway.requests.post",
+            return_value=self._Reponse(200),
+        ):
             with self.assertNoLogs(
-                    "odoo.addons.erplibre_mobile_gateway.models"
-                    ".erplibre_sms_gateway", level="ERROR"):
+                "odoo.addons.erplibre_mobile_gateway.models" ".erplibre_sms_gateway",
+                level="ERROR",
+            ):
                 self.gateway._escalate("essai")
 
     def test_sans_point_d_acces_le_manque_se_dit(self):
@@ -1096,8 +1224,10 @@ class TestEscaladeDUneAlerte(TransactionCase):
         passerelle remplace."""
         self.gateway.alarm_webhook_url = False
         with self.assertLogs(
-                "odoo.addons.erplibre_mobile_gateway.models"
-                ".erplibre_sms_gateway", level="ERROR") as journal:
+            "odoo.addons.erplibre_mobile_gateway.models" ".erplibre_sms_gateway",
+            level="ERROR",
+        ) as journal:
             self.gateway._escalate("essai")
-        self.assertTrue(any("escalade" in l.lower() for l in journal.output),
-                        journal.output)
+        self.assertTrue(
+            any("escalade" in l.lower() for l in journal.output), journal.output
+        )

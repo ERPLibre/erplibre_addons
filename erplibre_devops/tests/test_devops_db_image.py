@@ -24,7 +24,5 @@ class TestDevopsDbImage(TransactionCase):
         self.env["devops.db.image"].create(
             {"name": "unique_name_123", "path": "/tmp/test.zip"}
         )
-        found = self.env["devops.db.image"].search(
-            [("name", "=", "unique_name_123")]
-        )
+        found = self.env["devops.db.image"].search([("name", "=", "unique_name_123")])
         self.assertEqual(len(found), 1)

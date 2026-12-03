@@ -7,8 +7,9 @@ import shutil
 import tempfile
 
 from odoo import release
-from odoo.addons.erplibre_info import runner
 from odoo.tests import TransactionCase
+
+from odoo.addons.erplibre_info import runner
 
 from .. import suggestion
 
@@ -32,15 +33,11 @@ class DoctorCase(TransactionCase):
         cls.config = {
             cls.image: {
                 "base": "",
-                "image_list": [
-                    {"module": ["base", MODULE_UNINSTALLED, MODULE_ABSENT]}
-                ],
+                "image_list": [{"module": ["base", MODULE_UNINSTALLED, MODULE_ABSENT]}],
             }
         }
         cls.write_config(cls.config)
-        cls.env["ir.config_parameter"].sudo().set_param(
-            runner.PARAM_ROOT, cls.root
-        )
+        cls.env["ir.config_parameter"].sudo().set_param(runner.PARAM_ROOT, cls.root)
         cls.uninstalled = cls.env["ir.module.module"].create(
             {"name": MODULE_UNINSTALLED, "state": "uninstalled"}
         )

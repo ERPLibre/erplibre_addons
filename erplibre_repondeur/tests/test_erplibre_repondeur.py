@@ -4,6 +4,7 @@
 
 Les numeros sont INVENTES, dans la plage 555-01xx reservee a la fiction.
 """
+
 import base64
 
 from odoo.exceptions import ValidationError
@@ -51,8 +52,11 @@ class TestRepondeur(TransactionCase):
         """
         societe = self.env["res.company"].create({"name": "Canal"})
         reglages = societe.reglages_du_repondeur()
-        for cle in ("operateur_releve_auto", "operateur_releve_efface",
-                    "operateur_releve_demande"):
+        for cle in (
+            "operateur_releve_auto",
+            "operateur_releve_efface",
+            "operateur_releve_demande",
+        ):
             self.assertIn(cle, reglages)
         self.assertEqual(reglages["operateur_releve_demande"], "")
 

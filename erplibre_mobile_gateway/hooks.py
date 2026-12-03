@@ -26,14 +26,20 @@ def post_init_hook(env):
             SMS_QUEUE_CRON_XMLID,
         )
         return
-    if cron.interval_type == "minutes" and cron.interval_number <= SMS_QUEUE_INTERVAL_MINUTES:
+    if (
+        cron.interval_type == "minutes"
+        and cron.interval_number <= SMS_QUEUE_INTERVAL_MINUTES
+    ):
         return
     previous = f"{cron.interval_number} {cron.interval_type}"
-    cron.write({
-        "interval_number": SMS_QUEUE_INTERVAL_MINUTES,
-        "interval_type": "minutes",
-    })
+    cron.write(
+        {
+            "interval_number": SMS_QUEUE_INTERVAL_MINUTES,
+            "interval_type": "minutes",
+        }
+    )
     _logger.info(
         "erplibre_mobile_gateway: cron d'envoi SMS ramene de %s a %s minutes",
-        previous, SMS_QUEUE_INTERVAL_MINUTES,
+        previous,
+        SMS_QUEUE_INTERVAL_MINUTES,
     )

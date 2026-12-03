@@ -39,9 +39,7 @@ class SyncDataTransformExec(models.Model):
         model_field="from_model_name",
     )
 
-    from_model_name = fields.Char(
-        string="From Model", help="From model name reference"
-    )
+    from_model_name = fields.Char(string="From Model", help="From model name reference")
 
     note = fields.Html()
 
@@ -65,9 +63,7 @@ class SyncDataTransformExec(models.Model):
 
     msg_review_reason = fields.Char()
 
-    method = fields.Selection(
-        selection=[("create", "Create"), ("write", "Update")]
-    )
+    method = fields.Selection(selection=[("create", "Create"), ("write", "Update")])
 
     depend_ids = fields.Many2many(
         comodel_name="sync.data.transform.exec",
@@ -85,9 +81,7 @@ class SyncDataTransformExec(models.Model):
         help="This hash can help to remove duplication, hash generic value before adding depend hash."
     )
 
-    associate_key = fields.Char(
-        help="Help child dependency to find his parent."
-    )
+    associate_key = fields.Char(help="Help child dependency to find his parent.")
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -101,9 +95,7 @@ class SyncDataTransformExec(models.Model):
             if rec.modification_json and not rec.modification_text:
                 rec.modification_text = json.dumps(
                     rec.modification_json,
-                    default=self.env[
-                        "sync.data.transform"
-                    ].json_default_serializer,
+                    default=self.env["sync.data.transform"].json_default_serializer,
                 )
         return res
 
@@ -145,9 +137,7 @@ class SyncDataTransformExec(models.Model):
     def action_set_no_match(self):
         self.ensure_one()
         if self.sync_data_transform_id.default_option_no_match:
-            self.modification_text = (
-                self.sync_data_transform_id.default_option_no_match
-            )
+            self.modification_text = self.sync_data_transform_id.default_option_no_match
             self.has_no_match = True
 
     def action_write_modification(self):
@@ -164,9 +154,7 @@ class SyncDataTransformExec(models.Model):
                         )
                 parsed_values = json.loads(
                     str_value,
-                    object_hook=self.env[
-                        "sync.data.transform"
-                    ].json_object_hook,
+                    object_hook=self.env["sync.data.transform"].json_object_hook,
                 )
                 res_class = self.env[rec.to_model_name]
 

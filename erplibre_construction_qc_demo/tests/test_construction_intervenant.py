@@ -11,9 +11,7 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 class TestConstructionIntervenant(TransactionCase):
     def setUp(self):
         super().setUp()
-        self.env = self.env(
-            context=dict(self.env.context, queue_job__no_delay=True)
-        )
+        self.env = self.env(context=dict(self.env.context, queue_job__no_delay=True))
         self.env.cr.commit = lambda: None
         patcher = mock.patch(
             "odoo.addons.mail.tools.mail_validation.mail_validate",
@@ -26,8 +24,7 @@ class TestConstructionIntervenant(TransactionCase):
         with open(os.path.join(DATA_DIR, "Intervenants.csv"), "rb") as fh:
             file_b64 = base64.b64encode(fh.read())
         sync_model = self.env.ref(
-            "erplibre_construction_qc_demo"
-            ".sync_model_construction_doc_intervenant"
+            "erplibre_construction_qc_demo" ".sync_model_construction_doc_intervenant"
         )
         exec_rec = self.env["sync.data.exec"].create(
             {
@@ -62,8 +59,7 @@ class TestConstructionIntervenant(TransactionCase):
         exec_rec.transform_id.action_write_all()
         self.assertTrue(all(intervenants.mapped("partner_id")))
         partner = intervenants.filtered(
-            lambda i: i.courriel
-            == "jean.tremblay@constructions-aurora.example"
+            lambda i: i.courriel == "jean.tremblay@constructions-aurora.example"
         ).partner_id
         self.assertEqual(partner.name, "Jean Tremblay")
         self.assertEqual(partner.function, "Contremaître")

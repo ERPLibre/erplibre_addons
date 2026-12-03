@@ -32,9 +32,7 @@ class EventTablePlan(models.Model):
         index=True,
         tracking=True,
     )
-    company_id = fields.Many2one(
-        related="event_id.company_id", store=True, index=True
-    )
+    company_id = fields.Many2one(related="event_id.company_id", store=True, index=True)
     # draft, proposed and chosen order the work without restricting it,
     # and the operator sets them by clicking the status bar. Only locked
     # has teeth. It is absent from the bar's always-visible list, so it
@@ -62,15 +60,13 @@ class EventTablePlan(models.Model):
         string="Separate Colleagues",
         default=True,
         tracking=True,
-        help="Do not seat two people from the same company at the same"
-        " table.",
+        help="Do not seat two people from the same company at the same" " table.",
     )
     avoid_repeat_neighbors = fields.Boolean(
         string="New Neighbours Each Round",
         default=True,
         tracking=True,
-        help="Two people who already shared a table are not seated"
-        " together again.",
+        help="Two people who already shared a table are not seated" " together again.",
     )
     avoid_repeat_table = fields.Boolean(
         string="New Table Each Round",
@@ -85,9 +81,7 @@ class EventTablePlan(models.Model):
         help="Give each person a seat number. Otherwise people choose"
         " where to sit at their table.",
     )
-    show_seat_number = fields.Boolean(
-        string="Show Seat Numbers", default=False
-    )
+    show_seat_number = fields.Boolean(string="Show Seat Numbers", default=False)
     show_company = fields.Boolean(string="Show Company", default=False)
     show_full_names = fields.Boolean(
         string="Show Full Names",
@@ -99,9 +93,7 @@ class EventTablePlan(models.Model):
         " the tables spaces them for whichever room the plan reserved.",
     )
     visual_tables = fields.Boolean(string="Visual Tables", default=False)
-    table_ids = fields.One2many(
-        "event.table", "plan_id", string="Tables", copy=True
-    )
+    table_ids = fields.One2many("event.table", "plan_id", string="Tables", copy=True)
     participant_ids = fields.One2many(
         "event.table.participant", "plan_id", string="Participants", copy=True
     )
@@ -120,9 +112,7 @@ class EventTablePlan(models.Model):
     # copy=False, and copy() below repoints them instead: the ORM would
     # hand the duplicate rows still naming THIS plan's table and
     # participant, while the duplicate has clones of its own.
-    pin_ids = fields.One2many(
-        "event.table.pin", "plan_id", string="Pins", copy=False
-    )
+    pin_ids = fields.One2many("event.table.pin", "plan_id", string="Pins", copy=False)
     table_count = fields.Integer(compute="_compute_capacity")
     seat_count = fields.Integer(compute="_compute_capacity")
     participant_count = fields.Integer(compute="_compute_capacity")
@@ -176,9 +166,7 @@ class EventTablePlan(models.Model):
             # the screen (get_floor_plan_data), where the very same people
             # are listed as waiting.
             seated = set(plan.assignment_ids.participant_id.ids)
-            plan.unseated_count = len(
-                [p for p in included if p.id not in seated]
-            )
+            plan.unseated_count = len([p for p in included if p.id not in seated])
             plan.seat_balance = plan.seat_count - plan.participant_count
             if plan.seat_balance < 0:
                 plan.capacity_message = _(
@@ -197,8 +185,7 @@ class EventTablePlan(models.Model):
                 )
             else:
                 plan.capacity_message = _(
-                    "Participants: %(persons)s. Seats: %(seats)s."
-                    " Free: %(free)s.",
+                    "Participants: %(persons)s. Seats: %(seats)s." " Free: %(free)s.",
                     persons=plan.participant_count,
                     seats=plan.seat_count,
                     free=plan.seat_balance,
@@ -246,11 +233,7 @@ class EventTablePlan(models.Model):
             )
             plan.pin_count = len(plan.pin_ids)
             plan.unplaced_count = len(
-                [
-                    p
-                    for p in plan._included_participants()
-                    if p.id not in placed
-                ]
+                [p for p in plan._included_participants() if p.id not in placed]
             )
             if plan.state != "locked" and plan.unplaced_count:
                 plan.placement_message = _(
@@ -326,9 +309,7 @@ class EventTablePlan(models.Model):
     def _add_partners(self, partners):
         self.ensure_one()
         known_partner_ids = set(self.participant_ids.partner_id.ids)
-        new_partners = partners.filtered(
-            lambda p: p.id not in known_partner_ids
-        )
+        new_partners = partners.filtered(lambda p: p.id not in known_partner_ids)
         if new_partners:
             self.env["event.table.participant"].create(
                 [
@@ -362,10 +343,7 @@ class EventTablePlan(models.Model):
         for plan in self:
             if plan.state == "locked":
                 raise UserError(
-                    _(
-                        "This plan is locked. Unlock it before changing"
-                        " anything."
-                    )
+                    _("This plan is locked. Unlock it before changing" " anything.")
                 )
 
     def write(self, vals):
@@ -373,9 +351,7 @@ class EventTablePlan(models.Model):
         # context key marks it rather than the shape of vals: an
         # ordinary write that happens to carry the state field cannot
         # then pass for it.
-        if not self.env.context.get("event_table_unlock") and (
-            set(vals) - MAIL_FIELDS
-        ):
+        if not self.env.context.get("event_table_unlock") and (set(vals) - MAIL_FIELDS):
             self._check_not_locked()
         return super().write(vals)
 
@@ -400,9 +376,7 @@ class EventTablePlan(models.Model):
                 restored = "proposed"
             else:
                 restored = "draft"
-            plan.with_context(event_table_unlock=True).write(
-                {"state": restored}
-            )
+            plan.with_context(event_table_unlock=True).write({"state": restored})
             plan.message_post(body=_("Plan unlocked."))
 
     def copy(self, default=None):

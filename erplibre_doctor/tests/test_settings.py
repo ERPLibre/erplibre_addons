@@ -5,8 +5,10 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from lxml import etree
-from odoo.addons.erplibre_info.tests.test_views import check_object_buttons
+
 from odoo.tests import tagged
+
+from odoo.addons.erplibre_info.tests.test_views import check_object_buttons
 
 from .common import DoctorCase
 
@@ -63,11 +65,7 @@ class TestSettings(DoctorCase):
                 "odoo.addons.base.models.ir_ui_view.request",
                 session if developer else None,
             ):
-                arch = etree.fromstring(
-                    settings.get_view(view_type="form")["arch"]
-                )
+                arch = etree.fromstring(settings.get_view(view_type="form")["arch"])
             with self.subTest(developer=developer):
                 self.assertTrue(arch.xpath("//app[@name='erplibre_info']"))
-                self.assertTrue(
-                    arch.xpath("//setting[@id='erplibre_doctor_analysis']")
-                )
+                self.assertTrue(arch.xpath("//setting[@id='erplibre_doctor_analysis']"))

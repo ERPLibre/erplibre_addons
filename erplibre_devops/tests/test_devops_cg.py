@@ -59,9 +59,7 @@ class TestDevopsCg(TransactionCase):
             self.skipTest("No 'me' workspace found")
         cg = (
             self.env["devops.cg"]
-            .with_context(
-                default_devops_workspace_ids=[self.workspace.id]
-            )
+            .with_context(default_devops_workspace_ids=[self.workspace.id])
             .create(
                 {
                     "name": "Workspace CG",
@@ -103,9 +101,7 @@ class TestDevopsCg(TransactionCase):
             for model in mod.model_ids:
                 self.assertIn(self.workspace, model.devops_workspace_ids)
                 for field in model.field_ids:
-                    self.assertIn(
-                        self.workspace, field.devops_workspace_ids
-                    )
+                    self.assertIn(self.workspace, field.devops_workspace_ids)
 
     def test_module_cascade_delete(self):
         cg = self.env["devops.cg"].create(
@@ -116,6 +112,4 @@ class TestDevopsCg(TransactionCase):
         )
         module_id = cg.module_ids[0].id
         cg.unlink()
-        self.assertFalse(
-            self.env["devops.cg.module"].search([("id", "=", module_id)])
-        )
+        self.assertFalse(self.env["devops.cg.module"].search([("id", "=", module_id)]))

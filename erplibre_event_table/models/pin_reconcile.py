@@ -24,6 +24,7 @@ is a wish this pass cannot grant; it carries the departing occupant's
 seat number over instead, which leaves each table's set of seat numbers
 untouched.
 """
+
 import time
 from collections import Counter
 from dataclasses import replace
@@ -96,9 +97,7 @@ def _pin_targets(pins: Sequence[PinRequest]) -> dict[tuple[int, int], int]:
         key = (pin.round, pin.person)
         known = targets.get(key)
         if known is not None and known != pin.table:
-            raise PinReconcileError(
-                "two_tables", round=pin.round, person=pin.person
-            )
+            raise PinReconcileError("two_tables", round=pin.round, person=pin.person)
         targets[key] = pin.table
     return targets
 
@@ -128,13 +127,9 @@ def reconcile(
 
     for (round_number, person), table in sorted(targets.items()):
         if round_number not in rounds:
-            raise PinReconcileError(
-                "round_absent", round=round_number, person=person
-            )
+            raise PinReconcileError("round_absent", round=round_number, person=person)
         if (round_number, person) not in table_of:
-            raise PinReconcileError(
-                "person_absent", round=round_number, person=person
-            )
+            raise PinReconcileError("person_absent", round=round_number, person=person)
         if (round_number, table) not in members:
             raise PinReconcileError(
                 "table_absent",
@@ -144,8 +139,7 @@ def reconcile(
             )
 
     load = Counter(
-        (round_number, table)
-        for (round_number, _person), table in targets.items()
+        (round_number, table) for (round_number, _person), table in targets.items()
     )
     for (round_number, table), count in sorted(load.items()):
         seats = len(members[(round_number, table)])
@@ -159,16 +153,12 @@ def reconcile(
             )
 
     original_seat = dict(seat_of)
-    new_members: dict[tuple[int, int], set[int]] = {
-        key: set() for key in members
-    }
+    new_members: dict[tuple[int, int], set[int]] = {key: set() for key in members}
     for (round_number, person), table in targets.items():
         new_members[(round_number, table)].add(person)
 
     for round_number in sorted(rounds):
-        tables = sorted(
-            table for a_round, table in members if a_round == round_number
-        )
+        tables = sorted(table for a_round, table in members if a_round == round_number)
         # A displaced person waits here until a table with a seat left
         # takes them. The two loops below run over sorted keys, so the
         # pool is filled and drained in one order whatever the set
@@ -233,9 +223,7 @@ class _CostModel:
         placements: Sequence[Placement],
         options: Options,
     ):
-        self.company_of = {
-            person.key: person.company for person in problem.persons
-        }
+        self.company_of = {person.key: person.company for person in problem.persons}
         self.table_of, self.seat_of, self.members = _index(placements)
         weights = options.weights
         self.w1 = weights[0] if options.separate_companies else 0
@@ -337,9 +325,7 @@ class _CostModel:
         self.seat_of[(round_number, b)] = seat_a
         self.cost += delta
 
-    def placements(
-        self, placements: Sequence[Placement]
-    ) -> tuple[Placement, ...]:
+    def placements(self, placements: Sequence[Placement]) -> tuple[Placement, ...]:
         return tuple(
             replace(
                 placement,

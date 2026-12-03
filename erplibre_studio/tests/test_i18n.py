@@ -14,9 +14,7 @@ class TestTranslations(BaseCase):
     terms the .pot marks as used by JavaScript."""
 
     def _catalogues(self):
-        pot = polib.pofile(
-            file_path("erplibre_studio/i18n/erplibre_studio.pot")
-        )
+        pot = polib.pofile(file_path("erplibre_studio/i18n/erplibre_studio.pot"))
         french = polib.pofile(file_path("erplibre_studio/i18n/fr_CA.po"))
         return pot, {entry.msgid: entry for entry in french}
 

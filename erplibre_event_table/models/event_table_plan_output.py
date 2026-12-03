@@ -52,9 +52,7 @@ class EventTablePlanOutput(models.Model):
     def action_print_participant_cards(self):
         self.ensure_one()
         if not self.assignment_ids:
-            raise UserError(
-                _("Nobody is seated yet. Choose a combination first.")
-            )
+            raise UserError(_("Nobody is seated yet. Choose a combination first."))
         return self.env.ref(
             "erplibre_event_table.action_report_participant_card"
         ).report_action(self._included_participants())
@@ -62,9 +60,7 @@ class EventTablePlanOutput(models.Model):
     def action_print_table_sheets(self):
         self.ensure_one()
         if not self.assignment_ids:
-            raise UserError(
-                _("Nobody is seated yet. Choose a combination first.")
-            )
+            raise UserError(_("Nobody is seated yet. Choose a combination first."))
         return self.env.ref(
             "erplibre_event_table.action_report_table_sheet"
         ).report_action(self.table_ids)
@@ -78,12 +74,8 @@ class EventTablePlanOutput(models.Model):
         """
         self.ensure_one()
         if not self.assignment_ids:
-            raise UserError(
-                _("Nobody is seated yet. Choose a combination first.")
-            )
-        template = self.env.ref(
-            "erplibre_event_table.mail_template_participant_tables"
-        )
+            raise UserError(_("Nobody is seated yet. Choose a combination first."))
+        template = self.env.ref("erplibre_event_table.mail_template_participant_tables")
         sent = 0
         skipped = 0
         for participant in self._included_participants():

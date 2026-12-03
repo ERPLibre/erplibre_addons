@@ -12,6 +12,7 @@ reste editable et la valeur saisie est ecrite dans `res_company.server_env_defau
 un champ stocke -- donc dans la base et dans les sauvegardes. Verifie sur ce
 depot : ni `server_environment_files` ni `running_env` n'existent.
 """
+
 import hashlib
 import hmac
 import logging
@@ -56,5 +57,9 @@ def verify(raw_body, header_value):
     if not header_value:
         return False
     expected = compute(raw_body)
-    received = header_value[len(SIGNATURE_PREFIX):] if header_value.startswith(SIGNATURE_PREFIX) else header_value
+    received = (
+        header_value[len(SIGNATURE_PREFIX) :]
+        if header_value.startswith(SIGNATURE_PREFIX)
+        else header_value
+    )
     return hmac.compare_digest(expected, received.strip())

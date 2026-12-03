@@ -53,9 +53,7 @@ class ResConfigSettings(models.TransientModel):
         )
 
     def execute_menu_reorder(self):
-        lang = (
-            self.menu_reorder_lang_to_order or self.env.company.partner_id.lang
-        )
+        lang = self.menu_reorder_lang_to_order or self.env.company.partner_id.lang
         menu_ids = (
             self.env["ir.ui.menu"]
             .sudo()

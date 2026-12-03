@@ -11,10 +11,12 @@ import tempfile
 from unittest.mock import patch
 
 from lxml import etree
-from odoo.addons.erplibre_studio.tests.common import StudioCase
+
 from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tools import file_open
+
+from odoo.addons.erplibre_studio.tests.common import StudioCase
 
 MODULE = "studio_test_generate_models"
 ITEM = "x_studio_test_gen_item"

@@ -6,6 +6,7 @@ Le service en garde une copie sur disque et s'en sert quand Odoo ne repond
 pas : une panne du serveur ne doit pas rendre la ligne muette. Ce qui est ici
 FAIT AUTORITE quand il repond.
 """
+
 from odoo import api, fields, models
 
 #: Une sonnerie complete dure six secondes — deux de courant, quatre de

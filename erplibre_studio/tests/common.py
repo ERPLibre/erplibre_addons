@@ -2,9 +2,11 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from lxml import etree
-from odoo.addons.erplibre_developer.tests.common import DeveloperMixin
+
 from odoo.tests import new_test_user
 from odoo.tests.common import TransactionCase
+
+from odoo.addons.erplibre_developer.tests.common import DeveloperMixin
 
 from ..models.erplibre_studio_project import PREVIEW_KEY
 

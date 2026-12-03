@@ -1,7 +1,7 @@
 # Part of TechnoLibre. See LICENSE file for full copyright and licensing details.
 import math
 
-from odoo import api, fields, models, _
+from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
 from ..tools.sms_api_erplibre import analyse_body, non_gsm7_characters
@@ -23,15 +23,17 @@ class SmsComposer(models.TransientModel):
     _inherit = "sms.composer"
 
     erplibre_gateway_id = fields.Many2one(
-        "erplibre.sms.gateway", "Passerelle",
+        "erplibre.sms.gateway",
+        "Passerelle",
         compute="_compute_erplibre_gateway_id",
         help="Materiel qui traitera cet envoi. Il se choisit dans les reglages "
-             "de la societe, pas ici : le compositeur cree des `sms.sms` que le "
-             "cron d'envoi reprend dans une autre transaction, ou un choix pris "
-             "a l'ecran ne serait plus lisible.",
+        "de la societe, pas ici : le compositeur cree des `sms.sms` que le "
+        "cron d'envoi reprend dans une autre transaction, ou un choix pris "
+        "a l'ecran ne serait plus lisible.",
     )
     erplibre_estimate = fields.Char(
-        "Estimation", compute="_compute_erplibre_estimate",
+        "Estimation",
+        compute="_compute_erplibre_estimate",
         help="Duree estimee de l'envoi, imposee par la limite de debit d'Android.",
     )
 
@@ -88,7 +90,8 @@ class SmsComposer(models.TransientModel):
                 label += _(
                     " Les caracteres « %(chars)s » font basculer le message en UCS-2 : "
                     "70 caracteres par segment au lieu de 160, donc deux fois plus de "
-                    "temps d'envoi.", chars=offenders,
+                    "temps d'envoi.",
+                    chars=offenders,
                 )
             composer.erplibre_estimate = label
 
@@ -108,31 +111,40 @@ class SmsComposer(models.TransientModel):
             return
 
         if gateway.alarm_active:
-            raise UserError(_(
-                "La passerelle SMS « %(name)s » est en alerte : %(reason)s\n\n"
-                "Un envoi lance maintenant ne partirait probablement pas. Reglez la "
-                "passerelle, ou prevenez par un autre moyen.",
-                name=gateway.name, reason=gateway.alarm_reason or _("cause inconnue"),
-            ))
+            raise UserError(
+                _(
+                    "La passerelle SMS « %(name)s » est en alerte : %(reason)s\n\n"
+                    "Un envoi lance maintenant ne partirait probablement pas. Reglez la "
+                    "passerelle, ou prevenez par un autre moyen.",
+                    name=gateway.name,
+                    reason=gateway.alarm_reason or _("cause inconnue"),
+                )
+            )
 
         allowed = gateway.allowed_user_ids
         if allowed and self.env.user not in allowed:
-            raise AccessError(_(
-                "Vous n'etes pas autorise a envoyer des SMS par la passerelle "
-                "« %(name)s ». Un SMS coute de l'argent et engage l'organisme : le "
-                "droit d'envoi est volontairement restreint.", name=gateway.name,
-            ))
+            raise AccessError(
+                _(
+                    "Vous n'etes pas autorise a envoyer des SMS par la passerelle "
+                    "« %(name)s ». Un SMS coute de l'argent et engage l'organisme : le "
+                    "droit d'envoi est volontairement restreint.",
+                    name=gateway.name,
+                )
+            )
 
         recipients = self._erplibre_recipient_count()
         limit = gateway.max_recipients_per_send or 0
         if limit and recipients > limit:
-            raise UserError(_(
-                "%(count)s destinataires pour un maximum de %(limit)s par envoi.\n\n"
-                "Ce plafond protege contre l'envoi de masse accidentel et contre le "
-                "filtrage de l'operateur. Decoupez l'envoi, ou faites relever le "
-                "plafond sur la passerelle.",
-                count=recipients, limit=limit,
-            ))
+            raise UserError(
+                _(
+                    "%(count)s destinataires pour un maximum de %(limit)s par envoi.\n\n"
+                    "Ce plafond protege contre l'envoi de masse accidentel et contre le "
+                    "filtrage de l'operateur. Decoupez l'envoi, ou faites relever le "
+                    "plafond sur la passerelle.",
+                    count=recipients,
+                    limit=limit,
+                )
+            )
 
     def action_send_sms(self):
         self._erplibre_check_allowed()

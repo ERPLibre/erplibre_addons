@@ -10,9 +10,7 @@ class TestMenus(TransactionCase):
         menu = self.env.ref("erplibre_doctor.erplibre_doctor_dev_menu")
         self.assertEqual(
             menu.parent_id,
-            self.env.ref(
-                "erplibre_info_developer_menu.erplibre_dev_menu_erplibre"
-            ),
+            self.env.ref("erplibre_info_developer_menu.erplibre_dev_menu_erplibre"),
         )
         self.assertEqual(menu.groups_id, self.env.ref("base.group_system"))
         self.assertEqual(

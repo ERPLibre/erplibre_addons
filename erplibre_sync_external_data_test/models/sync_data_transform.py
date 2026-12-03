@@ -64,9 +64,7 @@ class SyncDataTransform(models.Model):
             vals["date_deadline"] = entry.expected_date
         return self.env["crm.lead"].create(vals)
 
-    def _test_create_sale_order(
-        self, entry, partner, lead, order_lines_cfg=None
-    ):
+    def _test_create_sale_order(self, entry, partner, lead, order_lines_cfg=None):
         vals = {
             "partner_id": partner.id,
             "client_order_ref": entry.project_code,

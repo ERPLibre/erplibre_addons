@@ -8,9 +8,7 @@ class TestDevopsTestResultHtml(TransactionCase):
     and devops.test.case.exec."""
 
     def test_log_html_empty(self):
-        result = self.env["devops.test.result"].create(
-            {"name": "Empty log"}
-        )
+        result = self.env["devops.test.result"].create({"name": "Empty log"})
         self.assertFalse(result.log_html)
 
     def test_log_html_plain_text(self):
@@ -33,7 +31,7 @@ class TestDevopsTestResultHtml(TransactionCase):
                 "log": "\033[0;31mError text\033[0m",
             }
         )
-        self.assertIn('color: red', result.log_html)
+        self.assertIn("color: red", result.log_html)
         self.assertIn("Error text", result.log_html)
 
     def test_log_html_ansi_green(self):
@@ -43,7 +41,7 @@ class TestDevopsTestResultHtml(TransactionCase):
                 "log": "\033[0;32mSuccess\033[0m",
             }
         )
-        self.assertIn('color: green', result.log_html)
+        self.assertIn("color: green", result.log_html)
 
     def test_log_html_ansi_bold(self):
         result = self.env["devops.test.result"].create(
@@ -88,9 +86,7 @@ class TestDevopsTestResultHtml(TransactionCase):
 
     def test_case_exec_log_html_same_conversion(self):
         """devops.test.case.exec uses the same ANSI conversion."""
-        workspace = self.env["devops.workspace"].search(
-            [("is_me", "=", True)], limit=1
-        )
+        workspace = self.env["devops.workspace"].search([("is_me", "=", True)], limit=1)
         if not workspace:
             self.skipTest("No 'me' workspace")
         case_exec = self.env["devops.test.case.exec"].create(
@@ -100,5 +96,5 @@ class TestDevopsTestResultHtml(TransactionCase):
                 "workspace_id": workspace.id,
             }
         )
-        self.assertIn('color: red', case_exec.log_html)
+        self.assertIn("color: red", case_exec.log_html)
         self.assertIn("Red error", case_exec.log_html)

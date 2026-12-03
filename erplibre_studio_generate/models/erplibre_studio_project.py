@@ -11,6 +11,10 @@ from contextlib import contextmanager
 
 import odoo
 from odoo import api, fields, models, release
+from odoo.exceptions import UserError, ValidationError
+from odoo.tools import config, file_open
+from odoo.tools.safe_eval import safe_eval
+
 from odoo.addons.erplibre_info import runner
 from odoo.addons.erplibre_studio import arch as studio_arch
 from odoo.addons.erplibre_studio.models.erplibre_studio_project import (
@@ -20,9 +24,6 @@ from odoo.addons.erplibre_studio.models.erplibre_studio_project import (
 from odoo.addons.erplibre_studio.models.erplibre_studio_project import (
     PERMS as studio_perms,
 )
-from odoo.exceptions import UserError, ValidationError
-from odoo.tools import config, file_open
-from odoo.tools.safe_eval import safe_eval
 
 from .. import version as studio_version
 from .code_generator_writer import app_icon_bytes, project_migration_file

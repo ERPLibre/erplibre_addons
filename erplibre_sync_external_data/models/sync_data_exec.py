@@ -11,6 +11,7 @@ from collections import defaultdict
 
 import pytz
 from markupsafe import Markup
+
 from odoo import _, api, conf, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools.mimetypes import guess_mimetype
@@ -64,9 +65,7 @@ class SyncDataExec(models.Model):
         tracking=True,
     )
 
-    context_name = fields.Selection(
-        selection=[], string="Context name", tracking=True
-    )
+    context_name = fields.Selection(selection=[], string="Context name", tracking=True)
 
     has_modification = fields.Boolean(tracking=True)
 
@@ -220,11 +219,11 @@ class SyncDataExec(models.Model):
         for rec in self:
             if rec.what_import:
                 selection = dict(self._fields["what_import"].selection)
-                selection_name = (
-                    selection.get(rec.what_import) or rec.what_import
-                )
+                selection_name = selection.get(rec.what_import) or rec.what_import
                 if rec.time_execution_extract_end:
-                    rec.name = f"{selection_name} - {rec.time_execution_extract_end} UDT"
+                    rec.name = (
+                        f"{selection_name} - {rec.time_execution_extract_end} UDT"
+                    )
                 else:
                     rec.name = selection_name
             else:
@@ -237,19 +236,12 @@ class SyncDataExec(models.Model):
                 rec.time_execution_extract_start,
                 rec.time_execution_extract_end,
             )
-            if (
-                not rec.time_execution_extract_start
-                and rec.time_execution_extract_end
-            ):
-                rec.time_execution_extract_start = (
-                    rec.time_execution_extract_end
-                )
+            if not rec.time_execution_extract_start and rec.time_execution_extract_end:
+                rec.time_execution_extract_start = rec.time_execution_extract_end
             rec.time_duration_extract = duration
             rec.time_duration_extract_fr = label
 
-    @api.depends(
-        "time_execution_transform_start", "time_execution_transform_end"
-    )
+    @api.depends("time_execution_transform_start", "time_execution_transform_end")
     def _compute_time_duration_transform(self):
         for rec in self:
             duration, label = rec._compute_duration(
@@ -260,9 +252,7 @@ class SyncDataExec(models.Model):
                 not rec.time_execution_transform_start
                 and rec.time_execution_transform_end
             ):
-                rec.time_execution_transform_start = (
-                    rec.time_execution_transform_end
-                )
+                rec.time_execution_transform_start = rec.time_execution_transform_end
             rec.time_duration_transform = duration
             rec.time_duration_transform_fr = label
 
@@ -326,9 +316,7 @@ class SyncDataExec(models.Model):
     def action_revert_data(self):
         for rec in self:
             for diff_id in rec.sync_data_write_ids:
-                old_value_field = self.REVERT_FIELD_MAP.get(
-                    diff_id.field_id.ttype
-                )
+                old_value_field = self.REVERT_FIELD_MAP.get(diff_id.field_id.ttype)
                 if old_value_field:
                     rec_id = self.env[diff_id.model].browse(diff_id.res_id)
                     setattr(
@@ -482,17 +470,11 @@ class SyncDataExec(models.Model):
                     values.append("")
                 else:
                     values.append(
-                        cell.value.strip()
-                        .replace("\n", " ")
-                        .replace("\t", " ")
+                        cell.value.strip().replace("\n", " ").replace("\t", " ")
                     )
             return values
         return [
-            a.lstrip("\ufeff")
-            .strip()
-            .strip('"')
-            .replace("\n", "")
-            .replace("\t", "")
+            a.lstrip("\ufeff").strip().strip('"').replace("\n", "").replace("\t", "")
             for a in row
         ]
 
@@ -551,9 +533,7 @@ class SyncDataExec(models.Model):
 
     def extract_automated_excel(self, filepath, sync_model_id):
         last_id_tracking = (
-            self.env["mail.tracking.value"]
-            .search([], order="id desc", limit=1)
-            .id
+            self.env["mail.tracking.value"].search([], order="id desc", limit=1).id
         )
         model_data_to_track = defaultdict(list)
         index = 0
@@ -580,9 +560,7 @@ class SyncDataExec(models.Model):
         ignore_last_line = metadata.get("ignore_last_line", 0)
         index_last_line = metadata.get("index_last_line", 0)
         ignore_data = metadata.get("ignore_data", [])
-        ignore_validation_header = metadata.get(
-            "ignore_validation_header", False
-        )
+        ignore_validation_header = metadata.get("ignore_validation_header", False)
         sheet_name = metadata.get("sheet_name", "")
         filetype = metadata.get("filetype", "")
 
@@ -598,9 +576,7 @@ class SyncDataExec(models.Model):
         ]
 
         if not sync_header_indices and sync_fields:
-            msg_error = (
-                f"sync_fields '{sync_fields}' cannot be find from fields list."
-            )
+            msg_error = f"sync_fields '{sync_fields}' cannot be find from fields list."
             self.has_error_msg += "\n" + msg_error + "\n"
             self.has_error = True
             _logger.error(msg_error)
@@ -623,17 +599,10 @@ class SyncDataExec(models.Model):
                 parsed_headers = expected_headers
 
             is_other_header = (
-                index_line_header
-                < index
-                <= index_line_header + nb_line_header - 1
+                index_line_header < index <= index_line_header + nb_line_header - 1
             )
 
-            if (
-                index_line_header
-                <= index
-                <= index_line_header + nb_line_header - 1
-            ):
-
+            if index_line_header <= index <= index_line_header + nb_line_header - 1:
                 row_values = self._extract_header_values(row, is_excel)
                 if not any(row_values):
                     continue
@@ -678,16 +647,12 @@ class SyncDataExec(models.Model):
                     if is_other_header:
                         # Append if multiple header
                         if len(parsed_headers) > item_row_i:
-                            parsed_headers[
-                                item_row_i
-                            ] += f" {item_row_transform}"
+                            parsed_headers[item_row_i] += f" {item_row_transform}"
                     else:
                         parsed_headers.append(item_row_transform)
             elif index > index_line_header:
                 if not finish_read_header and callback_init_read_header:
-                    cb_init_read_header = getattr(
-                        self, callback_init_read_header
-                    )
+                    cb_init_read_header = getattr(self, callback_init_read_header)
                     if cb_init_read_header:
                         parsed_headers = cb_init_read_header(
                             parsed_headers, expected_headers
@@ -722,20 +687,16 @@ class SyncDataExec(models.Model):
                                 )
                             value = row_values[index_duplicate]
                             if value:
-                                buffer_duplicate_column_when_empty[
-                                    index_duplicate
-                                ] = value
+                                buffer_duplicate_column_when_empty[index_duplicate] = (
+                                    value
+                                )
                             else:
                                 row_values[index_duplicate] = (
-                                    buffer_duplicate_column_when_empty[
-                                        index_duplicate
-                                    ]
+                                    buffer_duplicate_column_when_empty[index_duplicate]
                                 )
                     # Support repeat column
                     if repeat_column:
-                        detect_column_repeat = [
-                            row_values[a] for a in repeat_column
-                        ]
+                        detect_column_repeat = [row_values[a] for a in repeat_column]
                         if any(detect_column_repeat):
                             last_repeat_column_data = row_values
                         else:
@@ -744,7 +705,9 @@ class SyncDataExec(models.Model):
                                     row_values[i] = last_repeat_column_data[i]
                                 data_lines.append(row_values)
                             else:
-                                msg_warning = "Missing information from repeat column option."
+                                msg_warning = (
+                                    "Missing information from repeat column option."
+                                )
                                 self.has_error_msg += "\n" + msg_warning + "\n"
                                 self.has_error = True
                                 _logger.error(msg_warning)
@@ -761,9 +724,10 @@ class SyncDataExec(models.Model):
                             data_lines.append(row_values)
 
         if has_different_header and not data_lines:
-            msg_error = (
-                "Wrong header file '%s', expected header '%s' and got '%s'"
-                % (file_name_type, expected_headers, parsed_headers)
+            msg_error = "Wrong header file '%s', expected header '%s' and got '%s'" % (
+                file_name_type,
+                expected_headers,
+                parsed_headers,
             )
             self.has_error_msg += "\n" + msg_error + "\n"
             self.has_error = True
@@ -801,8 +765,7 @@ class SyncDataExec(models.Model):
             field_obj = self.env[model_name]._fields.get(field_name)
             if not field_obj:
                 raise ValidationError(
-                    f"Field '{field_name}' not found on model"
-                    f" '{model_name}'"
+                    f"Field '{field_name}' not found on model" f" '{model_name}'"
                 )
             field_type = field_obj.type
             record_values[field_name] = self._convert_field_value(
@@ -819,18 +782,14 @@ class SyncDataExec(models.Model):
         file_name_type,
     ):
         """Find or create a record, updating if it already exists."""
-        search_domain = [
-            (field, "=", record_values[field]) for field in sync_fields
-        ]
+        search_domain = [(field, "=", record_values[field]) for field in sync_fields]
         model_record_id = self.env[model_name].search(search_domain)
 
         if len(model_record_id) > 1:
             msg_warning = "Found multiple records with index %s" % sync_fields
             self.has_error_msg += "\n" + msg_warning + "\n"
             _logger.warning(msg_warning)
-            matching = [
-                r for r in model_record_id if r.file_no_line == file_no_line
-            ]
+            matching = [r for r in model_record_id if r.file_no_line == file_no_line]
             if len(matching) != 1:
                 raise ValidationError(
                     f"Cannot resolve duplicate, check "
@@ -874,9 +833,7 @@ class SyncDataExec(models.Model):
         if not sync_data_transform_value:
             sync_data_transform_value = {}
         if "context_name" not in sync_data_transform_value:
-            sync_data_transform_value["context_name"] = (
-                self.context_name or "default"
-            )
+            sync_data_transform_value["context_name"] = self.context_name or "default"
 
         if self.sync_model_ids:
             sync_model_ids = self.sync_model_ids
@@ -894,9 +851,7 @@ class SyncDataExec(models.Model):
                 )
             else:
                 sync_model_ids = self.env["sync.model"]
-        sync_data_transform_value["sync_model_ids"] = [
-            (6, 0, sync_model_ids.ids)
-        ]
+        sync_data_transform_value["sync_model_ids"] = [(6, 0, sync_model_ids.ids)]
         self.transform_id = self.env["sync.data.transform"].create(
             [sync_data_transform_value]
         )
@@ -939,9 +894,7 @@ class SyncDataExec(models.Model):
             "target": "current",
         }
 
-    def _convert_field_value(
-        self, record_values, field_name, field_type, value
-    ):
+    def _convert_field_value(self, record_values, field_name, field_type, value):
         """Convert a raw cell value to the appropriate Odoo field type."""
         if field_type in ("date", "datetime"):
             record_values[field_name] = value
@@ -970,9 +923,10 @@ class SyncDataExec(models.Model):
             return 0
         cleaned = re.sub(r"[^\d-]", "", value)
         if value.replace(" ", "") != cleaned:
-            msg_error = (
-                "Detect int '%s' from char '%s' from field name '%s'"
-                % (cleaned, value, field_name)
+            msg_error = "Detect int '%s' from char '%s' from field name '%s'" % (
+                cleaned,
+                value,
+                field_name,
             )
             self.has_error_msg += "\n" + msg_error + "\n"
             self.has_error = True
@@ -990,9 +944,10 @@ class SyncDataExec(models.Model):
             return 0.0
         cleaned = re.sub(r"[^\d,.-]", "", value).replace(",", ".")
         if value.replace(" ", "").replace(",", ".") != cleaned:
-            msg_error = (
-                "Detect float '%s' from char '%s' from field name '%s'"
-                % (cleaned, value, field_name)
+            msg_error = "Detect float '%s' from char '%s' from field name '%s'" % (
+                cleaned,
+                value,
+                field_name,
             )
             self.has_error_msg += "\n" + msg_error + "\n"
             self.has_error = True
@@ -1026,9 +981,7 @@ class SyncDataExec(models.Model):
         if data is None or isinstance(data, datetime.date):
             return
         if isinstance(data, int):
-            record_data[key] = datetime.datetime.strptime(
-                str(data), "%Y"
-            ).date()
+            record_data[key] = datetime.datetime.strptime(str(data), "%Y").date()
             return
         if not isinstance(data, str) or not data:
             record_data[key] = False
@@ -1065,9 +1018,7 @@ class SyncDataExec(models.Model):
         ]
         for fmt in short_long_formats:
             try:
-                record_data[key] = datetime.datetime.strptime(
-                    normalized, fmt
-                ).date()
+                record_data[key] = datetime.datetime.strptime(normalized, fmt).date()
                 return
             except (ValueError, TypeError):
                 continue

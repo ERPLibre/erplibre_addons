@@ -1,7 +1,8 @@
 # Copyright 2026 TechnoLibre - Mathieu Benoit
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
-from odoo.tools import mute_logger
 from psycopg2 import IntegrityError
+
+from odoo.tools import mute_logger
 
 from .common import EventTableCommon
 
@@ -64,9 +65,7 @@ class TestParticipants(EventTableCommon):
     def test_attended_only_keeps_the_done_registrations(self):
         plan = self._run_wizard("attended")
         self.assertEqual(plan.participant_count, 1)
-        self.assertEqual(
-            plan.participant_ids.mapped("name"), ["Ada Brightwood"]
-        )
+        self.assertEqual(plan.participant_ids.mapped("name"), ["Ada Brightwood"])
 
     def test_registered_keeps_open_and_done_but_never_cancelled(self):
         plan = self._run_wizard("registered")
@@ -151,15 +150,11 @@ class TestParticipants(EventTableCommon):
 
     def test_a_typed_in_person_is_a_guest(self):
         plan = self._make_plan()
-        self.assertEqual(
-            self._add_participant(plan, "Walk-in Visitor").source, "guest"
-        )
+        self.assertEqual(self._add_participant(plan, "Walk-in Visitor").source, "guest")
 
     def test_picking_a_contact_fills_the_name_and_the_email(self):
         plan = self._make_plan()
-        participant = self.env["event.table.participant"].new(
-            {"plan_id": plan.id}
-        )
+        participant = self.env["event.table.participant"].new({"plan_id": plan.id})
         participant.partner_id = self.partner_guest
         participant._onchange_partner_id()
         self.assertEqual(participant.name, "Milo Fernsby")
@@ -191,9 +186,7 @@ class TestParticipants(EventTableCommon):
         )
         plan = self._make_plan()
         plan._add_registrations(registration)
-        participant = plan.participant_ids.filtered(
-            lambda p: p.name == "Pat Oyelaran"
-        )
+        participant = plan.participant_ids.filtered(lambda p: p.name == "Pat Oyelaran")
         self.assertEqual(participant.company_label, "Harbour Lights Ltd.")
         self.assertEqual(participant.company_key, "harbour lights ltd")
 
@@ -241,9 +234,7 @@ class TestParticipants(EventTableCommon):
     @mute_logger("odoo.sql_db")
     def test_a_contact_takes_part_once_per_plan(self):
         plan = self._make_plan()
-        self._add_participant(
-            plan, "Milo Fernsby", partner_id=self.partner_guest.id
-        )
+        self._add_participant(plan, "Milo Fernsby", partner_id=self.partner_guest.id)
         with self.assertRaises(IntegrityError), self.cr.savepoint():
             self._add_participant(
                 plan, "Milo Fernsby", partner_id=self.partner_guest.id

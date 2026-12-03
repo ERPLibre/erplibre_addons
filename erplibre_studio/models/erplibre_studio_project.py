@@ -7,13 +7,15 @@ import re
 
 import psycopg2
 from lxml import etree
+
 from odoo import Command, api, fields, models
-from odoo.addons.base.models.ir_module import STATES
 from odoo.exceptions import UserError, ValidationError
 from odoo.modules.module import get_module_path
 from odoo.osv import expression
 from odoo.tools.misc import file_path
 from odoo.tools.safe_eval import safe_eval
+
+from odoo.addons.base.models.ir_module import STATES
 
 from .. import arch as studio_arch
 from .studio_pending import added_view, is_added_view, is_pending_view, pending_view

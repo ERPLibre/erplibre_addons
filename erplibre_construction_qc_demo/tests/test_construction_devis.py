@@ -11,9 +11,7 @@ DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 class TestConstructionDevis(TransactionCase):
     def setUp(self):
         super().setUp()
-        self.env = self.env(
-            context=dict(self.env.context, queue_job__no_delay=True)
-        )
+        self.env = self.env(context=dict(self.env.context, queue_job__no_delay=True))
         self.env.cr.commit = lambda: None
         patcher = mock.patch(
             "odoo.addons.mail.tools.mail_validation.mail_validate",

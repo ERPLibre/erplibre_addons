@@ -9,9 +9,7 @@ class TestDevopsPlanProject(TransactionCase):
         super().setUpClass()
         cls.system = cls.env["devops.system"].search([], limit=1)
         if not cls.system:
-            cls.system = cls.env["devops.system"].create(
-                {"method": "local"}
-            )
+            cls.system = cls.env["devops.system"].create({"method": "local"})
 
     def _create_project(self, vals=None):
         defaults = {
@@ -37,9 +35,7 @@ class TestDevopsPlanProject(TransactionCase):
     # ── has_aliment ──
 
     def test_has_aliment_alimentation(self):
-        proj = self._create_project(
-            {"project_type": "website_one_pager_alimentation"}
-        )
+        proj = self._create_project({"project_type": "website_one_pager_alimentation"})
         self.assertTrue(proj.has_aliment)
 
     def test_has_aliment_restaurant(self):
@@ -91,8 +87,13 @@ class TestDevopsPlanProject(TransactionCase):
 
     def test_all_society_types(self):
         types = [
-            "projet", "projet entrepreneurial", "société",
-            "industrie", "magasin", "restaurant", "entreprise",
+            "projet",
+            "projet entrepreneurial",
+            "société",
+            "industrie",
+            "magasin",
+            "restaurant",
+            "entreprise",
             "société à but non lucratif",
         ]
         for stype in types:

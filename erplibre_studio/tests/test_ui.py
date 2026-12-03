@@ -4,6 +4,7 @@
 from unittest.mock import patch
 
 from lxml import etree
+
 from odoo.tests import HttpCase, tagged
 
 from .common import TIMELINE_ARCH

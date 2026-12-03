@@ -6,6 +6,7 @@ administrateurs."""
 import base64
 
 from lxml import etree
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tools.mimetypes import guess_mimetype
@@ -60,9 +61,7 @@ class ResUsers(models.Model):
         les seuls nœuds ``field`` de la vue des préférences ; un ``label``
         hérite des groupes de son champ et serait retiré aux non-admins.
         """
-        arch, view_models = super()._get_view_postprocessed(
-            view, arch, **options
-        )
+        arch, view_models = super()._get_view_postprocessed(view, arch, **options)
         if view == self.env.ref("base.view_users_form_simple_modif"):
             tree = etree.fromstring(arch)
             for node in tree.xpath("//label[@for][@__groups_key__]"):

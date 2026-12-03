@@ -24,9 +24,7 @@ class EventTablePin(models.Model):
     plan_id = fields.Many2one(
         "event.table.plan", required=True, ondelete="cascade", index=True
     )
-    event_id = fields.Many2one(
-        related="plan_id.event_id", store=True, index=True
-    )
+    event_id = fields.Many2one(related="plan_id.event_id", store=True, index=True)
     round_number = fields.Integer(string="Round", required=True)
     table_id = fields.Many2one(
         "event.table", required=True, ondelete="cascade", index=True

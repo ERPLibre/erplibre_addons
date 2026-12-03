@@ -83,9 +83,7 @@ def list_wraps_to_two_lines(show_full_names, label_length):
     reserves chip by chip (list_reserved_height), so one long name
     costs its own second line and nothing more.
     """
-    return bool(show_full_names) and (
-        label_length > LIST_FULL_NAME_ONE_LINE_CHARS
-    )
+    return bool(show_full_names) and (label_length > LIST_FULL_NAME_ONE_LINE_CHARS)
 
 
 def list_line_pitch(show_company, wraps_to_two_lines):
@@ -236,9 +234,7 @@ class EventTable(models.Model):
     plan_id = fields.Many2one(
         "event.table.plan", required=True, ondelete="cascade", index=True
     )
-    event_id = fields.Many2one(
-        related="plan_id.event_id", store=True, index=True
-    )
+    event_id = fields.Many2one(related="plan_id.event_id", store=True, index=True)
     number = fields.Integer(string="Table Number", required=True)
     seat_count = fields.Integer(string="Seats", required=True, default=8)
     shape = fields.Selection(

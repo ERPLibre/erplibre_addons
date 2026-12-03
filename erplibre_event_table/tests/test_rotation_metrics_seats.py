@@ -1,5 +1,7 @@
 # Copyright 2026 TechnoLibre - Mathieu Benoit
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
+from odoo.tests.common import BaseCase
+
 from odoo.addons.erplibre_event_table.rotation import (
     Options,
     Person,
@@ -12,7 +14,6 @@ from odoo.addons.erplibre_event_table.rotation import (
     signature,
     table_conflicts,
 )
-from odoo.tests.common import BaseCase
 
 ALL_OPTIONS = Options(
     separate_companies=True,
@@ -28,9 +29,7 @@ C2_ONLY = Options(
 
 def _six_persons():
     companies = ["a", "a", "b", "b", None, None]
-    return tuple(
-        Person(key, company) for key, company in zip(range(1, 7), companies)
-    )
+    return tuple(Person(key, company) for key, company in zip(range(1, 7), companies))
 
 
 def _plan(rounds_and_tables):
@@ -98,9 +97,7 @@ class TestRotationMetricsAndSeats(BaseCase):
     # --- table_conflicts ---
 
     def test_table_conflicts_point_at_the_guilty_tables(self):
-        conflicts = table_conflicts(
-            self._problem(), TWICE_THE_SAME, ALL_OPTIONS
-        )
+        conflicts = table_conflicts(self._problem(), TWICE_THE_SAME, ALL_OPTIONS)
         self.assertEqual(len(conflicts), 4)
         self.assertEqual(
             [(c.round, c.table) for c in conflicts],

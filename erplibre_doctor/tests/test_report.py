@@ -4,9 +4,10 @@
 from datetime import date
 from unittest.mock import patch
 
-from odoo.addons.erplibre_info import runner
 from odoo.exceptions import UserError
 from odoo.tests import tagged
+
+from odoo.addons.erplibre_info import runner
 
 from .common import MODULE_ABSENT, MODULE_UNINSTALLED, DoctorCase
 
@@ -36,26 +37,16 @@ class TestReport(DoctorCase):
 
     def test_name_counts_from_one_each_day(self):
         first, second = date(2000, 1, 1), date(2000, 1, 2)
-        self.assertEqual(
-            self.Report._next_name(first), "DOCTOR/2000/01/01/0001"
-        )
-        self.assertEqual(
-            self.Report._next_name(first), "DOCTOR/2000/01/01/0002"
-        )
-        self.assertEqual(
-            self.Report._next_name(second), "DOCTOR/2000/01/02/0001"
-        )
-        self.assertEqual(
-            self.Report._next_name(first), "DOCTOR/2000/01/01/0003"
-        )
+        self.assertEqual(self.Report._next_name(first), "DOCTOR/2000/01/01/0001")
+        self.assertEqual(self.Report._next_name(first), "DOCTOR/2000/01/01/0002")
+        self.assertEqual(self.Report._next_name(second), "DOCTOR/2000/01/02/0001")
+        self.assertEqual(self.Report._next_name(first), "DOCTOR/2000/01/01/0003")
         ranges = self.env["ir.sequence.date_range"].search(
             [
                 (
                     "sequence_id",
                     "=",
-                    self.env.ref(
-                        "erplibre_doctor.seq_erplibre_doctor_report"
-                    ).id,
+                    self.env.ref("erplibre_doctor.seq_erplibre_doctor_report").id,
                 ),
                 ("date_from", "in", [first, second]),
             ]
@@ -72,9 +63,7 @@ class TestReport(DoctorCase):
         self.assertEqual(len(first.line_ids), 3)
 
     def assert_confirmation(self, action):
-        view = self.env.ref(
-            "erplibre_doctor.base_module_upgrade_view_form_doctor"
-        )
+        view = self.env.ref("erplibre_doctor.base_module_upgrade_view_form_doctor")
         self.assertEqual(action["res_model"], "base.module.upgrade")
         self.assertEqual(action["views"], [(view.id, "form")])
         self.assertEqual(action["target"], "new")
@@ -101,14 +90,10 @@ class TestReport(DoctorCase):
 
     def test_install_one_line(self):
         report = self.new_report()
-        line = report.line_ids.filtered(
-            lambda line: line.name == MODULE_UNINSTALLED
-        )
+        line = report.line_ids.filtered(lambda line: line.name == MODULE_UNINSTALLED)
         self.assert_confirmation(line.action_install())
         self.assertEqual(self.uninstalled.state, "to install")
-        absent = report.line_ids.filtered(
-            lambda line: line.name == MODULE_ABSENT
-        )
+        absent = report.line_ids.filtered(lambda line: line.name == MODULE_ABSENT)
         with self.assertRaises(UserError):
             absent.action_install()
 
@@ -121,9 +106,7 @@ class TestReport(DoctorCase):
                 .action_erplibre_doctor_confirm()
             )
         upgrade.assert_called_once()
-        self.assertEqual(
-            action, {"type": "ir.actions.client", "tag": "reload"}
-        )
+        self.assertEqual(action, {"type": "ir.actions.client", "tag": "reload"})
 
     def test_missing_configuration(self):
         self.env["ir.config_parameter"].sudo().set_param(

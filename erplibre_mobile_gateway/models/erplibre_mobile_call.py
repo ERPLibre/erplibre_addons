@@ -17,6 +17,7 @@ Regles sur les telecommunications non sollicitees du CRTC. Le module le trace
 integralement (qui l'a demande, quand, vers qui, combien de temps) pour qu'un
 usage se justifie ou se corrige, jamais pour qu'il passe inapercu.
 """
+
 import logging
 import time
 import uuid
@@ -53,9 +54,7 @@ class ErplibreMobileCall(models.Model):
     _description = "Appel telephonique trace par la passerelle mobile"
     _order = "id DESC"
 
-    call_uuid = fields.Char(
-        "UUID de l'appel", required=True, index=True, readonly=True
-    )
+    call_uuid = fields.Char("UUID de l'appel", required=True, index=True, readonly=True)
     number = fields.Char("Numero", required=True, readonly=True)
     direction = fields.Selection(
         [("out", "Sortant"), ("in", "Entrant")],
@@ -70,9 +69,7 @@ class ErplibreMobileCall(models.Model):
     partner_id = fields.Many2one(
         "res.partner", "Correspondant", readonly=True, ondelete="set null"
     )
-    company_id = fields.Many2one(
-        "res.company", "Societe", required=True, readonly=True
-    )
+    company_id = fields.Many2one("res.company", "Societe", required=True, readonly=True)
     gateway_id = fields.Many2one(
         "erplibre.sms.gateway",
         "Passerelle",
@@ -107,9 +104,7 @@ class ErplibreMobileCall(models.Model):
         readonly=True,
         index=True,
     )
-    report_seq = fields.Integer(
-        "Sequence du dernier rapport", default=0, readonly=True
-    )
+    report_seq = fields.Integer("Sequence du dernier rapport", default=0, readonly=True)
 
     duration_seconds = fields.Integer("Duree (s)", readonly=True, default=0)
     duration_source = fields.Selection(
@@ -157,9 +152,7 @@ class ErplibreMobileCall(models.Model):
             heures, reste = divmod(total, 3600)
             minutes, secondes = divmod(reste, 60)
             if heures:
-                record.duration_display = (
-                    f"{heures}:{minutes:02d}:{secondes:02d}"
-                )
+                record.duration_display = f"{heures}:{minutes:02d}:{secondes:02d}"
             else:
                 record.duration_display = f"{minutes}:{secondes:02d}"
 
@@ -172,9 +165,7 @@ class ErplibreMobileCall(models.Model):
         `_compute_display_name` qui fait foi.
         """
         for record in self:
-            record.display_name = (
-                f"{record.number} — {record.duration_display}"
-            )
+            record.display_name = f"{record.number} — {record.duration_display}"
 
     # ------------------------------------------------------------------
     # Progression
@@ -199,9 +190,7 @@ class ErplibreMobileCall(models.Model):
         if self.state in TERMINAL_STATES:
             return False
         if state not in STATE_RANK:
-            _logger.warning(
-                "erplibre_mobile_gateway: etat d'appel inconnu %r", state
-            )
+            _logger.warning("erplibre_mobile_gateway: etat d'appel inconnu %r", state)
             return False
 
         server_originated = seq is None
@@ -249,23 +238,17 @@ class ErplibreMobileCall(models.Model):
             # Meme resolution que l'envoi : rejouer un appel par une autre
             # passerelle que celle qui envoie le ferait partir depuis un
             # numero que le correspondant ne reconnait pas.
-            passerelle = self.env["erplibre.sms.gateway"]._for_company(
-                self.company_id
-            )
+            passerelle = self.env["erplibre.sms.gateway"]._for_company(self.company_id)
         if not passerelle:
             raise UserError(
-                _(
-                    "Aucune passerelle active : l'appel ne peut pas etre"
-                    " place."
-                )
+                _("Aucune passerelle active : l'appel ne peut pas etre" " place.")
             )
         if passerelle.alarm_active:
             # Mettre un rappel en file vers une passerelle en panne le ferait
             # partir a son retour, peut-etre des heures plus tard, vers
             # quelqu'un qui ne s'y attend plus.
             raise UserError(
-                _("La passerelle est en panne : %s")
-                % (passerelle.alarm_reason or "")
+                _("La passerelle est en panne : %s") % (passerelle.alarm_reason or "")
             )
 
         nouveau = self.create(
@@ -314,9 +297,7 @@ class ErplibreMobileCall(models.Model):
 
         trouve = False
         try:
-            trouve = self.env["phone.common"].get_record_from_phone_number(
-                chiffres
-            )
+            trouve = self.env["phone.common"].get_record_from_phone_number(chiffres)
         except Exception as exc:  # noqa: BLE001
             # Un rapprochement qui echoue ne doit pas faire perdre l'appel :
             # mieux vaut annoncer un inconnu que ne rien annoncer.
@@ -343,9 +324,7 @@ class ErplibreMobileCall(models.Model):
             if modele == "res.partner":
                 self.partner_id = res_id
 
-        destinataires = self.gateway_id._destinataires_notification(
-            self.company_id
-        )
+        destinataires = self.gateway_id._destinataires_notification(self.company_id)
 
         if not destinataires:
             # Une annonce qui n'atteint personne est un echec silencieux : le
@@ -396,9 +375,7 @@ class ErplibreMobileCall(models.Model):
             limit=limit,
         )
         if appels:
-            appels.write(
-                {"state": "published", "published_at": fields.Datetime.now()}
-            )
+            appels.write({"state": "published", "published_at": fields.Datetime.now()})
         return appels
 
     def _payload(self):
