@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_device_user,erplibre.mobile.device user,model_erplibre_mobile_device,base.group_user,1,0,0,0
+access_device_system,erplibre.mobile.device system,model_erplibre_mobile_device,base.group_system,1,1,0,1

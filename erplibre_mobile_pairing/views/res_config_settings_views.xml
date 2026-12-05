@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.erplibre_mobile_pairing</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app
+                    data-string="ERPLibre Mobile"
+                    string="ERPLibre Mobile"
+                    name="erplibre_mobile_pairing"
+                    groups="base.group_system"
+                >
+                    <block title="Device keys" name="erplibre_mobile_pairing_keys">
+                        <setting
+                            id="erplibre_mobile_key_lifetime"
+                            help="Days a device API key stays valid (7 to 365)"
+                        >
+                            <field name="erplibre_mobile_key_lifetime_days" />
+                        </setting>
+                        <setting
+                            id="erplibre_mobile_reconfirm"
+                            help="Days before a device asks its user to sign in again (1 to 3650)"
+                        >
+                            <field name="erplibre_mobile_reconfirm_days" />
+                        </setting>
+                    </block>
+                    <block title="Synchronization" name="erplibre_mobile_pairing_sync">
+                        <setting
+                            id="erplibre_mobile_auto_sync"
+                            help="Defaults the app receives when it pairs"
+                        >
+                            <field name="erplibre_mobile_auto_sync" />
+                            <div class="content-group mt16">
+                                <label
+                                    for="erplibre_mobile_poll_interval"
+                                    class="o_light_label me-2"
+                                />
+                                <field name="erplibre_mobile_poll_interval" />
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="ntfy change signal" name="erplibre_mobile_pairing_ntfy">
+                        <setting
+                            id="erplibre_mobile_ntfy"
+                            help="Server that tells the phones of a user that their data changed; empty disables the signal"
+                        >
+                            <div class="content-group">
+                                <div class="row mt8">
+                                    <label
+                                        for="erplibre_mobile_ntfy_url"
+                                        class="col-lg-4 o_light_label"
+                                    />
+                                    <field
+                                        name="erplibre_mobile_ntfy_url"
+                                        placeholder="https://ntfy.example.org"
+                                    />
+                                </div>
+                                <div class="row mt8">
+                                    <label
+                                        for="erplibre_mobile_ntfy_publish_token"
+                                        class="col-lg-4 o_light_label"
+                                    />
+                                    <field
+                                        name="erplibre_mobile_ntfy_publish_token"
+                                        password="True"
+                                    />
+                                </div>
+                                <div class="row mt8">
+                                    <label
+                                        for="erplibre_mobile_ntfy_subscribe_token"
+                                        class="col-lg-4 o_light_label"
+                                    />
+                                    <field
+                                        name="erplibre_mobile_ntfy_subscribe_token"
+                                        password="True"
+                                    />
+                                </div>
+                                <div class="row mt8">
+                                    <label
+                                        for="erplibre_mobile_ntfy_topic_prefix"
+                                        class="col-lg-4 o_light_label"
+                                    />
+                                    <field name="erplibre_mobile_ntfy_topic_prefix" />
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Security" name="erplibre_mobile_pairing_security">
+                        <setting
+                            id="erplibre_mobile_revoke_offers_password_reset"
+                            help="The revoke dialog offers to send the user a password reset email"
+                        >
+                            <field name="erplibre_mobile_revoke_offers_password_reset" />
+                        </setting>
+                        <setting
+                            id="erplibre_mobile_block_revoked_hardware"
+                            help="A phone whose device an administrator revoked cannot pair again"
+                        >
+                            <field name="erplibre_mobile_block_revoked_hardware" />
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,19 @@
+# © 2026 TechnoLibre (http://www.technolibre.ca)
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+{
+    "name": "ERPLibre Mobile Pairing",
+    "summary": "Pair the ERPLibre mobile app with per-device expiring API keys",
+    "author": "TechnoLibre",
+    "website": "https://erplibre.ca",
+    "category": "Technical",
+    "version": "18.0.1.0.0",
+    "license": "AGPL-3",
+    "depends": ["base_setup", "auth_totp", "auth_signup"],
+    "data": [
+        "security/erplibre_mobile_pairing_security.xml",
+        "security/ir.model.access.csv",
+        "views/res_config_settings_views.xml",
+    ],
+    "installable": True,
+    "application": False,
+}

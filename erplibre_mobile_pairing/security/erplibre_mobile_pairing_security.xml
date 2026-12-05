@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Group rules add up: an internal user reads only their own devices,
+         an administrator reads every device. -->
+    <record id="rule_device_own" model="ir.rule">
+        <field name="name">ERPLibre mobile device: own devices</field>
+        <field name="model_id" ref="model_erplibre_mobile_device" />
+        <field name="groups" eval="[Command.link(ref('base.group_user'))]" />
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+    </record>
+    <record id="rule_device_all" model="ir.rule">
+        <field name="name">ERPLibre mobile device: all devices</field>
+        <field name="model_id" ref="model_erplibre_mobile_device" />
+        <field name="groups" eval="[Command.link(ref('base.group_system'))]" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+</odoo>
