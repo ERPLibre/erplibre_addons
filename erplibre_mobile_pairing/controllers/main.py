@@ -4,11 +4,12 @@ import logging
 import re
 
 from odoo import SUPERUSER_ID, http, release
+from odoo.exceptions import AccessDenied
 from odoo.http import request
 
 from ..const import API_VERSION
 from ..exceptions import ERRORS, MESSAGES, PairingError
-from ..tools import rate_ip
+from ..tools import rate_ip, rate_subject
 
 _logger = logging.getLogger(__name__)
 
@@ -127,6 +128,32 @@ class ErplibreMobilePairingController(http.Controller):
         if wait:
             raise PairingError("rate_limited", retry_after=wait)
 
+    def _user_subject(self, user):
+        """Return the rate-limit subject of ``user``'s 2FA codes."""
+        return rate_subject(request.env, "user", user.id)
+
+    def _check_mfa(self, user, totp_code, route):
+        """Check the 2FA of ``user`` under the rate limit of the user.
+
+        A wrong code counts against the user as well as against the route's
+        own subject, so the login route and every paired device of a user
+        share one budget of 2FA guesses. While it is spent, ``rate_limited``
+        is raised before any code is examined. A code is accepted once: the
+        user's subject stays locked until the transaction ends, so a second
+        request with the same code is refused, by the lock while the first
+        runs, then by the spent code (``erplibre.mobile.pairing.otp``).
+        """
+        subject = self._user_subject(user)
+        self._rate(False, subject)
+        try:
+            user._erplibre_mobile_check_mfa(totp_code)
+        except PairingError as err:
+            if err.code == "totp_invalid":
+                request.env["erplibre.mobile.pairing.attempt"]._record_failure(
+                    False, subject, route
+                )
+            raise
+
     def _reply(self, data, status=200):
         """Return ``data`` as a JSON response that no cache may keep."""
         return request.make_json_response(
@@ -226,4 +253,53 @@ class ErplibreMobilePairingController(http.Controller):
         except PairingError as err:
             return self._error(err, ip, False, "claim")
         _logger.info("Pairing claim: device %s paired for user %s", device.id, user.id)
+        return self._reply({"ok": True, **device._pairing_payload(key)})
+
+    @http.route(
+        "/erplibre_mobile/pair/login",
+        type="http",
+        auth="none",
+        methods=["POST"],
+        csrf=False,
+        # auth='none' routes default to a read-only cursor; login writes.
+        readonly=False,
+    )
+    def pair_login(self, **kwargs):
+        """Trade a login, its password and, with 2FA, its code for a device key.
+
+        The checks run in the contract's order, and no device is touched
+        before the last one passes. The rate-limit subject is the keyed
+        digest of the lowercased login, so a password typed as a login is
+        never stored; failures count per (login, client address), so the
+        failures sent from other addresses never refuse the user's own. A
+        wrong 2FA code also counts against the user.
+        """
+        # An auth='none' request has no user: the superuser gives the device
+        # rows a real author; the key itself belongs to the authenticated user.
+        request.update_env(user=SUPERUSER_ID)
+        ip = self._client_ip()
+        subject = False
+        try:
+            body = self._json_body()
+            db = self._field(body, "db", required=True)
+            login = self._field(body, "login", required=True)
+            password = self._field(body, "password", required=True)
+            totp_code = self._field(body, "totp_code")
+            values = self._device_values(body)
+            self._check_db(db)
+            subject = rate_subject(request.env, "login", login.lower())
+            self._rate(ip, subject)
+            try:
+                user = request.env["res.users"]._erplibre_mobile_check_password(
+                    login, password
+                )
+            except AccessDenied as err:
+                raise PairingError("credentials_invalid") from err
+            if not user._is_internal():
+                raise PairingError("user_not_allowed")
+            self._check_mfa(user, totp_code, "login")
+            device, key = request.env["erplibre.mobile.device"]._pair(user, values)
+        except PairingError as err:
+            return self._error(err, ip, subject, "login")
+        _logger.info("Pairing login: device %s paired for user %s", device.id, user.id)
         return self._reply({"ok": True, **device._pairing_payload(key)})

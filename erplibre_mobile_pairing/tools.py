@@ -6,6 +6,8 @@ import ipaddress
 import secrets
 from urllib.parse import quote, urlencode
 
+from odoo.tools.misc import hmac
+
 # Version of the erplibre://pair URI; the app refuses any other value.
 PAIRING_URI_VERSION = 1
 
@@ -31,6 +33,19 @@ def rate_ip(addr):
             return str(ip.ipv4_mapped)
         return str(ipaddress.ip_network(f"{ip}/64", strict=False))
     return str(ip)
+
+
+def rate_subject(env, kind, value):
+    """Return the rate-limit subject of ``value`` of the kind ``kind``.
+
+    The subject is an HMAC keyed by the database secret of ``env``: only
+    this digest is stored or logged, never ``value``, and a reader of the
+    log or of a copy of the tables without the secret cannot test guesses
+    against it. ``kind`` is a fixed word without a colon (``login``,
+    ``user``, ...) that prefixes the text, so a value typed by a client as
+    one kind never maps to the subject of another kind.
+    """
+    return hmac(env(su=True), "erplibre_mobile_pairing-subject", f"{kind}:{value}")
 
 
 def new_code():

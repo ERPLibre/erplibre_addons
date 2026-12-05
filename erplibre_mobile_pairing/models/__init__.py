@@ -3,6 +3,7 @@
 from . import erplibre_mobile_device
 from . import erplibre_mobile_pairing_attempt
 from . import erplibre_mobile_pairing_lock
+from . import erplibre_mobile_pairing_otp
 from . import res_config_settings
 from . import res_users
 from . import res_users_apikeys
