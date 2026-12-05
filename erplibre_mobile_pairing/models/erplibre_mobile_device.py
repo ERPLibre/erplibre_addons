@@ -378,6 +378,50 @@ class ErplibreMobileDevice(models.Model):
         self._drop_key()
         return super().unlink()
 
+    def _touch(self, phone_model=None, app_version=None):
+        """Set the last activity of the devices to now, in sudo.
+
+        ``phone_model`` and ``app_version`` are stored when given; None
+        keeps the stored value.
+        """
+        vals = {"last_activity": fields.Datetime.now()}
+        if phone_model:
+            vals["phone_model"] = phone_model
+        if app_version:
+            vals["app_version"] = app_version
+        self.sudo().write(vals)
+
+    @api.model
+    def mobile_ping(self, device_uuid, app_version=None):
+        """Record the activity of the caller's device ``device_uuid``.
+
+        The app calls it over ``/jsonrpc`` with the device's key, once per
+        sync. An active device of the calling user answers its state, key
+        expiry and re-confirmation deadline, and stores ``app_version``
+        (a string of at most 32 characters, ignored otherwise). Any other
+        ``device_uuid`` answers ``{"state": "unknown"}`` and writes nothing,
+        so a caller learns nothing about the devices of other users.
+        """
+        if not isinstance(device_uuid, str):
+            return {"state": "unknown"}
+        device = self.sudo().search(
+            [
+                ("device_uuid", "=", device_uuid),
+                ("state", "=", "active"),
+                ("user_id", "=", self.env.uid),
+            ],
+            limit=1,
+        )
+        if not device:
+            return {"state": "unknown"}
+        version = app_version.strip() if isinstance(app_version, str) else ""
+        device._touch(app_version=version if len(version) <= 32 else None)
+        return {
+            "state": "active",
+            "key_expiry": to_iso(device.key_expiry),
+            "reconfirm_deadline": to_iso(device.reconfirm_deadline),
+        }
+
     def _revoke(self):
         """Revoke the devices: no key, no pending code, state ``revoked``."""
         self.sudo().write(

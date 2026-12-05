@@ -3,13 +3,16 @@
 import logging
 import re
 
-from odoo import SUPERUSER_ID, http, release
+from odoo import SUPERUSER_ID, fields, http, release
 from odoo.exceptions import AccessDenied
 from odoo.http import request
 
+from odoo.addons.base.models.res_users import KEY_CRYPT_CONTEXT
+
 from ..const import API_VERSION
 from ..exceptions import ERRORS, MESSAGES, PairingError
-from ..tools import rate_ip, rate_subject
+from ..models.erplibre_mobile_device import dummy_key_hash
+from ..tools import rate_ip, rate_subject, to_iso
 
 _logger = logging.getLogger(__name__)
 
@@ -303,3 +306,114 @@ class ErplibreMobilePairingController(http.Controller):
             return self._error(err, ip, subject, "login")
         _logger.info("Pairing login: device %s paired for user %s", device.id, user.id)
         return self._reply({"ok": True, **device._pairing_payload(key)})
+
+    @http.route(
+        "/erplibre_mobile/pair/renew",
+        type="http",
+        auth="none",
+        methods=["POST"],
+        csrf=False,
+        # auth='none' routes default to a read-only cursor; renew writes.
+        readonly=False,
+    )
+    def pair_renew(self, **kwargs):
+        """Trade the current key, or the user's password, for a new device key.
+
+        Key mode applies when ``key`` is sent. Until the key matches the
+        current key of an active device, every refusal is ``key_invalid``:
+        a caller without the key learns nothing about the device, not even
+        whether it exists. A key cannot be guessed, so a wrong one counts
+        against the client address only. Then the device's user must still
+        be an active internal user, and the re-confirmation deadline must
+        not have passed.
+
+        Password mode requires ``login`` and ``password`` of the device's
+        own user, plus the 2FA code when the user has one, and starts a new
+        re-confirmation period. Its rate-limit subject is the login, as in
+        ``pair/login``, so a renewal tries no password outside the login's
+        budget. The device's state is answered only after a right password:
+        an unknown device, then a device of another user (as a wrong
+        password), then a revoked device. A wrong 2FA code also counts
+        against the user.
+        """
+        # An auth='none' request has no user: the superuser reads the device;
+        # the key itself belongs to the device's user.
+        request.update_env(user=SUPERUSER_ID)
+        ip = self._client_ip()
+        subject = False
+        try:
+            body = self._json_body()
+            db = self._field(body, "db", required=True)
+            device_uuid = self._field(body, "device_uuid", required=True)
+            key = self._field(body, "key")
+            if not key:
+                login = self._field(body, "login", required=True)
+                password = self._field(body, "password", required=True)
+                totp_code = self._field(body, "totp_code")
+            phone_model = self._field(body, "phone_model")
+            app_version = self._field(body, "app_version")
+            self._check_db(db)
+            Device = request.env["erplibre.mobile.device"].sudo()
+            if key:
+                self._rate(ip, False)
+                device = Device.search(
+                    [("device_uuid", "=", device_uuid), ("state", "=", "active")],
+                    limit=1,
+                )
+                if not device:
+                    # The hashing of a key check, so that the answer time
+                    # does not tell a missing device from a wrong key.
+                    KEY_CRYPT_CONTEXT.verify(key, dummy_key_hash())
+                    raise PairingError("key_invalid")
+                if not device._check_key(key):
+                    raise PairingError("key_invalid")
+                owner = device.user_id
+                if not (owner.active and owner._is_internal()):
+                    raise PairingError("user_not_allowed")
+                deadline = device.reconfirm_deadline
+                # A device with no confirmation date has no period left.
+                if not deadline or deadline < fields.Datetime.now():
+                    raise PairingError(
+                        "reconfirm_required", reconfirm_deadline=to_iso(deadline)
+                    )
+            else:
+                subject = rate_subject(request.env, "login", login.lower())
+                self._rate(ip, subject)
+                try:
+                    user = request.env["res.users"]._erplibre_mobile_check_password(
+                        login, password
+                    )
+                except AccessDenied as err:
+                    raise PairingError("credentials_invalid") from err
+                # A pending device has not reached its phone yet: it is unknown.
+                device = Device.search(
+                    [
+                        ("device_uuid", "=", device_uuid),
+                        ("state", "in", ("active", "revoked")),
+                    ],
+                    limit=1,
+                )
+                if not device:
+                    raise PairingError("device_unknown")
+                if device.user_id != user:
+                    raise PairingError("credentials_invalid")
+                if device.state == "revoked":
+                    raise PairingError("device_revoked")
+                # Pairing targets active internal users; a user who left them
+                # had the devices revoked, this guards the moment between.
+                if not (user.active and user._is_internal()):
+                    raise PairingError("user_not_allowed")
+                self._check_mfa(user, totp_code, "renew")
+                device.confirmed_at = fields.Datetime.now()
+            device._touch(phone_model=phone_model, app_version=app_version)
+            key = device._issue_key()
+        except PairingError as err:
+            return self._error(err, ip, subject, "renew")
+        _logger.info(
+            "Pairing renew: device %s renewed for user %s",
+            device.id,
+            device.user_id.id,
+        )
+        return self._reply(
+            {"ok": True, "credentials": device._credentials_payload(key)}
+        )
