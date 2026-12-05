@@ -1,6 +1,6 @@
 # © 2026 TechnoLibre (http://www.technolibre.ca)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
-from odoo.tests import TransactionCase
+from odoo.tests import HttpCase, TransactionCase
 
 
 class PairingSetupMixin:
@@ -55,3 +55,32 @@ class PairingCommon(PairingSetupMixin, TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls._setup_pairing()
+
+
+class PairingHttpCase(PairingSetupMixin, HttpCase):
+    """Pairing tests that reach the HTTP server: routes and XML-RPC."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls._setup_pairing()
+
+    def setUp(self):
+        super().setUp()
+        # An anonymous session bound to the test database: the routes resolve
+        # the database from the session cookie, as after the app's database
+        # binding step.
+        self.authenticate(None, None)
+
+    def _post(self, route, payload):
+        """POST ``payload`` as JSON to ``route`` and return the response."""
+        return self.opener.post(self.base_url() + route, json=payload, timeout=12)
+
+    def _post_raw(self, route, data):
+        """POST the bytes ``data`` to ``route`` as a JSON body, unparsed."""
+        return self.opener.post(
+            self.base_url() + route,
+            data=data,
+            headers={"Content-Type": "application/json"},
+            timeout=12,
+        )

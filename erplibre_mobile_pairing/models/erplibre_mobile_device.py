@@ -1,11 +1,14 @@
 # © 2026 TechnoLibre (http://www.technolibre.ca)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+import secrets
 import uuid
 from datetime import timedelta
 from urllib.parse import urlparse
 
 from odoo import api, fields, models
 from odoo.tools import str2bool
+
+from odoo.addons.base.models.res_users import KEY_CRYPT_CONTEXT
 
 from ..const import (
     DEFAULTS,
@@ -15,6 +18,23 @@ from ..const import (
     RECONFIRM_BOUNDS,
     TOPIC_PREFIX_RE,
 )
+
+# Key, in ``cr.cache``, of the set of API key ids that ``_drop_key`` is
+# removing (rotation, revocation, expiry): the res.users.apikeys unlink
+# override leaves their devices in their state instead of revoking them. The
+# cursor cache, unlike the context, is out of reach of an RPC caller.
+DROPPING_KEYS = "erplibre_mobile_pairing.dropping_keys"
+
+# Hash of a random key, made once per process, that a key is checked against
+# when no key row matches: a refusal costs the same hashing either way.
+_DUMMY_KEY_HASH = []
+
+
+def dummy_key_hash():
+    """Return the hash a key is checked against when no key row matches."""
+    if not _DUMMY_KEY_HASH:
+        _DUMMY_KEY_HASH.append(KEY_CRYPT_CONTEXT.hash(secrets.token_hex(20)))
+    return _DUMMY_KEY_HASH[0]
 
 
 def is_valid_ntfy_url(url):
@@ -115,3 +135,124 @@ class ErplibreMobileDevice(models.Model):
         return {
             key: _parse_setting(key, get_param(ICP_PREFIX + key)) for key in DEFAULTS
         }
+
+    def _issue_key(self):
+        """Give the device a new global API key and return it in clear.
+
+        The previous key is removed first. The key belongs to the device's
+        user and expires after the configured key lifetime, or sooner when
+        the longest API key duration among the user's groups is shorter, as
+        for a key the user creates; an administrator's key is not bounded by
+        the groups, as in Odoo. Groups whose durations are all 0 bound the
+        key to 1 day, as Odoo bounds a key the user creates.
+        """
+        self.ensure_one()
+        device = self.sudo()
+        device._drop_key()
+        lifetime = self._get_pairing_settings()["key_lifetime_days"]
+        owner = device.user_id
+        if not owner._is_system():
+            group_days = max(owner.groups_id.mapped("api_key_duration"), default=0)
+            lifetime = min(lifetime, group_days or 1.0)
+        expiry = fields.Datetime.now() + timedelta(days=lifetime)
+        # _generate writes the key for env.user, and checks the duration
+        # against that user's groups unless in sudo: the key is generated as
+        # the device's user, in sudo, whoever calls this method.
+        key = (
+            self.env["res.users.apikeys"]
+            .with_user(device.user_id)
+            .sudo()
+            ._generate(None, f"ERPLibre mobile: {device.name}", expiry)
+        )
+        # _generate returns only the key: its row is found back by the user
+        # and the key's index, the newest row winning.
+        self.env.cr.execute(
+            """
+            SELECT id FROM res_users_apikeys
+            WHERE user_id = %s AND index = %s
+            ORDER BY id DESC LIMIT 1
+            """,
+            [device.user_id.id, key[:8]],
+        )
+        device.write({"apikey_id": self.env.cr.fetchone()[0], "key_expiry": expiry})
+        return key
+
+    def _check_key(self, key):
+        """Tell whether ``key`` is the current, unexpired key of this device.
+
+        Only the device's own key row is compared, so a valid key of another
+        device of the same user is refused. A device without a current key
+        row checks ``key`` against a dummy hash: the answer time does not
+        tell it from a device whose key is wrong.
+        """
+        self.ensure_one()
+        device = self.sudo()
+        row = None
+        if device.apikey_id and key:
+            self.env.cr.execute(
+                """
+                SELECT key FROM res_users_apikeys
+                WHERE id = %s AND user_id = %s
+                  AND (expiration_date IS NULL OR expiration_date >= %s)
+                """,
+                [device.apikey_id.id, device.user_id.id, fields.Datetime.now()],
+            )
+            row = self.env.cr.fetchone()
+        if not row:
+            KEY_CRYPT_CONTEXT.verify(key or "", dummy_key_hash())
+            return False
+        return KEY_CRYPT_CONTEXT.verify(key, row[0])
+
+    def _drop_key(self):
+        """Remove the API key of each device; the device state is unchanged.
+
+        The unlink override of ``res.users.apikeys`` clears the registry
+        cache, in which ``res.users.check`` keeps each accepted key per
+        worker; a device without a key clears nothing. A referenced key row
+        that no longer exists was deleted in SQL by Odoo's own cleanup of
+        expired keys, which clears no cache: the cache is cleared here.
+        """
+        devices = self.sudo().filtered("apikey_id")
+        if not devices:
+            return
+        refs = devices.apikey_id
+        keys = refs.exists()
+        if keys:
+            dropping = self.env.cr.cache.setdefault(DROPPING_KEYS, set())
+            dropping.update(keys.ids)
+            try:
+                keys.sudo()._remove()
+            finally:
+                dropping.difference_update(keys.ids)
+        if len(keys) < len(refs):
+            self.env.registry.clear_cache()
+        devices.write({"apikey_id": False})
+
+    def unlink(self):
+        # The key is a row of Odoo's own table: without this, it outlives
+        # its deleted device and authenticates until its expiry, out of
+        # reach of the expiry cron and of any revocation.
+        self._drop_key()
+        return super().unlink()
+
+    def _revoke(self):
+        """Revoke the devices: no key, no pending code, state ``revoked``."""
+        self.sudo().write(
+            {
+                "state": "revoked",
+                "revoked_at": fields.Datetime.now(),
+                "code_hash": False,
+            }
+        )
+        self._drop_key()
+
+    @api.model
+    def _cron_expire_keys(self):
+        """Remove the keys of active devices whose key lifetime is over."""
+        self.sudo().search(
+            [
+                ("state", "=", "active"),
+                ("apikey_id", "!=", False),
+                ("key_expiry", "<=", fields.Datetime.now()),
+            ]
+        )._drop_key()

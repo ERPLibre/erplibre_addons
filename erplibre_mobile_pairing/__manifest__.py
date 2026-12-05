@@ -13,7 +13,9 @@
         "security/erplibre_mobile_pairing_security.xml",
         "security/ir.model.access.csv",
         "views/res_config_settings_views.xml",
+        "data/ir_cron_data.xml",
     ],
+    "uninstall_hook": "uninstall_hook",
     "installable": True,
     "application": False,
 }
