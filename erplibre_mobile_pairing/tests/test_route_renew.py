@@ -117,6 +117,19 @@ class TestRouteRenew(PairingHttpCase):
         self._expire_key()
         self._assert_error(self._renew(key=self.key), 401, "key_invalid")
 
+    def test_renew_keeps_pairing_email(self):
+        # The address of the pairing is the one a revocation may send a reset
+        # mail to. A holder of the key may rewrite the address, then have
+        # the key replaced, after which the app renews by password on its
+        # own: no renewal records the new address.
+        device = self.device.sudo()
+        paired = device.email_hash
+        self.user_a.sudo().email = "renewed@example.org"
+        self.assertEqual(self._renew(key=self.key).status_code, 200)
+        self.assertEqual(self._renew_password().status_code, 200)
+        self.assertEqual(device.email_hash, paired)
+        self.assertNotEqual(device.email_hash, device._owner_email_hash())
+
     def test_renew_password_after_expiry(self):
         self._expire_key()
         res = self._renew_password()

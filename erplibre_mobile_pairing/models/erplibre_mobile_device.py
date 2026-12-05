@@ -5,8 +5,10 @@ import uuid
 from datetime import timedelta
 from urllib.parse import urlparse
 
-from odoo import api, fields, models, release
+from odoo import _, api, fields, models, release
+from odoo.exceptions import AccessError, UserError
 from odoo.tools import str2bool
+from odoo.tools.misc import hmac
 
 from odoo.addons.base.models.res_users import KEY_CRYPT_CONTEXT
 
@@ -116,6 +118,10 @@ class ErplibreMobileDevice(models.Model):
     code_hash = fields.Char(index=True, groups=fields.NO_ACCESS)
     code_deadline = fields.Datetime()
     hardware_hash = fields.Char(index=True, groups=fields.NO_ACCESS)
+    # Keyed digest of the user's email address when the device was paired:
+    # the revoke dialog sends no password reset mail to an address changed
+    # since.
+    email_hash = fields.Char(groups=fields.NO_ACCESS)
     reconfirm_deadline = fields.Datetime(compute="_compute_reconfirm_deadline")
 
     _sql_constraints = [
@@ -227,6 +233,7 @@ class ErplibreMobileDevice(models.Model):
             "last_activity": now,
             "code_hash": False,
             "code_deadline": False,
+            "email_hash": device._owner_email_hash(),
         }
         # A re-paired device keeps its stored phone details the app omits.
         for fname in ("phone_model", "app_version"):
@@ -240,6 +247,16 @@ class ErplibreMobileDevice(models.Model):
         device.write(vals)
         key = device._issue_key()
         return device.with_env(self.env), key
+
+    def _owner_email_hash(self):
+        """Return the keyed digest of the email address of the device's user.
+
+        The address is compared trimmed and lowercased; no address has a
+        digest too, so a user without one stays comparable.
+        """
+        self.ensure_one()
+        email = (self.sudo().user_id.email or "").strip().lower()
+        return hmac(self.env(su=True), "erplibre_mobile_pairing-email", email)
 
     def _credentials_payload(self, key):
         """Return the ``credentials`` object of a pairing or renew reply."""
@@ -432,6 +449,43 @@ class ErplibreMobileDevice(models.Model):
             }
         )
         self._drop_key()
+
+    def _check_can_revoke(self):
+        """Raise ``AccessError`` unless the current user owns the device.
+
+        An administrator may revoke any device. The owner and the state are
+        read in sudo so the answer does not depend on the record rules of the
+        caller. A device already revoked raises ``UserError``: revoking it
+        again would rewrite what its revocation recorded.
+        """
+        self.ensure_one()
+        device = self.sudo()
+        if device.user_id != self.env.user and not self.env.user._is_system():
+            raise AccessError(_("You can only revoke your own mobile devices."))
+        if device.state == "revoked":
+            raise UserError(_("This mobile device is already revoked."))
+
+    def action_open_revoke_wizard(self):
+        """Return the action of the revoke dialog for this device."""
+        self._check_can_revoke()
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": "erplibre.mobile.device.revoke.wizard",
+            "name": _("Revoke a mobile device"),
+            "target": "new",
+            "views": [(False, "form")],
+            "context": {"default_device_id": self.id},
+        }
+
+    @api.autovacuum
+    def _gc_pending_devices(self):
+        """Delete pending devices whose pairing code expired over a day ago."""
+        self.sudo().search(
+            [
+                ("state", "=", "pending"),
+                ("code_deadline", "<", fields.Datetime.now() - timedelta(days=1)),
+            ]
+        ).unlink()
 
     @api.model
     def _cron_expire_keys(self):

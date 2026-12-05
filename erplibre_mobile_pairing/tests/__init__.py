@@ -8,3 +8,4 @@ from . import test_rate_limit
 from . import test_route_claim
 from . import test_route_login
 from . import test_route_renew
+from . import test_revoke_wizard

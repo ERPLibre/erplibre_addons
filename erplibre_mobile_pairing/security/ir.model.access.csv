@@ -5,3 +5,4 @@ access_pairing_wizard_user,erplibre.mobile.pairing.wizard user,model_erplibre_mo
 access_pairing_attempt_none,erplibre.mobile.pairing.attempt none,model_erplibre_mobile_pairing_attempt,base.group_system,0,0,0,0
 access_pairing_lock_none,erplibre.mobile.pairing.lock none,model_erplibre_mobile_pairing_lock,base.group_system,0,0,0,0
 access_pairing_otp_none,erplibre.mobile.pairing.otp none,model_erplibre_mobile_pairing_otp,base.group_system,0,0,0,0
+access_revoke_wizard_user,erplibre.mobile.device.revoke.wizard user,model_erplibre_mobile_device_revoke_wizard,base.group_user,1,1,1,0
