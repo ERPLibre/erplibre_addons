@@ -1,0 +1,759 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* erplibre_mobile_pairing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 07:14+0000\n"
+"PO-Revision-Date: 2026-12-05 08:16+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr_CA\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields.selection,name:erplibre_mobile_pairing.selection__res_config_settings__erplibre_mobile_poll_interval__1
+msgid "1 minute"
+msgstr "1 minute"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields.selection,name:erplibre_mobile_pairing.selection__res_config_settings__erplibre_mobile_poll_interval__15
+msgid "15 minutes"
+msgstr "15 minutes"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields.selection,name:erplibre_mobile_pairing.selection__res_config_settings__erplibre_mobile_poll_interval__30
+msgid "30 minutes"
+msgstr "30 minutes"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields.selection,name:erplibre_mobile_pairing.selection__res_config_settings__erplibre_mobile_poll_interval__5
+msgid "5 minutes"
+msgstr "5 minutes"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.constraint,message:erplibre_mobile_pairing.constraint_erplibre_mobile_device_device_uuid_unique
+msgid "A device with this UUID already exists."
+msgstr "Un appareil portant cet UUID existe déjà."
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.res_config_settings_view_form
+msgid "A phone whose device an administrator revoked cannot pair again"
+msgstr ""
+"Un téléphone dont un administrateur a révoqué l’appareil ne peut plus "
+"s’appairer"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.constraint,message:erplibre_mobile_pairing.constraint_erplibre_mobile_pairing_lock_key_unique
+msgid "A rate-limit key exists once."
+msgstr "Une clé de limitation n’existe qu’une fois."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.constraint,message:erplibre_mobile_pairing.constraint_erplibre_mobile_pairing_otp_user_unique
+msgid "A user has one spent 2FA code."
+msgstr "Un utilisateur a un seul code 2FA utilisé."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__apikey_id
+msgid "API Key"
+msgstr "Clé d’API"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields.selection,name:erplibre_mobile_pairing.selection__erplibre_mobile_device__state__active
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_device_view_search
+msgid "Active"
+msgstr "Actif"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__app_version
+msgid "App Version"
+msgstr "Version de l’application"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_auto_sync
+msgid "Automatic sync"
+msgstr "Synchronisation automatique"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_block_revoked_hardware
+msgid "Block revoked hardware"
+msgstr "Bloquer le matériel révoqué"
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_device_revoke_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_pairing_wizard_view_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__code_deadline
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_wizard__code_deadline
+msgid "Code Deadline"
+msgstr "Échéance du code"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__code_hash
+msgid "Code Hash"
+msgstr "Empreinte du code"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model,name:erplibre_mobile_pairing.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__confirmed_at
+msgid "Confirmed At"
+msgstr "Confirmé le"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_otp__counter
+msgid "Counter"
+msgstr "Compteur"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__create_uid
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__create_uid
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_attempt__create_uid
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_wizard__create_uid
+msgid "Created by"
+msgstr "Créé par"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__create_date
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__create_date
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_attempt__create_date
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_wizard__create_date
+msgid "Created on"
+msgstr "Créé le"
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.res_config_settings_view_form
+msgid "Days a device API key stays valid (7 to 365)"
+msgstr "Jours de validité de la clé d’API d’un appareil (7 à 365)"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_key_lifetime_days
+msgid "Days a device API key stays valid; the app renews it before then."
+msgstr ""
+"Jours de validité de la clé d’API d’un appareil; l’application la renouvelle "
+"avant son échéance."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_reconfirm_days
+msgid "Days after which a device asks its user to sign in again."
+msgstr ""
+"Jours après lesquels un appareil demande à son utilisateur de se reconnecter."
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.res_config_settings_view_form
+msgid "Days before a device asks its user to sign in again (1 to 3650)"
+msgstr ""
+"Jours avant qu’un appareil demande à son utilisateur de se reconnecter (1 à "
+"3650)"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_poll_interval
+msgid "Default delay between two syncs when the app polls the server."
+msgstr ""
+"Délai par défaut entre deux synchronisations quand l’application interroge "
+"le serveur."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_auto_sync
+msgid "Default sync mode the app receives when it pairs."
+msgstr ""
+"Mode de synchronisation par défaut que l’application reçoit à l’appairage."
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.res_config_settings_view_form
+msgid "Defaults the app receives when it pairs"
+msgstr "Valeurs par défaut que l’application reçoit à l’appairage"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__device_id
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_wizard__device_id
+msgid "Device"
+msgstr "Appareil"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_wizard__device_name
+msgid "Device Name"
+msgstr "Nom de l’appareil"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__device_uuid
+msgid "Device UUID"
+msgstr "UUID de l’appareil"
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.res_config_settings_view_form
+msgid "Device keys"
+msgstr "Clés des appareils"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__display_name
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__display_name
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_attempt__display_name
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_lock__display_name
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_otp__display_name
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_wizard__display_name
+msgid "Display Name"
+msgstr "Nom affiché"
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_pairing_wizard_view_form
+msgid "Done"
+msgstr "Terminé"
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.res_config_settings_view_form
+msgid "ERPLibre Mobile"
+msgstr "ERPLibre Mobile"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model,name:erplibre_mobile_pairing.model_erplibre_mobile_device
+msgid "ERPLibre mobile device"
+msgstr "Appareil mobile ERPLibre"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model,name:erplibre_mobile_pairing.model_erplibre_mobile_device_revoke_wizard
+msgid "ERPLibre mobile device revocation dialog"
+msgstr "Dialogue de révocation d’un appareil mobile ERPLibre"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model,name:erplibre_mobile_pairing.model_erplibre_mobile_pairing_wizard
+msgid "ERPLibre mobile pairing dialog"
+msgstr "Dialogue d’appairage d’un appareil mobile ERPLibre"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model,name:erplibre_mobile_pairing.model_erplibre_mobile_pairing_attempt
+msgid "ERPLibre mobile pairing failure"
+msgstr "Échec d’appairage d’un appareil mobile ERPLibre"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model,name:erplibre_mobile_pairing.model_erplibre_mobile_pairing_lock
+msgid "ERPLibre mobile pairing rate-limit lock"
+msgstr "Verrou de limitation de l’appairage mobile ERPLibre"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model,name:erplibre_mobile_pairing.model_erplibre_mobile_pairing_otp
+msgid "ERPLibre mobile pairing spent 2FA code"
+msgstr "Code 2FA utilisé pour l’appairage mobile ERPLibre"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.actions.server,name:erplibre_mobile_pairing.ir_cron_erplibre_mobile_expire_keys_ir_actions_server
+msgid "ERPLibre mobile: expire device keys, revoke devices of former users"
+msgstr ""
+"ERPLibre mobile : faire expirer les clés des appareils, révoquer les "
+"appareils des anciens utilisateurs"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__email_hash
+msgid "Email Hash"
+msgstr "Empreinte du courriel"
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_device_view_search
+msgid "Group By"
+msgstr "Regrouper par"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__hardware_blocked
+msgid "Hardware Blocked"
+msgstr "Matériel bloqué"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__hardware_hash
+msgid "Hardware Hash"
+msgstr "Empreinte du matériel"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__id
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__id
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_attempt__id
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_lock__id
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_otp__id
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_attempt__ip
+msgid "IP Address"
+msgstr "Adresse IP"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_lock__key
+msgid "Key"
+msgstr "Clé"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__key_expiry
+msgid "Key Expiry"
+msgstr "Expiration de la clé"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_otp__key_hash
+msgid "Key Hash"
+msgstr "Empreinte de la clé"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_key_lifetime_days
+msgid "Key lifetime (days)"
+msgstr "Durée de vie de la clé (jours)"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__last_activity
+msgid "Last Activity"
+msgstr "Dernière activité"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__write_uid
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__write_uid
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_attempt__write_uid
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Dernière mise à jour par"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__write_date
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__write_date
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_attempt__write_date
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_wizard__write_date
+msgid "Last Updated on"
+msgstr "Dernière mise à jour le"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_erplibre_mobile_device__confirmed_at
+msgid "Last time the user proved their identity for this device."
+msgstr ""
+"Dernière fois que l’utilisateur a prouvé son identité pour cet appareil."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_res_users__erplibre_mobile_device_ids
+msgid "Mobile Devices"
+msgstr "Appareils mobiles"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.actions.act_window,name:erplibre_mobile_pairing.action_erplibre_mobile_device
+#: model:ir.ui.menu,name:erplibre_mobile_pairing.menu_erplibre_mobile_device
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.view_users_form
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.view_users_form_simple_modif
+msgid "Mobile devices"
+msgstr "Appareils mobiles"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__name
+#: model:ir.model.fields.selection,name:erplibre_mobile_pairing.selection__erplibre_mobile_pairing_wizard__state__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__name_from_odoo
+msgid "Name From Odoo"
+msgstr "Nom donné dans Odoo"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_erplibre_mobile_pairing_wizard__device_name
+msgid "Name of the new device; the app proposes its own when left empty."
+msgstr ""
+"Nom du nouvel appareil; l’application propose le sien s’il est laissé vide."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__offer_password_reset
+msgid "Offer Password Reset"
+msgstr "Proposer la réinitialisation du mot de passe"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_revoke_offers_password_reset
+msgid "Offer a password reset on revocation"
+msgstr "Proposer la réinitialisation du mot de passe à la révocation"
+
+#. module: erplibre_mobile_pairing
+#. odoo-python
+#: code:addons/erplibre_mobile_pairing/models/res_users.py:0
+msgid "Only an active internal user can pair a mobile device."
+msgstr "Seul un utilisateur interne actif peut appairer un appareil mobile."
+
+#. module: erplibre_mobile_pairing
+#. odoo-python
+#: code:addons/erplibre_mobile_pairing/models/res_users.py:0
+msgid "Only an administrator can pair a mobile device for another user."
+msgstr ""
+"Seul un administrateur peut appairer un appareil mobile pour un autre "
+"utilisateur."
+
+#. module: erplibre_mobile_pairing
+#. odoo-python
+#: code:addons/erplibre_mobile_pairing/wizard/erplibre_mobile_pairing_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_pairing_wizard_view_form
+msgid "Pair a mobile device"
+msgstr "Appairer un appareil mobile"
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.view_users_form
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.view_users_form_simple_modif
+msgid "Pair a phone"
+msgstr "Appairer un téléphone"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__paired_at
+msgid "Paired At"
+msgstr "Appairé le"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields.selection,name:erplibre_mobile_pairing.selection__erplibre_mobile_device__state__pending
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_device_view_search
+msgid "Pending"
+msgstr "En attente"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__phone_model
+msgid "Phone Model"
+msgstr "Modèle du téléphone"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_poll_interval
+msgid "Poll interval"
+msgstr "Intervalle d’interrogation"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_wizard__qr_image
+#: model:ir.model.fields.selection,name:erplibre_mobile_pairing.selection__erplibre_mobile_pairing_wizard__state__qr
+msgid "QR code"
+msgstr "Code QR"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_reconfirm_days
+msgid "Re-confirmation period (days)"
+msgstr "Période de reconfirmation (jours)"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__reconfirm_deadline
+msgid "Reconfirm Deadline"
+msgstr "Échéance de reconfirmation"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_block_revoked_hardware
+msgid ""
+"Refuse to pair again a phone whose device an administrator revoked. The "
+"phone identifier comes from the app: this guards against a re-pairing by "
+"mistake, it does not stop a modified app."
+msgstr ""
+"Refuser d’appairer de nouveau un téléphone dont un administrateur a révoqué "
+"l’appareil. L’identifiant du téléphone vient de l’application : ce réglage "
+"évite un nouvel appairage par erreur, il n’arrête pas une application "
+"modifiée."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__reset_email_changed
+msgid "Reset Email Changed"
+msgstr "Courriel de réinitialisation modifié"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__reset_password
+msgid "Reset Password"
+msgstr "Réinitialiser le mot de passe"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__reset_email
+msgid "Reset mail recipient"
+msgstr "Destinataire du courriel de réinitialisation"
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_device_revoke_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_device_view_form
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_device_view_list
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.view_users_form
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.view_users_form_simple_modif
+msgid "Revoke"
+msgstr "Révoquer"
+
+#. module: erplibre_mobile_pairing
+#. odoo-python
+#: code:addons/erplibre_mobile_pairing/models/erplibre_mobile_device.py:0
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_device_revoke_wizard_view_form
+msgid "Revoke a mobile device"
+msgstr "Révoquer un appareil mobile"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields.selection,name:erplibre_mobile_pairing.selection__erplibre_mobile_device__state__revoked
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_device_view_search
+msgid "Revoked"
+msgstr "Révoqué"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__revoked_at
+msgid "Revoked At"
+msgstr "Révoqué le"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_erplibre_mobile_device__hardware_blocked
+msgid ""
+"Revoked by an administrator: while the setting blocks revoked hardware, this "
+"phone cannot pair again."
+msgstr ""
+"Révoqué par un administrateur : tant que le réglage bloque le matériel "
+"révoqué, ce téléphone ne peut plus s’appairer."
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_device_revoke_wizard_view_form
+msgid ""
+"Revoking deletes this phone's API key and refuses every renewal, even with "
+"the password. The phone must be paired again. If the phone was lost or "
+"stolen, change the password."
+msgstr ""
+"La révocation supprime la clé d’API de ce téléphone et refuse tout "
+"renouvellement, même avec le mot de passe. Le téléphone doit être appairé de "
+"nouveau. Si le téléphone a été perdu ou volé, changez le mot de passe."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_attempt__route
+msgid "Route"
+msgstr "Route"
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_pairing_wizard_view_form
+msgid ""
+"Scan this code with the ERPLibre app before the deadline. It works once."
+msgstr ""
+"Scannez ce code avec l’application ERPLibre avant l’échéance. Il ne sert "
+"qu’une fois."
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.res_config_settings_view_form
+msgid "Security"
+msgstr "Sécurité"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__reset_password
+msgid "Send the owner the mail that lets them choose a new password."
+msgstr ""
+"Envoyer au propriétaire le courriel qui lui permet de choisir un nouveau mot "
+"de passe."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_ntfy_url
+msgid ""
+"Server that relays the change signal to the phones. Empty disables the "
+"signal."
+msgstr ""
+"Serveur qui relaie le signal de changement vers les téléphones. Vide, il "
+"désactive le signal."
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.res_config_settings_view_form
+msgid ""
+"Server that tells the phones of a user that their data changed; empty "
+"disables the signal"
+msgstr ""
+"Serveur qui avertit les téléphones d’un utilisateur que ses données ont "
+"changé; vide, il désactive le signal"
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_pairing_wizard_view_form
+msgid "Show QR code"
+msgstr "Afficher le code QR"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_ntfy_topic_prefix
+msgid "Start of every device topic: up to 32 letters, digits, '-' or '_'."
+msgstr ""
+"Début de chaque sujet d’appareil : jusqu’à 32 lettres, chiffres, « - » ou "
+"« _ »."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__state
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_wizard__state
+msgid "State"
+msgstr "État"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_attempt__subject
+msgid "Subject"
+msgstr "Sujet"
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.res_config_settings_view_form
+msgid "Synchronization"
+msgstr "Synchronisation"
+
+#. module: erplibre_mobile_pairing
+#. odoo-python
+#: code:addons/erplibre_mobile_pairing/wizard/erplibre_mobile_device_revoke_wizard.py:0
+msgid ""
+"The device is revoked, but the password reset mail was not sent: %(reason)s"
+msgstr ""
+"L’appareil est révoqué, mais le courriel de réinitialisation du mot de passe "
+"n’a pas été envoyé : %(reason)s"
+
+#. module: erplibre_mobile_pairing
+#. odoo-python
+#: code:addons/erplibre_mobile_pairing/wizard/erplibre_mobile_device_revoke_wizard.py:0
+msgid ""
+"The device is revoked, but the password reset mail was not sent: the owner's "
+"email address changed since the phone was paired. Check the address before "
+"sending a reset."
+msgstr ""
+"L’appareil est révoqué, mais le courriel de réinitialisation du mot de passe "
+"n’a pas été envoyé : l’adresse courriel du propriétaire a changé depuis "
+"l’appairage du téléphone. Vérifiez l’adresse avant d’envoyer une "
+"réinitialisation."
+
+#. module: erplibre_mobile_pairing
+#. odoo-python
+#: code:addons/erplibre_mobile_pairing/models/res_config_settings.py:0
+msgid "The key lifetime must be between %(min)s and %(max)s days."
+msgstr ""
+"La durée de vie de la clé doit se situer entre %(min)s et %(max)s jours."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_erplibre_mobile_device__name_from_odoo
+msgid "The name was typed in Odoo when the pairing code was issued."
+msgstr "Le nom a été saisi dans Odoo à l’émission du code d’appairage."
+
+#. module: erplibre_mobile_pairing
+#. odoo-python
+#: code:addons/erplibre_mobile_pairing/models/res_config_settings.py:0
+msgid "The ntfy server URL must start with http:// or https://."
+msgstr "L’URL du serveur ntfy doit commencer par http:// ou https://."
+
+#. module: erplibre_mobile_pairing
+#. odoo-python
+#: code:addons/erplibre_mobile_pairing/models/res_config_settings.py:0
+msgid "The ntfy topic prefix allows up to 32 letters, digits, '-' or '_'."
+msgstr ""
+"Le préfixe de sujet ntfy admet jusqu’à 32 lettres, chiffres, « - » ou « _ »."
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_device_revoke_wizard_view_form
+msgid ""
+"The owner's email address changed since the phone was paired: the reset mail "
+"will not be sent. Check the address before sending a reset."
+msgstr ""
+"L’adresse courriel du propriétaire a changé depuis l’appairage du "
+"téléphone : le courriel de réinitialisation ne sera pas envoyé. Vérifiez "
+"l’adresse avant d’envoyer une réinitialisation."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__reset_email
+msgid "The owner's email address, which receives the reset mail."
+msgstr ""
+"L’adresse courriel du propriétaire, qui reçoit le courriel de "
+"réinitialisation."
+
+#. module: erplibre_mobile_pairing
+#. odoo-python
+#: code:addons/erplibre_mobile_pairing/wizard/erplibre_mobile_pairing_wizard.py:0
+msgid "The pairing dialog sets this field itself."
+msgstr "Le dialogue d’appairage fixe lui-même ce champ."
+
+#. module: erplibre_mobile_pairing
+#. odoo-python
+#: code:addons/erplibre_mobile_pairing/models/res_config_settings.py:0
+msgid "The re-confirmation period must be between %(min)s and %(max)s days."
+msgstr ""
+"La période de reconfirmation doit se situer entre %(min)s et %(max)s jours."
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.res_config_settings_view_form
+msgid "The revoke dialog offers to send the user a password reset email"
+msgstr ""
+"Le dialogue de révocation propose d’envoyer à l’utilisateur un courriel de "
+"réinitialisation du mot de passe"
+
+#. module: erplibre_mobile_pairing
+#. odoo-python
+#: code:addons/erplibre_mobile_pairing/models/erplibre_mobile_device.py:0
+msgid "This mobile device is already revoked."
+msgstr "Cet appareil mobile est déjà révoqué."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_ntfy_subscribe_token
+msgid ""
+"Token each phone receives when it pairs, to listen to its topic: give it "
+"read access only. Empty sends the phones no token."
+msgstr ""
+"Jeton que chaque téléphone reçoit à l’appairage pour écouter son sujet : ne "
+"lui donnez que l’accès en lecture. Vide, les téléphones ne reçoivent aucun "
+"jeton."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_ntfy_publish_token
+msgid ""
+"Token the server posts the change signal with: write access to the device "
+"topics. It never leaves the server."
+msgstr ""
+"Jeton avec lequel le serveur publie le signal de changement : accès en "
+"écriture aux sujets des appareils. Il ne quitte jamais le serveur."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_lock__touched
+msgid "Touched"
+msgstr "Touché le"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model,name:erplibre_mobile_pairing.model_res_users
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__user_id
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_otp__user_id
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_wizard__user_id
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_device_view_search
+msgid "User"
+msgstr "Utilisateur"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model,name:erplibre_mobile_pairing.model_res_users_apikeys
+msgid "Users API Keys"
+msgstr "Clés d’API des utilisateurs"
+
+#. module: erplibre_mobile_pairing
+#. odoo-python
+#: code:addons/erplibre_mobile_pairing/models/erplibre_mobile_device.py:0
+msgid "You can only revoke your own mobile devices."
+msgstr "Vous ne pouvez révoquer que vos propres appareils mobiles."
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_pairing_wizard_view_form
+msgid "e.g. Work phone"
+msgstr "p. ex. Téléphone de travail"
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.res_config_settings_view_form
+msgid "https://ntfy.example.org"
+msgstr "https://ntfy.example.org"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__ntfy_topic
+msgid "ntfy Topic"
+msgstr "Sujet ntfy"
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.res_config_settings_view_form
+msgid "ntfy change signal"
+msgstr "Signal de changement ntfy"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_ntfy_publish_token
+msgid "ntfy publish token"
+msgstr "Jeton de publication ntfy"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_ntfy_url
+msgid "ntfy server URL"
+msgstr "URL du serveur ntfy"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_ntfy_subscribe_token
+msgid "ntfy subscribe token"
+msgstr "Jeton d’abonnement ntfy"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_ntfy_topic_prefix
+msgid "ntfy topic prefix"
+msgstr "Préfixe de sujet ntfy"

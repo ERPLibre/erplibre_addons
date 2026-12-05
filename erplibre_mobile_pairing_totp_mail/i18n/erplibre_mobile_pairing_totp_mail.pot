@@ -1,0 +1,60 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* erplibre_mobile_pairing_totp_mail
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 07:14+0000\n"
+"PO-Revision-Date: 2026-12-13 07:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: erplibre_mobile_pairing_totp_mail
+#: model:ir.model,name:erplibre_mobile_pairing_totp_mail.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: erplibre_mobile_pairing_totp_mail
+#: model:ir.model,name:erplibre_mobile_pairing_totp_mail.model_erplibre_mobile_pairing_otp
+msgid "ERPLibre mobile pairing spent 2FA code"
+msgstr ""
+
+#. module: erplibre_mobile_pairing_totp_mail
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing_totp_mail.field_res_config_settings__erplibre_mobile_totp_mail_enabled
+msgid "Email 2FA for pairing"
+msgstr ""
+
+#. module: erplibre_mobile_pairing_totp_mail
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing_totp_mail.field_erplibre_mobile_pairing_otp__mail_deadline
+msgid "Mail Deadline"
+msgstr ""
+
+#. module: erplibre_mobile_pairing_totp_mail
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing_totp_mail.field_erplibre_mobile_pairing_otp__mail_key_hash
+msgid "Mail Key Hash"
+msgstr ""
+
+#. module: erplibre_mobile_pairing_totp_mail
+#: model:ir.model,name:erplibre_mobile_pairing_totp_mail.model_res_users
+msgid "User"
+msgstr ""
+
+#. module: erplibre_mobile_pairing_totp_mail
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing_totp_mail.res_config_settings_view_form
+msgid ""
+"Users under email two-factor authentication can pair a phone by login; Odoo "
+"emails them the code"
+msgstr ""
+
+#. module: erplibre_mobile_pairing_totp_mail
+#: model:ir.model.fields,help:erplibre_mobile_pairing_totp_mail.field_res_config_settings__erplibre_mobile_totp_mail_enabled
+msgid ""
+"Users under email two-factor authentication pair a phone by login: the app "
+"asks Odoo to email them the code."
+msgstr ""
