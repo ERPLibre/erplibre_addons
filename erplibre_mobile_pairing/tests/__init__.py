@@ -3,3 +3,5 @@
 from . import test_device_access
 from . import test_device_keys
 from . import test_pairing_wizard
+from . import test_rate_limit
+from . import test_route_claim

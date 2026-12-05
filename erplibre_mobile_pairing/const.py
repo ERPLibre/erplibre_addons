@@ -36,11 +36,22 @@ TOPIC_PREFIX_RE = re.compile(r"^[A-Za-z0-9_-]{0,32}$")
 # A pending pairing code is single use and valid this long after issue.
 CODE_VALIDITY = timedelta(minutes=10)
 
-# Rate limit of the pairing routes: failures counted over a sliding window,
-# per client address and per hashed subject (login or code).
+# Rate limit of the pairing routes: failures counted over a sliding window.
+# An address counts all its failures. A hashed subject sent with an address
+# counts the failures of that (subject, address) pair, so the failures of one
+# address never refuse the subject elsewhere; once the subject gathers
+# RATE_SUBJECT_SPREAD failures from all addresses, an address that already
+# failed on it is refused, and once it gathers RATE_SUBJECT_CEILING, every
+# address is. A subject sent without an address counts alone.
 RATE_WINDOW_SECONDS = 900
 RATE_MAX_PER_IP = 10
 RATE_MAX_PER_SUBJECT = 5
+RATE_SUBJECT_SPREAD = 50
+RATE_SUBJECT_CEILING = 200
+# Seconds a request waits for a rate-limit key that a concurrent request
+# holds, then the wait answered when the key is still held.
+LOCK_WAIT_SECONDS = 1
+LOCK_BUSY_RETRY_SECONDS = 1
 
 DEFAULT_DEVICE_NAME = "Mobile device"
 

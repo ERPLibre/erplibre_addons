@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 import calendar
 import hashlib
+import ipaddress
 import secrets
 from urllib.parse import quote, urlencode
 
@@ -12,6 +13,24 @@ PAIRING_URI_VERSION = 1
 def hash_secret(value):
     """Return the SHA-256 hex digest of the string ``value``."""
     return hashlib.sha256(value.encode()).hexdigest()
+
+
+def rate_ip(addr):
+    """Return the client address ``addr`` as the rate limit counts it.
+
+    An IPv4 address, or an IPv4 address mapped in IPv6, is the IPv4 address;
+    an IPv6 address is its /64 network, the block one subscriber holds. A
+    value that is not an address is returned unchanged.
+    """
+    try:
+        ip = ipaddress.ip_address(addr)
+    except ValueError:
+        return addr
+    if ip.version == 6:
+        if ip.ipv4_mapped:
+            return str(ip.ipv4_mapped)
+        return str(ipaddress.ip_network(f"{ip}/64", strict=False))
+    return str(ip)
 
 
 def new_code():

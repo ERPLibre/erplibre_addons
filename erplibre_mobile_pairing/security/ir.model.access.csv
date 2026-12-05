@@ -2,3 +2,5 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_device_user,erplibre.mobile.device user,model_erplibre_mobile_device,base.group_user,1,0,0,0
 access_device_system,erplibre.mobile.device system,model_erplibre_mobile_device,base.group_system,1,1,0,1
 access_pairing_wizard_user,erplibre.mobile.pairing.wizard user,model_erplibre_mobile_pairing_wizard,base.group_user,1,1,1,0
+access_pairing_attempt_none,erplibre.mobile.pairing.attempt none,model_erplibre_mobile_pairing_attempt,base.group_system,0,0,0,0
+access_pairing_lock_none,erplibre.mobile.pairing.lock none,model_erplibre_mobile_pairing_lock,base.group_system,0,0,0,0

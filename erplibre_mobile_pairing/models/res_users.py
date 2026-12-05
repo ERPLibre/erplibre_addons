@@ -1,6 +1,6 @@
 # © 2026 TechnoLibre (http://www.technolibre.ca)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
-from odoo import _, fields, models
+from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError
 
 from odoo.addons.base.models.res_users import check_identity
@@ -41,3 +41,11 @@ class ResUsers(models.Model):
         self._erplibre_mobile_check_can_pair()
         wizard = self.env["erplibre.mobile.pairing.wizard"].create({"user_id": self.id})
         return wizard._get_action()
+
+    @api.model
+    def _erplibre_mobile_pairing_features(self):
+        """Return the pairing methods the ``info`` route announces to the app.
+
+        ``totp_mail`` is False here; the email 2FA bridge module overrides it.
+        """
+        return {"qr": True, "login": True, "totp_mail": False}

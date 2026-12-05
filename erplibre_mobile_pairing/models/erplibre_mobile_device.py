@@ -5,7 +5,7 @@ import uuid
 from datetime import timedelta
 from urllib.parse import urlparse
 
-from odoo import api, fields, models
+from odoo import api, fields, models, release
 from odoo.tools import str2bool
 
 from odoo.addons.base.models.res_users import KEY_CRYPT_CONTEXT
@@ -20,7 +20,7 @@ from ..const import (
     RECONFIRM_BOUNDS,
     TOPIC_PREFIX_RE,
 )
-from ..tools import hash_secret, new_code
+from ..tools import hash_secret, new_code, new_topic, to_iso
 
 # Key, in ``cr.cache``, of the set of API key ids that ``_drop_key`` is
 # removing (rotation, revocation, expiry): the res.users.apikeys unlink
@@ -182,6 +182,102 @@ class ErplibreMobileDevice(models.Model):
         ids = [row[0] for row in self.env.cr.fetchall()]
         self.invalidate_model()
         return self.browse(ids)
+
+    @api.model
+    def _pair(self, user, values, pending=None):
+        """Activate a device of ``user``, give it a key; return ``(device, key)``.
+
+        ``values`` holds the validated request fields ``device_name``,
+        ``phone_model``, ``app_version``, ``hardware_id`` and ``device_uuid``
+        (each absent or None when not sent). An active device of ``user``
+        with ``device_uuid`` is re-paired and ``pending`` is deleted; else
+        ``pending`` is activated; else a new device is created. The name
+        typed in Odoo on ``pending`` wins over ``device_name``, then
+        ``phone_model``, then the default name.
+        """
+        devices = self.sudo()
+        pending = pending.sudo() if pending else devices.browse()
+        device = devices.browse()
+        if values.get("device_uuid"):
+            device = devices.search(
+                [
+                    ("user_id", "=", user.id),
+                    ("state", "=", "active"),
+                    ("device_uuid", "=", values["device_uuid"]),
+                ],
+                limit=1,
+            )
+        odoo_name = pending.name if pending.name_from_odoo else False
+        if device:
+            pending.unlink()
+        elif pending:
+            device = pending
+        else:
+            device = devices.create({"name": DEFAULT_DEVICE_NAME, "user_id": user.id})
+        now = fields.Datetime.now()
+        vals = {
+            "name": odoo_name
+            or values.get("device_name")
+            or values.get("phone_model")
+            or DEFAULT_DEVICE_NAME,
+            "name_from_odoo": bool(odoo_name),
+            "state": "active",
+            "paired_at": now,
+            "confirmed_at": now,
+            "last_activity": now,
+            "code_hash": False,
+            "code_deadline": False,
+        }
+        # A re-paired device keeps its stored phone details the app omits.
+        for fname in ("phone_model", "app_version"):
+            if values.get(fname):
+                vals[fname] = values[fname]
+        if values.get("hardware_id"):
+            vals["hardware_hash"] = hash_secret(values["hardware_id"])
+        if not device.ntfy_topic:
+            prefix = self._get_pairing_settings()["ntfy_topic_prefix"]
+            vals["ntfy_topic"] = new_topic(prefix)
+        device.write(vals)
+        key = device._issue_key()
+        return device.with_env(self.env), key
+
+    def _credentials_payload(self, key):
+        """Return the ``credentials`` object of a pairing or renew reply."""
+        self.ensure_one()
+        device = self.sudo()
+        return {
+            "uid": device.user_id.id,
+            "key": key,
+            "key_expiry": to_iso(device.key_expiry),
+            "reconfirm_deadline": to_iso(device.reconfirm_deadline),
+        }
+
+    def _pairing_payload(self, key):
+        """Return the pairing reply of the device holding ``key``, minus ``ok``.
+
+        ``application`` is the record the app builds; sync and ntfy values
+        are the module defaults at this moment.
+        """
+        self.ensure_one()
+        device = self.sudo()
+        settings = self._get_pairing_settings()
+        return {
+            "application": {
+                "url": device.get_base_url(),
+                "database": self.env.cr.dbname,
+                "username": device.user_id.login,
+                "odoo_version": release.major_version,
+                "device_uuid": device.device_uuid,
+                "device_name": device.name,
+                "auto_sync": settings["auto_sync"],
+                "poll_interval_minutes": settings["poll_interval_minutes"],
+                "ntfy_url": settings["ntfy_url"],
+                "ntfy_topic": device.ntfy_topic,
+                # The read-only token: the publish one stays on the server.
+                "ntfy_token": settings["ntfy_subscribe_token"],
+            },
+            "credentials": device._credentials_payload(key),
+        }
 
     def _issue_key(self):
         """Give the device a new global API key and return it in clear.
