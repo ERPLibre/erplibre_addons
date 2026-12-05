@@ -6,7 +6,11 @@ import ipaddress
 import secrets
 from urllib.parse import quote, urlencode
 
+import requests
+
 from odoo.tools.misc import hmac
+
+from .const import NTFY_MESSAGE, NTFY_TIMEOUT_SECONDS
 
 # Version of the erplibre://pair URI; the app refuses any other value.
 PAIRING_URI_VERSION = 1
@@ -80,3 +84,26 @@ def build_pairing_uri(url, db, code, deadline):
 def to_iso(dt):
     """Format the naive UTC datetime ``dt`` as ISO 8601; ``None`` if falsy."""
     return dt.strftime("%Y-%m-%dT%H:%M:%SZ") if dt else None
+
+
+def ntfy_session():
+    """Return a new HTTP session, which one batch of ntfy posts shares."""
+    return requests.Session()
+
+
+def ntfy_publish(session, url, topic, token, timeout=NTFY_TIMEOUT_SECONDS):
+    """Post the bare change message to ``topic`` on the ntfy server ``url``.
+
+    The post goes through ``session``, so a batch reuses its connection. The
+    bearer ``token`` is sent only when not empty. Raises what ``requests``
+    raises, ``HTTPError`` for an answer of status 400 or more, such as the
+    refusal of a missing or read-only token; ``timeout`` (seconds) bounds
+    the connection and each read, not the name lookup.
+    """
+    response = session.post(
+        f"{url.rstrip('/')}/{topic}",
+        data=NTFY_MESSAGE.encode(),
+        headers={"Authorization": f"Bearer {token}"} if token else {},
+        timeout=timeout,
+    )
+    response.raise_for_status()

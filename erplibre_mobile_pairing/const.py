@@ -57,3 +57,13 @@ DEFAULT_DEVICE_NAME = "Mobile device"
 
 # Version of the HTTP contract the mobile app checks before pairing.
 API_VERSION = 1
+
+# ntfy signal: the body posted to a device topic, the bound on each post, the
+# bound on all the posts of one transaction, the most recently active devices
+# of a user that are signalled, and the key of the per-transaction set in
+# ``cr.postcommit.data``.
+NTFY_MESSAGE = "changed"
+NTFY_TIMEOUT_SECONDS = 3
+NTFY_DEADLINE_SECONDS = 10
+NTFY_MAX_DEVICES_PER_USER = 10
+NTFY_POSTCOMMIT_KEY = "erplibre_mobile_pairing.ntfy"

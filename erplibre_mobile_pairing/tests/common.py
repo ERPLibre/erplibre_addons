@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 import time
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from odoo.http import _request_stack
 from odoo.tests import HttpCase, TransactionCase
@@ -75,6 +76,38 @@ class IdentityCheckedMixin:
             )
         )
         self.addCleanup(_request_stack.pop)
+
+
+class NtfySetupMixin:
+    """ntfy settings, devices of two users and a mocked ``requests.Session``.
+
+    Mixed in before ``PairingCommon``. ``self.session`` is the mocked session
+    class, ``self.post`` the ``post`` of its sessions; ``_commit`` runs what
+    ``Cursor.commit`` runs after the commit.
+    """
+
+    def setUp(self):
+        super().setUp()
+        params = self.env["ir.config_parameter"].sudo()
+        params.set_param("erplibre_mobile_pairing.ntfy_url", "https://ntfy.example.org")
+        params.set_param("erplibre_mobile_pairing.ntfy_publish_token", "tk_example")
+        params.set_param(
+            "erplibre_mobile_pairing.ntfy_subscribe_token", "tk_read_example"
+        )
+        self.device_a1 = self._device(self.user_a, ntfy_topic="erplibre-example-a1")
+        self.device_a2 = self._device(self.user_a, ntfy_topic="erplibre-example-a2")
+        self.device_a3 = self._device(
+            self.user_a, state="revoked", ntfy_topic="erplibre-example-a3"
+        )
+        self.device_b1 = self._device(self.user_b, ntfy_topic="erplibre-example-b1")
+        patcher = patch("odoo.addons.erplibre_mobile_pairing.tools.requests.Session")
+        self.session = patcher.start()
+        self.addCleanup(patcher.stop)
+        self.post = self.session.return_value.post
+
+    def _commit(self):
+        self.env.flush_all()
+        self.env.cr.postcommit.run()
 
 
 class PairingCommon(PairingSetupMixin, TransactionCase):

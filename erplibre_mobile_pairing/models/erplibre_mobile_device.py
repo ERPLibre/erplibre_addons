@@ -1,8 +1,11 @@
 # © 2026 TechnoLibre (http://www.technolibre.ca)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+import logging
 import secrets
 import uuid
-from datetime import timedelta
+from collections import Counter
+from datetime import datetime, timedelta
+from time import monotonic
 from urllib.parse import urlparse
 
 from odoo import _, api, fields, models, release
@@ -18,11 +21,24 @@ from ..const import (
     DEFAULTS,
     ICP_PREFIX,
     KEY_LIFETIME_BOUNDS,
+    NTFY_DEADLINE_SECONDS,
+    NTFY_MAX_DEVICES_PER_USER,
+    NTFY_POSTCOMMIT_KEY,
+    NTFY_TIMEOUT_SECONDS,
     POLL_INTERVALS,
     RECONFIRM_BOUNDS,
     TOPIC_PREFIX_RE,
 )
-from ..tools import hash_secret, new_code, new_topic, to_iso
+from ..tools import (
+    hash_secret,
+    new_code,
+    new_topic,
+    ntfy_publish,
+    ntfy_session,
+    to_iso,
+)
+
+_logger = logging.getLogger(__name__)
 
 # Key, in ``cr.cache``, of the set of API key ids that ``_drop_key`` is
 # removing (rotation, revocation, expiry): the res.users.apikeys unlink
@@ -517,3 +533,92 @@ class ErplibreMobileDevice(models.Model):
         )._drop_key()
         owners = devices.search([("state", "=", "active")]).user_id
         owners._erplibre_mobile_revoke_lost_devices()
+
+    @api.model
+    def _ntfy_signal_users(self, users):
+        """Wake the phones of ``users`` once the transaction has committed.
+
+        The topics of the ``NTFY_MAX_DEVICES_PER_USER`` most recently active
+        devices of each user join a set kept in ``cr.postcommit.data``; the
+        first call of a transaction registers the one callback that posts
+        each topic of the set once, with the publish token. Nothing happens
+        without a configured ntfy URL, and a rolled-back transaction clears
+        ``postcommit``, so it publishes nothing.
+        """
+        settings = self._get_pairing_settings()
+        if not settings["ntfy_url"] or not users:
+            return
+        devices = (
+            self.sudo()
+            .search(
+                [
+                    ("user_id", "in", users.ids),
+                    ("state", "=", "active"),
+                    ("ntfy_topic", "!=", False),
+                ]
+            )
+            .sorted(
+                lambda device: (device.last_activity or datetime.min, device.id),
+                reverse=True,
+            )
+        )
+        per_user = Counter()
+        topics = set()
+        for device in devices:
+            if per_user[device.user_id.id] < NTFY_MAX_DEVICES_PER_USER:
+                per_user[device.user_id.id] += 1
+                topics.add(device.ntfy_topic)
+        postcommit = self.env.cr.postcommit
+        entry = postcommit.data.get(NTFY_POSTCOMMIT_KEY)
+        if entry is None:
+            entry = postcommit.data[NTFY_POSTCOMMIT_KEY] = {
+                "url": settings["ntfy_url"],
+                "token": settings["ntfy_publish_token"],
+                "topics": set(),
+            }
+            postcommit.add(lambda: self._ntfy_publish_all(entry))
+        entry["topics"] |= topics
+
+    @api.model
+    def _ntfy_publish_all(self, entry):
+        """Post each topic of ``entry``; runs after the commit, on no cursor.
+
+        It runs inside the request that wrote, once the write is saved, so
+        its exceptions are caught (an error here would reach the user although
+        the data is committed). One HTTP session carries every post, each
+        post has a short timeout, and the posts stop at
+        ``NTFY_DEADLINE_SECONDS``: the topics left are skipped, and counted in
+        one warning, so a slow ntfy server never holds the worker much longer.
+        A failure is logged by exception class, and HTTP status when the
+        server answered, only: the topic, token and URL are secrets.
+        """
+        deadline = monotonic() + NTFY_DEADLINE_SECONDS
+        skipped = 0
+        session = ntfy_session()
+        try:
+            for topic in sorted(entry["topics"]):
+                left = deadline - monotonic()
+                if left <= 0:
+                    skipped += 1
+                    continue
+                try:
+                    ntfy_publish(
+                        session,
+                        entry["url"],
+                        topic,
+                        entry["token"],
+                        timeout=min(NTFY_TIMEOUT_SECONDS, left),
+                    )
+                except Exception as error:
+                    response = getattr(error, "response", None)
+                    _logger.warning(
+                        "ntfy signal failed: %s%s",
+                        type(error).__name__,
+                        f" {response.status_code}" if response is not None else "",
+                    )
+        finally:
+            session.close()
+        if skipped:
+            _logger.warning(
+                "ntfy signal: %s topic(s) skipped past the deadline", skipped
+            )
