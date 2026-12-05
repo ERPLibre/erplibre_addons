@@ -9,10 +9,12 @@
     "version": "18.0.1.0.0",
     "license": "AGPL-3",
     "depends": ["base_setup", "auth_totp", "auth_signup"],
+    "external_dependencies": {"python": ["qrcode"]},
     "data": [
         "security/erplibre_mobile_pairing_security.xml",
         "security/ir.model.access.csv",
         "views/res_config_settings_views.xml",
+        "wizard/erplibre_mobile_pairing_wizard_views.xml",
         "data/ir_cron_data.xml",
     ],
     "uninstall_hook": "uninstall_hook",

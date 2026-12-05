@@ -1,6 +1,11 @@
 # © 2026 TechnoLibre (http://www.technolibre.ca)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+import time
+from types import SimpleNamespace
+
+from odoo.http import _request_stack
 from odoo.tests import HttpCase, TransactionCase
+from odoo.tools import DotDict
 
 
 class PairingSetupMixin:
@@ -48,6 +53,28 @@ class PairingSetupMixin:
         values = {"name": "Example phone", "user_id": user.id, "state": state}
         values.update(vals)
         return self.env["erplibre.mobile.device"].sudo().create(values).sudo(False)
+
+
+class IdentityCheckedMixin:
+    """A request whose session passed Odoo's identity check just now.
+
+    ``check_identity`` needs a request and reads ``identity-check-last`` in
+    its session; a test removes that key from ``self.session`` to make the
+    check stale. ``httprequest`` serves the address Odoo logs on key removal.
+    """
+
+    def setUp(self):
+        super().setUp()
+        # Read as attributes too (``session.debug``): absent keys are None.
+        self.session = DotDict({"identity-check-last": time.time()})
+        _request_stack.push(
+            SimpleNamespace(
+                session=self.session,
+                env=self.env,
+                httprequest=SimpleNamespace(environ={"REMOTE_ADDR": "127.0.0.1"}),
+            )
+        )
+        self.addCleanup(_request_stack.pop)
 
 
 class PairingCommon(PairingSetupMixin, TransactionCase):

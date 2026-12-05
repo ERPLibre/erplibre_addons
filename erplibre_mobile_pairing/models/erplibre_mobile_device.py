@@ -11,6 +11,8 @@ from odoo.tools import str2bool
 from odoo.addons.base.models.res_users import KEY_CRYPT_CONTEXT
 
 from ..const import (
+    CODE_VALIDITY,
+    DEFAULT_DEVICE_NAME,
     DEFAULTS,
     ICP_PREFIX,
     KEY_LIFETIME_BOUNDS,
@@ -18,6 +20,7 @@ from ..const import (
     RECONFIRM_BOUNDS,
     TOPIC_PREFIX_RE,
 )
+from ..tools import hash_secret, new_code
 
 # Key, in ``cr.cache``, of the set of API key ids that ``_drop_key`` is
 # removing (rotation, revocation, expiry): the res.users.apikeys unlink
@@ -78,6 +81,9 @@ class ErplibreMobileDevice(models.Model):
     _order = "paired_at desc, id desc"
 
     name = fields.Char(required=True)
+    name_from_odoo = fields.Boolean(
+        help="The name was typed in Odoo when the pairing code was issued."
+    )
     user_id = fields.Many2one(
         "res.users", required=True, index=True, ondelete="cascade"
     )
@@ -135,6 +141,47 @@ class ErplibreMobileDevice(models.Model):
         return {
             key: _parse_setting(key, get_param(ICP_PREFIX + key)) for key in DEFAULTS
         }
+
+    @api.model
+    def _create_pending(self, user, name=False):
+        """Create a pending device of ``user`` with a one-time pairing code.
+
+        Return ``(device, code)``. Only the code's hash is stored; the clear
+        code exists in the returned value alone.
+        """
+        code = new_code()
+        device = self.create(
+            {
+                "name": name or DEFAULT_DEVICE_NAME,
+                "name_from_odoo": bool(name),
+                "user_id": user.id,
+                "state": "pending",
+                "code_hash": hash_secret(code),
+                "code_deadline": fields.Datetime.now() + CODE_VALIDITY,
+            }
+        )
+        return device, code
+
+    @api.model
+    def _consume_code(self, code):
+        """Spend the one-time ``code`` and return its pending device.
+
+        Return an empty recordset when no pending device has this unexpired
+        code. A single UPDATE clears the hash and returns the row, so two
+        concurrent claims of one code cannot both receive the device.
+        """
+        self.flush_model()
+        self.env.cr.execute(
+            """
+            UPDATE erplibre_mobile_device SET code_hash = NULL
+            WHERE code_hash = %s AND state = 'pending' AND code_deadline >= %s
+            RETURNING id
+            """,
+            [hash_secret(code), fields.Datetime.now()],
+        )
+        ids = [row[0] for row in self.env.cr.fetchall()]
+        self.invalidate_model()
+        return self.browse(ids)
 
     def _issue_key(self):
         """Give the device a new global API key and return it in clear.
