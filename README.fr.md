@@ -86,6 +86,12 @@ besoin sont listés dans `requirements.txt`.
 | `event_raffle` | Tirages de prix pour un événement sur une roue 3D animée : inscrits, contacts ou invités saisis participent, chaque tirage révèle un gagnant et garde l'historique sur l'événement. |
 | `event_raffle_survey` | Fait entrer dans le tirage d'un événement les répondants ayant terminé un sondage, à la place des inscrits, chaque personne une seule fois, avec un filtre optionnel sur des réponses exigées. |
 
+### Géospatial
+
+| Module | Description |
+|---|---|
+| `geo_track` | Traces GPS enregistrées comme lignes PostGIS (une par morceau entre pause et reprise) avec une vue carte ; écrites en longitude/latitude et projetées en Web Mercator par le serveur. Exige PostGIS. |
+
 ### Interface
 
 | Module | Description |
