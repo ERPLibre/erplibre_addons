@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="erplibre_mobile_device_view_list" model="ir.ui.view">
+        <field name="name">erplibre.mobile.device.list</field>
+        <field name="model">erplibre.mobile.device</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="name" />
+                <field name="user_id" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-success="state == 'active'"
+                    decoration-warning="state == 'pending'"
+                    decoration-danger="state == 'revoked'"
+                />
+                <field name="paired_at" />
+                <field name="key_expiry" />
+                <field name="last_activity" />
+                <field name="phone_model" />
+                <field name="app_version" />
+                <button
+                    name="action_open_revoke_wizard"
+                    type="object"
+                    string="Revoke"
+                    icon="fa-ban"
+                    invisible="state == 'revoked'"
+                />
+            </list>
+        </field>
+    </record>
+    <record id="erplibre_mobile_device_view_form" model="ir.ui.view">
+        <field name="name">erplibre.mobile.device.form</field>
+        <field name="model">erplibre.mobile.device</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button
+                        name="action_open_revoke_wizard"
+                        type="object"
+                        string="Revoke"
+                        invisible="state == 'revoked'"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="user_id" />
+                            <field name="phone_model" />
+                            <field name="app_version" />
+                        </group>
+                        <group>
+                            <field name="paired_at" />
+                            <field name="confirmed_at" />
+                            <field name="reconfirm_deadline" />
+                            <field name="key_expiry" />
+                            <field name="last_activity" />
+                            <field name="revoked_at" />
+                            <field
+                                name="hardware_blocked"
+                                invisible="state != 'revoked'"
+                            />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="erplibre_mobile_device_view_search" model="ir.ui.view">
+        <field name="name">erplibre.mobile.device.search</field>
+        <field name="model">erplibre.mobile.device</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="user_id" />
+                <filter
+                    name="active"
+                    string="Active"
+                    domain="[('state', '=', 'active')]"
+                />
+                <filter
+                    name="pending"
+                    string="Pending"
+                    domain="[('state', '=', 'pending')]"
+                />
+                <filter
+                    name="revoked"
+                    string="Revoked"
+                    domain="[('state', '=', 'revoked')]"
+                />
+                <group expand="0" string="Group By">
+                    <filter
+                        name="group_user"
+                        string="User"
+                        context="{'group_by': 'user_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_erplibre_mobile_device" model="ir.actions.act_window">
+        <field name="name">Mobile devices</field>
+        <field name="res_model">erplibre.mobile.device</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+    </record>
+    <menuitem
+        id="menu_erplibre_mobile_device"
+        name="Mobile devices"
+        parent="base.menu_users"
+        action="action_erplibre_mobile_device"
+        groups="base.group_system"
+        sequence="30"
+    />
+</odoo>

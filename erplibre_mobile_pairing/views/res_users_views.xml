@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Own profile, next to Odoo's own API keys. -->
+    <record id="view_users_form_simple_modif" model="ir.ui.view">
+        <field name="name">res.users.preferences.form.inherit.erplibre_mobile_pairing</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='page_account_security']" position="inside">
+                <group string="Mobile devices" name="erplibre_mobile_devices">
+                    <div colspan="2">
+                        <button
+                            name="action_erplibre_mobile_pair"
+                            type="object"
+                            string="Pair a phone"
+                            class="btn btn-secondary"
+                        />
+                    </div>
+                    <field
+                        name="erplibre_mobile_device_ids"
+                        nolabel="1"
+                        colspan="2"
+                        readonly="1"
+                    >
+                        <list>
+                            <field name="name" />
+                            <field name="state" />
+                            <field name="paired_at" />
+                            <field name="key_expiry" />
+                            <field name="last_activity" />
+                            <button
+                                name="action_open_revoke_wizard"
+                                type="object"
+                                string="Revoke"
+                                icon="fa-ban"
+                                invisible="state == 'revoked'"
+                            />
+                        </list>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <!-- Administrators, on the form of any user. -->
+    <record id="view_users_form" model="ir.ui.view">
+        <field name="name">res.users.form.inherit.erplibre_mobile_pairing</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='account_security']" position="inside">
+                <group
+                    string="Mobile devices"
+                    name="erplibre_mobile_devices"
+                    groups="base.group_system"
+                >
+                    <div colspan="2">
+                        <button
+                            name="action_erplibre_mobile_pair"
+                            type="object"
+                            string="Pair a phone"
+                            class="btn btn-secondary"
+                        />
+                    </div>
+                    <field
+                        name="erplibre_mobile_device_ids"
+                        nolabel="1"
+                        colspan="2"
+                        readonly="1"
+                    >
+                        <list>
+                            <field name="name" />
+                            <field name="state" />
+                            <field name="paired_at" />
+                            <field name="key_expiry" />
+                            <field name="last_activity" />
+                            <button
+                                name="action_open_revoke_wizard"
+                                type="object"
+                                string="Revoke"
+                                icon="fa-ban"
+                                invisible="state == 'revoked'"
+                            />
+                        </list>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="erplibre_mobile_device_revoke_wizard_view_form" model="ir.ui.view">
+        <field name="name">erplibre.mobile.device.revoke.wizard.form</field>
+        <field name="model">erplibre.mobile.device.revoke.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Revoke a mobile device">
+                <field name="device_id" invisible="1" />
+                <field name="offer_password_reset" invisible="1" />
+                <field name="reset_email_changed" invisible="1" />
+                <p>
+                    Revoking deletes this phone's API key and refuses every renewal, even with the password. The phone must be paired again. If the phone was lost or stolen, change the password.
+                </p>
+                <group invisible="not offer_password_reset">
+                    <field name="reset_password" />
+                    <field name="reset_email" invisible="not reset_password" />
+                </group>
+                <div
+                    class="alert alert-warning"
+                    role="alert"
+                    invisible="not (offer_password_reset and reset_password and reset_email_changed)"
+                >
+                    The owner's email address changed since the phone was paired: the reset mail will not be sent. Check the address before sending a reset.
+                </div>
+                <footer>
+                    <button
+                        name="action_confirm"
+                        string="Revoke"
+                        type="object"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

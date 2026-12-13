@@ -57,6 +57,9 @@ packages the modules need are listed in `requirements.txt`.
 | Module | Description |
 |---|---|
 | `erplibre_mobile_gateway` | `erplibre` SMS provider: an Android phone running the ERPLibre application polls Odoo over outbound HTTPS, with HMAC-signed requests, and sends the SMS through its own SIM. Tracks every send, alerts when the phone stops polling, logs calls and incoming SMS. No Odoo IAP or external aggregator. |
+| `erplibre_mobile_pairing` | Pairs the ERPLibre mobile application with a user by QR code or login: one device record and one expiring API key per phone, silent renewal, re-confirmation, revocation, and an ntfy signal that wakes the phones when data changes. |
+| `erplibre_mobile_pairing_totp_mail` | Bridge installed automatically with Odoo's email two-factor authentication: lets those users pair a phone by login, the code being emailed. Off by default. |
+| `erplibre_mobile_sync` | Wakes the owners' phones through ntfy when a record of a model declared in its `SYNC_MODELS` dictionary is created, changed or deleted; ships the tasks, notes included, which wake their assignees. |
 | `erplibre_voip_contact` | Matches the VoIP calls of `voip_oca` to their contact by the digits of the number, shows the earlier calls and SMS with the same caller, and offers to create the missing contact or write an SMS. |
 | `erplibre_repondeur` | Odoo side of a voicemail for a cellular line, answering before the carrier's mailbox: settings of the external `erplibre_sip_go` service, recordings received through HMAC-signed routes, messages linked to their contact, played and marked as heard in Odoo. Off by default. |
 

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="erplibre_mobile_pairing_wizard_view_form" model="ir.ui.view">
+        <field name="name">erplibre.mobile.pairing.wizard.form</field>
+        <field name="model">erplibre.mobile.pairing.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Pair a mobile device">
+                <field name="state" invisible="1" />
+                <field name="user_id" invisible="1" />
+                <group invisible="state != 'name'">
+                    <field name="device_name" placeholder="e.g. Work phone" />
+                </group>
+                <div invisible="state != 'qr'" class="text-center">
+                    <field name="qr_image" widget="image" nolabel="1" />
+                    <p>
+                        Scan this code with the ERPLibre app before the deadline. It works once.
+                    </p>
+                    <group>
+                        <field name="code_deadline" />
+                    </group>
+                </div>
+                <footer>
+                    <button
+                        name="action_show_qr"
+                        string="Show QR code"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'name'"
+                    />
+                    <button
+                        string="Cancel"
+                        special="cancel"
+                        class="btn-secondary"
+                        invisible="state != 'name'"
+                    />
+                    <button
+                        name="action_done"
+                        string="Done"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'qr'"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
