@@ -12,7 +12,7 @@ from odoo.addons.base.models.res_users import KEY_CRYPT_CONTEXT
 from ..const import API_VERSION
 from ..exceptions import ERRORS, MESSAGES, PairingError
 from ..models.erplibre_mobile_device import dummy_key_hash
-from ..tools import rate_ip, rate_subject, to_iso
+from ..tools import hash_secret, rate_ip, rate_subject, to_iso
 
 _logger = logging.getLogger(__name__)
 
@@ -157,6 +157,32 @@ class ErplibreMobilePairingController(http.Controller):
                 )
             raise
 
+    def _check_hardware(self, hardware_id):
+        """Raise ``hardware_blocked`` when ``hardware_id`` is a blocked phone.
+
+        A phone is blocked when a device revoked by an administrator, of any
+        user, has its identifier, and only while the
+        ``block_revoked_hardware`` setting is on. The identifier comes from
+        the app: this guards against re-pairing a phone by mistake, with the
+        standard app; an app that sends another identifier passes. Called
+        once every credential has passed, so the answer tells nothing to a
+        caller without them.
+        """
+        Device = request.env["erplibre.mobile.device"].sudo()
+        if not (
+            hardware_id and Device._get_pairing_settings()["block_revoked_hardware"]
+        ):
+            return
+        if Device.search_count(
+            [
+                ("state", "=", "revoked"),
+                ("hardware_blocked", "=", True),
+                ("hardware_hash", "=", hash_secret(hardware_id)),
+            ],
+            limit=1,
+        ):
+            raise PairingError("hardware_blocked")
+
     def _reply(self, data, status=200):
         """Return ``data`` as a JSON response that no cache may keep."""
         return request.make_json_response(
@@ -252,6 +278,7 @@ class ErplibreMobilePairingController(http.Controller):
             if not (user._is_internal() and user.active):
                 _logger.info("Pairing claim refused for user %s", user.id)
                 raise PairingError("user_not_allowed")
+            self._check_hardware(values["hardware_id"])
             device, key = Device._pair(user, values, pending=pending)
         except PairingError as err:
             return self._error(err, ip, False, "claim")
@@ -301,6 +328,7 @@ class ErplibreMobilePairingController(http.Controller):
             if not user._is_internal():
                 raise PairingError("user_not_allowed")
             self._check_mfa(user, totp_code, "login")
+            self._check_hardware(values["hardware_id"])
             device, key = request.env["erplibre.mobile.device"]._pair(user, values)
         except PairingError as err:
             return self._error(err, ip, subject, "login")

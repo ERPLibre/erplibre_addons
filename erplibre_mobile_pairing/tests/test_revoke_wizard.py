@@ -68,6 +68,27 @@ class TestRevokeWizard(IdentityCheckedMixin, PairingCommon):
         self._wizard(device, self.admin).action_confirm()
         self.assertEqual(device.state, "revoked")
 
+    def test_admin_revoke_blocks_hardware(self):
+        device = self._device(self.user_a)
+        self._wizard(device, self.admin).action_confirm()
+        self.assertTrue(device.sudo().hardware_blocked)
+
+    def test_owner_revoke_does_not_block_hardware(self):
+        # The owner revoking a phone may pair it again; so may an owner who
+        # sent another user's phone identifier on purpose.
+        device = self._device(self.user_a)
+        self._wizard(device, self.user_a).action_confirm()
+        self.assertEqual(device.state, "revoked")
+        self.assertFalse(device.sudo().hardware_blocked)
+
+    def test_owner_revoke_keeps_admin_block(self):
+        # A block set by an administrator outlives any later revocation
+        # without one, such as the revocation of a departed user's devices.
+        device = self._device(self.user_a)
+        self._wizard(device, self.admin).action_confirm()
+        device.sudo()._revoke()
+        self.assertTrue(device.sudo().hardware_blocked)
+
     def test_revoked_device_refused(self):
         # A revoked device is not revoked again, even over RPC where the
         # button is not shown: it keeps what its revocation recorded.

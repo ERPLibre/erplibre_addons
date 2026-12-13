@@ -209,6 +209,57 @@ class TestRouteLogin(PairingHttpCase):
         )
         self.assertFalse(self._devices_of(self.user_portal))
 
+    def _block_hardware(self):
+        self.env["ir.config_parameter"].sudo().set_param(
+            "erplibre_mobile_pairing.block_revoked_hardware", "True"
+        )
+
+    def test_login_hardware_blocked(self):
+        self._block_hardware()
+        self._device(
+            self.user_b,
+            state="revoked",
+            hardware_hash=hash_secret("hw-example-lost"),
+            hardware_blocked=True,
+        )
+        self._assert_error(
+            self._login(hardware_id="hw-example-lost"), 403, "hardware_blocked"
+        )
+        self.assertFalse(self._devices_of(self.user_a))
+        # Another phone of the same user pairs.
+        res = self._login(hardware_id="hw-example-other")
+        self.assertEqual(res.status_code, 200)
+        self.env["ir.config_parameter"].sudo().set_param(
+            "erplibre_mobile_pairing.block_revoked_hardware", "False"
+        )
+        res = self._login(hardware_id="hw-example-lost")
+        self.assertEqual(res.status_code, 200)
+
+    def test_login_hardware_self_revoked_does_not_block(self):
+        # A revocation without the administrator's block, by another user
+        # who sent the same phone identifier, blocks nothing.
+        self._block_hardware()
+        self._device(
+            self.user_b, state="revoked", hardware_hash=hash_secret("hw-example-lost")
+        )
+        res = self._login(hardware_id="hw-example-lost")
+        self.assertEqual(res.status_code, 200)
+
+    def test_login_hardware_checked_after_password(self):
+        # Before the credentials pass, a blocked phone answers as any other.
+        self._block_hardware()
+        self._device(
+            self.user_b,
+            state="revoked",
+            hardware_hash=hash_secret("hw-example-lost"),
+            hardware_blocked=True,
+        )
+        self._assert_error(
+            self._login(password="wrong-example", hardware_id="hw-example-lost"),
+            401,
+            "credentials_invalid",
+        )
+
     def test_login_reuses_own_device(self):
         active = self._device(self.user_a)
         res = self._login(device_uuid=active.device_uuid)

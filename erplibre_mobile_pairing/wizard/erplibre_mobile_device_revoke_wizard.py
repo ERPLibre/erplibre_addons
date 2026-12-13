@@ -83,7 +83,10 @@ class ErplibreMobileDeviceRevokeWizard(models.TransientModel):
 
         The current user's password must have been checked in the last
         minutes, as for removing one of Odoo's own API keys. The owner and
-        state checks run again here, as the current user.
+        state checks run again here, as the current user. A revocation by an
+        administrator also blocks the phone (setting
+        ``block_revoked_hardware``); the owner's does not, so an owner cannot
+        block the phone of another user whose identifier they sent.
 
         The mail is sent only when the setting offers it, whatever
         ``reset_password`` holds, and only to the address the owner had when
@@ -99,7 +102,7 @@ class ErplibreMobileDeviceRevokeWizard(models.TransientModel):
         self.ensure_one()
         device = self.device_id
         device._check_can_revoke()
-        device.sudo()._revoke()
+        device.sudo()._revoke(block_hardware=self.env.user._is_system())
         close = {"type": "ir.actions.act_window_close"}
         if not (self.offer_password_reset and self.reset_password):
             return close

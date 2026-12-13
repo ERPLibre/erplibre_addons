@@ -122,6 +122,11 @@ class ErplibreMobileDevice(models.Model):
     # the revoke dialog sends no password reset mail to an address changed
     # since.
     email_hash = fields.Char(groups=fields.NO_ACCESS)
+    hardware_blocked = fields.Boolean(
+        readonly=True,
+        help="Revoked by an administrator: while the setting blocks revoked "
+        "hardware, this phone cannot pair again.",
+    )
     reconfirm_deadline = fields.Datetime(compute="_compute_reconfirm_deadline")
 
     _sql_constraints = [
@@ -439,15 +444,22 @@ class ErplibreMobileDevice(models.Model):
             "reconfirm_deadline": to_iso(device.reconfirm_deadline),
         }
 
-    def _revoke(self):
-        """Revoke the devices: no key, no pending code, state ``revoked``."""
-        self.sudo().write(
-            {
-                "state": "revoked",
-                "revoked_at": fields.Datetime.now(),
-                "code_hash": False,
-            }
-        )
+    def _revoke(self, block_hardware=False):
+        """Revoke the devices: no key, no pending code, state ``revoked``.
+
+        ``block_hardware`` marks their phones as blocked, refused by the
+        pairing routes while the ``block_revoked_hardware`` setting is on. A
+        revocation without it leaves a block in place: only an administrator
+        sets one, and nothing else clears it.
+        """
+        vals = {
+            "state": "revoked",
+            "revoked_at": fields.Datetime.now(),
+            "code_hash": False,
+        }
+        if block_hardware:
+            vals["hardware_blocked"] = True
+        self.sudo().write(vals)
         self._drop_key()
 
     def _check_can_revoke(self):

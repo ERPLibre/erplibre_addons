@@ -239,6 +239,23 @@ class TestRouteClaim(PairingHttpCase):
         self.assertEqual(pending.sudo().state, "active")
         self.assertEqual(self._devices_of(self.user_b), other)
 
+    def test_claim_hardware_blocked(self):
+        self.env["ir.config_parameter"].sudo().set_param(
+            "erplibre_mobile_pairing.block_revoked_hardware", "True"
+        )
+        self._device(
+            self.user_b,
+            state="revoked",
+            hardware_hash=hash_secret("hw-example-lost"),
+            hardware_blocked=True,
+        )
+        device, code = self.env["erplibre.mobile.device"]._create_pending(self.user_a)
+        self._assert_error(
+            self._claim(code, hardware_id="hw-example-lost"), 403, "hardware_blocked"
+        )
+        self.assertEqual(device.sudo().state, "pending")
+        self.assertFalse(device.sudo().apikey_id)
+
     def test_claim_share_user(self):
         device, code = (
             self.env["erplibre.mobile.device"].sudo()._create_pending(self.user_portal)

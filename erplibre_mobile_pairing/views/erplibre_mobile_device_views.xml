@@ -60,6 +60,10 @@
                             <field name="key_expiry" />
                             <field name="last_activity" />
                             <field name="revoked_at" />
+                            <field
+                                name="hardware_blocked"
+                                invisible="state != 'revoked'"
+                            />
                         </group>
                     </group>
                 </sheet>

@@ -16,6 +16,7 @@ class TestDeviceOwner(PairingCommon):
     def test_archived_user_devices_revoked(self):
         self.user_a.sudo().active = False
         self.assertEqual(self.device.sudo().state, "revoked")
+        self.assertFalse(self.device.sudo().hardware_blocked)
         # Reactivated, the user pairs again: the key does not come back.
         self.user_a.sudo().active = True
         self.assertFalse(self.device._check_key(self.key))
