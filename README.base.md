@@ -97,6 +97,7 @@ packages the modules need are listed in `requirements.txt`.
 | Module | Description |
 |---|---|
 | `geo_track` | GPS tracks stored as PostGIS lines (one per piece between pause and resume) with a map view; written in longitude/latitude and projected to Web Mercator by the server. Requires PostGIS. |
+| `project_task_geo` | GPS tracks on project tasks: a Tracks tab on the task form, a map of the task's tracks, and a GPS Tracks menu under Project › Reporting. |
 
 ### Interface
 
@@ -212,6 +213,7 @@ besoin sont listés dans `requirements.txt`.
 | Module | Description |
 |---|---|
 | `geo_track` | Traces GPS enregistrées comme lignes PostGIS (une par morceau entre pause et reprise) avec une vue carte ; écrites en longitude/latitude et projetées en Web Mercator par le serveur. Exige PostGIS. |
+| `project_task_geo` | Traces GPS sur les tâches de projet : onglet Traces du formulaire de tâche, carte des traces de la tâche, et menu Traces GPS sous Projet › Analyse. |
 
 ### Interface
 

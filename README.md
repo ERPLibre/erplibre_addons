@@ -91,6 +91,7 @@ packages the modules need are listed in `requirements.txt`.
 | Module | Description |
 |---|---|
 | `geo_track` | GPS tracks stored as PostGIS lines (one per piece between pause and resume) with a map view; written in longitude/latitude and projected to Web Mercator by the server. Requires PostGIS. |
+| `project_task_geo` | GPS tracks on project tasks: a Tracks tab on the task form, a map of the task's tracks, and a GPS Tracks menu under Project › Reporting. |
 
 ### Interface
 

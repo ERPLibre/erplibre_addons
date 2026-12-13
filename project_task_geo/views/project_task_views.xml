@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_task_form2_geo_track" model="ir.ui.view">
+        <field name="name">project.task.form.geo.track</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page
+                    name="geo_tracks"
+                    string="Tracks"
+                    invisible="not geo_track_ids"
+                >
+                    <button
+                        name="action_view_geo_tracks"
+                        type="object"
+                        string="View on map"
+                        icon="fa-map-o"
+                        class="btn-secondary mb-2"
+                    />
+                    <field name="geo_track_ids" nolabel="1">
+                        <list create="0">
+                            <field name="name" />
+                            <field name="distance_km" />
+                            <field name="elapsed_hours" widget="float_time" />
+                            <field name="started_at" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_geo_track_project"
+        name="GPS Tracks"
+        parent="project.menu_project_report"
+        action="geo_track.action_geo_track"
+        sequence="40"
+    />
+</odoo>
