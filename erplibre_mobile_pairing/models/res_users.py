@@ -28,6 +28,31 @@ class ResUsers(models.Model):
     def SELF_READABLE_FIELDS(self):
         return super().SELF_READABLE_FIELDS + ["erplibre_mobile_device_ids"]
 
+    def write(self, vals):
+        res = super().write(vals)
+        if any(
+            name in ("active", "groups_id")
+            or name.startswith(("in_group_", "sel_groups_"))
+            for name in vals
+        ):
+            self._erplibre_mobile_revoke_lost_devices()
+        return res
+
+    def _erplibre_mobile_revoke_lost_devices(self):
+        """Revoke the active devices of the users that left the active internals.
+
+        A device pairs only for an active internal user; a user archived or
+        moved out of the internal users keeps no device, so a reactivated
+        user pairs again.
+        """
+        lost = self.sudo().filtered(
+            lambda user: not (user.active and user._is_internal())
+        )
+        if lost:
+            self.env["erplibre.mobile.device"].sudo().search(
+                [("user_id", "in", lost.ids), ("state", "=", "active")]
+            )._revoke()
+
     @check_identity
     def action_erplibre_mobile_pair(self):
         """Open the pairing dialog once the current user re-entered a password."""

@@ -3,9 +3,10 @@
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
     <!-- Removes the API key of every active device whose key lifetime is
-         over; the device itself stays active. -->
+         over, the device staying active; revokes the active devices whose
+         user is no longer an active internal user. -->
     <record id="ir_cron_erplibre_mobile_expire_keys" model="ir.cron">
-        <field name="name">ERPLibre mobile: expire device keys</field>
+        <field name="name">ERPLibre mobile: expire device keys, revoke devices of former users</field>
         <field name="model_id" ref="model_erplibre_mobile_device" />
         <field name="state">code</field>
         <field name="code">model._cron_expire_keys()</field>

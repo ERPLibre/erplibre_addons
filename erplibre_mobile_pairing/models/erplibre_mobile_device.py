@@ -391,11 +391,19 @@ class ErplibreMobileDevice(models.Model):
 
     @api.model
     def _cron_expire_keys(self):
-        """Remove the keys of active devices whose key lifetime is over."""
-        self.sudo().search(
+        """Remove the keys of active devices whose key lifetime is over.
+
+        Also revoke the active devices whose user is no longer an active
+        internal user: a change of groups written from the group's side, or
+        through an implied group, does not pass through the users' ``write``.
+        """
+        devices = self.sudo()
+        devices.search(
             [
                 ("state", "=", "active"),
                 ("apikey_id", "!=", False),
                 ("key_expiry", "<=", fields.Datetime.now()),
             ]
         )._drop_key()
+        owners = devices.search([("state", "=", "active")]).user_id
+        owners._erplibre_mobile_revoke_lost_devices()
