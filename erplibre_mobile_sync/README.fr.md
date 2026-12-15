@@ -1,0 +1,38 @@
+
+
+# ERPLibre Mobile Sync
+
+Réveille par ntfy les téléphones des propriétaires quand un enregistrement
+d'un modèle déclaré dans `sync_models.py` est créé, modifié ou supprimé. Le
+message est vide : l'appli y répond par sa synchro habituelle, si bien
+qu'aucune donnée ne passe par ntfy. `readme/USAGE.md` montre comment
+déclarer un modèle dans `SYNC_MODELS`.
+
+## Traçabilité de la synchro
+
+La table `erplibre.mobile.sync.link` trace qui synchronise chaque fiche
+depuis l'appli. Elle ne sert qu'à tracer : la synchro ne la lit jamais, et
+sans ce module l'appli synchronise de la même façon et rien n'est tracé.
+
+- Une **ligne** est une note de l'appli liée à un enregistrement Odoo pour
+  un utilisateur : modèle, ID de l'enregistrement, identifiant de la note,
+  utilisateur, derniers téléphone appairé et version de l'appli déclarés,
+  première et dernière synchro, dernier échange.
+- Un **échange** est un envoi, une réception ou une suppression, avec sa
+  date, son téléphone et sa version de l'appli. Une ligne garde ses 20
+  échanges les plus récents ; sa première synchro reste.
+- L'appli appelle `mobile_trace(entries, device_uuid, app_version)`, qui
+  rend le nombre d'entrées enregistrées. Rien n'est enregistré pour un
+  utilisateur qui n'est pas interne, et une entrée est écartée quand elle
+  est mal formée, nomme un modèle inconnu ou un enregistrement absent ou
+  illisible pour l'appelant. Une suppression ne met à jour qu'une ligne
+  existante. Le téléphone n'est crédité que s'il est un appareil actif de
+  l'appelant ; une date dans le futur compte pour maintenant.
+- **Droits** : un utilisateur lit ses propres lignes et leurs échanges, en
+  lecture seule ; un administrateur les lit et les supprime toutes.
+  Personne ne les écrit à la main.
+- **Paramètres › Utilisateurs et sociétés › Liens de synchro mobile**
+  (administrateurs) : toutes les lignes, chacune avec ses échanges.
+- Les ponts `project_task_mobile_sync` et `crm_lead_mobile_sync` affichent
+  un onglet **Synchro mobile** en lecture seule sur la tâche et
+  l'opportunité.

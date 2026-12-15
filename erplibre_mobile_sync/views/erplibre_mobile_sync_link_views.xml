@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="erplibre_mobile_sync_link_view_list" model="ir.ui.view">
+        <field name="name">erplibre.mobile.sync.link.list</field>
+        <field name="model">erplibre.mobile.sync.link</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="res_model" />
+                <field name="res_id" />
+                <field name="client_uuid" />
+                <field name="user_id" />
+                <field name="device_id" />
+                <field name="app_version" />
+                <field name="first_sync" />
+                <field name="last_sync" />
+                <field name="last_event" />
+            </list>
+        </field>
+    </record>
+    <record id="erplibre_mobile_sync_link_view_form" model="ir.ui.view">
+        <field name="name">erplibre.mobile.sync.link.form</field>
+        <field name="model">erplibre.mobile.sync.link</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="res_model" />
+                            <field name="res_id" />
+                            <field name="client_uuid" />
+                            <field name="user_id" />
+                        </group>
+                        <group>
+                            <field name="device_id" />
+                            <field name="app_version" />
+                            <field name="first_sync" />
+                            <field name="last_sync" />
+                            <field name="last_event" />
+                        </group>
+                    </group>
+                    <field name="event_ids">
+                        <list create="0" edit="0" delete="0">
+                            <field name="date" />
+                            <field name="event" />
+                            <field name="device_id" />
+                            <field name="app_version" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_erplibre_mobile_sync_link" model="ir.actions.act_window">
+        <field name="name">Mobile sync links</field>
+        <field name="res_model">erplibre.mobile.sync.link</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem
+        id="menu_erplibre_mobile_sync_link"
+        name="Mobile sync links"
+        parent="base.menu_users"
+        action="action_erplibre_mobile_sync_link"
+        groups="base.group_system"
+        sequence="31"
+    />
+</odoo>

@@ -12,3 +12,10 @@ it has none.
 The signal is sent after the commit, once per transaction, and not at all
 when ntfy is not configured or the transaction is rolled back. A write on a
 model absent from `SYNC_MODELS` costs one dictionary lookup.
+
+The table `erplibre.mobile.sync.link` traces who synchronizes each record
+from the app: one row per note, record and user, with the paired phone, the
+app version, the first and last sync and the 20 newest exchanges. The app
+fills it through `mobile_trace`, which records nothing for a non-internal
+user nor for a record the caller cannot read. Each user reads their own
+rows; administrators read them all under Settings › Users & Companies.

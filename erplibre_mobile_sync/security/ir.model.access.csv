@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sync_link_user,erplibre.mobile.sync.link user,model_erplibre_mobile_sync_link,base.group_user,1,0,0,0
+access_sync_link_system,erplibre.mobile.sync.link system,model_erplibre_mobile_sync_link,base.group_system,1,0,0,1
+access_sync_link_event_user,erplibre.mobile.sync.link.event user,model_erplibre_mobile_sync_link_event,base.group_user,1,0,0,0
+access_sync_link_event_system,erplibre.mobile.sync.link.event system,model_erplibre_mobile_sync_link_event,base.group_system,1,0,0,1
