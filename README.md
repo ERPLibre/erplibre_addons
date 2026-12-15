@@ -86,6 +86,14 @@ packages the modules need are listed in `requirements.txt`.
 | `event_raffle` | Prize draws for an event on an animated 3D wheel: registrations, contacts or typed-in guests take part, each draw reveals a winner and keeps a history on the event. |
 | `event_raffle_survey` | Lets the completed respondents of a survey enter an event raffle instead of the registrations, each person once, optionally filtered on required answers. |
 
+### Geospatial
+
+| Module | Description |
+|---|---|
+| `geo_track` | GPS tracks stored as PostGIS lines (one per piece between pause and resume) with a map view; written in longitude/latitude and projected to Web Mercator by the server. Requires PostGIS. |
+| `crm_lead_geo` | GPS tracks on CRM opportunities: a Tracks tab on the opportunity form, a map of the opportunity's tracks, and a GPS Tracks menu under CRM › Reporting. |
+| `project_task_geo` | GPS tracks on project tasks: a Tracks tab on the task form, a map of the task's tracks, and a GPS Tracks menu under Project › Reporting. |
+
 ### Interface
 
 | Module | Description |

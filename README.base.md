@@ -92,6 +92,14 @@ packages the modules need are listed in `requirements.txt`.
 | `event_raffle` | Prize draws for an event on an animated 3D wheel: registrations, contacts or typed-in guests take part, each draw reveals a winner and keeps a history on the event. |
 | `event_raffle_survey` | Lets the completed respondents of a survey enter an event raffle instead of the registrations, each person once, optionally filtered on required answers. |
 
+### Geospatial
+
+| Module | Description |
+|---|---|
+| `geo_track` | GPS tracks stored as PostGIS lines (one per piece between pause and resume) with a map view; written in longitude/latitude and projected to Web Mercator by the server. Requires PostGIS. |
+| `crm_lead_geo` | GPS tracks on CRM opportunities: a Tracks tab on the opportunity form, a map of the opportunity's tracks, and a GPS Tracks menu under CRM › Reporting. |
+| `project_task_geo` | GPS tracks on project tasks: a Tracks tab on the task form, a map of the task's tracks, and a GPS Tracks menu under Project › Reporting. |
+
 ### Interface
 
 | Module | Description |
@@ -200,6 +208,14 @@ besoin sont listés dans `requirements.txt`.
 | `erplibre_event_table` | Place les participants d'un événement à des tables tournantes sur plusieurs rondes : combinaisons de placement évaluées, plan de salle interactif, cartes et feuilles de table imprimées ou courriel à chaque participant. |
 | `event_raffle` | Tirages de prix pour un événement sur une roue 3D animée : inscrits, contacts ou invités saisis participent, chaque tirage révèle un gagnant et garde l'historique sur l'événement. |
 | `event_raffle_survey` | Fait entrer dans le tirage d'un événement les répondants ayant terminé un sondage, à la place des inscrits, chaque personne une seule fois, avec un filtre optionnel sur des réponses exigées. |
+
+### Géospatial
+
+| Module | Description |
+|---|---|
+| `geo_track` | Traces GPS enregistrées comme lignes PostGIS (une par morceau entre pause et reprise) avec une vue carte ; écrites en longitude/latitude et projetées en Web Mercator par le serveur. Exige PostGIS. |
+| `crm_lead_geo` | Traces GPS sur les opportunités du CRM : onglet Traces du formulaire d'opportunité, carte des traces de l'opportunité, et menu Traces GPS sous CRM › Analyse. |
+| `project_task_geo` | Traces GPS sur les tâches de projet : onglet Traces du formulaire de tâche, carte des traces de la tâche, et menu Traces GPS sous Projet › Analyse. |
 
 ### Interface
 

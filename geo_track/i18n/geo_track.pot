@@ -1,0 +1,212 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* geo_track
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-13 23:55+0000\n"
+"PO-Revision-Date: 2026-12-13 23:55+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: geo_track
+#. odoo-python
+#: code:addons/geo_track/models/geo_track.py:0
+msgid ""
+"A track position must be 2 or 3 numbers: longitude, latitude, optional "
+"altitude."
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.constraint,message:geo_track.constraint_geo_track_client_uuid_uniq
+msgid "A track with this client id already exists."
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__client_uuid
+msgid "Client id"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__distance_km
+msgid "Distance (km)"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__distance_m
+msgid "Distance (m)"
+msgstr ""
+
+#. module: geo_track
+#. odoo-python
+#: code:addons/geo_track/models/geo_track.py:0
+msgid "Each line of a track needs at least 2 positions."
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__elapsed_hours
+msgid "Elapsed time"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__elapsed_s
+msgid "Elapsed time (s)"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__ended_at
+msgid "Ended at"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.actions.act_window,name:geo_track.action_geo_track
+msgid "GPS Tracks"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model,name:geo_track.model_geo_track
+msgid "GPS track"
+msgstr ""
+
+#. module: geo_track
+#: model:geoengine.vector.layer,name:geo_track.geo_track_vector_layer_lines
+msgid "GPS tracks"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__geometry
+msgid "Geometry"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__geometry_lonlat
+msgid "Geometry (GeoJSON, WGS 84)"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__id
+msgid "ID"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,help:geo_track.field_geo_track__client_uuid
+msgid ""
+"Id of the track in the app that sent it; makes a resend update the same "
+"record."
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: geo_track
+#. odoo-python
+#: code:addons/geo_track/models/geo_track.py:0
+msgid "Latitude %(lat)s is outside what Web Mercator can hold (±%(max)s)."
+msgstr ""
+
+#. module: geo_track
+#. odoo-python
+#: code:addons/geo_track/models/geo_track.py:0
+msgid "Longitude %(lon)s is outside [-180, 180]."
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__moving_hours
+msgid "Moving time"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__moving_s
+msgid "Moving time (s)"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__name
+msgid "Name"
+msgstr ""
+
+#. module: geo_track
+#: model:geoengine.raster.layer,name:geo_track.geo_track_raster_layer_osm
+msgid "OpenStreetMap"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__point_count
+msgid "Points"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,help:geo_track.field_geo_track__point_count
+msgid "Points recorded, before simplification."
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__simplify_m
+msgid "Simplification (m)"
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,field_description:geo_track.field_geo_track__started_at
+msgid "Started at"
+msgstr ""
+
+#. module: geo_track
+#. odoo-python
+#: code:addons/geo_track/models/geo_track.py:0
+msgid "The track geometry has no list of coordinates."
+msgstr ""
+
+#. module: geo_track
+#. odoo-python
+#: code:addons/geo_track/models/geo_track.py:0
+msgid "The track geometry is not valid JSON."
+msgstr ""
+
+#. module: geo_track
+#. odoo-python
+#: code:addons/geo_track/models/geo_track.py:0
+msgid "The track geometry must be a GeoJSON MultiLineString."
+msgstr ""
+
+#. module: geo_track
+#: model:ir.model.fields,help:geo_track.field_geo_track__simplify_m
+msgid "Tolerance used to simplify the track before sending it; 0 = none."
+msgstr ""
+
+#. module: geo_track
+#: model_terms:ir.ui.view,arch_db:geo_track.geo_track_view_form
+msgid "Track name"
+msgstr ""
+
+#. module: geo_track
+#: model_terms:ir.ui.view,arch_db:geo_track.geo_track_view_geoengine
+msgid "km"
+msgstr ""

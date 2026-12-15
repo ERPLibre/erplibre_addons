@@ -1,0 +1,43 @@
+<!---------------------------->
+<!-- multilingual suffix: en, fr -->
+<!-- no suffix: en -->
+<!---------------------------->
+
+<!-- [en] -->
+
+# GPS Tracks on Opportunities
+
+Links GPS tracks (`geo.track`, module `geo_track`) to CRM leads and
+opportunities. A track may belong to several opportunities, and to a task
+through `project_task_geo`: the link is a many-to-many, `crm.lead.geo_track_ids`
+on one side and `geo.track.lead_ids` on the other.
+
+- **Tracks** tab on the opportunity form, shown once the opportunity holds a
+  track: name, distance, duration and start of each track.
+- **View on map** button in that tab: the GPS Tracks map restricted to the
+  tracks of the opportunity.
+- **CRM › Reporting › GPS Tracks** menu: every track, map first.
+
+Merging opportunities gathers their tracks on the one that remains. A track
+linked to an opportunity, even an archived one, is not an orphan:
+`geo.track.unlink_orphans()` keeps it.
+
+<!-- [fr] -->
+
+# Traces GPS sur les opportunités
+
+Lie des traces GPS (`geo.track`, module `geo_track`) aux pistes et
+opportunités du CRM. Une trace peut appartenir à plusieurs opportunités, et
+à une tâche par `project_task_geo` : le lien est un plusieurs-à-plusieurs,
+`crm.lead.geo_track_ids` d'un côté et `geo.track.lead_ids` de l'autre.
+
+- Onglet **Traces** du formulaire d'opportunité, affiché dès que
+  l'opportunité porte une trace : nom, distance, durée et début de chaque
+  trace.
+- Bouton **Voir sur la carte** dans cet onglet : la carte des traces GPS
+  restreinte aux traces de l'opportunité.
+- Menu **CRM › Analyse › Traces GPS** : toutes les traces, carte en premier.
+
+La fusion d'opportunités réunit leurs traces sur celle qui reste. Une trace
+liée à une opportunité, même archivée, n'est pas orpheline :
+`geo.track.unlink_orphans()` la garde.
