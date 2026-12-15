@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="crm_lead_view_form_mobile_sync" model="ir.ui.view">
+        <field name="name">crm.lead.form.mobile.sync</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <!-- Rows are written by the app through mobile_trace only. -->
+                <page
+                    name="mobile_sync"
+                    string="Mobile sync"
+                    invisible="not mobile_sync_link_ids"
+                >
+                    <field name="mobile_sync_link_ids" nolabel="1">
+                        <list create="0" edit="0" delete="0">
+                            <field name="user_id" />
+                            <field name="device_id" />
+                            <field name="app_version" />
+                            <field name="first_sync" />
+                            <field name="last_sync" />
+                            <field name="last_event" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
