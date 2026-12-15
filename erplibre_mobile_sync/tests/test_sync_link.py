@@ -195,11 +195,27 @@ class TestSyncLink(PairingCommon):
             .with_user(self.user_b)
             .search([])
         )
+        # The trace filled the shared cache in sudo: each read below goes
+        # through the rules.
+        self.env.invalidate_all()
+        self.assertEqual(
+            self.env["erplibre.mobile.sync.link.event"]
+            .with_user(self.user_a)
+            .search([])
+            .mapped("event"),
+            ["send"],
+        )
         self.assertEqual(len(self._links(self.admin)), 1)
         with self.assertRaises(AccessError):
             self._links(self.user_a).write({"client_uuid": "example-0002"})
         with self.assertRaises(AccessError):
             self._links(self.user_a).unlink()
+        # The administrator reads and deletes the rows of every user.
+        events = self.env["erplibre.mobile.sync.link.event"]
+        events.with_user(self.admin).search([]).unlink()
+        self.assertFalse(events.sudo().search([]))
+        self._links(self.admin).unlink()
+        self.assertFalse(self._links())
 
     def test_portal_user_records_nothing(self):
         self.assertEqual(
