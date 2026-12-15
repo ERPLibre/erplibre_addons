@@ -11,8 +11,9 @@ Installé automatiquement avec `erplibre_mobile_sync` et `project`.
   téléphone, version de l'appli, première et dernière synchro, dernier
   échange. Seule l'appli écrit les lignes, par `mobile_trace`.
 - **Qui voit quelles lignes** : un utilisateur voit ses propres lignes ; un
-  gestionnaire de projet voit toutes les lignes de toutes les tâches ; un
-  administrateur voit toutes les lignes.
+  gestionnaire de projet voit les lignes des tâches qu'il peut lire, jamais
+  celles d'une tâche d'une autre société ou de la tâche privée d'un autre
+  utilisateur ; un administrateur voit toutes les lignes.
 - L'appli signe la description d'une tâche qu'elle crée d'un paragraphe
   caché, `<p class="d-none"><small>erplibre-mobile:<uuid></small></p>`,
   invisible dans Odoo web et conservé en base. Le tour

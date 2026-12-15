@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 from lxml import etree
 
+from odoo.exceptions import AccessError
 from odoo.tests import tagged
 
 from odoo.addons.erplibre_mobile_pairing.tests.common import PairingCommon
@@ -75,13 +76,15 @@ class TestCrmLeadMobileSync(PairingCommon):
             ["example-0001"],
         )
 
-    def test_sale_manager_sees_all_lead_links(self):
+    def test_sale_manager_sees_links_of_readable_lead(self):
         self._trace(self.user_a)
         self._trace(self.user_b, "example-0002")
         # All envs of the transaction share the field cache: each with_user
         # read starts empty.
         self.env.invalidate_all()
-        self.assertEqual(len(self.lead.with_user(self.manager).mobile_sync_link_ids), 2)
+        links = self.lead.with_user(self.manager).mobile_sync_link_ids
+        self.assertEqual(len(links), 2)
+        self.assertTrue(links.event_ids)
         # Else user_b's read returns the manager's 2 cached ids.
         self.env.invalidate_all()
         self.assertEqual(
@@ -105,6 +108,52 @@ class TestCrmLeadMobileSync(PairingCommon):
             .with_user(self.manager)
             .search([("id", "=", other.id)])
         )
+
+    def test_sale_manager_sees_links_of_lost_lead(self):
+        self._trace(self.user_a)
+        self.lead.action_set_lost()
+        self.env.invalidate_all()
+        self.assertFalse(self.lead.active)
+        self.assertEqual(
+            len(
+                self.env["erplibre.mobile.sync.link"].with_user(self.manager).search([])
+            ),
+            1,
+        )
+
+    def test_manager_of_other_company_sees_no_lead_link(self):
+        self.lead.company_id = self.env.company
+        self._trace(self.user_a)
+        other = self.env["res.company"].create({"name": "Example company B"})
+        manager = (
+            self.env["res.users"]
+            .with_context(no_reset_password=True)
+            .create(
+                {
+                    "name": "Other Manager",
+                    "login": "sync_manager_b@example.org",
+                    "email": "sync_manager_b@example.org",
+                    "company_id": other.id,
+                    "company_ids": [(6, 0, other.ids)],
+                    "groups_id": [
+                        (6, 0, [self.env.ref("sales_team.group_sale_manager").id])
+                    ],
+                }
+            )
+        )
+        self.env.invalidate_all()
+        self.assertFalse(self.lead.with_user(manager).has_access("read"))
+        links = self.env["erplibre.mobile.sync.link"].sudo().search([])
+        self.assertEqual(len(links), 1)
+        self.env.invalidate_all()
+        model = self.env["erplibre.mobile.sync.link"].with_user(manager)
+        self.assertFalse(model.search_read([], ["user_id", "res_id", "client_uuid"]))
+        self.assertFalse(
+            self.env["erplibre.mobile.sync.link.event"].with_user(manager).search([])
+        )
+        self.assertFalse(links.with_user(manager).has_access("read"))
+        with self.assertRaises(AccessError):
+            links.with_user(manager).read(["client_uuid"])
 
     def test_form_has_readonly_tab(self):
         arch = etree.fromstring(self.env["crm.lead"].get_view(view_type="form")["arch"])

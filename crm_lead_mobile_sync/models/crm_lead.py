@@ -6,8 +6,9 @@ from odoo import fields, models
 class CrmLead(models.Model):
     _inherit = "crm.lead"
 
-    # Read through the rules of erplibre.mobile.sync.link: a user lists their
-    # own rows, a sales manager and an administrator every row of the lead.
+    # Read through the access of erplibre.mobile.sync.link: a user lists
+    # their own rows, a sales manager every row of a lead they can read, an
+    # administrator every row.
     mobile_sync_link_ids = fields.One2many(
         "erplibre.mobile.sync.link",
         "res_id",

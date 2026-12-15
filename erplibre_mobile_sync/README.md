@@ -25,7 +25,10 @@ module the app syncs the same way and nothing is traced.
   updates an existing row only. The phone is credited only when it is an
   active device of the caller; a date in the future counts as now.
 - **Rights**: a user reads their own rows and exchanges, read only; an
-  administrator reads and deletes every one. Nobody writes them by hand.
+  administrator reads and deletes every one. Nobody writes them by hand. A
+  bridge may open the rows of its model to a group of managers, who then
+  see only the rows of the records they can read: the search and the access
+  check of the table test the record each row names, in SQL.
 - **Settings › Users & Companies › Mobile sync links** (administrators):
   every row, each with its exchanges.
 - The bridges `project_task_mobile_sync` and `crm_lead_mobile_sync` show a

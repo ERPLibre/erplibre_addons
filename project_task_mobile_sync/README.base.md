@@ -15,7 +15,9 @@ automatically with `erplibre_mobile_sync` and `project`.
   sees a row of the task: user, phone, app version, first and last sync,
   last exchange. Rows are written by the app only, through `mobile_trace`.
 - **Who sees which rows**: a user sees their own rows; a project manager
-  sees every row of every task; an administrator sees every row.
+  sees the rows of the tasks they can read, never those of another
+  company's task or of another user's private task; an administrator sees
+  every row.
 - The app signs the description of a task it creates with a hidden
   paragraph, `<p class="d-none"><small>erplibre-mobile:<uuid></small></p>`,
   invisible in Odoo web and kept in the database. The tour
@@ -36,8 +38,9 @@ Installé automatiquement avec `erplibre_mobile_sync` et `project`.
   téléphone, version de l'appli, première et dernière synchro, dernier
   échange. Seule l'appli écrit les lignes, par `mobile_trace`.
 - **Qui voit quelles lignes** : un utilisateur voit ses propres lignes ; un
-  gestionnaire de projet voit toutes les lignes de toutes les tâches ; un
-  administrateur voit toutes les lignes.
+  gestionnaire de projet voit les lignes des tâches qu'il peut lire, jamais
+  celles d'une tâche d'une autre société ou de la tâche privée d'un autre
+  utilisateur ; un administrateur voit toutes les lignes.
 - L'appli signe la description d'une tâche qu'elle crée d'un paragraphe
   caché, `<p class="d-none"><small>erplibre-mobile:<uuid></small></p>`,
   invisible dans Odoo web et conservé en base. Le tour

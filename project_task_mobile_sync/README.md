@@ -10,7 +10,9 @@ automatically with `erplibre_mobile_sync` and `project`.
   sees a row of the task: user, phone, app version, first and last sync,
   last exchange. Rows are written by the app only, through `mobile_trace`.
 - **Who sees which rows**: a user sees their own rows; a project manager
-  sees every row of every task; an administrator sees every row.
+  sees the rows of the tasks they can read, never those of another
+  company's task or of another user's private task; an administrator sees
+  every row.
 - The app signs the description of a task it creates with a hidden
   paragraph, `<p class="d-none"><small>erplibre-mobile:<uuid></small></p>`,
   invisible in Odoo web and kept in the database. The tour

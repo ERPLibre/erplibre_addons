@@ -3,7 +3,10 @@
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
     <!-- Added to the group rules of erplibre_mobile_sync, which add up: a
-         sales manager reads their own rows and every row of a lead. -->
+         sales manager reads their own rows and the rows of a lead. The
+         model's _search and _check_access then keep only the rows of a
+         lead the manager can read (company, privacy): a rule alone cannot
+         test the access to the record a row names. -->
     <record id="rule_sync_link_sale_manager" model="ir.rule">
         <field name="name">ERPLibre mobile sync link: lead links</field>
         <field

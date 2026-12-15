@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 from lxml import etree, html
 
+from odoo.exceptions import AccessError
 from odoo.tests import HttpCase, tagged
 
 from odoo.addons.erplibre_mobile_pairing.tests.common import PairingCommon
@@ -43,8 +44,9 @@ class TestProjectTaskMobileSync(PairingCommon):
             }
         )
 
-    def _trace(self, user, uuid="example-0001"):
-        """Trace one send of the task by ``user`` under the note ``uuid``."""
+    def _trace(self, user, uuid="example-0001", task=None):
+        """Trace one send of ``task``, the shared task without it, by ``user``
+        under the note ``uuid``."""
         return (
             self.env["erplibre.mobile.sync.link"]
             .with_user(user)
@@ -52,7 +54,7 @@ class TestProjectTaskMobileSync(PairingCommon):
                 [
                     {
                         "model": "project.task",
-                        "res_id": self.task.id,
+                        "res_id": (task or self.task).id,
                         "client_uuid": uuid,
                         "event": "send",
                         "at": "2026-01-02T03:04:05Z",
@@ -79,13 +81,58 @@ class TestProjectTaskMobileSync(PairingCommon):
             ["example-0001"],
         )
 
-    def test_project_manager_sees_all_task_links(self):
+    def _manager(self, login, company):
+        """Create a project manager who works in ``company`` only."""
+        return (
+            self.env["res.users"]
+            .with_context(no_reset_password=True)
+            .create(
+                {
+                    "name": "Other Manager",
+                    "login": login,
+                    "email": login,
+                    "company_id": company.id,
+                    "company_ids": [(6, 0, company.ids)],
+                    "groups_id": [
+                        (6, 0, [self.env.ref("project.group_project_manager").id])
+                    ],
+                }
+            )
+        )
+
+    def _assert_hidden_from(self, user, links):
+        """Assert that ``user`` neither finds nor reads ``links`` and their
+        exchanges, whatever the call."""
+        self.env.invalidate_all()
+        model = self.env["erplibre.mobile.sync.link"].with_user(user)
+        self.assertFalse(model.search([("id", "in", links.ids)]))
+        self.assertFalse(model.search_read([], ["user_id", "res_id", "client_uuid"]))
+        self.assertFalse(
+            self.env["erplibre.mobile.sync.link.event"].with_user(user).search([])
+        )
+        for link in links.with_user(user):
+            self.assertFalse(link.has_access("read"))
+            with self.assertRaises(AccessError):
+                link.read(["client_uuid"])
+
+    def test_project_manager_sees_links_of_readable_task(self):
         self._trace(self.user_a)
         self._trace(self.user_b, "example-0002")
         # All envs of the transaction share the field cache: each with_user
         # read starts empty.
         self.env.invalidate_all()
-        self.assertEqual(len(self.task.with_user(self.manager).mobile_sync_link_ids), 2)
+        links = self.task.with_user(self.manager).mobile_sync_link_ids
+        self.assertEqual(len(links), 2)
+        self.assertTrue(links.event_ids)
+        self.env.invalidate_all()
+        self.assertEqual(
+            len(
+                self.env["erplibre.mobile.sync.link.event"]
+                .with_user(self.manager)
+                .search([])
+            ),
+            2,
+        )
         # Else user_b's read returns the manager's 2 cached ids.
         self.env.invalidate_all()
         self.assertEqual(
@@ -108,6 +155,34 @@ class TestProjectTaskMobileSync(PairingCommon):
             self.env["erplibre.mobile.sync.link"]
             .with_user(self.manager)
             .search([("id", "=", other.id)])
+        )
+
+    def test_manager_of_other_company_sees_no_task_link(self):
+        self.project.company_id = self.env.company
+        self._trace(self.user_a)
+        other = self.env["res.company"].create({"name": "Example company B"})
+        manager = self._manager("sync_manager_b@example.org", other)
+        self.env.invalidate_all()
+        self.assertFalse(self.task.with_user(manager).has_access("read"))
+        self._assert_hidden_from(
+            manager, self.env["erplibre.mobile.sync.link"].sudo().search([])
+        )
+
+    def test_manager_sees_no_link_of_private_task_he_cannot_read(self):
+        private = self.env["project.task"].create(
+            {"name": "Example private task", "user_ids": [(6, 0, self.user_a.ids)]}
+        )
+        self.assertEqual(self._trace(self.user_a, task=private), 1)
+        self.env.invalidate_all()
+        self.assertFalse(private.with_user(self.manager).has_access("read"))
+        self._assert_hidden_from(
+            self.manager, self.env["erplibre.mobile.sync.link"].sudo().search([])
+        )
+        # The owner still reads the row of their private task.
+        self.env.invalidate_all()
+        self.assertEqual(
+            private.with_user(self.user_a).mobile_sync_link_ids.mapped("client_uuid"),
+            ["example-0001"],
         )
 
     def test_form_has_readonly_tab(self):

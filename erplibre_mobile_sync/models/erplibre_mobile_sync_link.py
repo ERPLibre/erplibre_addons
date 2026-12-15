@@ -1,10 +1,12 @@
 # © 2026 TechnoLibre (http://www.technolibre.ca)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+import functools
 import re
 
 from psycopg2 import IntegrityError
 
 from odoo import api, fields, models
+from odoo.osv import expression
 
 EVENTS = [("send", "Sent"), ("receive", "Received"), ("delete", "Deleted")]
 LOG_LIMIT = 20
@@ -21,6 +23,10 @@ class ErplibreMobileSyncLink(models.Model):
     ``LOG_LIMIT`` newest exchanges. The sync itself never reads it. Rows are
     written in sudo by ``mobile_trace`` only; users read their own rows,
     administrators read and delete every row.
+
+    The row of another user also passes ``_visible_domain``: a user who is
+    not an administrator sees it only when they can read the record it
+    names, whatever the record rules of this model grant.
     """
 
     _name = "erplibre.mobile.sync.link"
@@ -63,6 +69,66 @@ class ErplibreMobileSyncLink(models.Model):
             "This note is already linked to this record for this user.",
         )
     ]
+
+    @api.model
+    def _shared_record_models(self):
+        """Return the models whose rows a user may read beyond their own.
+
+        Empty here: a bridge that grants a group the rows of its model, by a
+        record rule, adds that model. Rows of any other model stay limited to
+        their own user, whatever a rule grants.
+        """
+        return []
+
+    @api.model
+    def _visible_domain(self):
+        """Return the domain of the rows the current user may see.
+
+        Their own rows, plus the rows of a model of ``_shared_record_models``
+        whose record the current user reads: the right side is the query of
+        that model's ``_search``, which applies its record rules (company,
+        private tasks...) as a SQL subquery. Archived records count, the
+        rules deciding alone. A model the user has no read access to adds
+        nothing, its ``_search`` raising instead.
+        """
+        domain = [("user_id", "=", self.env.uid)]
+        for model in self._shared_record_models():
+            records = self.env[model].with_context(active_test=False)
+            if not records.has_access("read"):
+                continue
+            readable = records._search([])
+            domain = expression.OR(
+                [domain, [("res_model", "=", model), ("res_id", "in", readable)]]
+            )
+        return domain
+
+    @api.model
+    def _search(self, domain, offset=0, limit=None, order=None):
+        """Restrict every search of a non-administrator to ``_visible_domain``.
+
+        Covers ``search``, ``search_read``, ``read_group``, a One2many read
+        and the fetch of named ids, which all build their query here.
+        """
+        if not self.env.is_system():
+            domain = expression.AND([domain, self._visible_domain()])
+        return super()._search(domain, offset=offset, limit=limit, order=order)
+
+    def _check_access(self, operation):
+        """Refuse, beyond the record rules, the rows ``_search`` hides.
+
+        ``check_access`` and ``has_access`` on named rows test the rules in
+        sudo, without ``_search``: the rows of ``self`` that a search by id
+        does not return are forbidden here.
+        """
+        result = super()._check_access(operation)
+        if result or not any(self._ids) or self.env.is_system():
+            return result
+        forbidden = self - self.search([("id", "in", self.ids)])
+        if forbidden:
+            return forbidden, functools.partial(
+                self.env["ir.rule"]._make_access_error, operation, forbidden
+            )
+        return None
 
     @api.model
     def mobile_trace(self, entries, device_uuid=None, app_version=None):
@@ -222,7 +288,8 @@ class ErplibreMobileSyncLinkEvent(models.Model):
     """One exchange of a sync link: what, when, from which phone and version.
 
     Written in sudo by ``mobile_trace`` only, which keeps the ``LOG_LIMIT``
-    newest of each link. A user reads the exchanges of their own links.
+    newest of each link. A user reads the exchanges of their own links; any
+    other exchange is visible exactly when its link is.
     """
 
     _name = "erplibre.mobile.sync.link.event"
@@ -242,3 +309,28 @@ class ErplibreMobileSyncLinkEvent(models.Model):
         "erplibre.mobile.device", "Phone", ondelete="set null", readonly=True
     )
     app_version = fields.Char("App version", readonly=True)
+
+    @api.model
+    def _search(self, domain, offset=0, limit=None, order=None):
+        """Restrict every search of a non-administrator to visible links.
+
+        The link side is the query of the link's own ``_search``, its record
+        rules and ``_visible_domain`` included. The record rules of this
+        model are evaluated in sudo and cannot reach it.
+        """
+        if not self.env.is_system():
+            links = self.env["erplibre.mobile.sync.link"]._search([])
+            domain = expression.AND([domain, [("link_id", "in", links)]])
+        return super()._search(domain, offset=offset, limit=limit, order=order)
+
+    def _check_access(self, operation):
+        """Refuse, beyond the record rules, the exchanges ``_search`` hides."""
+        result = super()._check_access(operation)
+        if result or not any(self._ids) or self.env.is_system():
+            return result
+        forbidden = self - self.search([("id", "in", self.ids)])
+        if forbidden:
+            return forbidden, functools.partial(
+                self.env["ir.rule"]._make_access_error, operation, forbidden
+            )
+        return None

@@ -30,7 +30,10 @@ module the app syncs the same way and nothing is traced.
   updates an existing row only. The phone is credited only when it is an
   active device of the caller; a date in the future counts as now.
 - **Rights**: a user reads their own rows and exchanges, read only; an
-  administrator reads and deletes every one. Nobody writes them by hand.
+  administrator reads and deletes every one. Nobody writes them by hand. A
+  bridge may open the rows of its model to a group of managers, who then
+  see only the rows of the records they can read: the search and the access
+  check of the table test the record each row names, in SQL.
 - **Settings › Users & Companies › Mobile sync links** (administrators):
   every row, each with its exchanges.
 - The bridges `project_task_mobile_sync` and `crm_lead_mobile_sync` show a
@@ -68,7 +71,11 @@ sans ce module l'appli synchronise de la même façon et rien n'est tracé.
   l'appelant ; une date dans le futur compte pour maintenant.
 - **Droits** : un utilisateur lit ses propres lignes et leurs échanges, en
   lecture seule ; un administrateur les lit et les supprime toutes.
-  Personne ne les écrit à la main.
+  Personne ne les écrit à la main. Un pont peut ouvrir les lignes de son
+  modèle à un groupe de gestionnaires, qui ne voient alors que les lignes
+  des enregistrements qu'ils peuvent lire : la recherche et le contrôle
+  d'accès de la table testent l'enregistrement que nomme chaque ligne, en
+  SQL.
 - **Paramètres › Utilisateurs et sociétés › Liens de synchro mobile**
   (administrateurs) : toutes les lignes, chacune avec ses échanges.
 - Les ponts `project_task_mobile_sync` et `crm_lead_mobile_sync` affichent

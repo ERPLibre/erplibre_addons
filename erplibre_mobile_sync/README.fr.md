@@ -30,7 +30,11 @@ sans ce module l'appli synchronise de la même façon et rien n'est tracé.
   l'appelant ; une date dans le futur compte pour maintenant.
 - **Droits** : un utilisateur lit ses propres lignes et leurs échanges, en
   lecture seule ; un administrateur les lit et les supprime toutes.
-  Personne ne les écrit à la main.
+  Personne ne les écrit à la main. Un pont peut ouvrir les lignes de son
+  modèle à un groupe de gestionnaires, qui ne voient alors que les lignes
+  des enregistrements qu'ils peuvent lire : la recherche et le contrôle
+  d'accès de la table testent l'enregistrement que nomme chaque ligne, en
+  SQL.
 - **Paramètres › Utilisateurs et sociétés › Liens de synchro mobile**
   (administrateurs) : toutes les lignes, chacune avec ses échanges.
 - Les ponts `project_task_mobile_sync` et `crm_lead_mobile_sync` affichent

@@ -3,7 +3,10 @@
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
     <!-- Added to the group rules of erplibre_mobile_sync, which add up: a
-         project manager reads their own rows and every row of a task. -->
+         project manager reads their own rows and the rows of a task. The
+         model's _search and _check_access then keep only the rows of a
+         task the manager can read (company, privacy): a rule alone cannot
+         test the access to the record a row names. -->
     <record id="rule_sync_link_project_manager" model="ir.rule">
         <field name="name">ERPLibre mobile sync link: task links</field>
         <field

@@ -16,7 +16,8 @@ Installed automatically with `erplibre_mobile_sync` and `crm`.
   last sync, last exchange. Rows are written by the app only, through
   `mobile_trace`.
 - **Who sees which rows**: a user sees their own rows; a sales manager sees
-  every row of every opportunity; an administrator sees every row.
+  the rows of the opportunities they can read, never those of another
+  company's opportunity; an administrator sees every row.
 
 <!-- [fr] -->
 
@@ -31,5 +32,6 @@ Installé automatiquement avec `erplibre_mobile_sync` et `crm`.
   téléphone, version de l'appli, première et dernière synchro, dernier
   échange. Seule l'appli écrit les lignes, par `mobile_trace`.
 - **Qui voit quelles lignes** : un utilisateur voit ses propres lignes ; un
-  gestionnaire des ventes voit toutes les lignes de toutes les opportunités ;
-  un administrateur voit toutes les lignes.
+  gestionnaire des ventes voit les lignes des opportunités qu'il peut lire,
+  jamais celles d'une opportunité d'une autre société ; un administrateur
+  voit toutes les lignes.
