@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <!-- The one record every user opens: its figures are computed per reader. -->
+    <record id="mobile_dashboard" model="erplibre.mobile.dashboard">
+        <field name="name">Dashboard</field>
+    </record>
+</odoo>

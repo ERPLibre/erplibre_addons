@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 07:14+0000\n"
+"POT-Creation-Date: 2026-12-16 23:08+0000\n"
 "PO-Revision-Date: 2026-12-05 08:16+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -70,6 +70,11 @@ msgid "Active"
 msgstr "Actif"
 
 #. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_dashboard__active_device_count
+msgid "Active phones"
+msgstr "Téléphones actifs"
+
+#. module: erplibre_mobile_pairing
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__app_version
 msgid "App Version"
 msgstr "Version de l’application"
@@ -107,6 +112,11 @@ msgid "Config Settings"
 msgstr "Paramètres de configuration"
 
 #. module: erplibre_mobile_pairing
+#: model:ir.ui.menu,name:erplibre_mobile_pairing.menu_erplibre_mobile_config
+msgid "Configuration"
+msgstr "Configuration"
+
+#. module: erplibre_mobile_pairing
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__confirmed_at
 msgid "Confirmed At"
 msgstr "Confirmé le"
@@ -117,6 +127,7 @@ msgid "Counter"
 msgstr "Compteur"
 
 #. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_dashboard__create_uid
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__create_uid
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__create_uid
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_attempt__create_uid
@@ -125,12 +136,20 @@ msgid "Created by"
 msgstr "Créé par"
 
 #. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_dashboard__create_date
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__create_date
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__create_date
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_attempt__create_date
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_wizard__create_date
 msgid "Created on"
 msgstr "Créé le"
+
+#. module: erplibre_mobile_pairing
+#: model:erplibre.mobile.dashboard,name:erplibre_mobile_pairing.mobile_dashboard
+#: model:ir.actions.act_window,name:erplibre_mobile_pairing.action_erplibre_mobile_dashboard
+#: model:ir.ui.menu,name:erplibre_mobile_pairing.menu_erplibre_mobile_dashboard
+msgid "Dashboard"
+msgstr "Tableau de bord"
 
 #. module: erplibre_mobile_pairing
 #: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.res_config_settings_view_form
@@ -197,6 +216,7 @@ msgid "Device keys"
 msgstr "Clés des appareils"
 
 #. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_dashboard__display_name
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__display_name
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__display_name
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_attempt__display_name
@@ -212,9 +232,15 @@ msgid "Done"
 msgstr "Terminé"
 
 #. module: erplibre_mobile_pairing
+#: model:ir.ui.menu,name:erplibre_mobile_pairing.menu_erplibre_mobile_root
 #: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.res_config_settings_view_form
 msgid "ERPLibre Mobile"
 msgstr "ERPLibre Mobile"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model,name:erplibre_mobile_pairing.model_erplibre_mobile_dashboard
+msgid "ERPLibre mobile dashboard"
+msgstr "Tableau de bord mobile ERPLibre"
 
 #. module: erplibre_mobile_pairing
 #: model:ir.model,name:erplibre_mobile_pairing.model_erplibre_mobile_device
@@ -259,6 +285,21 @@ msgid "Email Hash"
 msgstr "Empreinte du courriel"
 
 #. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_erplibre_mobile_dashboard__pairing_failure_count
+msgid ""
+"Failed requests on the pairing routes, as counted by their rate limit, over "
+"the last 24 hours."
+msgstr ""
+"Requêtes en échec sur les routes d’appairage, comptées par leur limitation, "
+"au cours des dernières 24 heures."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_erplibre_mobile_dashboard__device_ids
+msgid "For each user, the active phone that synchronized last."
+msgstr ""
+"Pour chaque utilisateur, le téléphone actif qui s’est synchronisé en dernier."
+
+#. module: erplibre_mobile_pairing
 #: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_device_view_search
 msgid "Group By"
 msgstr "Regrouper par"
@@ -274,6 +315,7 @@ msgid "Hardware Hash"
 msgstr "Empreinte du matériel"
 
 #. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_dashboard__id
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__id
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__id
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_attempt__id
@@ -314,6 +356,7 @@ msgid "Last Activity"
 msgstr "Dernière activité"
 
 #. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_dashboard__write_uid
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__write_uid
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__write_uid
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_attempt__write_uid
@@ -322,6 +365,7 @@ msgid "Last Updated by"
 msgstr "Dernière mise à jour par"
 
 #. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_dashboard__write_date
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__write_date
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__write_date
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_pairing_attempt__write_date
@@ -330,10 +374,30 @@ msgid "Last Updated on"
 msgstr "Dernière mise à jour le"
 
 #. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_dashboard__last_activity
+msgid "Last sync"
+msgstr "Dernière synchro"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_dashboard__device_ids
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_dashboard_view_form
+msgid "Last sync per user"
+msgstr "Dernière synchro par utilisateur"
+
+#. module: erplibre_mobile_pairing
 #: model:ir.model.fields,help:erplibre_mobile_pairing.field_erplibre_mobile_device__confirmed_at
 msgid "Last time the user proved their identity for this device."
 msgstr ""
 "Dernière fois que l’utilisateur a prouvé son identité pour cet appareil."
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,help:erplibre_mobile_pairing.field_erplibre_mobile_dashboard__last_activity
+msgid ""
+"Latest contact of one of the phones with the server, set at each "
+"synchronization."
+msgstr ""
+"Dernier contact d’un des téléphones avec le serveur, mis à jour à chaque "
+"synchronisation."
 
 #. module: erplibre_mobile_pairing
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_res_users__erplibre_mobile_device_ids
@@ -349,6 +413,7 @@ msgid "Mobile devices"
 msgstr "Appareils mobiles"
 
 #. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_dashboard__name
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__name
 #: model:ir.model.fields.selection,name:erplibre_mobile_pairing.selection__erplibre_mobile_pairing_wizard__state__name
 msgid "Name"
@@ -408,15 +473,35 @@ msgid "Paired At"
 msgstr "Appairé le"
 
 #. module: erplibre_mobile_pairing
+#: model:ir.ui.menu,name:erplibre_mobile_pairing.menu_erplibre_mobile_app_device
+msgid "Paired devices"
+msgstr "Appareils jumelés"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_dashboard__pairing_failure_count
+msgid "Pairing refusals (24 h)"
+msgstr "Refus d’appairage (24 h)"
+
+#. module: erplibre_mobile_pairing
 #: model:ir.model.fields.selection,name:erplibre_mobile_pairing.selection__erplibre_mobile_device__state__pending
 #: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_device_view_search
 msgid "Pending"
 msgstr "En attente"
 
 #. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_dashboard__pending_device_count
+msgid "Pending pairings"
+msgstr "Appairages en attente"
+
+#. module: erplibre_mobile_pairing
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device__phone_model
 msgid "Phone Model"
 msgstr "Modèle du téléphone"
+
+#. module: erplibre_mobile_pairing
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_dashboard_view_form
+msgid "Phones"
+msgstr "Téléphones"
 
 #. module: erplibre_mobile_pairing
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_poll_interval
@@ -503,6 +588,11 @@ msgstr ""
 "révoqué, ce téléphone ne peut plus s’appairer."
 
 #. module: erplibre_mobile_pairing
+#: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_dashboard__revoked_recent_count
+msgid "Revoked in the last 7 days"
+msgstr "Révoqués depuis 7 jours"
+
+#. module: erplibre_mobile_pairing
 #: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_device_revoke_wizard_view_form
 msgid ""
 "Revoking deletes this phone's API key and refuses every renewal, even with "
@@ -555,6 +645,12 @@ msgid ""
 msgstr ""
 "Serveur qui avertit les téléphones d’un utilisateur que ses données ont "
 "changé; vide, il désactive le signal"
+
+#. module: erplibre_mobile_pairing
+#: model:ir.actions.act_window,name:erplibre_mobile_pairing.action_erplibre_mobile_settings
+#: model:ir.ui.menu,name:erplibre_mobile_pairing.menu_erplibre_mobile_settings
+msgid "Settings"
+msgstr "Paramètres"
 
 #. module: erplibre_mobile_pairing
 #: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.erplibre_mobile_pairing_wizard_view_form
