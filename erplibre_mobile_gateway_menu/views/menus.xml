@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Moves the gateway's top-level menu under the application root.
+         A record, not a menuitem: a menuitem without a name renames the
+         menu after its xml id. The record writes parent and sequence only,
+         so the gateway's own groups keep hiding the menu from users who
+         cannot send. Updating erplibre_mobile_gateway puts the menu back on
+         top, then Odoo updates this installed dependent, which moves it
+         again; uninstall_hook puts it back on top when this module goes. -->
+    <record id="erplibre_mobile_gateway.menu_erplibre_sms_root" model="ir.ui.menu">
+        <field
+            name="parent_id"
+            ref="erplibre_mobile_pairing.menu_erplibre_mobile_root"
+        />
+        <field name="sequence">50</field>
+    </record>
+</odoo>
