@@ -1,0 +1,116 @@
+# © 2026 TechnoLibre (http://www.technolibre.ca)
+# License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+from datetime import datetime, timedelta
+
+from odoo import fields
+from odoo.tests import freeze_time, tagged
+from odoo.tests.common import TransactionCase, new_test_user
+
+PREFIX = "erplibre_mobile_geo_track."
+
+
+@tagged("post_install", "-at_install")
+class TestMobileGeoTrack(TransactionCase):
+    """The GPS tracks in the ERPLibre Mobile application."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.user = new_test_user(
+            cls.env,
+            login="geo_mobile_user@example.org",
+            groups="base.group_user",
+            tz="America/Toronto",
+        )
+        cls.other = new_test_user(
+            cls.env, login="geo_mobile_other@example.org", groups="base.group_user"
+        )
+        cls.admin = cls.env.ref("base.user_admin")
+        cls.dash = cls.env.ref("erplibre_mobile_pairing.mobile_dashboard")
+
+    def _track(self, user, started_at, distance_m):
+        """Create, as ``user``, a track started at ``started_at``."""
+        return (
+            self.env["geo.track"]
+            .with_user(user)
+            .create(
+                {
+                    "name": "Example track",
+                    "started_at": started_at,
+                    "distance_m": distance_m,
+                }
+            )
+        )
+
+    def test_menu_in_app(self):
+        menu = self.env.ref(PREFIX + "menu_erplibre_mobile_geo_track")
+        self.assertEqual(
+            menu.parent_id,
+            self.env.ref("erplibre_mobile_pairing.menu_erplibre_mobile_root"),
+        )
+        self.assertEqual(menu.action, self.env.ref("geo_track.action_geo_track"))
+        visible = self.env["ir.ui.menu"].with_user(self.user)._visible_menu_ids()
+        self.assertIn(menu.id, visible)
+
+    def test_track_today_counts_local_day(self):
+        with freeze_time("2026-07-15 03:30:00"):
+            # 21:00 in Toronto, today; 23:00 in Toronto, the day before.
+            self._track(self.user, datetime(2026, 7, 15, 1, 0), 2500)
+            self._track(self.user, datetime(2026, 7, 14, 3, 0), 1000)
+            self.env.invalidate_all()
+            dash = self.dash.with_user(self.user)
+            self.assertEqual(dash.track_today_count, 1)
+            self.assertEqual(dash.track_today_km, 2.5)
+
+    def test_track_figures_per_user(self):
+        now = fields.Datetime.now()
+        self._track(self.user, now, 2500)
+        self._track(self.other, now, 4000)
+        self.env.invalidate_all()
+        dash_user = self.dash.with_user(self.user)
+        self.assertEqual(dash_user.track_today_count, 1)
+        self.assertEqual(dash_user.track_today_km, 2.5)
+
+        # Same record and transaction: the administrator counts every track.
+        dash_admin = self.dash.with_user(self.admin)
+        start = dash_admin._today_start_utc()
+        self.assertEqual(
+            dash_admin.track_today_count,
+            self.env["geo.track"].sudo().search_count([("started_at", ">=", start)]),
+        )
+        # And the user, again without invalidation, their own figures.
+        self.assertEqual(dash_user.track_today_count, 1)
+
+    def test_tracks_today_action(self):
+        now = fields.Datetime.now()
+        self._track(self.user, now, 2500)
+        start = self.dash.with_user(self.user)._today_start_utc()
+        self._track(self.user, start - timedelta(hours=1), 1000)
+        self.env.invalidate_all()
+        dash = self.dash.with_user(self.user)
+        action = dash.action_open_tracks_today()
+        self.assertEqual(action["res_model"], "geo.track")
+        self.assertEqual(action["view_mode"].split(",")[0], "geoengine")
+        self.assertEqual(dash.track_today_count, 1)
+        self.assertEqual(
+            self.env["geo.track"].with_user(self.user).search_count(action["domain"]),
+            dash.track_today_count,
+        )
+
+    def test_fr_ca_translations(self):
+        self.env["res.lang"]._activate_lang("fr_CA")
+        self.env["ir.module.module"]._load_module_terms(
+            ["erplibre_mobile_geo_track"], ["fr_CA"]
+        )
+        menu = (
+            self.env["ir.ui.menu"]
+            .with_context(lang="fr_CA")
+            .browse(self.env.ref(PREFIX + "menu_erplibre_mobile_geo_track").id)
+        )
+        self.assertEqual(menu.name, "Traces GPS")
+        dash_fr = self.env["erplibre.mobile.dashboard"].with_context(lang="fr_CA")
+        field = "track_today_count"
+        self.assertEqual(
+            dash_fr.fields_get([field], ["string"])[field]["string"],
+            "Traces aujourd'hui",
+        )
