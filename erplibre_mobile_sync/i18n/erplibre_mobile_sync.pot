@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 17:10+0000\n"
-"PO-Revision-Date: 2026-12-15 17:10+0000\n"
+"POT-Creation-Date: 2026-12-16 23:17+0000\n"
+"PO-Revision-Date: 2026-12-16 23:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -40,12 +40,14 @@ msgstr ""
 
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__date
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_event_view_search
 msgid "Date"
 msgstr ""
 
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields.selection,name:erplibre_mobile_sync.selection__erplibre_mobile_sync_link__last_event__delete
 #: model:ir.model.fields.selection,name:erplibre_mobile_sync.selection__erplibre_mobile_sync_link_event__event__delete
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_event_view_search
 msgid "Deleted"
 msgstr ""
 
@@ -61,6 +63,11 @@ msgid "ERPLibre Mobile Sync declaration check"
 msgstr ""
 
 #. module: erplibre_mobile_sync
+#: model:ir.model,name:erplibre_mobile_sync.model_erplibre_mobile_dashboard
+msgid "ERPLibre mobile dashboard"
+msgstr ""
+
+#. module: erplibre_mobile_sync
 #: model:ir.model,name:erplibre_mobile_sync.model_erplibre_mobile_sync_link_event
 msgid "ERPLibre mobile sync exchange"
 msgstr ""
@@ -72,17 +79,37 @@ msgstr ""
 
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__event
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_event_view_search
 msgid "Exchange"
 msgstr ""
 
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__event_ids
+#: model:ir.ui.menu,name:erplibre_mobile_sync.menu_erplibre_mobile_sync_exchanges
 msgid "Exchanges"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_dashboard__sync_exchange_today_count
+msgid "Exchanges today"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,help:erplibre_mobile_sync.field_erplibre_mobile_dashboard__sync_exchange_today_count
+msgid ""
+"Exchanges traced since midnight, in the user's timezone. Each link keeps its"
+" 20 newest exchanges only."
 msgstr ""
 
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__first_sync
 msgid "First sync"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_event_view_search
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_view_search
+msgid "Group By"
 msgstr ""
 
 #. module: erplibre_mobile_sync
@@ -104,18 +131,60 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: erplibre_mobile_sync
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_view_search
+msgid "Last deleted"
+msgstr ""
+
+#. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__last_event
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_view_search
 msgid "Last exchange"
 msgstr ""
 
 #. module: erplibre_mobile_sync
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_view_search
+msgid "Last received"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_view_search
+msgid "Last sent"
+msgstr ""
+
+#. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__last_sync
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_view_search
 msgid "Last sync"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_dashboard__sync_last
+msgid "Last traced exchange"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,help:erplibre_mobile_sync.field_erplibre_mobile_dashboard__sync_last
+msgid "Latest exchange the app traced, on any of the links."
 msgstr ""
 
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__link_id
 msgid "Link"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.ui.menu,name:erplibre_mobile_sync.menu_erplibre_mobile_sync_links
+msgid "Links"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,help:erplibre_mobile_sync.field_erplibre_mobile_dashboard__sync_link_count
+msgid "Links between a note of the app and an Odoo record."
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.actions.act_window,name:erplibre_mobile_sync.action_erplibre_mobile_sync_link_event
+msgid "Mobile sync exchanges"
 msgstr ""
 
 #. module: erplibre_mobile_sync
@@ -126,7 +195,14 @@ msgstr ""
 
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__res_model
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__res_model
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_view_search
 msgid "Model"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_view_search
+msgid "My links"
 msgstr ""
 
 #. module: erplibre_mobile_sync
@@ -137,12 +213,15 @@ msgstr ""
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__device_id
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__device_id
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_event_view_search
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_view_search
 msgid "Phone"
 msgstr ""
 
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields.selection,name:erplibre_mobile_sync.selection__erplibre_mobile_sync_link__last_event__receive
 #: model:ir.model.fields.selection,name:erplibre_mobile_sync.selection__erplibre_mobile_sync_link_event__event__receive
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_event_view_search
 msgid "Received"
 msgstr ""
 
@@ -154,7 +233,19 @@ msgstr ""
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields.selection,name:erplibre_mobile_sync.selection__erplibre_mobile_sync_link__last_event__send
 #: model:ir.model.fields.selection,name:erplibre_mobile_sync.selection__erplibre_mobile_sync_link_event__event__send
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_event_view_search
 msgid "Sent"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.ui.menu,name:erplibre_mobile_sync.menu_erplibre_mobile_sync
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_dashboard_view_form
+msgid "Sync"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_dashboard__sync_link_count
+msgid "Synced records"
 msgstr ""
 
 #. module: erplibre_mobile_sync
@@ -164,5 +255,7 @@ msgstr ""
 
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__user_id
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__user_id
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_view_search
 msgid "User"
 msgstr ""

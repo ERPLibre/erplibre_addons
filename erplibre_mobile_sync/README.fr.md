@@ -40,3 +40,25 @@ sans ce module l'appli synchronise de la même façon et rien n'est tracé.
 - Les ponts `project_task_mobile_sync` et `crm_lead_mobile_sync` affichent
   un onglet **Synchro mobile** en lecture seule sur la tâche et
   l'opportunité.
+
+## Dans l'application ERPLibre Mobile
+
+Le module ajoute un menu **Synchros** à l'application ERPLibre Mobile, pour
+tous les utilisateurs internes, avec les mêmes droits que plus haut : un
+utilisateur voit ses propres lignes, un administrateur toutes les lignes.
+
+- **Synchros › Liens** : les lignes, à chercher par utilisateur,
+  téléphone, modèle et identifiant de la note ; filtres « Mes liens »,
+  dernier échange (envoi, réception, suppression) et date de la dernière
+  synchro ; regroupées par utilisateur, téléphone, modèle, dernier échange
+  ou jour de la dernière synchro.
+- **Synchros › Échanges** : tous les échanges gardés, en lecture seule,
+  avec leur date, utilisateur, modèle, ligne, téléphone et version de
+  l'appli ; filtres par type d'échange et par date ; regroupés par échange,
+  téléphone ou jour.
+- **Tableau de bord** : **Fiches synchronisées** (les lignes) et
+  **Échanges aujourd'hui** (depuis minuit dans le fuseau horaire de
+  l'utilisateur) sont des boutons qui ouvrent ce qu'ils comptent ;
+  **Dernier échange tracé** est la plus récente dernière synchro des
+  lignes. Chaque ligne ne garde que ses 20 échanges les plus récents : une
+  ligne échangée plus de 20 fois dans une journée en compte 20 ce jour-là.

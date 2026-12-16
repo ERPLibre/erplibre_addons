@@ -33,3 +33,22 @@ module the app syncs the same way and nothing is traced.
   every row, each with its exchanges.
 - The bridges `project_task_mobile_sync` and `crm_lead_mobile_sync` show a
   read-only **Mobile sync** tab on the task and the opportunity.
+
+## In the ERPLibre Mobile application
+
+The module adds a **Sync** menu to the ERPLibre Mobile application, for
+every internal user, with the same rights as above: a user sees their own
+rows, an administrator every row.
+
+- **Sync › Links**: the rows, searchable by user, phone, model and note ID;
+  filters "My links", last exchange (sent, received, deleted) and last
+  sync date; grouped by user, phone, model, last exchange or day of the
+  last sync.
+- **Sync › Exchanges**: every exchange kept, read only, with its date,
+  user, model, row, phone and app version; filters by kind of exchange and
+  by date; grouped by exchange, phone or day.
+- **Dashboard**: **Synced records** (the rows) and **Exchanges today**
+  (since midnight in the user's timezone) are buttons that open what they
+  count; **Last traced exchange** is the latest last sync of the rows.
+  Each row keeps only its 20 newest exchanges, so a row exchanged more
+  than 20 times in a day counts 20 that day.
