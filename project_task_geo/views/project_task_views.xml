@@ -33,6 +33,22 @@
         </field>
     </record>
 
+    <record id="geo_track_view_search_task" model="ir.ui.view">
+        <field name="name">geo.track.search.task</field>
+        <field name="model">geo.track</field>
+        <field name="inherit_id" ref="geo_track.geo_track_view_search" />
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='mine']" position="after">
+                <field name="task_ids" />
+                <filter
+                    name="with_task"
+                    string="With a task"
+                    domain="[('task_ids', '!=', False)]"
+                />
+            </xpath>
+        </field>
+    </record>
+
     <menuitem
         id="menu_geo_track_project"
         name="GPS Tracks"

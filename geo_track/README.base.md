@@ -11,10 +11,13 @@ Stores a recorded GPS track as a geometry: a `geo.track` record holds one
 line per piece of the track between a pause and a resume, in a PostGIS
 column that the GeoEngine map views draw.
 
-The module ships the model, its list, form and map views, and the **GPS
-Tracks** action, map first. It adds no menu of its own: `project_task_geo`
-and `crm_lead_geo` link tracks to tasks and opportunities and put the menu
-under their reporting menus.
+The module ships the model, its list, form, map and search views, and the
+**GPS Tracks** action, map first. It adds no menu of its own:
+`project_task_geo` and `crm_lead_geo` link tracks to tasks and opportunities
+and put the menu under their reporting menus.
+
+The list shows the **User** who recorded each track. The search view filters
+on **My tracks** and on the start date, and groups by user or by day.
 
 ## Requirements
 
@@ -67,8 +70,19 @@ the caller's rights.
 
 ## Access rights
 
-Every internal user (`base.group_user`) reads, creates, edits and deletes
-every track. Portal and public users have no access.
+- An internal user (`base.group_user`) reads, creates, edits and deletes
+  their own tracks, those they recorded (`create_uid`), and no other.
+- An administrator (`base.group_system`) reads, edits and deletes every
+  track.
+- A bridge module lets a manager group read the tracks linked to its
+  records: `project_task_geo` for project managers, `crm_lead_geo` for
+  sales managers. The manager reads only the tracks of the records they can
+  read themselves (a private task, a record of another company stay
+  hidden), and edits none of them.
+- Portal and public users have no access.
+
+A plain colleague on a shared task or opportunity therefore no longer sees,
+in its Tracks tab, the tracks another user recorded.
 
 <!-- [fr] -->
 
@@ -78,10 +92,14 @@ Enregistre une trace GPS comme géométrie : un enregistrement `geo.track`
 porte une ligne par morceau de la trace entre une pause et une reprise, dans
 une colonne PostGIS que dessinent les vues carte GeoEngine.
 
-Le module fournit le modèle, ses vues liste, formulaire et carte, et l'action
-**Traces GPS**, carte en premier. Il n'ajoute aucun menu à lui :
-`project_task_geo` et `crm_lead_geo` lient les traces aux tâches et aux
-opportunités et placent le menu sous leurs menus de rapports.
+Le module fournit le modèle, ses vues liste, formulaire, carte et
+recherche, et l'action **Traces GPS**, carte en premier. Il n'ajoute aucun
+menu à lui : `project_task_geo` et `crm_lead_geo` lient les traces aux
+tâches et aux opportunités et placent le menu sous leurs menus de rapports.
+
+La liste montre l'**Utilisateur** qui a enregistré chaque trace. La vue de
+recherche filtre sur **Mes traces** et sur la date de début, et regroupe par
+utilisateur ou par jour.
 
 ## Prérequis
 
@@ -135,5 +153,19 @@ lire, garde la trace. La suppression se fait avec les droits de l'appelant.
 
 ## Droits d'accès
 
-Tout utilisateur interne (`base.group_user`) lit, crée, modifie et supprime
-toutes les traces. Les utilisateurs portail et publics n'y ont pas accès.
+- Un utilisateur interne (`base.group_user`) lit, crée, modifie et supprime
+  ses propres traces, celles qu'il a enregistrées (`create_uid`), et aucune
+  autre.
+- Un administrateur (`base.group_system`) lit, modifie et supprime toutes
+  les traces.
+- Un module pont laisse un groupe de gestionnaires lire les traces liées à
+  ses enregistrements : `project_task_geo` pour les gestionnaires de
+  projet, `crm_lead_geo` pour les gestionnaires des ventes. Le gestionnaire
+  ne lit que les traces des enregistrements qu'il peut lui-même lire (une
+  tâche privée, un enregistrement d'une autre société restent cachés), et
+  n'en modifie aucune.
+- Les utilisateurs portail et publics n'y ont pas accès.
+
+Un simple collègue sur une tâche ou une opportunité partagée ne voit donc
+plus, dans son onglet Traces, les traces qu'un autre utilisateur a
+enregistrées.

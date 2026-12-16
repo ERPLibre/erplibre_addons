@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 23:54+0000\n"
+"POT-Creation-Date: 2026-12-16 23:34+0000\n"
 "PO-Revision-Date: 2026-12-13 23:54+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -45,6 +45,11 @@ msgstr "Créé par"
 #: model:ir.model.fields,field_description:geo_track.field_geo_track__create_date
 msgid "Created on"
 msgstr "Créé le"
+
+#. module: geo_track
+#: model_terms:ir.ui.view,arch_db:geo_track.geo_track_view_search
+msgid "Day"
+msgstr "Jour"
 
 #. module: geo_track
 #: model:ir.model.fields,field_description:geo_track.field_geo_track__display_name
@@ -108,6 +113,11 @@ msgid "Geometry (GeoJSON, WGS 84)"
 msgstr "Géométrie (GeoJSON, WGS 84)"
 
 #. module: geo_track
+#: model_terms:ir.ui.view,arch_db:geo_track.geo_track_view_search
+msgid "Group By"
+msgstr "Regrouper par"
+
+#. module: geo_track
 #: model:ir.model.fields,field_description:geo_track.field_geo_track__id
 msgid "ID"
 msgstr "ID"
@@ -155,6 +165,11 @@ msgid "Moving time (s)"
 msgstr "Durée en mouvement (s)"
 
 #. module: geo_track
+#: model_terms:ir.ui.view,arch_db:geo_track.geo_track_view_search
+msgid "My tracks"
+msgstr "Mes traces"
+
+#. module: geo_track
 #: model:ir.model.fields,field_description:geo_track.field_geo_track__name
 msgid "Name"
 msgstr "Nom"
@@ -181,6 +196,7 @@ msgstr "Simplification (m)"
 
 #. module: geo_track
 #: model:ir.model.fields,field_description:geo_track.field_geo_track__started_at
+#: model_terms:ir.ui.view,arch_db:geo_track.geo_track_view_search
 msgid "Started at"
 msgstr "Début"
 
@@ -213,6 +229,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:geo_track.geo_track_view_form
 msgid "Track name"
 msgstr "Nom de la trace"
+
+#. module: geo_track
+#: model_terms:ir.ui.view,arch_db:geo_track.geo_track_view_list
+#: model_terms:ir.ui.view,arch_db:geo_track.geo_track_view_search
+msgid "User"
+msgstr "Utilisateur"
 
 #. module: geo_track
 #: model_terms:ir.ui.view,arch_db:geo_track.geo_track_view_geoengine

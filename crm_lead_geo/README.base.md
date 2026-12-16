@@ -16,11 +16,23 @@ on one side and `geo.track.lead_ids` on the other.
   track: name, distance, duration and start of each track.
 - **View on map** button in that tab: the GPS Tracks map restricted to the
   tracks of the opportunity.
-- **CRM › Reporting › GPS Tracks** menu: every track, map first.
+- **CRM › Reporting › GPS Tracks** menu: the tracks the user can see, map
+  first. The search view adds the **Opportunities** field and a **With an
+  opportunity** filter.
 
-Merging opportunities gathers their tracks on the one that remains. A track
-linked to an opportunity, even an archived one, is not an orphan:
+Merging opportunities gathers their tracks on the one that remains, every
+track of the merged ones, including those the merging user cannot read. A
+track linked to an opportunity, even an archived one, is not an orphan:
 `geo.track.unlink_orphans()` keeps it.
+
+## Access rights
+
+A user reads their own tracks (`geo_track`). A sales manager
+(`sales_team.group_sale_manager`) also reads the tracks linked to an
+opportunity they can read, without editing them; an opportunity of another
+company keeps its tracks hidden from them, even when the track is also
+linked to a task they read. A salesperson sees only their own tracks in the
+Tracks tab of an opportunity.
 
 <!-- [fr] -->
 
@@ -36,8 +48,20 @@ opportunités du CRM. Une trace peut appartenir à plusieurs opportunités, et
   trace.
 - Bouton **Voir sur la carte** dans cet onglet : la carte des traces GPS
   restreinte aux traces de l'opportunité.
-- Menu **CRM › Analyse › Traces GPS** : toutes les traces, carte en premier.
+- Menu **CRM › Analyse › Traces GPS** : les traces que l'utilisateur peut
+  voir, carte en premier. La vue de recherche ajoute le champ
+  **Opportunités** et un filtre **Avec une opportunité**.
 
-La fusion d'opportunités réunit leurs traces sur celle qui reste. Une trace
-liée à une opportunité, même archivée, n'est pas orpheline :
-`geo.track.unlink_orphans()` la garde.
+La fusion d'opportunités réunit leurs traces sur celle qui reste, toutes les
+traces des opportunités fusionnées, y compris celles que l'utilisateur qui
+fusionne ne peut pas lire. Une trace liée à une opportunité, même archivée,
+n'est pas orpheline : `geo.track.unlink_orphans()` la garde.
+
+## Droits d'accès
+
+Un utilisateur lit ses propres traces (`geo_track`). Un gestionnaire des
+ventes (`sales_team.group_sale_manager`) lit aussi les traces liées à une
+opportunité qu'il peut lire, sans les modifier ; une opportunité d'une autre
+société lui garde ses traces cachées, même quand la trace est aussi liée à
+une tâche qu'il lit. Un vendeur ne voit que ses propres traces dans l'onglet
+Traces d'une opportunité.

@@ -2,6 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 import json
 
+from lxml import etree
 from psycopg2.errors import UniqueViolation
 
 from odoo.exceptions import AccessError, ValidationError
@@ -108,22 +109,74 @@ class TestGeoTrack(TransactionCase):
                 tracks_as_portal.browse(track_id).unlink_orphans()
         self.assertTrue(orphan.exists())
 
-    def test_internal_users_have_all_rights(self):
-        author = new_test_user(self.env, login="geo_author", groups="base.group_user")
-        other = new_test_user(self.env, login="geo_other", groups="base.group_user")
-        portal = new_test_user(self.env, login="geo_portal", groups="base.group_portal")
-        tracks_as_author = self.env["geo.track"].with_user(author)
-        track = tracks_as_author.create(
-            {"name": "Shared", "geometry_lonlat": self._lonlat([[[0, 0], [1, 1]]])}
+    def test_internal_users_own_their_tracks(self):
+        author = new_test_user(
+            self.env, login="geo_author@example.org", groups="base.group_user"
         )
+        other = new_test_user(
+            self.env, login="geo_other@example.org", groups="base.group_user"
+        )
+        portal = new_test_user(
+            self.env, login="geo_portal@example.org", groups="base.group_portal"
+        )
+        track = (
+            self.env["geo.track"]
+            .with_user(author)
+            .create(
+                {"name": "Own", "geometry_lonlat": self._lonlat([[[0, 0], [1, 1]]])}
+            )
+        )
+        self.env.invalidate_all()
         as_other = track.with_user(other)
-        self.assertEqual(as_other.name, "Shared")
-        as_other.write({"name": "Renamed"})
-        self.assertEqual(track.name, "Renamed")
+        self.assertFalse(
+            self.env["geo.track"].with_user(other).search([("id", "=", track.id)])
+        )
+        with self.assertRaises(AccessError):
+            as_other.read(["name"])
+        with self.assertRaises(AccessError):
+            as_other.write({"name": "Renamed"})
+        with self.assertRaises(AccessError):
+            as_other.unlink()
         with self.assertRaises(AccessError):
             track.with_user(portal).read(["name"])
-        as_other.unlink()
+        self.env.invalidate_all()
+        as_author = track.with_user(author)
+        self.assertEqual(as_author.read(["name"])[0]["name"], "Own")
+        as_author.write({"name": "Renamed"})
+        self.assertEqual(track.name, "Renamed")
+        as_author.unlink()
         self.assertFalse(track.exists())
+
+    def test_admin_reads_and_writes_every_track(self):
+        author = new_test_user(
+            self.env, login="geo_author@example.org", groups="base.group_user"
+        )
+        admin = self.env.ref("base.user_admin")
+        track = (
+            self.env["geo.track"]
+            .with_user(author)
+            .create(
+                {"name": "Own", "geometry_lonlat": self._lonlat([[[0, 0], [1, 1]]])}
+            )
+        )
+        self.env.invalidate_all()
+        as_admin = track.with_user(admin)
+        self.assertEqual(
+            self.env["geo.track"].with_user(admin).search([("id", "=", track.id)]),
+            track,
+        )
+        self.assertEqual(as_admin.read(["name"])[0]["name"], "Own")
+        as_admin.write({"name": "Renamed by admin"})
+        self.assertEqual(track.name, "Renamed by admin")
+        as_admin.unlink()
+        self.assertFalse(track.exists())
+
+    def test_search_view_filters(self):
+        arch = etree.fromstring(
+            self.env["geo.track"].get_view(view_type="search")["arch"]
+        )
+        for name in ("mine", "group_user", "group_day"):
+            self.assertTrue(arch.xpath(f"//filter[@name='{name}']"), name)
 
     def test_geoengine_view_loads(self):
         user = new_test_user(self.env, login="geo_viewer", groups="base.group_user")

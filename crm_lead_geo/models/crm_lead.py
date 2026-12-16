@@ -22,9 +22,13 @@ class CrmLead(models.Model):
 
     def _merge_get_fields_specific(self):
         """A merge skips many2many fields: the opportunity that remains
-        gathers the tracks of the merged ones, which the merge deletes."""
+        gathers the tracks of the merged ones, which the merge deletes.
+
+        The tracks are read in sudo: the merging user reads only some of
+        them, and a track left out would lose its link with the deleted
+        opportunity, whoever recorded it."""
         fields_info = super()._merge_get_fields_specific()
         fields_info["geo_track_ids"] = lambda fname, leads: [
-            (4, track.id) for track in leads.geo_track_ids
+            (4, track.id) for track in leads.sudo().geo_track_ids
         ]
         return fields_info

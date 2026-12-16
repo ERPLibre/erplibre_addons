@@ -92,7 +92,7 @@ packages the modules need are listed in `requirements.txt`.
 
 | Module | Description |
 |---|---|
-| `geo_track` | GPS tracks stored as PostGIS lines (one per piece between pause and resume) with a map view; written in longitude/latitude and projected to Web Mercator by the server. Requires PostGIS. |
+| `geo_track` | GPS tracks stored as PostGIS lines (one per piece between pause and resume) with a map view; written in longitude/latitude and projected to Web Mercator by the server. Each user reads and edits their own tracks, an administrator every track, a project or sales manager also reads those of the tasks or opportunities they can read. Requires PostGIS. |
 | `crm_lead_geo` | GPS tracks on CRM opportunities: a Tracks tab on the opportunity form, a map of the opportunity's tracks, and a GPS Tracks menu under CRM › Reporting. |
 | `project_task_geo` | GPS tracks on project tasks: a Tracks tab on the task form, a map of the task's tracks, and a GPS Tracks menu under Project › Reporting. |
 

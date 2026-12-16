@@ -6,10 +6,14 @@ Enregistre une trace GPS comme géométrie : un enregistrement `geo.track`
 porte une ligne par morceau de la trace entre une pause et une reprise, dans
 une colonne PostGIS que dessinent les vues carte GeoEngine.
 
-Le module fournit le modèle, ses vues liste, formulaire et carte, et l'action
-**Traces GPS**, carte en premier. Il n'ajoute aucun menu à lui :
-`project_task_geo` et `crm_lead_geo` lient les traces aux tâches et aux
-opportunités et placent le menu sous leurs menus de rapports.
+Le module fournit le modèle, ses vues liste, formulaire, carte et
+recherche, et l'action **Traces GPS**, carte en premier. Il n'ajoute aucun
+menu à lui : `project_task_geo` et `crm_lead_geo` lient les traces aux
+tâches et aux opportunités et placent le menu sous leurs menus de rapports.
+
+La liste montre l'**Utilisateur** qui a enregistré chaque trace. La vue de
+recherche filtre sur **Mes traces** et sur la date de début, et regroupe par
+utilisateur ou par jour.
 
 ## Prérequis
 
@@ -63,5 +67,19 @@ lire, garde la trace. La suppression se fait avec les droits de l'appelant.
 
 ## Droits d'accès
 
-Tout utilisateur interne (`base.group_user`) lit, crée, modifie et supprime
-toutes les traces. Les utilisateurs portail et publics n'y ont pas accès.
+- Un utilisateur interne (`base.group_user`) lit, crée, modifie et supprime
+  ses propres traces, celles qu'il a enregistrées (`create_uid`), et aucune
+  autre.
+- Un administrateur (`base.group_system`) lit, modifie et supprime toutes
+  les traces.
+- Un module pont laisse un groupe de gestionnaires lire les traces liées à
+  ses enregistrements : `project_task_geo` pour les gestionnaires de
+  projet, `crm_lead_geo` pour les gestionnaires des ventes. Le gestionnaire
+  ne lit que les traces des enregistrements qu'il peut lui-même lire (une
+  tâche privée, un enregistrement d'une autre société restent cachés), et
+  n'en modifie aucune.
+- Les utilisateurs portail et publics n'y ont pas accès.
+
+Un simple collègue sur une tâche ou une opportunité partagée ne voit donc
+plus, dans son onglet Traces, les traces qu'un autre utilisateur a
+enregistrées.

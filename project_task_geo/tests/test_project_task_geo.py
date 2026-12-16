@@ -4,8 +4,12 @@ import json
 
 from lxml import etree
 
+from odoo import Command
+from odoo.exceptions import AccessError
 from odoo.tests import tagged
-from odoo.tests.common import TransactionCase
+from odoo.tests.common import TransactionCase, new_test_user
+
+LINE = json.dumps({"type": "MultiLineString", "coordinates": [[[0, 0], [1, 1]]]})
 
 
 @tagged("post_install", "-at_install")
@@ -90,3 +94,115 @@ class TestProjectTaskGeo(TransactionCase):
         self.assertEqual(page.get("string"), "Traces")
         button = page.xpath(".//button[@name='action_view_geo_tracks']")[0]
         self.assertEqual(button.get("string"), "Voir sur la carte")
+
+
+@tagged("post_install", "-at_install")
+class TestProjectTaskGeoAccess(TransactionCase):
+    """Who reads the tracks of a task: their author, and a project manager
+    for the tasks that manager can read."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.author = new_test_user(
+            cls.env,
+            login="task_geo_author@example.org",
+            groups="project.group_project_user",
+        )
+        cls.colleague = new_test_user(
+            cls.env,
+            login="task_geo_colleague@example.org",
+            groups="project.group_project_user",
+        )
+        cls.manager = new_test_user(
+            cls.env,
+            login="task_geo_manager@example.org",
+            groups="project.group_project_manager",
+        )
+        cls.project = cls.env["project.project"].create(
+            {
+                "name": "Example project",
+                "privacy_visibility": "employees",
+                "company_id": cls.env.company.id,
+            }
+        )
+        cls.task = cls.env["project.task"].create(
+            {"name": "Example task", "project_id": cls.project.id}
+        )
+        cls.track = cls._track_of(cls.author, "Author track")
+        cls.task.write({"geo_track_ids": [Command.link(cls.track.id)]})
+
+    @classmethod
+    def _track_of(cls, user, name):
+        return (
+            cls.env["geo.track"]
+            .with_user(user)
+            .create({"name": name, "geometry_lonlat": LINE})
+        )
+
+    def _task_track_ids(self, task, user):
+        self.env.invalidate_all()
+        values = task.with_user(user).web_read(
+            {"geo_track_ids": {"fields": {"name": {}}}}
+        )
+        return [line["id"] for line in values[0]["geo_track_ids"]]
+
+    def _assert_hidden_from(self, track, user):
+        self.env.invalidate_all()
+        tracks = self.env["geo.track"].with_user(user)
+        self.assertFalse(tracks.search([("id", "=", track.id)]))
+        self.assertFalse(tracks.search_read([("id", "=", track.id)], ["name"]))
+        with self.assertRaises(AccessError):
+            track.with_user(user).read(["name"])
+        self.assertFalse(track.with_user(user).has_access("read"))
+        self.env.invalidate_all()
+        self.assertEqual(
+            track.with_user(self.author).read(["name"])[0]["name"], track.name
+        )
+
+    def test_project_manager_reads_tracks_of_readable_task(self):
+        self.assertEqual(self._task_track_ids(self.task, self.manager), [self.track.id])
+        self.env.invalidate_all()
+        as_manager = self.track.with_user(self.manager)
+        self.assertEqual(as_manager.read(["name"])[0]["name"], "Author track")
+        with self.assertRaises(AccessError):
+            as_manager.write({"name": "Renamed"})
+
+    def test_colleague_reads_only_own_tracks_on_task(self):
+        self.env.invalidate_all()
+        self.assertFalse(self.task.with_user(self.colleague).geo_track_ids)
+        own = self._track_of(self.colleague, "Colleague track")
+        self.task.write({"geo_track_ids": [Command.link(own.id)]})
+        self.env.invalidate_all()
+        self.assertEqual(self.task.with_user(self.colleague).geo_track_ids, own)
+        self.assertEqual(self._task_track_ids(self.task, self.colleague), [own.id])
+
+    def test_manager_sees_no_track_of_private_task_he_cannot_read(self):
+        private = self.env["project.task"].create(
+            {"name": "Private task", "user_ids": [Command.set(self.author.ids)]}
+        )
+        track = self._track_of(self.author, "Private track")
+        private.write({"geo_track_ids": [Command.link(track.id)]})
+        self.env.invalidate_all()
+        self.assertFalse(private.with_user(self.manager).has_access("read"))
+        self._assert_hidden_from(track, self.manager)
+
+    def test_manager_of_other_company_sees_no_task_track(self):
+        company_b = self.env["res.company"].create({"name": "Example company B"})
+        manager_b = new_test_user(
+            self.env,
+            login="task_geo_manager_b@example.org",
+            groups="project.group_project_manager",
+            company_id=company_b.id,
+            company_ids=[Command.set(company_b.ids)],
+        )
+        self.env.invalidate_all()
+        self.assertFalse(self.task.with_user(manager_b).has_access("read"))
+        self._assert_hidden_from(self.track, manager_b)
+
+    def test_search_view_has_task_filter(self):
+        arch = etree.fromstring(
+            self.env["geo.track"].get_view(view_type="search")["arch"]
+        )
+        self.assertTrue(arch.xpath("//filter[@name='with_task']"))
+        self.assertTrue(arch.xpath("//field[@name='task_ids']"))

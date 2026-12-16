@@ -6,10 +6,13 @@ Stores a recorded GPS track as a geometry: a `geo.track` record holds one
 line per piece of the track between a pause and a resume, in a PostGIS
 column that the GeoEngine map views draw.
 
-The module ships the model, its list, form and map views, and the **GPS
-Tracks** action, map first. It adds no menu of its own: `project_task_geo`
-and `crm_lead_geo` link tracks to tasks and opportunities and put the menu
-under their reporting menus.
+The module ships the model, its list, form, map and search views, and the
+**GPS Tracks** action, map first. It adds no menu of its own:
+`project_task_geo` and `crm_lead_geo` link tracks to tasks and opportunities
+and put the menu under their reporting menus.
+
+The list shows the **User** who recorded each track. The search view filters
+on **My tracks** and on the start date, and groups by user or by day.
 
 ## Requirements
 
@@ -62,5 +65,16 @@ the caller's rights.
 
 ## Access rights
 
-Every internal user (`base.group_user`) reads, creates, edits and deletes
-every track. Portal and public users have no access.
+- An internal user (`base.group_user`) reads, creates, edits and deletes
+  their own tracks, those they recorded (`create_uid`), and no other.
+- An administrator (`base.group_system`) reads, edits and deletes every
+  track.
+- A bridge module lets a manager group read the tracks linked to its
+  records: `project_task_geo` for project managers, `crm_lead_geo` for
+  sales managers. The manager reads only the tracks of the records they can
+  read themselves (a private task, a record of another company stay
+  hidden), and edits none of them.
+- Portal and public users have no access.
+
+A plain colleague on a shared task or opportunity therefore no longer sees,
+in its Tracks tab, the tracks another user recorded.

@@ -92,7 +92,7 @@ besoin sont listés dans `requirements.txt`.
 
 | Module | Description |
 |---|---|
-| `geo_track` | Traces GPS enregistrées comme lignes PostGIS (une par morceau entre pause et reprise) avec une vue carte ; écrites en longitude/latitude et projetées en Web Mercator par le serveur. Exige PostGIS. |
+| `geo_track` | Traces GPS enregistrées comme lignes PostGIS (une par morceau entre pause et reprise) avec une vue carte ; écrites en longitude/latitude et projetées en Web Mercator par le serveur. Chaque utilisateur lit et modifie ses propres traces, un administrateur toutes les traces, un gestionnaire de projet ou des ventes lit aussi celles des tâches ou des opportunités qu'il peut lire. Exige PostGIS. |
 | `crm_lead_geo` | Traces GPS sur les opportunités du CRM : onglet Traces du formulaire d'opportunité, carte des traces de l'opportunité, et menu Traces GPS sous CRM › Analyse. |
 | `project_task_geo` | Traces GPS sur les tâches de projet : onglet Traces du formulaire de tâche, carte des traces de la tâche, et menu Traces GPS sous Projet › Analyse. |
 

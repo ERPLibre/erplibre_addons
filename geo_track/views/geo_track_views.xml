@@ -8,6 +8,7 @@
         <field name="arch" type="xml">
             <list>
                 <field name="name" />
+                <field name="create_uid" string="User" optional="show" />
                 <field name="started_at" />
                 <field name="distance_km" />
                 <field name="elapsed_hours" widget="float_time" />
@@ -45,6 +46,36 @@
                     <field name="geometry" readonly="1" nolabel="1" />
                 </sheet>
             </form>
+        </field>
+    </record>
+
+    <record id="geo_track_view_search" model="ir.ui.view">
+        <field name="name">geo.track.search</field>
+        <field name="model">geo.track</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="create_uid" string="User" />
+                <filter
+                    name="mine"
+                    string="My tracks"
+                    domain="[('create_uid', '=', uid)]"
+                />
+                <separator />
+                <filter name="started_at" string="Started at" date="started_at" />
+                <group expand="0" string="Group By">
+                    <filter
+                        name="group_user"
+                        string="User"
+                        context="{'group_by': 'create_uid'}"
+                    />
+                    <filter
+                        name="group_day"
+                        string="Day"
+                        context="{'group_by': 'started_at:day'}"
+                    />
+                </group>
+            </search>
         </field>
     </record>
 
