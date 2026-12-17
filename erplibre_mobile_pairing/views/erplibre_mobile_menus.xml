@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="action_erplibre_mobile_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'erplibre_mobile_pairing', 'bin_size': False}</field>
+    </record>
+    <!-- The application: every internal user opens it on the dashboard and
+         sees their own devices; Configuration is for administrators. The
+         modules that extend the application add their submenus between
+         Paired devices (20) and Configuration (90). -->
+    <menuitem
+        id="menu_erplibre_mobile_root"
+        name="ERPLibre Mobile"
+        web_icon="erplibre_mobile_pairing,static/description/icon.png"
+        groups="base.group_user"
+        sequence="95"
+        action="action_erplibre_mobile_dashboard"
+    />
+    <menuitem
+        id="menu_erplibre_mobile_dashboard"
+        name="Dashboard"
+        parent="menu_erplibre_mobile_root"
+        action="action_erplibre_mobile_dashboard"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_erplibre_mobile_app_device"
+        name="Paired devices"
+        parent="menu_erplibre_mobile_root"
+        action="action_erplibre_mobile_device"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_erplibre_mobile_config"
+        name="Configuration"
+        parent="menu_erplibre_mobile_root"
+        groups="base.group_system"
+        sequence="90"
+    />
+    <menuitem
+        id="menu_erplibre_mobile_settings"
+        name="Settings"
+        parent="menu_erplibre_mobile_config"
+        action="action_erplibre_mobile_settings"
+        sequence="10"
+    />
+</odoo>

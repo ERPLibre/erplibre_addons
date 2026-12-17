@@ -8,10 +8,13 @@
         <field name="inherit_id" ref="project.view_task_form2" />
         <field name="arch" type="xml">
             <xpath expr="//notebook" position="inside">
+                <!-- The tab, like geo_track_ids, exists only for the GPS
+                     track group. -->
                 <page
                     name="geo_tracks"
                     string="Tracks"
                     invisible="not geo_track_ids"
+                    groups="geo_track.group_geo_track_user"
                 >
                     <button
                         name="action_view_geo_tracks"
@@ -33,9 +36,32 @@
         </field>
     </record>
 
+    <record id="geo_track_view_search_task" model="ir.ui.view">
+        <field name="name">geo.track.search.task</field>
+        <field name="model">geo.track</field>
+        <field name="inherit_id" ref="geo_track.geo_track_view_search" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='create_uid']" position="after">
+                <field name="task_ids" />
+            </xpath>
+            <!-- A <field> or <separator> between My tracks and All tracks
+                 would split their OR group: the filter goes after All
+                 tracks, in a group of its own. -->
+            <xpath expr="//filter[@name='all']" position="after">
+                <separator />
+                <filter
+                    name="with_task"
+                    string="With a task"
+                    domain="[('task_ids', '!=', False)]"
+                />
+            </xpath>
+        </field>
+    </record>
+
     <menuitem
         id="menu_geo_track_project"
         name="GPS Tracks"
+        groups="geo_track.group_geo_track_user"
         parent="project.menu_project_report"
         action="geo_track.action_geo_track"
         sequence="40"

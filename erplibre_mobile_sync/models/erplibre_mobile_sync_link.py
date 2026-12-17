@@ -309,6 +309,12 @@ class ErplibreMobileSyncLinkEvent(models.Model):
         "erplibre.mobile.device", "Phone", ondelete="set null", readonly=True
     )
     app_version = fields.Char("App version", readonly=True)
+    # Read and searched through the link in sudo, as every related field.
+    # They reveal nothing more: an exchange is visible exactly when its link
+    # is, and the ``_search`` below still restricts a search on them to the
+    # exchanges of visible links.
+    user_id = fields.Many2one(related="link_id.user_id", string="User")
+    res_model = fields.Char(related="link_id.res_model", string="Model")
 
     @api.model
     def _search(self, domain, offset=0, limit=None, order=None):

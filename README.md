@@ -57,9 +57,10 @@ packages the modules need are listed in `requirements.txt`.
 | Module | Description |
 |---|---|
 | `erplibre_mobile_gateway` | `erplibre` SMS provider: an Android phone running the ERPLibre application polls Odoo over outbound HTTPS, with HMAC-signed requests, and sends the SMS through its own SIM. Tracks every send, alerts when the phone stops polling, logs calls and incoming SMS. No Odoo IAP or external aggregator. |
-| `erplibre_mobile_pairing` | Pairs the ERPLibre mobile application with a user by QR code or login: one device record and one expiring API key per phone, silent renewal, re-confirmation, revocation, and an ntfy signal that wakes the phones when data changes. |
+| `erplibre_mobile_gateway_menu` | Bridge installed automatically with `erplibre_mobile_pairing` and `erplibre_mobile_gateway`: puts the Passerelle mobile menu inside the ERPLibre Mobile application, keeping the gateway's own groups, and back on top when uninstalled. On a database where both are already installed, install it once (`-i`): an update (`-u`) never installs an automatic module. |
+| `erplibre_mobile_pairing` | Pairs the ERPLibre mobile application with a user by QR code or login: one device record and one expiring API key per phone, silent renewal, re-confirmation, revocation, an ntfy signal that wakes the phones when data changes, and the ERPLibre Mobile application: dashboard, paired devices, configuration. |
 | `erplibre_mobile_pairing_totp_mail` | Bridge installed automatically with Odoo's email two-factor authentication: lets those users pair a phone by login, the code being emailed. Off by default. |
-| `erplibre_mobile_sync` | Wakes the owners' phones through ntfy when a record of a model declared in its `SYNC_MODELS` dictionary is created, changed or deleted; ships the tasks, notes included, which wake their assignees. Traces who syncs each record from the app: phone, app version, first and last sync, and the 20 newest exchanges, each user reading their own rows. |
+| `erplibre_mobile_sync` | Wakes the owners' phones through ntfy when a record of a model declared in its `SYNC_MODELS` dictionary is created, changed or deleted; ships the tasks, notes included, which wake their assignees. Traces who syncs each record from the app: phone, app version, first and last sync, and the 20 newest exchanges, each user reading their own rows; a Sync menu of the ERPLibre Mobile application lists the links and their exchanges, and the dashboard counts them. |
 | `project_task_mobile_sync` | Bridge installed automatically with `erplibre_mobile_sync` and `project`: a read-only Mobile sync tab on the task lists who syncs it from the app, each user seeing their own rows and a project manager the rows of the tasks they can read; a tour checks that the app's hidden signature survives an edit in Odoo's web editor. |
 | `crm_lead_mobile_sync` | Bridge installed automatically with `erplibre_mobile_sync` and `crm`: a read-only Mobile sync tab on the opportunity lists who syncs it from the app, each user seeing their own rows and a sales manager the rows of the opportunities they can read. |
 | `erplibre_voip_contact` | Matches the VoIP calls of `voip_oca` to their contact by the digits of the number, shows the earlier calls and SMS with the same caller, and offers to create the missing contact or write an SMS. |
@@ -92,9 +93,10 @@ packages the modules need are listed in `requirements.txt`.
 
 | Module | Description |
 |---|---|
-| `geo_track` | GPS tracks stored as PostGIS lines (one per piece between pause and resume) with a map view; written in longitude/latitude and projected to Web Mercator by the server. Requires PostGIS. |
+| `geo_track` | GPS tracks stored as PostGIS lines (one per piece between pause and resume) with a map view; written in longitude/latitude and projected to Web Mercator by the server. Every member of the GPS Tracks / User group reads every track, administrators included; other users see none. Requires PostGIS. |
 | `crm_lead_geo` | GPS tracks on CRM opportunities: a Tracks tab on the opportunity form, a map of the opportunity's tracks, and a GPS Tracks menu under CRM › Reporting. |
 | `project_task_geo` | GPS tracks on project tasks: a Tracks tab on the task form, a map of the task's tracks, and a GPS Tracks menu under Project › Reporting. |
+| `erplibre_mobile_geo_track` | Bridge installed automatically with `erplibre_mobile_pairing` and `geo_track`: a GPS Tracks menu in the ERPLibre Mobile application, map first, and the user's own tracks and kilometres of today on its dashboard (user's timezone). On a database where both are already installed, install it once (`-i`): an update (`-u`) never installs an automatic module. |
 
 ### Interface
 

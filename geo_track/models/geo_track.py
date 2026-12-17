@@ -194,12 +194,15 @@ class GeoTrack(models.Model):
         """Return the GPS Tracks window action restricted to `self`.
 
         The map comes first in its view modes; the bridge modules open it
-        from a task or an opportunity on the tracks they hold.
+        from a task or an opportunity on the tracks they hold. The context
+        is emptied, so the action's default My tracks filter does not hide
+        the tracks of `self` that another user recorded.
         """
         action = self.env["ir.actions.act_window"]._for_xml_id(
             "geo_track.action_geo_track"
         )
         action["domain"] = [("id", "in", self.ids)]
+        action["context"] = {}
         return action
 
     def _geo_track_link_fields(self):

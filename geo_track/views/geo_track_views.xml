@@ -8,6 +8,7 @@
         <field name="arch" type="xml">
             <list>
                 <field name="name" />
+                <field name="create_uid" string="User" optional="show" />
                 <field name="started_at" />
                 <field name="distance_km" />
                 <field name="elapsed_hours" widget="float_time" />
@@ -45,6 +46,41 @@
                     <field name="geometry" readonly="1" nolabel="1" />
                 </sheet>
             </form>
+        </field>
+    </record>
+
+    <record id="geo_track_view_search" model="ir.ui.view">
+        <field name="name">geo.track.search</field>
+        <field name="model">geo.track</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="create_uid" string="User" />
+                <!-- Filters of one group combine with OR: All tracks next
+                     to My tracks, the action's default, shows every track
+                     without removing it. A <field> or <separator> closes
+                     a group, so inheriting views add theirs elsewhere. -->
+                <filter
+                    name="mine"
+                    string="My tracks"
+                    domain="[('create_uid', '=', uid)]"
+                />
+                <filter name="all" string="All tracks" domain="[(1, '=', 1)]" />
+                <separator />
+                <filter name="started_at" string="Started at" date="started_at" />
+                <group expand="0" string="Group By">
+                    <filter
+                        name="group_user"
+                        string="User"
+                        context="{'group_by': 'create_uid'}"
+                    />
+                    <filter
+                        name="group_day"
+                        string="Day"
+                        context="{'group_by': 'started_at:day'}"
+                    />
+                </group>
+            </search>
         </field>
     </record>
 
@@ -94,9 +130,12 @@
         <field name="overlay" eval="False" />
     </record>
 
+    <!-- Opens on the user's own tracks (My tracks, removable); every
+         member of the group reads every track. -->
     <record id="action_geo_track" model="ir.actions.act_window">
         <field name="name">GPS Tracks</field>
         <field name="res_model">geo.track</field>
         <field name="view_mode">geoengine,list,form</field>
+        <field name="context">{'search_default_mine': 1}</field>
     </record>
 </odoo>

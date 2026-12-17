@@ -39,6 +39,29 @@ module the app syncs the same way and nothing is traced.
 - The bridges `project_task_mobile_sync` and `crm_lead_mobile_sync` show a
   read-only **Mobile sync** tab on the task and the opportunity.
 
+## In the ERPLibre Mobile application
+
+The module adds a **Sync** menu to the ERPLibre Mobile application, for
+every internal user, with the same rights as above: a user sees their own
+rows, an administrator every row. On a database where this module is
+already installed, update `erplibre_mobile_pairing` (it updates this module
+too), not this module alone: the menu hangs under the application root of
+`erplibre_mobile_pairing`, and Odoo does not update the dependencies of the
+module it updates.
+
+- **Sync › Links**: the rows, searchable by user, phone, model and note ID;
+  filters "My links", last exchange (sent, received, deleted) and last
+  sync date; grouped by user, phone, model, last exchange or day of the
+  last sync.
+- **Sync › Exchanges**: every exchange kept, read only, with its date,
+  user, model, row, phone and app version; filters by kind of exchange and
+  by date; grouped by exchange, phone or day.
+- **Dashboard**: **Synced records** (the rows) and **Exchanges today**
+  (since midnight in the user's timezone) are buttons that open what they
+  count; **Last traced exchange** is the latest last sync of the rows.
+  Each row keeps only its 20 newest exchanges, so a row exchanged more
+  than 20 times in a day counts 20 that day.
+
 <!-- [fr] -->
 
 # ERPLibre Mobile Sync
@@ -81,3 +104,30 @@ sans ce module l'appli synchronise de la même façon et rien n'est tracé.
 - Les ponts `project_task_mobile_sync` et `crm_lead_mobile_sync` affichent
   un onglet **Synchro mobile** en lecture seule sur la tâche et
   l'opportunité.
+
+## Dans l'application ERPLibre Mobile
+
+Le module ajoute un menu **Synchros** à l'application ERPLibre Mobile, pour
+tous les utilisateurs internes, avec les mêmes droits que plus haut : un
+utilisateur voit ses propres lignes, un administrateur toutes les lignes.
+Sur une base où ce module est déjà installé, mettre à jour
+`erplibre_mobile_pairing` (qui met aussi ce module à jour), pas ce module
+seul : le menu se range sous la racine de l'application
+d'`erplibre_mobile_pairing`, et Odoo ne met pas à jour les dépendances du
+module qu'il met à jour.
+
+- **Synchros › Liens** : les lignes, à chercher par utilisateur,
+  téléphone, modèle et identifiant de la note ; filtres « Mes liens »,
+  dernier échange (envoi, réception, suppression) et date de la dernière
+  synchro ; regroupées par utilisateur, téléphone, modèle, dernier échange
+  ou jour de la dernière synchro.
+- **Synchros › Échanges** : tous les échanges gardés, en lecture seule,
+  avec leur date, utilisateur, modèle, ligne, téléphone et version de
+  l'appli ; filtres par type d'échange et par date ; regroupés par échange,
+  téléphone ou jour.
+- **Tableau de bord** : **Fiches synchronisées** (les lignes) et
+  **Échanges aujourd'hui** (depuis minuit dans le fuseau horaire de
+  l'utilisateur) sont des boutons qui ouvrent ce qu'ils comptent ;
+  **Dernier échange tracé** est la plus récente dernière synchro des
+  lignes. Chaque ligne ne garde que ses 20 échanges les plus récents : une
+  ligne échangée plus de 20 fois dans une journée en compte 20 ce jour-là.

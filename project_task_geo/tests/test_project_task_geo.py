@@ -4,8 +4,11 @@ import json
 
 from lxml import etree
 
+from odoo import Command
 from odoo.tests import tagged
-from odoo.tests.common import TransactionCase
+from odoo.tests.common import TransactionCase, new_test_user
+
+GROUP = "geo_track.group_geo_track_user"
 
 
 @tagged("post_install", "-at_install")
@@ -76,6 +79,71 @@ class TestProjectTaskGeo(TransactionCase):
         copy = self.track.copy()
         self.assertFalse(copy.task_ids)
         self.assertEqual(self.task.geo_track_ids, self.track)
+
+    def test_group_member_sees_colleague_track_in_tab(self):
+        groups = f"project.group_project_user,{GROUP}"
+        author = new_test_user(self.env, login="geo_task_author", groups=groups)
+        member = new_test_user(self.env, login="geo_task_member", groups=groups)
+        line = self.track.geometry_lonlat
+        track = (
+            self.env["geo.track"]
+            .with_user(author)
+            .create({"name": "Colleague track", "geometry_lonlat": line})
+        )
+        self.task.write({"geo_track_ids": [Command.link(track.id)]})
+        self.env.invalidate_all()
+        data = self.task.with_user(member).web_read(
+            {"geo_track_ids": {"fields": {"name": {}}}}
+        )
+        self.assertEqual(
+            [row["name"] for row in data[0]["geo_track_ids"]], ["Colleague track"]
+        )
+        menu = self.env.ref("project_task_geo.menu_geo_track_project")
+        visible = self.env["ir.ui.menu"].with_user(member)._visible_menu_ids()
+        self.assertIn(menu.id, visible)
+
+    def test_project_user_outside_group_sees_no_track(self):
+        user = new_test_user(
+            self.env, login="geo_task_outsider", groups="project.group_project_user"
+        )
+        self._link()
+        self.env.invalidate_all()
+        tasks = self.env["project.task"].with_user(user)
+        self.assertNotIn("geo_track_ids", tasks.fields_get())
+        self.assertNotIn('name="geo_tracks"', tasks.get_view(view_type="form")["arch"])
+        self.assertEqual(
+            self.task.with_user(user).web_read({"name": {}})[0]["name"], "Task"
+        )
+        menu = self.env.ref("project_task_geo.menu_geo_track_project")
+        visible = self.env["ir.ui.menu"].with_user(user)._visible_menu_ids()
+        self.assertNotIn(menu.id, visible)
+
+    def test_search_view_has_task_filter(self):
+        arch = etree.fromstring(
+            self.env["geo.track"].get_view(view_type="search")["arch"]
+        )
+        self.assertTrue(arch.xpath("//filter[@name='with_task']"))
+        self.assertTrue(arch.xpath("//field[@name='task_ids']"))
+
+    def test_task_filter_leaves_my_tracks_group_whole(self):
+        # The web client ORs the filters of one group, delimited by a
+        # <separator> or a <field>: All tracks must follow My tracks
+        # directly, With a task must start a group of its own.
+        arch = etree.fromstring(
+            self.env["geo.track"].get_view(view_type="search")["arch"]
+        )
+
+        def element_siblings(node, preceding=False):
+            siblings = node.itersiblings(preceding=preceding)
+            return [e for e in siblings if isinstance(e.tag, str)]
+
+        mine = arch.xpath("//filter[@name='mine']")[0]
+        after_mine = element_siblings(mine)[0]
+        self.assertEqual((after_mine.tag, after_mine.get("name")), ("filter", "all"))
+        with_task = arch.xpath("//filter[@name='with_task']")[0]
+        self.assertEqual(
+            element_siblings(with_task, preceding=True)[0].tag, "separator"
+        )
 
     def test_fr_ca_translations(self):
         self.env["res.lang"]._activate_lang("fr_CA")
