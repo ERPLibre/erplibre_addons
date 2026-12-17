@@ -44,6 +44,7 @@
                         <list create="0" edit="0" delete="0">
                             <field name="date" />
                             <field name="event" />
+                            <field name="changes_summary" optional="show" />
                             <field name="device_id" />
                             <field name="app_version" />
                         </list>
@@ -131,6 +132,7 @@
                 <field name="res_model" />
                 <field name="link_id" />
                 <field name="event" />
+                <field name="changes_summary" optional="show" />
                 <field name="device_id" />
                 <field name="app_version" />
             </list>

@@ -7,5 +7,6 @@ from . import (
     test_sync_fields,
     test_sync_link,
     test_sync_signal,
+    test_trace_changes,
     test_trace_settings,
 )

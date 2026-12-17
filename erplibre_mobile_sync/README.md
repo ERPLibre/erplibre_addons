@@ -77,3 +77,15 @@ module it updates.
   whole number between 1 and 3650 counts as 90.
 - The app calls `mobile_trace_settings()` and gets back `{"detail": bool}`,
   nothing else. `detail` is always `false` for a user who is not internal.
+- **What a summary holds**: a `send` or `receive` entry may carry
+  `changes = {"fields": [...], "added": n, "changed": n, "moved": n,
+  "removed": n}`. `fields` names among `title`, `tags`, `date`, `done`,
+  `archived` and `pinned`, each once; the four counts are paragraphs, whole
+  numbers from 0 to 10000. Never the text itself.
+- **When it is stored**: only while the detail setting is on, and only on
+  a `send` or a `receive`, never on a `delete`. The **Changes** column of
+  the exchanges spells it out, for example « Title, Tags; Paragraphs: 2
+  added, 1 changed, 0 moved, 3 removed », or « No change ».
+- An invalid summary (another key, an unknown or repeated field, a count
+  that is not a whole number or out of bounds) is dropped: the exchange is
+  still recorded, without it.

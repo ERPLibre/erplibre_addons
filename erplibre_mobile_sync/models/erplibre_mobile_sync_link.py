@@ -23,6 +23,13 @@ RETENTION_PARAM = "erplibre_mobile_sync.trace_retention_days"
 RETENTION_DEFAULT = 90
 # Inclusive bounds, in days, of the exchange retention.
 RETENTION_BOUNDS = (1, 3650)
+# The fields a changes summary may name, as the app's wire names, in the
+# order an exchange stores and shows them.
+TRACE_FIELDS = ("title", "tags", "date", "done", "archived", "pinned")
+# The paragraph counts of a changes summary, each an int within
+# 0..CHANGES_COUNT_MAX.
+CHANGES_COUNTS = ("added", "changed", "moved", "removed")
+CHANGES_COUNT_MAX = 10000
 
 
 class ErplibreMobileSyncLink(models.Model):
@@ -208,9 +215,15 @@ class ErplibreMobileSyncLink(models.Model):
         internal user, ``entries`` not a list, an entry malformed, of an
         unknown event or model, or naming a record missing or unreadable for
         the caller. A missing, malformed or future ``at`` counts as now.
+
+        A ``send`` or ``receive`` entry may also carry ``changes``, the
+        summary of ``_trace_changes``. It is stored on the exchange only when
+        ``_trace_detail_enabled``, read once per call, is on; otherwise, or
+        when it is invalid, it is ignored and the entry is still recorded.
         """
         if not self.env.user._is_internal() or not isinstance(entries, list):
             return 0
+        detail = self._trace_detail_enabled()
         device = self.env["erplibre.mobile.device"]
         if isinstance(device_uuid, str):
             device = device.sudo().search(
@@ -231,7 +244,8 @@ class ErplibreMobileSyncLink(models.Model):
             if not link:
                 continue
             date = self._trace_date(entry.get("at"), now)
-            link._trace_write(entry["event"], date, device, version or False)
+            changes = self._trace_changes(entry) if detail else {}
+            link._trace_write(entry["event"], date, device, version or False, changes)
             recorded += 1
         return recorded
 
@@ -311,11 +325,58 @@ class ErplibreMobileSyncLink(models.Model):
             return now
         return date
 
-    def _trace_write(self, event, date, device, version):
+    @api.model
+    def _trace_changes(self, entry):
+        """Return the event vals of the changes summary of ``entry``, or {}.
+
+        ``entry["changes"]`` is ``{"fields": [...], "added": n, "changed":
+        n, "moved": n, "removed": n}``: the names of ``TRACE_FIELDS`` the
+        note changed and its paragraph counts, never their text. The vals
+        are ``has_changes``, ``changed_fields`` (those names in
+        ``TRACE_FIELDS`` order, comma-joined) and the four
+        ``paragraphs_*`` counts. Empty on a ``delete``, and when the
+        summary has another key set, a field name not a distinct string of
+        ``TRACE_FIELDS``, or a count not an int (a bool is refused) within
+        0..``CHANGES_COUNT_MAX``.
+        """
+        changes = entry.get("changes")
+        if (
+            entry.get("event") == "delete"
+            or not isinstance(changes, dict)
+            or set(changes) != {"fields", *CHANGES_COUNTS}
+        ):
+            return {}
+        names = changes["fields"]
+        # The type test comes before the membership test, and both before
+        # the set: a name that is a list is unhashable and would raise.
+        if (
+            not isinstance(names, list)
+            or not all(isinstance(name, str) and name in TRACE_FIELDS for name in names)
+            or len(set(names)) != len(names)
+        ):
+            return {}
+        counts = {}
+        for key in CHANGES_COUNTS:
+            count = changes[key]
+            if (
+                not isinstance(count, int)
+                or isinstance(count, bool)
+                or not 0 <= count <= CHANGES_COUNT_MAX
+            ):
+                return {}
+            counts[f"paragraphs_{key}"] = count
+        return {
+            "has_changes": True,
+            "changed_fields": ",".join(name for name in TRACE_FIELDS if name in names),
+            **counts,
+        }
+
+    def _trace_write(self, event, date, device, version, changes=None):
         """Fold one exchange into the row ``self`` and log it, in sudo.
 
         The row keeps the earliest and latest dates; ``last_event`` follows
         the latest date, so an older exchange sent late does not replace it.
+        The exchange also takes ``changes``, the vals of ``_trace_changes``.
         The log keeps the ``LOG_LIMIT`` newest exchanges of the row.
         """
         self.ensure_one()
@@ -340,6 +401,7 @@ class ErplibreMobileSyncLink(models.Model):
                 "date": date,
                 "device_id": device.id,
                 "app_version": version,
+                **(changes or {}),
             }
         )
         events.search([("link_id", "=", link.id)], offset=LOG_LIMIT).unlink()
@@ -380,6 +442,67 @@ class ErplibreMobileSyncLinkEvent(models.Model):
     # exchanges of visible links.
     user_id = fields.Many2one(related="link_id.user_id", string="User")
     res_model = fields.Char(related="link_id.res_model", string="Model")
+    # The changes summary of the entry, from ``_trace_changes``: stored only
+    # when the detailed trace is on, never the changed text itself.
+    has_changes = fields.Boolean("Changes recorded", readonly=True)
+    changed_fields = fields.Char("Changed fields", readonly=True)
+    paragraphs_added = fields.Integer("Paragraphs added", readonly=True)
+    paragraphs_changed = fields.Integer("Paragraphs changed", readonly=True)
+    paragraphs_moved = fields.Integer("Paragraphs moved", readonly=True)
+    paragraphs_removed = fields.Integer("Paragraphs removed", readonly=True)
+    changes_summary = fields.Char("Changes", compute="_compute_changes_summary")
+
+    @api.depends(
+        "has_changes",
+        "changed_fields",
+        "paragraphs_added",
+        "paragraphs_changed",
+        "paragraphs_moved",
+        "paragraphs_removed",
+    )
+    @api.depends_context("lang")
+    def _compute_changes_summary(self):
+        """Spell out the changes summary in the reader's language.
+
+        Empty without ``has_changes``. Otherwise the labels of the changed
+        fields, then the paragraph counts when one is above zero, or "No
+        change". The language is a key of the cache: without it, the first
+        reader's language would be served to every reader of the
+        transaction. ``self.env._`` translates into that same context
+        language, English without one, never the user's language that
+        ``_`` guesses from the stack.
+        """
+        # The label of the wire name ``date`` is "Due date": the msgid
+        # "Date" already translates the exchange's own date field.
+        labels = {
+            "title": self.env._("Title"),
+            "tags": self.env._("Tags"),
+            "date": self.env._("Due date"),
+            "done": self.env._("Done"),
+            "archived": self.env._("Archived"),
+            "pinned": self.env._("Pinned"),
+        }
+        for event in self:
+            if not event.has_changes:
+                event.changes_summary = ""
+                continue
+            names = (event.changed_fields or "").split(",")
+            parts = []
+            fields_part = ", ".join(
+                labels[name] for name in TRACE_FIELDS if name in names
+            )
+            if fields_part:
+                parts.append(fields_part)
+            counts = {key: event[f"paragraphs_{key}"] for key in CHANGES_COUNTS}
+            if any(counts.values()):
+                parts.append(
+                    self.env._(
+                        "Paragraphs: %(added)s added, %(changed)s changed, "
+                        "%(moved)s moved, %(removed)s removed",
+                        **counts,
+                    )
+                )
+            event.changes_summary = "; ".join(parts) or self.env._("No change")
 
     @api.model
     def _search(self, domain, offset=0, limit=None, order=None):

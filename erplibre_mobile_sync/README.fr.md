@@ -95,3 +95,17 @@ module qu'il met à jour.
 - L'appli appelle `mobile_trace_settings()`, qui rend `{"detail": bool}`
   et rien d'autre. `detail` vaut toujours `false` pour un utilisateur qui
   n'est pas interne.
+- **Ce que porte un résumé** : une entrée `send` ou `receive` peut porter
+  `changes = {"fields": [...], "added": n, "changed": n, "moved": n,
+  "removed": n}`. `fields` nomme, une fois chacun, des champs parmi
+  `title`, `tags`, `date`, `done`, `archived` et `pinned` ; les quatre
+  nombres comptent des paragraphes, entiers de 0 à 10000. Jamais le texte
+  lui-même.
+- **Quand il est gardé** : seulement quand le réglage de détail est
+  activé, et seulement sur un `send` ou un `receive`, jamais sur un
+  `delete`. La colonne **Changements** des échanges l'écrit en clair, par
+  exemple « Titre, Étiquettes; Paragraphes : 2 ajoutés, 1 modifiés,
+  0 déplacés, 3 retirés », ou « Aucun changement ».
+- Un résumé invalide (une autre clé, un champ inconnu ou répété, un
+  nombre qui n'est pas entier ou hors bornes) est écarté : l'échange est
+  enregistré quand même, sans lui.

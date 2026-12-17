@@ -242,3 +242,10 @@ class TestTraceSettings(PairingCommon):
             strings["erplibre_mobile_sync_trace_retention_days"]["string"],
             "Conserver (jours)",
         )
+        events = (
+            self.env["erplibre.mobile.sync.link.event"]
+            .with_context(lang="fr_CA")
+            .fields_get(["changes_summary", "date"], ["string"])
+        )
+        self.assertEqual(events["changes_summary"]["string"], "Changements")
+        self.assertEqual(events["date"]["string"], "Date")
