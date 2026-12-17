@@ -7,6 +7,7 @@ from datetime import timedelta
 from psycopg2 import IntegrityError
 
 from odoo import api, fields, models
+from odoo.exceptions import AccessError
 from odoo.osv import expression
 from odoo.tools import str2bool
 
@@ -82,6 +83,13 @@ class ErplibreMobileSyncLink(models.Model):
     event_ids = fields.One2many(
         "erplibre.mobile.sync.link.event", "link_id", "Exchanges", readonly=True
     )
+    # Computed in the reader's env, never in sudo: empty when the record is
+    # deleted or the reader cannot read it.
+    record_ref = fields.Reference(
+        selection="_selection_record_models",
+        string="Record",
+        compute="_compute_record_ref",
+    )
 
     _sql_constraints = [
         (
@@ -90,6 +98,54 @@ class ErplibreMobileSyncLink(models.Model):
             "This note is already linked to this record for this user.",
         )
     ]
+
+    @api.model
+    def _selection_record_models(self):
+        """Return every model as ``(model, name)``, the choices of ``record_ref``."""
+        return [(m.model, m.name) for m in self.env["ir.model"].sudo().search([])]
+
+    @api.depends("res_model", "res_id")
+    @api.depends_context("uid", "allowed_company_ids")
+    def _compute_record_ref(self):
+        """Name the record of each row, for a reader of that record only.
+
+        The rows are grouped by model; a model missing from the registry or
+        abstract names nothing. A row gets ``"model,id"`` when its record
+        exists and passes ``_filtered_access("read")`` (model access and
+        record rules of the current user), ``False`` otherwise. The user and
+        the allowed companies key the cache: without them, the value computed
+        for a first reader, an administrator say, would be served to every
+        reader of the transaction.
+        """
+        self.record_ref = False
+        for model, links in self.grouped("res_model").items():
+            if model not in self.env or self.env[model]._abstract:
+                continue
+            records = self.env[model].browse(links.mapped("res_id"))
+            readable = set(records.exists()._filtered_access("read").ids)
+            for link in links:
+                if link.res_id in readable:
+                    link.record_ref = f"{model},{link.res_id}"
+
+    def action_open_record(self):
+        """Return the form action of the row's record.
+
+        Raise ``AccessError`` when ``record_ref`` is empty: the record is
+        deleted or the current user cannot read it.
+        """
+        self.ensure_one()
+        record = self.record_ref
+        if not record:
+            raise AccessError(
+                self.env._("You cannot read the record of this exchange.")
+            )
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": record._name,
+            "res_id": record.id,
+            "views": [(False, "form")],
+            "target": "current",
+        }
 
     @api.model
     def _shared_record_models(self):
@@ -451,6 +507,33 @@ class ErplibreMobileSyncLinkEvent(models.Model):
     paragraphs_moved = fields.Integer("Paragraphs moved", readonly=True)
     paragraphs_removed = fields.Integer("Paragraphs removed", readonly=True)
     changes_summary = fields.Char("Changes", compute="_compute_changes_summary")
+    # The record of the link, computed for the reader as on the link.
+    record_ref = fields.Reference(
+        selection="_selection_record_models",
+        string="Record",
+        compute="_compute_record_ref",
+    )
+
+    @api.model
+    def _selection_record_models(self):
+        """Return the choices of ``record_ref``, those of the link."""
+        return self.env["erplibre.mobile.sync.link"]._selection_record_models()
+
+    @api.depends("link_id.record_ref")
+    @api.depends_context("uid", "allowed_company_ids")
+    def _compute_record_ref(self):
+        """Copy the ``record_ref`` of the link, computed in the same env.
+
+        Keyed by user and allowed companies like the link's, for the same
+        reason: a value is never served to another reader.
+        """
+        for event in self:
+            event.record_ref = event.link_id.record_ref
+
+    def action_open_record(self):
+        """Return the link's ``action_open_record``, its refusal included."""
+        self.ensure_one()
+        return self.link_id.action_open_record()
 
     @api.depends(
         "has_changes",

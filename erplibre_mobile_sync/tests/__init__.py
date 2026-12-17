@@ -3,6 +3,7 @@
 from . import (
     test_device_syncs,
     test_mobile_app_sync,
+    test_record_link,
     test_sync_declaration,
     test_sync_fields,
     test_sync_link,

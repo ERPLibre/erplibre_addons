@@ -66,6 +66,15 @@ module it updates.
   opening on its form with its exchanges) and **Exchanges** (the exchanges
   traced from that phone). Each counts only the rows the reader may see:
   on the phone of another user, an administrator counts every row.
+- **Record** and **Open record**: the links, the exchanges and the
+  exchanges of a link's form show a **Record** column naming the synced
+  record, which opens it; the exchanges have an **Open record** button on
+  each row, a link's form in its header. Both appear only for a reader of
+  that record: the column stays empty and the button hidden when the
+  record is deleted or the reader cannot read it, a private task
+  reassigned to someone else for instance, even though the reader still
+  sees their own row. The link list keeps **Record ID** as an optional
+  column, hidden by default.
 
 ## Detailed traceability
 
@@ -171,6 +180,16 @@ module qu'il met à jour.
   Chacun ne compte que les lignes que le lecteur peut voir : sur le
   téléphone d'un autre utilisateur, un administrateur compte toutes les
   lignes.
+- **Enregistrement** et **Ouvrir la fiche** : les liens, les échanges et
+  les échanges de la fiche d'un lien montrent une colonne
+  **Enregistrement** qui nomme la fiche synchronisée et l'ouvre ; les
+  échanges ont un bouton **Ouvrir la fiche** sur chaque ligne, la fiche
+  d'un lien dans son en-tête. Les deux n'apparaissent que pour un lecteur
+  de cette fiche : la colonne reste vide et le bouton caché quand la fiche
+  est supprimée ou que le lecteur ne peut pas la lire, une tâche privée
+  réassignée à quelqu'un d'autre par exemple, même si le lecteur voit
+  encore sa propre ligne. La liste des liens garde **ID de
+  l'enregistrement** en colonne facultative, masquée par défaut.
 
 ## Traçabilité détaillée
 

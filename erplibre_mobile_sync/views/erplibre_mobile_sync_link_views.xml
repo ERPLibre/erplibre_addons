@@ -8,7 +8,13 @@
         <field name="arch" type="xml">
             <list create="0" edit="0">
                 <field name="res_model" />
-                <field name="res_id" />
+                <field name="res_id" optional="hide" />
+                <field
+                    name="record_ref"
+                    string="Record"
+                    widget="reference"
+                    options="{'hide_model': True}"
+                />
                 <field name="client_uuid" />
                 <field name="user_id" />
                 <field name="device_id" />
@@ -24,11 +30,26 @@
         <field name="model">erplibre.mobile.sync.link</field>
         <field name="arch" type="xml">
             <form create="0" edit="0">
+                <header>
+                    <button
+                        name="action_open_record"
+                        type="object"
+                        string="Open record"
+                        icon="fa-external-link"
+                        invisible="not record_ref"
+                    />
+                </header>
                 <sheet>
                     <group>
                         <group>
                             <field name="res_model" />
                             <field name="res_id" />
+                            <field
+                                name="record_ref"
+                                string="Record"
+                                widget="reference"
+                                options="{'hide_model': True}"
+                            />
                             <field name="client_uuid" />
                             <field name="user_id" />
                         </group>
@@ -44,6 +65,12 @@
                         <list create="0" edit="0" delete="0">
                             <field name="date" />
                             <field name="event" />
+                            <field
+                                name="record_ref"
+                                string="Record"
+                                widget="reference"
+                                options="{'hide_model': True}"
+                            />
                             <field name="changes_summary" optional="show" />
                             <field name="device_id" />
                             <field name="app_version" />
@@ -130,11 +157,24 @@
                 <field name="date" />
                 <field name="user_id" />
                 <field name="res_model" />
+                <field
+                    name="record_ref"
+                    string="Record"
+                    widget="reference"
+                    options="{'hide_model': True}"
+                />
                 <field name="link_id" />
                 <field name="event" />
                 <field name="changes_summary" optional="show" />
                 <field name="device_id" />
                 <field name="app_version" />
+                <button
+                    name="action_open_record"
+                    type="object"
+                    string="Open record"
+                    icon="fa-external-link"
+                    invisible="not record_ref"
+                />
             </list>
         </field>
     </record>

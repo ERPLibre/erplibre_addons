@@ -61,6 +61,15 @@ module it updates.
   opening on its form with its exchanges) and **Exchanges** (the exchanges
   traced from that phone). Each counts only the rows the reader may see:
   on the phone of another user, an administrator counts every row.
+- **Record** and **Open record**: the links, the exchanges and the
+  exchanges of a link's form show a **Record** column naming the synced
+  record, which opens it; the exchanges have an **Open record** button on
+  each row, a link's form in its header. Both appear only for a reader of
+  that record: the column stays empty and the button hidden when the
+  record is deleted or the reader cannot read it, a private task
+  reassigned to someone else for instance, even though the reader still
+  sees their own row. The link list keeps **Record ID** as an optional
+  column, hidden by default.
 
 ## Detailed traceability
 

@@ -74,6 +74,16 @@ module qu'il met à jour.
   Chacun ne compte que les lignes que le lecteur peut voir : sur le
   téléphone d'un autre utilisateur, un administrateur compte toutes les
   lignes.
+- **Enregistrement** et **Ouvrir la fiche** : les liens, les échanges et
+  les échanges de la fiche d'un lien montrent une colonne
+  **Enregistrement** qui nomme la fiche synchronisée et l'ouvre ; les
+  échanges ont un bouton **Ouvrir la fiche** sur chaque ligne, la fiche
+  d'un lien dans son en-tête. Les deux n'apparaissent que pour un lecteur
+  de cette fiche : la colonne reste vide et le bouton caché quand la fiche
+  est supprimée ou que le lecteur ne peut pas la lire, une tâche privée
+  réassignée à quelqu'un d'autre par exemple, même si le lecteur voit
+  encore sa propre ligne. La liste des liens garde **ID de
+  l'enregistrement** en colonne facultative, masquée par défaut.
 
 ## Traçabilité détaillée
 
