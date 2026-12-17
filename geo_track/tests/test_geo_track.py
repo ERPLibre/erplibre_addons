@@ -203,6 +203,14 @@ class TestGeoTrack(TransactionCase):
         for name in ("mine", "all", "group_user", "group_day"):
             self.assertTrue(arch.xpath(f"//filter[@name='{name}']"), name)
 
+    def test_form_draws_track_in_its_colour(self):
+        arch = etree.fromstring(
+            self.env["geo.track"].get_view(view_type="form")["arch"]
+        )
+        self.assertEqual(
+            arch.xpath("//field[@name='geometry']")[0].get("widget"), "geo_track_line"
+        )
+
     def test_action_opens_on_my_tracks(self):
         author = new_test_user(self.env, login="geo_author", groups=GROUPS)
         other = new_test_user(self.env, login="geo_other", groups=GROUPS)

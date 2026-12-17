@@ -42,8 +42,14 @@
                             <field name="client_uuid" groups="base.group_no_one" />
                         </group>
                     </group>
-                    <!-- base_geoengine's geo_multi_line widget draws the lines. -->
-                    <field name="geometry" readonly="1" nolabel="1" />
+                    <!-- The geo_track_line widget draws the lines in the
+                         track's colour. -->
+                    <field
+                        name="geometry"
+                        readonly="1"
+                        nolabel="1"
+                        widget="geo_track_line"
+                    />
                 </sheet>
             </form>
         </field>

@@ -59,6 +59,14 @@ erreur de validation sinon :
 
 Des coordonnées vides effacent la géométrie.
 
+## La carte
+
+Chaque trace a sa couleur, dérivée de son identifiant : elle reste la même
+d'une visite à l'autre. Les sept couleurs sont assez foncées pour se lire sur
+OpenStreetMap, bordées de blanc, et restent distinctes pour les formes
+courantes de daltonisme. La fiche d'une trace dessine sa ligne de cette
+couleur.
+
 ## Traces orphelines
 
 `unlink_orphans()`, appelable par RPC, supprime les traces du jeu

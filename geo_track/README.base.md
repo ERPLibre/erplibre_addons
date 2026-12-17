@@ -62,6 +62,13 @@ error otherwise:
 
 Empty coordinates clear the geometry.
 
+## The map
+
+Each track has its own colour, derived from its id, so it stays the same
+from one visit to the next. The seven colours are dark enough to read on
+OpenStreetMap, outlined in white, and stay distinct for the common forms of
+colour blindness. The track form draws its line in that colour.
+
 ## Orphan tracks
 
 `unlink_orphans()`, callable by RPC, deletes the tracks of the recordset that
@@ -143,6 +150,14 @@ erreur de validation sinon :
   Mercator.
 
 Des coordonnées vides effacent la géométrie.
+
+## La carte
+
+Chaque trace a sa couleur, dérivée de son identifiant : elle reste la même
+d'une visite à l'autre. Les sept couleurs sont assez foncées pour se lire sur
+OpenStreetMap, bordées de blanc, et restent distinctes pour les formes
+courantes de daltonisme. La fiche d'une trace dessine sa ligne de cette
+couleur.
 
 ## Traces orphelines
 
