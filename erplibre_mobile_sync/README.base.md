@@ -1,0 +1,83 @@
+<!---------------------------->
+<!-- multilingual suffix: en, fr -->
+<!-- no suffix: en -->
+<!---------------------------->
+
+<!-- [en] -->
+
+# ERPLibre Mobile Sync
+
+Wakes the owners' phones through ntfy when a record of a model declared in
+`sync_models.py` is created, changed or deleted. The message is empty: the
+app answers it with its usual pull sync, so no record data travels through
+ntfy. `readme/USAGE.md` shows how to declare a model in `SYNC_MODELS`.
+
+## Sync traceability
+
+The table `erplibre.mobile.sync.link` traces who synchronizes each record
+from the app. It only traces: the sync never reads it, and without this
+module the app syncs the same way and nothing is traced.
+
+- A **row** is one note of the app linked to one Odoo record for one user:
+  model, record ID, note ID, user, paired phone and app version last
+  reported, first and last sync, last exchange.
+- An **exchange** is one send, receive or delete, with its date, phone and
+  app version. A row keeps its 20 newest exchanges; its first sync stays.
+- The app calls `mobile_trace(entries, device_uuid, app_version)` and gets
+  back the number of entries recorded. It records nothing for a user who is
+  not internal, and skips an entry that is malformed, names an unknown
+  model, or names a record missing or unreadable for the caller. A delete
+  updates an existing row only. The phone is credited only when it is an
+  active device of the caller; a date in the future counts as now.
+- **Rights**: a user reads their own rows and exchanges, read only; an
+  administrator reads and deletes every one. Nobody writes them by hand. A
+  bridge may open the rows of its model to a group of managers, who then
+  see only the rows of the records they can read: the search and the access
+  check of the table test the record each row names, in SQL.
+- **Settings › Users & Companies › Mobile sync links** (administrators):
+  every row, each with its exchanges.
+- The bridges `project_task_mobile_sync` and `crm_lead_mobile_sync` show a
+  read-only **Mobile sync** tab on the task and the opportunity.
+
+<!-- [fr] -->
+
+# ERPLibre Mobile Sync
+
+Réveille par ntfy les téléphones des propriétaires quand un enregistrement
+d'un modèle déclaré dans `sync_models.py` est créé, modifié ou supprimé. Le
+message est vide : l'appli y répond par sa synchro habituelle, si bien
+qu'aucune donnée ne passe par ntfy. `readme/USAGE.md` montre comment
+déclarer un modèle dans `SYNC_MODELS`.
+
+## Traçabilité de la synchro
+
+La table `erplibre.mobile.sync.link` trace qui synchronise chaque fiche
+depuis l'appli. Elle ne sert qu'à tracer : la synchro ne la lit jamais, et
+sans ce module l'appli synchronise de la même façon et rien n'est tracé.
+
+- Une **ligne** est une note de l'appli liée à un enregistrement Odoo pour
+  un utilisateur : modèle, ID de l'enregistrement, identifiant de la note,
+  utilisateur, derniers téléphone appairé et version de l'appli déclarés,
+  première et dernière synchro, dernier échange.
+- Un **échange** est un envoi, une réception ou une suppression, avec sa
+  date, son téléphone et sa version de l'appli. Une ligne garde ses 20
+  échanges les plus récents ; sa première synchro reste.
+- L'appli appelle `mobile_trace(entries, device_uuid, app_version)`, qui
+  rend le nombre d'entrées enregistrées. Rien n'est enregistré pour un
+  utilisateur qui n'est pas interne, et une entrée est écartée quand elle
+  est mal formée, nomme un modèle inconnu ou un enregistrement absent ou
+  illisible pour l'appelant. Une suppression ne met à jour qu'une ligne
+  existante. Le téléphone n'est crédité que s'il est un appareil actif de
+  l'appelant ; une date dans le futur compte pour maintenant.
+- **Droits** : un utilisateur lit ses propres lignes et leurs échanges, en
+  lecture seule ; un administrateur les lit et les supprime toutes.
+  Personne ne les écrit à la main. Un pont peut ouvrir les lignes de son
+  modèle à un groupe de gestionnaires, qui ne voient alors que les lignes
+  des enregistrements qu'ils peuvent lire : la recherche et le contrôle
+  d'accès de la table testent l'enregistrement que nomme chaque ligne, en
+  SQL.
+- **Paramètres › Utilisateurs et sociétés › Liens de synchro mobile**
+  (administrateurs) : toutes les lignes, chacune avec ses échanges.
+- Les ponts `project_task_mobile_sync` et `crm_lead_mobile_sync` affichent
+  un onglet **Synchro mobile** en lecture seule sur la tâche et
+  l'opportunité.

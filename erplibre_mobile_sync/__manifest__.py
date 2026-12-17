@@ -2,13 +2,19 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 {
     "name": "ERPLibre Mobile Sync",
-    "summary": "Wake the owners' phones when a declared model changes",
+    "summary": "Wake the owners' phones when a declared model changes, "
+    "and trace who syncs each record",
     "author": "TechnoLibre",
     "website": "https://erplibre.ca",
     "category": "Technical",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "license": "AGPL-3",
     "depends": ["erplibre_mobile_pairing"],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/erplibre_mobile_sync_security.xml",
+        "views/erplibre_mobile_sync_link_views.xml",
+    ],
     "installable": True,
     "auto_install": False,
     "application": False,

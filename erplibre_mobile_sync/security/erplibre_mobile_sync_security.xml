@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Group rules add up: an internal user reads only their own links and
+         their exchanges, an administrator reads every one. -->
+    <record id="rule_sync_link_own" model="ir.rule">
+        <field name="name">ERPLibre mobile sync link: own links</field>
+        <field name="model_id" ref="model_erplibre_mobile_sync_link" />
+        <field name="groups" eval="[Command.link(ref('base.group_user'))]" />
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+    </record>
+    <record id="rule_sync_link_all" model="ir.rule">
+        <field name="name">ERPLibre mobile sync link: all links</field>
+        <field name="model_id" ref="model_erplibre_mobile_sync_link" />
+        <field name="groups" eval="[Command.link(ref('base.group_system'))]" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_sync_link_event_own" model="ir.rule">
+        <field name="name">ERPLibre mobile sync exchange: own links</field>
+        <field name="model_id" ref="model_erplibre_mobile_sync_link_event" />
+        <field name="groups" eval="[Command.link(ref('base.group_user'))]" />
+        <field name="domain_force">[('link_id.user_id', '=', user.id)]</field>
+    </record>
+    <record id="rule_sync_link_event_all" model="ir.rule">
+        <field name="name">ERPLibre mobile sync exchange: all links</field>
+        <field name="model_id" ref="model_erplibre_mobile_sync_link_event" />
+        <field name="groups" eval="[Command.link(ref('base.group_system'))]" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+</odoo>

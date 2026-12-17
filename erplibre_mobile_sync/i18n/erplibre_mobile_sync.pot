@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 10:12+0000\n"
-"PO-Revision-Date: 2026-12-13 10:12+0000\n"
+"POT-Creation-Date: 2026-12-15 17:10+0000\n"
+"PO-Revision-Date: 2026-12-15 17:10+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,11 +16,153 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__app_version
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__app_version
+msgid "App version"
+msgstr ""
+
+#. module: erplibre_mobile_sync
 #: model:ir.model,name:erplibre_mobile_sync.model_base
 msgid "Base"
 msgstr ""
 
 #. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__create_uid
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__create_date
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__date
+msgid "Date"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields.selection,name:erplibre_mobile_sync.selection__erplibre_mobile_sync_link__last_event__delete
+#: model:ir.model.fields.selection,name:erplibre_mobile_sync.selection__erplibre_mobile_sync_link_event__event__delete
+msgid "Deleted"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__display_name
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: erplibre_mobile_sync
 #: model:ir.model,name:erplibre_mobile_sync.model_erplibre_mobile_sync_check
 msgid "ERPLibre Mobile Sync declaration check"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model,name:erplibre_mobile_sync.model_erplibre_mobile_sync_link_event
+msgid "ERPLibre mobile sync exchange"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model,name:erplibre_mobile_sync.model_erplibre_mobile_sync_link
+msgid "ERPLibre mobile sync link"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__event
+msgid "Exchange"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__event_ids
+msgid "Exchanges"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__first_sync
+msgid "First sync"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__id
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__id
+msgid "ID"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__write_uid
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__write_date
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__last_event
+msgid "Last exchange"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__last_sync
+msgid "Last sync"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__link_id
+msgid "Link"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.actions.act_window,name:erplibre_mobile_sync.action_erplibre_mobile_sync_link
+#: model:ir.ui.menu,name:erplibre_mobile_sync.menu_erplibre_mobile_sync_link
+msgid "Mobile sync links"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__res_model
+msgid "Model"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__client_uuid
+msgid "Note ID"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__device_id
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__device_id
+msgid "Phone"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields.selection,name:erplibre_mobile_sync.selection__erplibre_mobile_sync_link__last_event__receive
+#: model:ir.model.fields.selection,name:erplibre_mobile_sync.selection__erplibre_mobile_sync_link_event__event__receive
+msgid "Received"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__res_id
+msgid "Record ID"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields.selection,name:erplibre_mobile_sync.selection__erplibre_mobile_sync_link__last_event__send
+#: model:ir.model.fields.selection,name:erplibre_mobile_sync.selection__erplibre_mobile_sync_link_event__event__send
+msgid "Sent"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.constraint,message:erplibre_mobile_sync.constraint_erplibre_mobile_sync_link_link_unique
+msgid "This note is already linked to this record for this user."
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__user_id
+msgid "User"
 msgstr ""
