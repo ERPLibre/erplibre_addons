@@ -4,7 +4,10 @@
 
 Puts the GPS tracks of `geo_track` in the ERPLibre Mobile application of
 `erplibre_mobile_pairing`. Installed automatically with
-`erplibre_mobile_pairing` and `geo_track`.
+`erplibre_mobile_pairing` and `geo_track`. On a database where both are
+already installed, install it once (`-i erplibre_mobile_geo_track` or
+Apps): Odoo installs an automatic module only together with one of its
+dependencies, never on an update (`-u`).
 
 - **GPS Tracks** menu of the application: the **GPS Tracks** action of
   `geo_track`, map first, then list and form. Its search view filters on

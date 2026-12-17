@@ -43,7 +43,11 @@ module the app syncs the same way and nothing is traced.
 
 The module adds a **Sync** menu to the ERPLibre Mobile application, for
 every internal user, with the same rights as above: a user sees their own
-rows, an administrator every row.
+rows, an administrator every row. On a database where this module is
+already installed, update `erplibre_mobile_pairing` (it updates this module
+too), not this module alone: the menu hangs under the application root of
+`erplibre_mobile_pairing`, and Odoo does not update the dependencies of the
+module it updates.
 
 - **Sync › Links**: the rows, searchable by user, phone, model and note ID;
   filters "My links", last exchange (sent, received, deleted) and last
@@ -106,6 +110,11 @@ sans ce module l'appli synchronise de la même façon et rien n'est tracé.
 Le module ajoute un menu **Synchros** à l'application ERPLibre Mobile, pour
 tous les utilisateurs internes, avec les mêmes droits que plus haut : un
 utilisateur voit ses propres lignes, un administrateur toutes les lignes.
+Sur une base où ce module est déjà installé, mettre à jour
+`erplibre_mobile_pairing` (qui met aussi ce module à jour), pas ce module
+seul : le menu se range sous la racine de l'application
+d'`erplibre_mobile_pairing`, et Odoo ne met pas à jour les dépendances du
+module qu'il met à jour.
 
 - **Synchros › Liens** : les lignes, à chercher par utilisateur,
   téléphone, modèle et identifiant de la note ; filtres « Mes liens »,

@@ -5,6 +5,10 @@
 Place le menu **Passerelle mobile** d'`erplibre_mobile_gateway` dans
 l'application ERPLibre Mobile d'`erplibre_mobile_pairing`. Installé
 automatiquement avec `erplibre_mobile_pairing` et `erplibre_mobile_gateway`.
+Sur une base où les deux sont déjà installés, l'installer une fois
+(`-i erplibre_mobile_gateway_menu` ou Applications) : Odoo n'installe un
+module automatique qu'en même temps que l'une de ses dépendances, jamais
+lors d'une mise à jour (`-u`).
 
 - Le menu principal de la passerelle devient un sous-menu de l'application,
   après le tableau de bord, les appareils jumelés, les synchros et les

@@ -46,6 +46,11 @@ sans ce module l'appli synchronise de la même façon et rien n'est tracé.
 Le module ajoute un menu **Synchros** à l'application ERPLibre Mobile, pour
 tous les utilisateurs internes, avec les mêmes droits que plus haut : un
 utilisateur voit ses propres lignes, un administrateur toutes les lignes.
+Sur une base où ce module est déjà installé, mettre à jour
+`erplibre_mobile_pairing` (qui met aussi ce module à jour), pas ce module
+seul : le menu se range sous la racine de l'application
+d'`erplibre_mobile_pairing`, et Odoo ne met pas à jour les dépendances du
+module qu'il met à jour.
 
 - **Synchros › Liens** : les lignes, à chercher par utilisateur,
   téléphone, modèle et identifiant de la note ; filtres « Mes liens »,

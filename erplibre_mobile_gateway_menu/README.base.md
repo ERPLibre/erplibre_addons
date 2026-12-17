@@ -10,6 +10,10 @@
 Puts the **Passerelle mobile** menu of `erplibre_mobile_gateway` in the
 ERPLibre Mobile application of `erplibre_mobile_pairing`. Installed
 automatically with `erplibre_mobile_pairing` and `erplibre_mobile_gateway`.
+On a database where both are already installed, install it once
+(`-i erplibre_mobile_gateway_menu` or Apps): Odoo installs an automatic
+module only together with one of its dependencies, never on an update
+(`-u`).
 
 - The gateway's top-level menu becomes a submenu of the application, after
   the dashboard, the paired devices, the sync and the GPS tracks. Only its
@@ -29,6 +33,10 @@ automatically with `erplibre_mobile_pairing` and `erplibre_mobile_gateway`.
 Place le menu **Passerelle mobile** d'`erplibre_mobile_gateway` dans
 l'application ERPLibre Mobile d'`erplibre_mobile_pairing`. Installé
 automatiquement avec `erplibre_mobile_pairing` et `erplibre_mobile_gateway`.
+Sur une base où les deux sont déjà installés, l'installer une fois
+(`-i erplibre_mobile_gateway_menu` ou Applications) : Odoo n'installe un
+module automatique qu'en même temps que l'une de ses dépendances, jamais
+lors d'une mise à jour (`-u`).
 
 - Le menu principal de la passerelle devient un sous-menu de l'application,
   après le tableau de bord, les appareils jumelés, les synchros et les
