@@ -1,0 +1,9 @@
+// © 2026 TechnoLibre (http://www.technolibre.ca)
+// License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+
+// base_geoengine sizes only its own widget classes; the .ol_map inside fills
+// this wrapper, which would otherwise be 0 px high and draw nothing.
+.o_field_geo_track_line {
+    width: 100%;
+    height: 550px;
+}

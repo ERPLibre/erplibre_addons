@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 06:43+0000\n"
-"PO-Revision-Date: 2026-12-13 23:54+0000\n"
+"POT-Creation-Date: 2026-12-17 09:21+0000\n"
+"PO-Revision-Date: 2026-12-17 09:21+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_CA\n"
@@ -124,6 +124,12 @@ msgid "Group By"
 msgstr "Regrouper par"
 
 #. module: geo_track
+#. odoo-javascript
+#: code:addons/geo_track/static/src/track_map/track_records_panel.xml:0
+msgid "Hide all"
+msgstr "Tout cacher"
+
+#. module: geo_track
 #: model:ir.model.fields,field_description:geo_track.field_geo_track__id
 msgid "ID"
 msgstr "ID"
@@ -199,6 +205,18 @@ msgstr "Points enregistrés, avant simplification."
 #: model:res.groups,comment:geo_track.group_geo_track_user
 msgid "Reads, records, edits and deletes every GPS track."
 msgstr "Lit, enregistre, modifie et supprime toutes les traces GPS."
+
+#. module: geo_track
+#. odoo-javascript
+#: code:addons/geo_track/static/src/track_map/track_records_panel.xml:0
+msgid "Show all"
+msgstr "Tout montrer"
+
+#. module: geo_track
+#. odoo-javascript
+#: code:addons/geo_track/static/src/track_map/track_records_panel.xml:0
+msgid "Show on the map"
+msgstr "Montrer sur la carte"
 
 #. module: geo_track
 #: model:ir.model.fields,field_description:geo_track.field_geo_track__simplify_m

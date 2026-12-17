@@ -1,0 +1,20 @@
+// © 2026 TechnoLibre (http://www.technolibre.ca)
+// License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+
+.o_geo_track_records_panel {
+    // A dot of the track's colour with the white ring of the line's casing.
+    .o_geo_track_swatch {
+        display: inline-block;
+        width: 0.9em;
+        height: 0.9em;
+        margin-right: 0.4em;
+        border: 2px solid #ffffff;
+        border-radius: 50%;
+        box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+        vertical-align: middle;
+    }
+
+    .o_geo_track_hidden .btn-record {
+        opacity: 0.5;
+    }
+}

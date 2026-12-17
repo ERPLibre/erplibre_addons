@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t
+        t-name="geo_track.TrackGeoengineRenderer"
+        t-inherit="base_geoengine.GeoengineRenderer"
+        t-inherit-mode="primary"
+    >
+        <xpath expr="//RecordsPanel" position="attributes">
+            <attribute name="visibility">trackVisibility</attribute>
+            <attribute name="onToggleTrack.bind">onToggleTrack</attribute>
+            <attribute name="onSetTracksVisible.bind">onSetTracksVisible</attribute>
+        </xpath>
+    </t>
+</templates>

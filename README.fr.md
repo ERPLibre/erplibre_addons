@@ -94,7 +94,7 @@ besoin sont listés dans `requirements.txt`.
 
 | Module | Description |
 |---|---|
-| `geo_track` | Traces GPS enregistrées comme lignes PostGIS (une par morceau entre pause et reprise) avec une vue carte ; écrites en longitude/latitude et projetées en Web Mercator par le serveur. Tout membre du groupe Traces GPS / Utilisateur lit toutes les traces, administrateurs compris ; les autres utilisateurs n'en voient aucune. Exige PostGIS. |
+| `geo_track` | Traces GPS enregistrées comme lignes PostGIS (une par morceau entre pause et reprise) avec une vue carte où chaque trace a sa couleur et se montre ou se cache ; écrites en longitude/latitude et projetées en Web Mercator par le serveur. Tout membre du groupe Traces GPS / Utilisateur lit toutes les traces, administrateurs compris ; les autres utilisateurs n'en voient aucune. Exige PostGIS. |
 | `crm_lead_geo` | Traces GPS sur les opportunités du CRM : onglet Traces du formulaire d'opportunité, carte des traces de l'opportunité, et menu Traces GPS sous CRM › Analyse. |
 | `project_task_geo` | Traces GPS sur les tâches de projet : onglet Traces du formulaire de tâche, carte des traces de la tâche, et menu Traces GPS sous Projet › Analyse. |
 | `project_todo_geo` | Pont installé automatiquement avec `project_todo` et `project_task_geo` : le même onglet Traces sur le formulaire À faire, qu'ouvre une tâche sans projet, pour le seul groupe Traces GPS / Utilisateur, dans la zone d'onglets de `project_todo_tabs`. Sur une base où les deux sont déjà installés, l'installer une fois (`-i`). |

@@ -203,6 +203,14 @@ class TestGeoTrack(TransactionCase):
         for name in ("mine", "all", "group_user", "group_day"):
             self.assertTrue(arch.xpath(f"//filter[@name='{name}']"), name)
 
+    def test_form_draws_track_in_its_colour(self):
+        arch = etree.fromstring(
+            self.env["geo.track"].get_view(view_type="form")["arch"]
+        )
+        self.assertEqual(
+            arch.xpath("//field[@name='geometry']")[0].get("widget"), "geo_track_line"
+        )
+
     def test_action_opens_on_my_tracks(self):
         author = new_test_user(self.env, login="geo_author", groups=GROUPS)
         other = new_test_user(self.env, login="geo_other", groups=GROUPS)
@@ -259,6 +267,12 @@ class TestGeoTrack(TransactionCase):
         )
         self.assertEqual(tracks.get_edit_info_for_geo_column("geometry")["srid"], 3857)
 
+    def test_map_view_is_the_track_map(self):
+        arch = etree.fromstring(
+            self.env["geo.track"].get_view(view_type="geoengine")["arch"]
+        )
+        self.assertEqual(arch.get("js_class"), "geo_track_geoengine")
+
     def test_action_opens_map_first(self):
         action = self.env.ref("geo_track.action_geo_track")
         self.assertEqual(action.view_mode.split(",")[0], "geoengine")
@@ -286,3 +300,12 @@ class TestGeoTrack(TransactionCase):
         self.assertEqual(group.category_id.name, "Traces GPS")
         with self.assertRaisesRegex(ValidationError, "MultiLineString GeoJSON"):
             tracks_fr._lonlat_to_wkt('{"type": "Point", "coordinates": [1, 1]}')
+
+    def test_fr_ca_map_strings(self):
+        from odoo.tools.translate import code_translations
+
+        web = code_translations.get_web_translations("geo_track", "fr_CA")
+        messages = {message["id"]: message["string"] for message in web["messages"]}
+        self.assertEqual(messages.get("Show all"), "Tout montrer")
+        self.assertEqual(messages.get("Hide all"), "Tout cacher")
+        self.assertEqual(messages.get("Show on the map"), "Montrer sur la carte")
