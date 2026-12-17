@@ -8,7 +8,9 @@ Une trace peut appartenir à plusieurs tâches, et à une opportunité par
 `project.task.geo_track_ids` d'un côté et `geo.track.task_ids` de l'autre.
 
 - Onglet **Traces** du formulaire de tâche, affiché dès que la tâche porte
-  une trace : nom, distance, durée et début de chaque trace.
+  une trace : nom, distance, durée et début de chaque trace. Une tâche
+  sans projet ouvre plutôt le formulaire À faire de `project_todo` :
+  `project_todo_geo` y place le même onglet.
 - Bouton **Voir sur la carte** dans cet onglet : la carte des traces GPS
   restreinte aux traces de la tâche.
 - Menu **Projet › Analyse › Traces GPS** : toutes les traces, carte en
