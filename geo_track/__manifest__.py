@@ -11,7 +11,6 @@
     "depends": ["base_geoengine"],
     "data": [
         "security/ir.model.access.csv",
-        "security/geo_track_security.xml",
         "views/geo_track_views.xml",
     ],
     "installable": True,

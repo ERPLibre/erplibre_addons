@@ -10,7 +10,6 @@
     "license": "AGPL-3",
     "depends": ["geo_track", "project"],
     "data": [
-        "security/project_task_geo_security.xml",
         "views/project_task_views.xml",
     ],
     "installable": True,

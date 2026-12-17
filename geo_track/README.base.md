@@ -70,19 +70,8 @@ the caller's rights.
 
 ## Access rights
 
-- An internal user (`base.group_user`) reads, creates, edits and deletes
-  their own tracks, those they recorded (`create_uid`), and no other.
-- An administrator (`base.group_system`) reads, edits and deletes every
-  track.
-- A bridge module lets a manager group read the tracks linked to its
-  records: `project_task_geo` for project managers, `crm_lead_geo` for
-  sales managers. The manager reads only the tracks of the records they can
-  read themselves (a private task, a record of another company stay
-  hidden), and edits none of them.
-- Portal and public users have no access.
-
-A plain colleague on a shared task or opportunity therefore no longer sees,
-in its Tracks tab, the tracks another user recorded.
+Every internal user (`base.group_user`) reads, creates, edits and deletes
+every track. Portal and public users have no access.
 
 <!-- [fr] -->
 
@@ -153,19 +142,5 @@ lire, garde la trace. La suppression se fait avec les droits de l'appelant.
 
 ## Droits d'accès
 
-- Un utilisateur interne (`base.group_user`) lit, crée, modifie et supprime
-  ses propres traces, celles qu'il a enregistrées (`create_uid`), et aucune
-  autre.
-- Un administrateur (`base.group_system`) lit, modifie et supprime toutes
-  les traces.
-- Un module pont laisse un groupe de gestionnaires lire les traces liées à
-  ses enregistrements : `project_task_geo` pour les gestionnaires de
-  projet, `crm_lead_geo` pour les gestionnaires des ventes. Le gestionnaire
-  ne lit que les traces des enregistrements qu'il peut lui-même lire (une
-  tâche privée, un enregistrement d'une autre société restent cachés), et
-  n'en modifie aucune.
-- Les utilisateurs portail et publics n'y ont pas accès.
-
-Un simple collègue sur une tâche ou une opportunité partagée ne voit donc
-plus, dans son onglet Traces, les traces qu'un autre utilisateur a
-enregistrées.
+Tout utilisateur interne (`base.group_user`) lit, crée, modifie et supprime
+toutes les traces. Les utilisateurs portail et publics n'y ont pas accès.

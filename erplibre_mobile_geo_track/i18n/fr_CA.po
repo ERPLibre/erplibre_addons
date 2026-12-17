@@ -19,10 +19,10 @@ msgstr ""
 #. module: erplibre_mobile_geo_track
 #: model:ir.model.fields,help:erplibre_mobile_geo_track.field_erplibre_mobile_dashboard__track_today_km
 msgid ""
-"Distance of the GPS tracks started since midnight, in the user's timezone."
+"Distance of your GPS tracks started since midnight, in your timezone."
 msgstr ""
-"Distance des traces GPS commencées depuis minuit, dans le fuseau horaire de "
-"l'utilisateur."
+"Distance de vos traces GPS commencées depuis minuit, dans votre fuseau "
+"horaire."
 
 #. module: erplibre_mobile_geo_track
 #: model:ir.model,name:erplibre_mobile_geo_track.model_erplibre_mobile_dashboard
@@ -35,17 +35,17 @@ msgid "GPS Tracks"
 msgstr "Traces GPS"
 
 #. module: erplibre_mobile_geo_track
-#: model:ir.model.fields,help:erplibre_mobile_geo_track.field_erplibre_mobile_dashboard__track_today_count
-msgid "GPS tracks started since midnight, in the user's timezone."
-msgstr ""
-"Traces GPS commencées depuis minuit, dans le fuseau horaire de l'utilisateur."
-
-#. module: erplibre_mobile_geo_track
 #: model:ir.model.fields,field_description:erplibre_mobile_geo_track.field_erplibre_mobile_dashboard__track_today_km
-msgid "Km today"
-msgstr "Km aujourd'hui"
+msgid "My km today"
+msgstr "Mes km aujourd'hui"
 
 #. module: erplibre_mobile_geo_track
 #: model:ir.model.fields,field_description:erplibre_mobile_geo_track.field_erplibre_mobile_dashboard__track_today_count
-msgid "Tracks today"
-msgstr "Traces aujourd'hui"
+msgid "My tracks today"
+msgstr "Mes traces aujourd'hui"
+
+#. module: erplibre_mobile_geo_track
+#: model:ir.model.fields,help:erplibre_mobile_geo_track.field_erplibre_mobile_dashboard__track_today_count
+msgid "Your GPS tracks started since midnight, in your timezone."
+msgstr ""
+"Vos traces GPS commencées depuis minuit, dans votre fuseau horaire."

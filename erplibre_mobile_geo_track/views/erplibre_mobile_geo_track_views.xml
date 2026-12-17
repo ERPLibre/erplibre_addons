@@ -2,9 +2,7 @@
 <!-- © 2026 TechnoLibre (http://www.technolibre.ca)
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
-    <!-- The GPS tracks of the reader, map first; the record rules of
-         geo.track give a user their own tracks, an administrator every
-         track. -->
+    <!-- Every GPS track, map first: an internal user reads them all. -->
     <menuitem
         id="menu_erplibre_mobile_geo_track"
         name="GPS Tracks"
@@ -21,7 +19,8 @@
             ref="erplibre_mobile_pairing.erplibre_mobile_dashboard_view_form"
         />
         <field name="arch" type="xml">
-            <!-- Both figures count today's tracks: each button opens them. -->
+            <!-- Both figures count the user's own tracks of today: each
+                 button opens them. -->
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button
                     name="action_open_tracks_today"

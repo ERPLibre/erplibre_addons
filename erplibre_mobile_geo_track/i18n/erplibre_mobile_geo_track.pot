@@ -18,7 +18,7 @@ msgstr ""
 #. module: erplibre_mobile_geo_track
 #: model:ir.model.fields,help:erplibre_mobile_geo_track.field_erplibre_mobile_dashboard__track_today_km
 msgid ""
-"Distance of the GPS tracks started since midnight, in the user's timezone."
+"Distance of your GPS tracks started since midnight, in your timezone."
 msgstr ""
 
 #. module: erplibre_mobile_geo_track
@@ -32,16 +32,16 @@ msgid "GPS Tracks"
 msgstr ""
 
 #. module: erplibre_mobile_geo_track
-#: model:ir.model.fields,help:erplibre_mobile_geo_track.field_erplibre_mobile_dashboard__track_today_count
-msgid "GPS tracks started since midnight, in the user's timezone."
-msgstr ""
-
-#. module: erplibre_mobile_geo_track
 #: model:ir.model.fields,field_description:erplibre_mobile_geo_track.field_erplibre_mobile_dashboard__track_today_km
-msgid "Km today"
+msgid "My km today"
 msgstr ""
 
 #. module: erplibre_mobile_geo_track
 #: model:ir.model.fields,field_description:erplibre_mobile_geo_track.field_erplibre_mobile_dashboard__track_today_count
-msgid "Tracks today"
+msgid "My tracks today"
+msgstr ""
+
+#. module: erplibre_mobile_geo_track
+#: model:ir.model.fields,help:erplibre_mobile_geo_track.field_erplibre_mobile_dashboard__track_today_count
+msgid "Your GPS tracks started since midnight, in your timezone."
 msgstr ""

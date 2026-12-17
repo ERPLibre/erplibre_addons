@@ -62,21 +62,35 @@ class TestMobileGeoTrack(TransactionCase):
             self.assertEqual(dash.track_today_count, 1)
             self.assertEqual(dash.track_today_km, 2.5)
 
-    def test_track_figures_per_user(self):
+    def test_track_figures_count_own_tracks(self):
         now = fields.Datetime.now()
         self._track(self.user, now, 2500)
         self._track(self.other, now, 4000)
+        self._track(self.other, now, 1000)
         self.env.invalidate_all()
+        # The user reads the other's tracks, and counts only their own.
+        self.assertEqual(
+            self.env["geo.track"].with_user(self.user).search_count([]),
+            self.env["geo.track"].sudo().search_count([]),
+        )
         dash_user = self.dash.with_user(self.user)
         self.assertEqual(dash_user.track_today_count, 1)
         self.assertEqual(dash_user.track_today_km, 2.5)
 
-        # Same record and transaction: the administrator counts every track.
+        # Same record and transaction: the other user, then the
+        # administrator, count their own tracks, never the user's figures.
+        dash_other = self.dash.with_user(self.other)
+        self.assertEqual(dash_other.track_today_count, 2)
+        self.assertEqual(dash_other.track_today_km, 5.0)
         dash_admin = self.dash.with_user(self.admin)
         start = dash_admin._today_start_utc()
         self.assertEqual(
             dash_admin.track_today_count,
-            self.env["geo.track"].sudo().search_count([("started_at", ">=", start)]),
+            self.env["geo.track"]
+            .sudo()
+            .search_count(
+                [("create_uid", "=", self.admin.id), ("started_at", ">=", start)]
+            ),
         )
         # And the user, again without invalidation, their own figures.
         self.assertEqual(dash_user.track_today_count, 1)
@@ -91,6 +105,7 @@ class TestMobileGeoTrack(TransactionCase):
         action = dash.action_open_tracks_today()
         self.assertEqual(action["res_model"], "geo.track")
         self.assertEqual(action["view_mode"].split(",")[0], "geoengine")
+        self._track(self.other, now, 4000)
         self.assertEqual(dash.track_today_count, 1)
         self.assertEqual(
             self.env["geo.track"].with_user(self.user).search_count(action["domain"]),
@@ -112,5 +127,5 @@ class TestMobileGeoTrack(TransactionCase):
         field = "track_today_count"
         self.assertEqual(
             dash_fr.fields_get([field], ["string"])[field]["string"],
-            "Traces aujourd'hui",
+            "Mes traces aujourd'hui",
         )

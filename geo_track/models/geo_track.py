@@ -1,12 +1,10 @@
 # © 2026 TechnoLibre (http://www.technolibre.ca)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
-import functools
 import json
 import math
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
-from odoo.osv import expression
 
 # Latitude limit of Web Mercator (EPSG:3857): beyond it the projected y
 # grows without bound and reaches infinity at the poles.
@@ -41,12 +39,6 @@ class GeoTrack(models.Model):
     views. base_geoengine writes a value in the field's SRID without
     reprojecting it, so clients write `geometry_lonlat` instead: a GeoJSON
     MultiLineString in WGS 84 ([longitude, latitude]) that PostGIS projects.
-
-    A user who is not an administrator reads their own tracks (the record
-    rules), plus the tracks linked to a record they read through a link
-    field whose manager group they hold (``_visible_domain``, applied by
-    ``_apply_ir_rules`` and ``_check_access``). They write and delete only
-    their own tracks.
     """
 
     _name = "geo.track"
@@ -217,76 +209,6 @@ class GeoTrack(models.Model):
         `unlink_orphans` deletes a track only when all of them are empty.
         """
         return []
-
-    @api.model
-    def _geo_track_manager_links(self):
-        """Return the ``(link field, manager group)`` pairs of the bridges.
-
-        Empty here; a bridge module adds its inverse field with the group
-        that its record rule lets read the linked tracks. A pair grants a
-        reader the tracks of the records they read through that field, and
-        only when they hold that group.
-        """
-        return []
-
-    @api.model
-    def _visible_domain(self):
-        """Return the domain of the tracks the current user may read.
-
-        Their own tracks, plus, for each pair of
-        ``_geo_track_manager_links`` whose group the user holds, the tracks
-        linked to a record the user reads: the right side is the query of
-        the linked model's ``_search``, which applies its record rules
-        (company, private tasks...) as a SQL subquery. Archived records
-        count. A link field whose group the user lacks adds nothing, even
-        when the linked record is readable, and so does a model the user
-        has no read access to.
-        """
-        domain = [("create_uid", "=", self.env.uid)]
-        for field_name, group in self._geo_track_manager_links():
-            if not self.env.user.has_group(group):
-                continue
-            comodel = self.env[self._fields[field_name].comodel_name]
-            if not comodel.has_access("read"):
-                continue
-            readable = comodel.with_context(active_test=False)._search([])
-            domain = expression.OR([domain, [(field_name, "in", readable)]])
-        return domain
-
-    def _apply_ir_rules(self, query, mode="read"):
-        """Add ``_visible_domain`` to the record rules of a non-administrator.
-
-        The record rules are evaluated in sudo, so a manager rule on a link
-        field alone would pass the tracks of a record the reader cannot
-        read; ``_visible_domain`` keeps only the records they read. Every
-        query on tracks goes through here: ``_search`` (``search``,
-        ``search_read``, ``search_count``, ``read_group``) and the read of a
-        Many2many listing tracks on a task or an opportunity. The own tracks
-        are in the domain, so writing and deleting stay limited to them by
-        the rules, whatever ``mode``.
-        """
-        super()._apply_ir_rules(query, mode=mode)
-        if not self.env.su and not self.env.is_system():
-            expression.expression(
-                self._visible_domain(), self.sudo(), self._table, query
-            )
-
-    def _check_access(self, operation):
-        """Refuse, beyond the record rules, the tracks a search hides.
-
-        ``check_access`` and ``has_access`` on named tracks test the rules
-        in sudo, without ``_apply_ir_rules``: the tracks of ``self`` that a
-        search by id does not return are forbidden here.
-        """
-        result = super()._check_access(operation)
-        if result or not any(self._ids) or self.env.is_system():
-            return result
-        forbidden = self - self.search([("id", "in", self.ids)])
-        if forbidden:
-            return forbidden, functools.partial(
-                self.env["ir.rule"]._make_access_error, operation, forbidden
-            )
-        return None
 
     def unlink_orphans(self):
         """Delete the tracks of `self` that no record links to any more.

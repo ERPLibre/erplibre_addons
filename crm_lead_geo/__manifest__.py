@@ -10,7 +10,6 @@
     "license": "AGPL-3",
     "depends": ["geo_track", "crm"],
     "data": [
-        "security/crm_lead_geo_security.xml",
         "views/crm_lead_views.xml",
     ],
     "installable": True,

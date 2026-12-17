@@ -65,16 +65,5 @@ the caller's rights.
 
 ## Access rights
 
-- An internal user (`base.group_user`) reads, creates, edits and deletes
-  their own tracks, those they recorded (`create_uid`), and no other.
-- An administrator (`base.group_system`) reads, edits and deletes every
-  track.
-- A bridge module lets a manager group read the tracks linked to its
-  records: `project_task_geo` for project managers, `crm_lead_geo` for
-  sales managers. The manager reads only the tracks of the records they can
-  read themselves (a private task, a record of another company stay
-  hidden), and edits none of them.
-- Portal and public users have no access.
-
-A plain colleague on a shared task or opportunity therefore no longer sees,
-in its Tracks tab, the tracks another user recorded.
+Every internal user (`base.group_user`) reads, creates, edits and deletes
+every track. Portal and public users have no access.

@@ -67,19 +67,5 @@ lire, garde la trace. La suppression se fait avec les droits de l'appelant.
 
 ## Droits d'accès
 
-- Un utilisateur interne (`base.group_user`) lit, crée, modifie et supprime
-  ses propres traces, celles qu'il a enregistrées (`create_uid`), et aucune
-  autre.
-- Un administrateur (`base.group_system`) lit, modifie et supprime toutes
-  les traces.
-- Un module pont laisse un groupe de gestionnaires lire les traces liées à
-  ses enregistrements : `project_task_geo` pour les gestionnaires de
-  projet, `crm_lead_geo` pour les gestionnaires des ventes. Le gestionnaire
-  ne lit que les traces des enregistrements qu'il peut lui-même lire (une
-  tâche privée, un enregistrement d'une autre société restent cachés), et
-  n'en modifie aucune.
-- Les utilisateurs portail et publics n'y ont pas accès.
-
-Un simple collègue sur une tâche ou une opportunité partagée ne voit donc
-plus, dans son onglet Traces, les traces qu'un autre utilisateur a
-enregistrées.
+Tout utilisateur interne (`base.group_user`) lit, crée, modifie et supprime
+toutes les traces. Les utilisateurs portail et publics n'y ont pas accès.

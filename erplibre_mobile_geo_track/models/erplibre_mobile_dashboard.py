@@ -6,32 +6,28 @@ from odoo import api, fields, models
 class ErplibreMobileDashboard(models.Model):
     """GPS track figures of the ERPLibre Mobile dashboard.
 
-    Computed in the reader's environment: the record rules of ``geo.track``
-    give a user the tracks they recorded (and those a manager bridge opens
-    to them), an administrator every track. The compute depends on ``uid``,
-    so two users reading the shared record in one transaction never see
-    each other's figures.
+    The figures count the reader's own tracks (``create_uid``), not every
+    track they may read. The compute depends on ``uid``, so two
+    users reading the shared record in one transaction never see each
+    other's figures.
     """
 
     _inherit = "erplibre.mobile.dashboard"
 
     track_today_count = fields.Integer(
-        string="Tracks today",
+        string="My tracks today",
         compute="_compute_track_figures",
-        help="GPS tracks started since midnight, in the user's timezone.",
+        help="Your GPS tracks started since midnight, in your timezone.",
     )
     track_today_km = fields.Float(
-        string="Km today",
+        string="My km today",
         digits=(16, 1),
         compute="_compute_track_figures",
-        help="Distance of the GPS tracks started since midnight, in the "
-        "user's timezone.",
+        help="Distance of your GPS tracks started since midnight, in your " "timezone.",
     )
 
     @api.depends_context("uid")
     def _compute_track_figures(self):
-        # _read_group searches through the record rules of geo.track: the
-        # figures cover the tracks the reader can read, and no other.
         [(count, distance_m)] = self.env["geo.track"]._read_group(
             self._tracks_today_domain(), aggregates=["__count", "distance_m:sum"]
         )
@@ -41,8 +37,11 @@ class ErplibreMobileDashboard(models.Model):
 
     @api.model
     def _tracks_today_domain(self):
-        """Return the domain of the tracks started today for the user."""
-        return [("started_at", ">=", self._today_start_utc())]
+        """Return the domain of the user's own tracks started today."""
+        return [
+            ("create_uid", "=", self.env.uid),
+            ("started_at", ">=", self._today_start_utc()),
+        ]
 
     def action_open_tracks_today(self):
         """Open, map first, the tracks the figures of today count."""
