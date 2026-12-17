@@ -7,7 +7,7 @@
     "author": "TechnoLibre",
     "website": "https://erplibre.ca",
     "category": "Technical",
-    "version": "18.0.1.2.0",
+    "version": "18.0.1.3.0",
     "license": "AGPL-3",
     "depends": ["erplibre_mobile_pairing"],
     "data": [
@@ -15,6 +15,7 @@
         "security/erplibre_mobile_sync_security.xml",
         "views/erplibre_mobile_sync_link_views.xml",
         "views/erplibre_mobile_dashboard_views.xml",
+        "views/erplibre_mobile_device_views.xml",
     ],
     "installable": True,
     "auto_install": False,

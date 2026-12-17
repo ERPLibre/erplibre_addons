@@ -6,7 +6,7 @@
     "author": "TechnoLibre",
     "website": "https://erplibre.ca",
     "category": "Technical",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.2.0",
     "license": "AGPL-3",
     "depends": ["base_setup", "auth_totp", "auth_signup"],
     "external_dependencies": {"python": ["qrcode"]},

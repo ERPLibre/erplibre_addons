@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="erplibre_mobile_device_view_form" model="ir.ui.view">
+        <field name="name">erplibre.mobile.device.form.sync</field>
+        <field name="model">erplibre.mobile.device</field>
+        <field
+            name="inherit_id"
+            ref="erplibre_mobile_pairing.erplibre_mobile_device_view_form"
+        />
+        <field name="arch" type="xml">
+            <!-- Each stat button opens the rows its figure counts. -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_open_sync_links"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-refresh"
+                >
+                    <field name="sync_link_count" widget="statinfo" />
+                </button>
+                <button
+                    name="action_open_sync_exchanges"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-exchange"
+                >
+                    <field name="sync_exchange_count" widget="statinfo" />
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -56,3 +56,8 @@ module it updates.
   count; **Last traced exchange** is the latest last sync of the rows.
   Each row keeps only its 20 newest exchanges, so a row exchanged more
   than 20 times in a day counts 20 that day.
+- **Paired devices**: the form of a phone has two buttons, **Syncs** (the
+  rows whose latest exchange came from that phone, latest sync first, each
+  opening on its form with its exchanges) and **Exchanges** (the exchanges
+  traced from that phone). Each counts only the rows the reader may see:
+  on the phone of another user, an administrator counts every row.

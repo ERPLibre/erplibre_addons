@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:17+0000\n"
-"PO-Revision-Date: 2026-12-16 23:17+0000\n"
+"POT-Creation-Date: 2026-12-17 08:54+0000\n"
+"PO-Revision-Date: 2026-12-17 08:54+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -68,6 +68,11 @@ msgid "ERPLibre mobile dashboard"
 msgstr ""
 
 #. module: erplibre_mobile_sync
+#: model:ir.model,name:erplibre_mobile_sync.model_erplibre_mobile_device
+msgid "ERPLibre mobile device"
+msgstr ""
+
+#. module: erplibre_mobile_sync
 #: model:ir.model,name:erplibre_mobile_sync.model_erplibre_mobile_sync_link_event
 msgid "ERPLibre mobile sync exchange"
 msgstr ""
@@ -84,6 +89,7 @@ msgid "Exchange"
 msgstr ""
 
 #. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_device__sync_exchange_count
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__event_ids
 #: model:ir.ui.menu,name:erplibre_mobile_sync.menu_erplibre_mobile_sync_exchanges
 msgid "Exchanges"
@@ -92,6 +98,13 @@ msgstr ""
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_dashboard__sync_exchange_today_count
 msgid "Exchanges today"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,help:erplibre_mobile_sync.field_erplibre_mobile_device__sync_exchange_count
+msgid ""
+"Exchanges traced from this phone. Each link keeps its 20 newest exchanges "
+"only."
 msgstr ""
 
 #. module: erplibre_mobile_sync
@@ -244,8 +257,18 @@ msgid "Sync"
 msgstr ""
 
 #. module: erplibre_mobile_sync
+#: model:ir.model.fields,help:erplibre_mobile_sync.field_erplibre_mobile_device__sync_link_count
+msgid "Sync links whose latest exchange came from this phone."
+msgstr ""
+
+#. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_dashboard__sync_link_count
 msgid "Synced records"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_device__sync_link_count
+msgid "Syncs"
 msgstr ""
 
 #. module: erplibre_mobile_sync
