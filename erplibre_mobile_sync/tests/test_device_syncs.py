@@ -134,6 +134,22 @@ class TestDeviceSyncs(PairingCommon):
             self.env[EVENT].with_user(self.user_a).search_count(action["domain"]), 2
         )
 
+    def test_device_columns_have_partial_index(self):
+        # The counts and both actions search device_id on every device form;
+        # a partial index skips the rows that lost their phone.
+        for model in (LINK, EVENT):
+            table = self.env[model]._table
+            self.env.cr.execute(
+                """
+                SELECT indexdef FROM pg_indexes
+                 WHERE tablename = %s AND indexname = %s
+                """,
+                (table, f"{table}__device_id_index"),
+            )
+            row = self.env.cr.fetchone()
+            self.assertTrue(row, model)
+            self.assertIn("WHERE (device_id IS NOT NULL)", row[0], model)
+
     def test_buttons_in_device_form(self):
         arch = etree.fromstring(
             self.env["erplibre.mobile.device"]
