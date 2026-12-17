@@ -125,6 +125,26 @@ class TestProjectTaskGeo(TransactionCase):
         self.assertTrue(arch.xpath("//filter[@name='with_task']"))
         self.assertTrue(arch.xpath("//field[@name='task_ids']"))
 
+    def test_task_filter_leaves_my_tracks_group_whole(self):
+        # The web client ORs the filters of one group, delimited by a
+        # <separator> or a <field>: All tracks must follow My tracks
+        # directly, With a task must start a group of its own.
+        arch = etree.fromstring(
+            self.env["geo.track"].get_view(view_type="search")["arch"]
+        )
+
+        def element_siblings(node, preceding=False):
+            siblings = node.itersiblings(preceding=preceding)
+            return [e for e in siblings if isinstance(e.tag, str)]
+
+        mine = arch.xpath("//filter[@name='mine']")[0]
+        after_mine = element_siblings(mine)[0]
+        self.assertEqual((after_mine.tag, after_mine.get("name")), ("filter", "all"))
+        with_task = arch.xpath("//filter[@name='with_task']")[0]
+        self.assertEqual(
+            element_siblings(with_task, preceding=True)[0].tag, "separator"
+        )
+
     def test_fr_ca_translations(self):
         self.env["res.lang"]._activate_lang("fr_CA")
         self.env["ir.module.module"]._load_module_terms(["project_task_geo"], ["fr_CA"])

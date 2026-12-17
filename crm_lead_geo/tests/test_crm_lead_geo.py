@@ -174,6 +174,26 @@ class TestCrmLeadGeo(TransactionCase):
         self.assertTrue(arch.xpath("//filter[@name='with_lead']"))
         self.assertTrue(arch.xpath("//field[@name='lead_ids']"))
 
+    def test_lead_filter_leaves_my_tracks_group_whole(self):
+        # The web client ORs the filters of one group, delimited by a
+        # <separator> or a <field>: All tracks must follow My tracks
+        # directly, With an opportunity must start a group of its own.
+        arch = etree.fromstring(
+            self.env["geo.track"].get_view(view_type="search")["arch"]
+        )
+
+        def element_siblings(node, preceding=False):
+            siblings = node.itersiblings(preceding=preceding)
+            return [e for e in siblings if isinstance(e.tag, str)]
+
+        mine = arch.xpath("//filter[@name='mine']")[0]
+        after_mine = element_siblings(mine)[0]
+        self.assertEqual((after_mine.tag, after_mine.get("name")), ("filter", "all"))
+        with_lead = arch.xpath("//filter[@name='with_lead']")[0]
+        self.assertEqual(
+            element_siblings(with_lead, preceding=True)[0].tag, "separator"
+        )
+
     def test_fr_ca_translations(self):
         self.env["res.lang"]._activate_lang("fr_CA")
         self.env["ir.module.module"]._load_module_terms(["crm_lead_geo"], ["fr_CA"])

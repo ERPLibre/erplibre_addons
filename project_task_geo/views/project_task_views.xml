@@ -41,8 +41,14 @@
         <field name="model">geo.track</field>
         <field name="inherit_id" ref="geo_track.geo_track_view_search" />
         <field name="arch" type="xml">
-            <xpath expr="//filter[@name='mine']" position="after">
+            <xpath expr="//field[@name='create_uid']" position="after">
                 <field name="task_ids" />
+            </xpath>
+            <!-- A <field> or <separator> between My tracks and All tracks
+                 would split their OR group: the filter goes after All
+                 tracks, in a group of its own. -->
+            <xpath expr="//filter[@name='all']" position="after">
+                <separator />
                 <filter
                     name="with_task"
                     string="With a task"

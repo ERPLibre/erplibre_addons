@@ -58,7 +58,8 @@
                 <field name="create_uid" string="User" />
                 <!-- Filters of one group combine with OR: All tracks next
                      to My tracks, the action's default, shows every track
-                     without removing it. -->
+                     without removing it. A <field> or <separator> closes
+                     a group, so inheriting views add theirs elsewhere. -->
                 <filter
                     name="mine"
                     string="My tracks"

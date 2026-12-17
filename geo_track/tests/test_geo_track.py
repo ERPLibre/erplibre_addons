@@ -215,6 +215,13 @@ class TestGeoTrack(TransactionCase):
             self.env["geo.track"].get_view(view_type="search")["arch"]
         )
         mine = arch.xpath("//filter[@name='mine']")[0]
+        # The web client groups consecutive filters and ORs a group's
+        # filters; a <field> or <separator> between the two, added by any
+        # inheriting view, would AND All tracks with My tracks.
+        following = [e for e in mine.itersiblings() if isinstance(e.tag, str)]
+        self.assertEqual(
+            (following[0].tag, following[0].get("name")), ("filter", "all")
+        )
         own, theirs = (
             self.env["geo.track"]
             .with_user(user)
