@@ -11,10 +11,15 @@ on one side and `geo.track.lead_ids` on the other.
   track: name, distance, duration and start of each track.
 - **View on map** button in that tab: the GPS Tracks map restricted to the
   tracks of the opportunity.
-- **CRM › Reporting › GPS Tracks** menu: every track, map first. The
-  search view adds the **Opportunities** field and a **With an
-  opportunity** filter.
+- **CRM › Reporting › GPS Tracks** menu: every track, map first, open on
+  **My tracks**. The search view adds the **Opportunities** field and a
+  **With an opportunity** filter.
 
-Merging opportunities gathers their tracks on the one that remains. A track
-linked to an opportunity, even an archived one, is not an orphan:
+The field, the tab, its button and the menu exist only for the **GPS
+Tracks / User** group of `geo_track`; a salesperson outside it sees the
+opportunity without them.
+
+Merging opportunities gathers their tracks on the one that remains, also
+when the merging user is outside the group. A track linked to an
+opportunity, even an archived one, is not an orphan:
 `geo.track.unlink_orphans()` keeps it.

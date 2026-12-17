@@ -93,7 +93,7 @@ packages the modules need are listed in `requirements.txt`.
 
 | Module | Description |
 |---|---|
-| `geo_track` | GPS tracks stored as PostGIS lines (one per piece between pause and resume) with a map view; written in longitude/latitude and projected to Web Mercator by the server. Requires PostGIS. |
+| `geo_track` | GPS tracks stored as PostGIS lines (one per piece between pause and resume) with a map view; written in longitude/latitude and projected to Web Mercator by the server. Every member of the GPS Tracks / User group reads every track, administrators included; other users see none. Requires PostGIS. |
 | `crm_lead_geo` | GPS tracks on CRM opportunities: a Tracks tab on the opportunity form, a map of the opportunity's tracks, and a GPS Tracks menu under CRM › Reporting. |
 | `project_task_geo` | GPS tracks on project tasks: a Tracks tab on the task form, a map of the task's tracks, and a GPS Tracks menu under Project › Reporting. |
 | `erplibre_mobile_geo_track` | Bridge installed automatically with `erplibre_mobile_pairing` and `geo_track`: a GPS Tracks menu in the ERPLibre Mobile application, map first, and the user's own tracks and kilometres of today on its dashboard (user's timezone). On a database where both are already installed, install it once (`-i`): an update (`-u`) never installs an automatic module. |

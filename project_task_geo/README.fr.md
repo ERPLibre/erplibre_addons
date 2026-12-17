@@ -12,8 +12,12 @@ Une trace peut appartenir à plusieurs tâches, et à une opportunité par
 - Bouton **Voir sur la carte** dans cet onglet : la carte des traces GPS
   restreinte aux traces de la tâche.
 - Menu **Projet › Analyse › Traces GPS** : toutes les traces, carte en
-  premier. La vue de recherche ajoute le champ **Tâches** et un filtre
-  **Avec une tâche**.
+  premier, ouvertes sur **Mes traces**. La vue de recherche ajoute le champ
+  **Tâches** et un filtre **Avec une tâche**.
+
+Le champ, l'onglet, son bouton et le menu n'existent que pour le groupe
+**Traces GPS / Utilisateur** de `geo_track` ; un utilisateur de projet hors
+du groupe voit la tâche sans eux.
 
 Une trace liée à une tâche, même archivée, n'est pas orpheline :
 `geo.track.unlink_orphans()` la garde.

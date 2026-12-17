@@ -1,5 +1,6 @@
 # © 2026 TechnoLibre (http://www.technolibre.ca)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
+import importlib.util
 import json
 
 from lxml import etree
@@ -8,7 +9,11 @@ from psycopg2.errors import UniqueViolation
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase, new_test_user
-from odoo.tools import mute_logger
+from odoo.tools import file_path, mute_logger
+from odoo.tools.safe_eval import safe_eval
+
+GROUP = "geo_track.group_geo_track_user"
+GROUPS = f"base.group_user,{GROUP}"
 
 # (1°, 1°) and (2°, 2°) in EPSG:3857, as PostGIS projects them.
 ONE_DEGREE_3857 = (111319.491, 111325.143)
@@ -109,16 +114,19 @@ class TestGeoTrack(TransactionCase):
                 tracks_as_portal.browse(track_id).unlink_orphans()
         self.assertTrue(orphan.exists())
 
-    def test_internal_users_have_all_rights(self):
-        author = new_test_user(self.env, login="geo_author", groups="base.group_user")
-        other = new_test_user(self.env, login="geo_other", groups="base.group_user")
+    def test_group_members_have_all_rights(self):
+        author = new_test_user(self.env, login="geo_author", groups=GROUPS)
+        other = new_test_user(self.env, login="geo_other", groups=GROUPS)
         portal = new_test_user(self.env, login="geo_portal", groups="base.group_portal")
         tracks_as_author = self.env["geo.track"].with_user(author)
         track = tracks_as_author.create(
             {"name": "Shared", "geometry_lonlat": self._lonlat([[[0, 0], [1, 1]]])}
         )
+        self.env.invalidate_all()
+        tracks_as_other = self.env["geo.track"].with_user(other)
+        self.assertEqual(tracks_as_other.search([("id", "=", track.id)]), track)
         as_other = track.with_user(other)
-        self.assertEqual(as_other.name, "Shared")
+        self.assertEqual(as_other.read(["name"])[0]["name"], "Shared")
         as_other.write({"name": "Renamed"})
         self.assertEqual(track.name, "Renamed")
         with self.assertRaises(AccessError):
@@ -126,15 +134,112 @@ class TestGeoTrack(TransactionCase):
         as_other.unlink()
         self.assertFalse(track.exists())
 
+    def test_internal_user_outside_group_has_no_access(self):
+        author = new_test_user(self.env, login="geo_author", groups=GROUPS)
+        outsider = new_test_user(
+            self.env, login="geo_outsider", groups="base.group_user"
+        )
+        self.assertFalse(outsider.has_group(GROUP))
+        track = (
+            self.env["geo.track"]
+            .with_user(author)
+            .create(
+                {"name": "Own", "geometry_lonlat": self._lonlat([[[0, 0], [1, 1]]])}
+            )
+        )
+        tracks_as_outsider = self.env["geo.track"].with_user(outsider)
+        self.assertFalse(tracks_as_outsider.has_access("read"))
+        with self.assertRaises(AccessError):
+            tracks_as_outsider.search([])
+        with self.assertRaises(AccessError):
+            track.with_user(outsider).read(["name"])
+        with self.assertRaises(AccessError):
+            tracks_as_outsider.create({"name": "Refused"})
+
+    def test_group_in_its_category_and_implied_by_administrators(self):
+        group = self.env.ref(GROUP)
+        self.assertEqual(
+            group.category_id, self.env.ref("geo_track.module_category_geo_track")
+        )
+        self.assertIn(self.env.ref("base.group_user"), group.implied_ids)
+        self.assertIn(group, self.env.ref("base.group_system").implied_ids)
+        self.assertTrue(self.env.ref("base.user_admin").has_group(GROUP))
+        new_admin = new_test_user(
+            self.env, login="geo_admin", groups="base.group_system"
+        )
+        self.assertTrue(new_admin.has_group(GROUP))
+
+    def test_upgrade_grants_group_to_track_authors(self):
+        author = new_test_user(self.env, login="geo_author", groups="base.group_user")
+        bystander = new_test_user(
+            self.env, login="geo_bystander", groups="base.group_user"
+        )
+        portal = new_test_user(self.env, login="geo_portal", groups="base.group_portal")
+        # Tracks recorded before the group existed: written in sudo, which
+        # keeps the author as create_uid.
+        for user in (author, portal):
+            self.env["geo.track"].with_user(user).sudo().create(
+                {"name": "Before", "geometry_lonlat": self._lonlat([[[0, 0], [1, 1]]])}
+            )
+        self.assertFalse(author.has_group(GROUP))
+        path = file_path("geo_track/migrations/18.0.1.2.0/post-migration.py")
+        spec = importlib.util.spec_from_file_location("geo_track_post_120", path)
+        migration = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(migration)
+        migration.migrate(self.env.cr, "18.0.1.1.0")
+        self.env.invalidate_all()
+        self.assertTrue(author.has_group(GROUP))
+        self.assertFalse(bystander.has_group(GROUP))
+        self.assertFalse(portal.has_group(GROUP))
+        self.assertTrue(portal.share)
+        self.assertTrue(
+            self.env["geo.track"].with_user(author).search([("name", "=", "Before")])
+        )
+
     def test_search_view_filters(self):
         arch = etree.fromstring(
             self.env["geo.track"].get_view(view_type="search")["arch"]
         )
-        for name in ("mine", "group_user", "group_day"):
+        for name in ("mine", "all", "group_user", "group_day"):
             self.assertTrue(arch.xpath(f"//filter[@name='{name}']"), name)
 
+    def test_action_opens_on_my_tracks(self):
+        author = new_test_user(self.env, login="geo_author", groups=GROUPS)
+        other = new_test_user(self.env, login="geo_other", groups=GROUPS)
+        action = self.env["ir.actions.act_window"]._for_xml_id(
+            "geo_track.action_geo_track"
+        )
+        context = safe_eval(action["context"], {"uid": author.id})
+        self.assertEqual(context.get("search_default_mine"), 1)
+        arch = etree.fromstring(
+            self.env["geo.track"].get_view(view_type="search")["arch"]
+        )
+        mine = arch.xpath("//filter[@name='mine']")[0]
+        own, theirs = (
+            self.env["geo.track"]
+            .with_user(user)
+            .create({"name": name, "geometry_lonlat": self._lonlat([[[0, 0], [1, 1]]])})
+            for user, name in ((author, "Own"), (other, "Theirs"))
+        )
+        domain = safe_eval(mine.get("domain"), {"uid": author.id})
+        self.assertEqual(
+            self.env["geo.track"]
+            .with_user(author)
+            .search(domain + [("id", "in", (own | theirs).ids)]),
+            own,
+        )
+        every = arch.xpath("//filter[@name='all']")[0]
+        self.assertEqual(
+            self.env["geo.track"]
+            .with_user(author)
+            .search(
+                safe_eval(every.get("domain")) + [("id", "in", (own | theirs).ids)]
+            ),
+            own | theirs,
+        )
+
     def test_geoengine_view_loads(self):
-        user = new_test_user(self.env, login="geo_viewer", groups="base.group_user")
+        user = new_test_user(self.env, login="geo_viewer", groups=GROUPS)
         tracks = self.env["geo.track"].with_user(user)
         arch = tracks.get_view(view_type="geoengine")["arch"]
         self.assertIn("<geoengine", arch)
@@ -157,6 +262,9 @@ class TestGeoTrack(TransactionCase):
         action = (first | second)._map_action()
         self.assertEqual(action["res_model"], "geo.track")
         self.assertEqual(action["domain"], [("id", "in", [first.id, second.id])])
+        # Opened from a task or an opportunity, no default filter hides a
+        # track another user recorded.
+        self.assertEqual(action["context"], {})
 
     def test_fr_ca_translations(self):
         self.env["res.lang"]._activate_lang("fr_CA")
@@ -166,5 +274,8 @@ class TestGeoTrack(TransactionCase):
         self.assertEqual(action.with_context(lang="fr_CA").name, "Traces GPS")
         strings = tracks_fr.fields_get(["started_at"], ["string"])
         self.assertEqual(strings["started_at"]["string"], "Début")
+        group = self.env.ref(GROUP).with_context(lang="fr_CA")
+        self.assertEqual(group.name, "Utilisateur")
+        self.assertEqual(group.category_id.name, "Traces GPS")
         with self.assertRaisesRegex(ValidationError, "MultiLineString GeoJSON"):
             tracks_fr._lonlat_to_wkt('{"type": "Point", "coordinates": [1, 1]}')

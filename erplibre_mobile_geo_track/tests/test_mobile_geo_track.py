@@ -7,6 +7,7 @@ from odoo.tests import freeze_time, tagged
 from odoo.tests.common import TransactionCase, new_test_user
 
 PREFIX = "erplibre_mobile_geo_track."
+GROUP = "geo_track.group_geo_track_user"
 
 
 @tagged("post_install", "-at_install")
@@ -19,11 +20,16 @@ class TestMobileGeoTrack(TransactionCase):
         cls.user = new_test_user(
             cls.env,
             login="geo_mobile_user@example.org",
-            groups="base.group_user",
+            groups=f"base.group_user,{GROUP}",
             tz="America/Toronto",
         )
         cls.other = new_test_user(
-            cls.env, login="geo_mobile_other@example.org", groups="base.group_user"
+            cls.env,
+            login="geo_mobile_other@example.org",
+            groups=f"base.group_user,{GROUP}",
+        )
+        cls.outsider = new_test_user(
+            cls.env, login="geo_mobile_outsider@example.org", groups="base.group_user"
         )
         cls.admin = cls.env.ref("base.user_admin")
         cls.dash = cls.env.ref("erplibre_mobile_pairing.mobile_dashboard")
@@ -51,6 +57,37 @@ class TestMobileGeoTrack(TransactionCase):
         self.assertEqual(menu.action, self.env.ref("geo_track.action_geo_track"))
         visible = self.env["ir.ui.menu"].with_user(self.user)._visible_menu_ids()
         self.assertIn(menu.id, visible)
+
+    def test_user_outside_group_sees_neither_menu_nor_figures(self):
+        menu = self.env.ref(PREFIX + "menu_erplibre_mobile_geo_track")
+        visible = self.env["ir.ui.menu"].with_user(self.outsider)._visible_menu_ids()
+        self.assertNotIn(menu.id, visible)
+        self.assertIn(
+            self.env.ref("erplibre_mobile_pairing.menu_erplibre_mobile_root").id,
+            visible,
+        )
+        dashboards = self.env["erplibre.mobile.dashboard"].with_user(self.outsider)
+        fields_seen = dashboards.fields_get()
+        self.assertNotIn("track_today_count", fields_seen)
+        self.assertNotIn("track_today_km", fields_seen)
+        arch = dashboards.get_view(view_type="form")["arch"]
+        self.assertNotIn("action_open_tracks_today", arch)
+        # The dashboard still opens, its other figures read.
+        self._track(self.user, fields.Datetime.now(), 2500)
+        self.env.invalidate_all()
+        data = self.dash.with_user(self.outsider).web_read(
+            {"name": {}, "active_device_count": {}}
+        )
+        self.assertEqual(data[0]["id"], self.dash.id)
+
+    def test_figures_shown_to_group_members(self):
+        arch = (
+            self.env["erplibre.mobile.dashboard"]
+            .with_user(self.user)
+            .get_view(view_type="form")["arch"]
+        )
+        self.assertIn("action_open_tracks_today", arch)
+        self.assertIn("track_today_count", arch)
 
     def test_track_today_counts_local_day(self):
         with freeze_time("2026-07-15 03:30:00"):

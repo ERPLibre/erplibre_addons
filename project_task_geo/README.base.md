@@ -16,8 +16,13 @@ the link is a many-to-many, `project.task.geo_track_ids` on one side and
   distance, duration and start of each track.
 - **View on map** button in that tab: the GPS Tracks map restricted to the
   tracks of the task.
-- **Project › Reporting › GPS Tracks** menu: every track, map first. The
-  search view adds the **Tasks** field and a **With a task** filter.
+- **Project › Reporting › GPS Tracks** menu: every track, map first, open
+  on **My tracks**. The search view adds the **Tasks** field and a **With
+  a task** filter.
+
+The field, the tab, its button and the menu exist only for the **GPS
+Tracks / User** group of `geo_track`; a project user outside it sees the
+task without them.
 
 A track linked to a task, even an archived one, is not an orphan:
 `geo.track.unlink_orphans()` keeps it.
@@ -36,8 +41,12 @@ Une trace peut appartenir à plusieurs tâches, et à une opportunité par
 - Bouton **Voir sur la carte** dans cet onglet : la carte des traces GPS
   restreinte aux traces de la tâche.
 - Menu **Projet › Analyse › Traces GPS** : toutes les traces, carte en
-  premier. La vue de recherche ajoute le champ **Tâches** et un filtre
-  **Avec une tâche**.
+  premier, ouvertes sur **Mes traces**. La vue de recherche ajoute le champ
+  **Tâches** et un filtre **Avec une tâche**.
+
+Le champ, l'onglet, son bouton et le menu n'existent que pour le groupe
+**Traces GPS / Utilisateur** de `geo_track` ; un utilisateur de projet hors
+du groupe voit la tâche sans eux.
 
 Une trace liée à une tâche, même archivée, n'est pas orpheline :
 `geo.track.unlink_orphans()` la garde.

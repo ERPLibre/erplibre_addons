@@ -16,12 +16,17 @@ on one side and `geo.track.lead_ids` on the other.
   track: name, distance, duration and start of each track.
 - **View on map** button in that tab: the GPS Tracks map restricted to the
   tracks of the opportunity.
-- **CRM › Reporting › GPS Tracks** menu: every track, map first. The
-  search view adds the **Opportunities** field and a **With an
-  opportunity** filter.
+- **CRM › Reporting › GPS Tracks** menu: every track, map first, open on
+  **My tracks**. The search view adds the **Opportunities** field and a
+  **With an opportunity** filter.
 
-Merging opportunities gathers their tracks on the one that remains. A track
-linked to an opportunity, even an archived one, is not an orphan:
+The field, the tab, its button and the menu exist only for the **GPS
+Tracks / User** group of `geo_track`; a salesperson outside it sees the
+opportunity without them.
+
+Merging opportunities gathers their tracks on the one that remains, also
+when the merging user is outside the group. A track linked to an
+opportunity, even an archived one, is not an orphan:
 `geo.track.unlink_orphans()` keeps it.
 
 <!-- [fr] -->
@@ -39,9 +44,14 @@ opportunités du CRM. Une trace peut appartenir à plusieurs opportunités, et
 - Bouton **Voir sur la carte** dans cet onglet : la carte des traces GPS
   restreinte aux traces de l'opportunité.
 - Menu **CRM › Analyse › Traces GPS** : toutes les traces, carte en
-  premier. La vue de recherche ajoute le champ **Opportunités** et un
-  filtre **Avec une opportunité**.
+  premier, ouvertes sur **Mes traces**. La vue de recherche ajoute le champ
+  **Opportunités** et un filtre **Avec une opportunité**.
 
-La fusion d'opportunités réunit leurs traces sur celle qui reste. Une trace
-liée à une opportunité, même archivée, n'est pas orpheline :
+Le champ, l'onglet, son bouton et le menu n'existent que pour le groupe
+**Traces GPS / Utilisateur** de `geo_track` ; un vendeur hors du groupe voit
+l'opportunité sans eux.
+
+La fusion d'opportunités réunit leurs traces sur celle qui reste, même quand
+l'utilisateur qui fusionne est hors du groupe. Une trace liée à une
+opportunité, même archivée, n'est pas orpheline :
 `geo.track.unlink_orphans()` la garde.

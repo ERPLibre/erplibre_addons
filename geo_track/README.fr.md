@@ -11,9 +11,10 @@ recherche, et l'action **Traces GPS**, carte en premier. Il n'ajoute aucun
 menu à lui : `project_task_geo` et `crm_lead_geo` lient les traces aux
 tâches et aux opportunités et placent le menu sous leurs menus de rapports.
 
-La liste montre l'**Utilisateur** qui a enregistré chaque trace. La vue de
-recherche filtre sur **Mes traces** et sur la date de début, et regroupe par
-utilisateur ou par jour.
+La liste montre l'**Utilisateur** qui a enregistré chaque trace. L'action
+s'ouvre sur **Mes traces**, un filtre que l'utilisateur retire ou élargit
+par **Toutes les traces** ; la vue de recherche filtre aussi sur la date de
+début, et regroupe par utilisateur ou par jour.
 
 ## Prérequis
 
@@ -67,5 +68,16 @@ lire, garde la trace. La suppression se fait avec les droits de l'appelant.
 
 ## Droits d'accès
 
-Tout utilisateur interne (`base.group_user`) lit, crée, modifie et supprime
-toutes les traces. Les utilisateurs portail et publics n'y ont pas accès.
+Un groupe, **Traces GPS / Utilisateur** (`geo_track.group_geo_track_user`,
+catégorie **Traces GPS**) : ses membres lisent, créent, modifient et
+suppriment toutes les traces, quel que soit leur auteur. Un utilisateur
+interne hors du groupe n'a accès à aucune trace, ne peut en envoyer aucune
+depuis le téléphone, et ne voit ni les menus **Traces GPS** ni l'onglet
+**Traces** des tâches et des opportunités.
+
+- Les administrateurs (`base.group_system`) l'ont : le groupe est impliqué.
+- La mise à jour depuis une version antérieure le donne à tout utilisateur
+  interne qui a déjà créé une trace, pour qu'un téléphone en service
+  continue d'envoyer ses traces. Tout autre utilisateur le reçoit depuis sa
+  fiche d'utilisateur.
+- Les utilisateurs portail et publics n'y ont pas accès.

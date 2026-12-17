@@ -2,10 +2,12 @@
 <!-- © 2026 TechnoLibre (http://www.technolibre.ca)
      License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
 <odoo>
-    <!-- Every GPS track, map first: an internal user reads them all. -->
+    <!-- Every GPS track, map first, for the members of the GPS track
+         group, who read them all. -->
     <menuitem
         id="menu_erplibre_mobile_geo_track"
         name="GPS Tracks"
+        groups="geo_track.group_geo_track_user"
         parent="erplibre_mobile_pairing.menu_erplibre_mobile_root"
         action="geo_track.action_geo_track"
         sequence="40"
@@ -27,6 +29,7 @@
                     type="object"
                     class="oe_stat_button"
                     icon="fa-map-marker"
+                    groups="geo_track.group_geo_track_user"
                 >
                     <field name="track_today_count" widget="statinfo" />
                 </button>
@@ -35,6 +38,7 @@
                     type="object"
                     class="oe_stat_button"
                     icon="fa-road"
+                    groups="geo_track.group_geo_track_user"
                 >
                     <field name="track_today_km" widget="statinfo" />
                 </button>

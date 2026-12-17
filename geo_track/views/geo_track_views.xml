@@ -56,11 +56,15 @@
             <search>
                 <field name="name" />
                 <field name="create_uid" string="User" />
+                <!-- Filters of one group combine with OR: All tracks next
+                     to My tracks, the action's default, shows every track
+                     without removing it. -->
                 <filter
                     name="mine"
                     string="My tracks"
                     domain="[('create_uid', '=', uid)]"
                 />
+                <filter name="all" string="All tracks" domain="[(1, '=', 1)]" />
                 <separator />
                 <filter name="started_at" string="Started at" date="started_at" />
                 <group expand="0" string="Group By">
@@ -125,9 +129,12 @@
         <field name="overlay" eval="False" />
     </record>
 
+    <!-- Opens on the user's own tracks (My tracks, removable); every
+         member of the group reads every track. -->
     <record id="action_geo_track" model="ir.actions.act_window">
         <field name="name">GPS Tracks</field>
         <field name="res_model">geo.track</field>
         <field name="view_mode">geoengine,list,form</field>
+        <field name="context">{'search_default_mine': 1}</field>
     </record>
 </odoo>

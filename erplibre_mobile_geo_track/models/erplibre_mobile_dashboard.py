@@ -9,7 +9,8 @@ class ErplibreMobileDashboard(models.Model):
     The figures count the reader's own tracks (``create_uid``), not every
     track they may read. The compute depends on ``uid``, so two
     users reading the shared record in one transaction never see each
-    other's figures.
+    other's figures. Both fields, like the buttons that show them, exist
+    only for the GPS track group.
     """
 
     _inherit = "erplibre.mobile.dashboard"
@@ -17,12 +18,14 @@ class ErplibreMobileDashboard(models.Model):
     track_today_count = fields.Integer(
         string="My tracks today",
         compute="_compute_track_figures",
+        groups="geo_track.group_geo_track_user",
         help="Your GPS tracks started since midnight, in your timezone.",
     )
     track_today_km = fields.Float(
         string="My km today",
         digits=(16, 1),
         compute="_compute_track_figures",
+        groups="geo_track.group_geo_track_user",
         help="Distance of your GPS tracks started since midnight, in your " "timezone.",
     )
 

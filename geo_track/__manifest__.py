@@ -6,10 +6,11 @@
     "author": "TechnoLibre",
     "website": "https://erplibre.ca",
     "category": "GeoBI",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.2.0",
     "license": "AGPL-3",
     "depends": ["base_geoengine"],
     "data": [
+        "security/geo_track_security.xml",
         "security/ir.model.access.csv",
         "views/geo_track_views.xml",
     ],

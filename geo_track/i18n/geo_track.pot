@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-16 23:34+0000\n"
-"PO-Revision-Date: 2026-12-16 23:34+0000\n"
+"POT-Creation-Date: 2026-12-17 06:43+0000\n"
+"PO-Revision-Date: 2026-12-17 06:43+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -26,6 +26,11 @@ msgstr ""
 #. module: geo_track
 #: model:ir.model.constraint,message:geo_track.constraint_geo_track_client_uuid_uniq
 msgid "A track with this client id already exists."
+msgstr ""
+
+#. module: geo_track
+#: model_terms:ir.ui.view,arch_db:geo_track.geo_track_view_search
+msgid "All tracks"
 msgstr ""
 
 #. module: geo_track
@@ -86,6 +91,7 @@ msgstr ""
 
 #. module: geo_track
 #: model:ir.actions.act_window,name:geo_track.action_geo_track
+#: model:ir.module.category,name:geo_track.module_category_geo_track
 msgid "GPS Tracks"
 msgstr ""
 
@@ -184,6 +190,11 @@ msgid "Points recorded, before simplification."
 msgstr ""
 
 #. module: geo_track
+#: model:res.groups,comment:geo_track.group_geo_track_user
+msgid "Reads, records, edits and deletes every GPS track."
+msgstr ""
+
+#. module: geo_track
 #: model:ir.model.fields,field_description:geo_track.field_geo_track__simplify_m
 msgid "Simplification (m)"
 msgstr ""
@@ -223,6 +234,7 @@ msgid "Track name"
 msgstr ""
 
 #. module: geo_track
+#: model:res.groups,name:geo_track.group_geo_track_user
 #: model_terms:ir.ui.view,arch_db:geo_track.geo_track_view_list
 #: model_terms:ir.ui.view,arch_db:geo_track.geo_track_view_search
 msgid "User"

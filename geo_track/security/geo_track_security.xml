@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="module_category_geo_track" model="ir.module.category">
+        <field name="name">GPS Tracks</field>
+        <field name="sequence">60</field>
+    </record>
+
+    <!-- The only group of geo.track: its members read, create, edit and
+         delete every track (ir.model.access.csv, no record rule); an
+         internal user outside it has no access to any track. -->
+    <record id="group_geo_track_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="category_id" ref="module_category_geo_track" />
+        <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]" />
+        <field
+            name="comment"
+        >Reads, records, edits and deletes every GPS track.</field>
+    </record>
+
+    <!-- Implying the group gives it at once to every administrator, those
+         to come included. -->
+    <record id="base.group_system" model="res.groups">
+        <field
+            name="implied_ids"
+            eval="[Command.link(ref('group_geo_track_user'))]"
+        />
+    </record>
+</odoo>

@@ -4,8 +4,11 @@ import json
 
 from lxml import etree
 
+from odoo import Command
 from odoo.tests import tagged
-from odoo.tests.common import TransactionCase
+from odoo.tests.common import TransactionCase, new_test_user
+
+GROUP = "geo_track.group_geo_track_user"
 
 
 @tagged("post_install", "-at_install")
@@ -76,6 +79,44 @@ class TestProjectTaskGeo(TransactionCase):
         copy = self.track.copy()
         self.assertFalse(copy.task_ids)
         self.assertEqual(self.task.geo_track_ids, self.track)
+
+    def test_group_member_sees_colleague_track_in_tab(self):
+        groups = f"project.group_project_user,{GROUP}"
+        author = new_test_user(self.env, login="geo_task_author", groups=groups)
+        member = new_test_user(self.env, login="geo_task_member", groups=groups)
+        line = self.track.geometry_lonlat
+        track = (
+            self.env["geo.track"]
+            .with_user(author)
+            .create({"name": "Colleague track", "geometry_lonlat": line})
+        )
+        self.task.write({"geo_track_ids": [Command.link(track.id)]})
+        self.env.invalidate_all()
+        data = self.task.with_user(member).web_read(
+            {"geo_track_ids": {"fields": {"name": {}}}}
+        )
+        self.assertEqual(
+            [row["name"] for row in data[0]["geo_track_ids"]], ["Colleague track"]
+        )
+        menu = self.env.ref("project_task_geo.menu_geo_track_project")
+        visible = self.env["ir.ui.menu"].with_user(member)._visible_menu_ids()
+        self.assertIn(menu.id, visible)
+
+    def test_project_user_outside_group_sees_no_track(self):
+        user = new_test_user(
+            self.env, login="geo_task_outsider", groups="project.group_project_user"
+        )
+        self._link()
+        self.env.invalidate_all()
+        tasks = self.env["project.task"].with_user(user)
+        self.assertNotIn("geo_track_ids", tasks.fields_get())
+        self.assertNotIn('name="geo_tracks"', tasks.get_view(view_type="form")["arch"])
+        self.assertEqual(
+            self.task.with_user(user).web_read({"name": {}})[0]["name"], "Task"
+        )
+        menu = self.env.ref("project_task_geo.menu_geo_track_project")
+        visible = self.env["ir.ui.menu"].with_user(user)._visible_menu_ids()
+        self.assertNotIn(menu.id, visible)
 
     def test_search_view_has_task_filter(self):
         arch = etree.fromstring(

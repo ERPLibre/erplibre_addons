@@ -11,8 +11,9 @@ The module ships the model, its list, form, map and search views, and the
 `project_task_geo` and `crm_lead_geo` link tracks to tasks and opportunities
 and put the menu under their reporting menus.
 
-The list shows the **User** who recorded each track. The search view filters
-on **My tracks** and on the start date, and groups by user or by day.
+The list shows the **User** who recorded each track. The action opens on
+**My tracks**, a filter the user removes or widens with **All tracks**; the
+search view also filters on the start date, and groups by user or by day.
 
 ## Requirements
 
@@ -65,5 +66,14 @@ the caller's rights.
 
 ## Access rights
 
-Every internal user (`base.group_user`) reads, creates, edits and deletes
-every track. Portal and public users have no access.
+One group, **GPS Tracks / User** (`geo_track.group_geo_track_user`,
+category **GPS Tracks**): its members read, create, edit and delete every
+track, whoever recorded it. An internal user outside it has no access to
+any track, cannot send one from the phone, and sees neither the **GPS
+Tracks** menus nor the **Tracks** tab of tasks and opportunities.
+
+- Administrators (`base.group_system`) hold it: the group is implied.
+- Updating from an earlier version gives it to every internal user who
+  already created a track, so a phone in service keeps sending its tracks.
+  Any other user gets it from their user form.
+- Portal and public users have no access.

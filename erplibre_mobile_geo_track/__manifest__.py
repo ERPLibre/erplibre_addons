@@ -7,7 +7,7 @@
     "author": "TechnoLibre",
     "website": "https://erplibre.ca",
     "category": "Technical",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "license": "AGPL-3",
     "depends": ["erplibre_mobile_pairing", "geo_track"],
     "data": ["views/erplibre_mobile_geo_track_views.xml"],

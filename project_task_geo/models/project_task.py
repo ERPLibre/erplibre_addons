@@ -13,6 +13,7 @@ class ProjectTask(models.Model):
         "geo_track_id",
         string="GPS Tracks",
         copy=False,
+        groups="geo_track.group_geo_track_user",
     )
 
     def action_view_geo_tracks(self):
