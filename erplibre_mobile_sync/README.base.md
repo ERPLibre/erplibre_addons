@@ -67,6 +67,22 @@ module it updates.
   traced from that phone). Each counts only the rows the reader may see:
   on the phone of another user, an administrator counts every row.
 
+## Detailed traceability
+
+- **Settings › ERPLibre Mobile › Sync traceability** (administrators only)
+  holds three settings, stored as system parameters.
+- **Detailed sync traceability**, off by default: each exchange may then
+  keep which fields changed and how many paragraphs, never the text.
+- **Purge old sync exchanges**, off by default, so an upgrade deletes no
+  history: while it is off, the daily purge deletes nothing. Turned on, it
+  shows **Keep (days)**, 90 by default, from 1 to 3650, and the daily
+  purge deletes every exchange older than that, whatever the detail
+  setting. The rows stay with their first and last sync. Either way, a
+  row keeps only its 20 newest exchanges. A stored value that is not a
+  whole number between 1 and 3650 counts as 90.
+- The app calls `mobile_trace_settings()` and gets back `{"detail": bool}`,
+  nothing else. `detail` is always `false` for a user who is not internal.
+
 <!-- [fr] -->
 
 # ERPLibre Mobile Sync
@@ -143,3 +159,24 @@ module qu'il met à jour.
   Chacun ne compte que les lignes que le lecteur peut voir : sur le
   téléphone d'un autre utilisateur, un administrateur compte toutes les
   lignes.
+
+## Traçabilité détaillée
+
+- **Paramètres › ERPLibre Mobile › Traçabilité des synchros**
+  (administrateurs seulement) porte trois réglages, gardés en paramètres
+  système.
+- **Traçabilité détaillée des synchros**, désactivée par défaut : chaque
+  échange peut alors garder quels champs ont changé et combien de
+  paragraphes, jamais le texte.
+- **Purger les anciens échanges de synchro**, désactivé par défaut, si
+  bien qu'une mise à jour n'efface aucun historique : tant qu'il est
+  désactivé, la purge quotidienne ne supprime rien. Activé, il affiche
+  **Conserver (jours)**, 90 par défaut, de 1 à 3650, et la purge
+  quotidienne supprime tout échange plus ancien, quel que soit le réglage
+  de détail. Les lignes restent avec leurs première et dernière synchros.
+  Dans tous les cas, une ligne ne garde que ses 20 échanges les plus
+  récents. Une valeur enregistrée qui n'est pas un entier entre 1 et 3650
+  compte pour 90.
+- L'appli appelle `mobile_trace_settings()`, qui rend `{"detail": bool}`
+  et rien d'autre. `detail` vaut toujours `false` pour un utilisateur qui
+  n'est pas interne.

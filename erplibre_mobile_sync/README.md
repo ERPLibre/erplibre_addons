@@ -61,3 +61,19 @@ module it updates.
   opening on its form with its exchanges) and **Exchanges** (the exchanges
   traced from that phone). Each counts only the rows the reader may see:
   on the phone of another user, an administrator counts every row.
+
+## Detailed traceability
+
+- **Settings › ERPLibre Mobile › Sync traceability** (administrators only)
+  holds three settings, stored as system parameters.
+- **Detailed sync traceability**, off by default: each exchange may then
+  keep which fields changed and how many paragraphs, never the text.
+- **Purge old sync exchanges**, off by default, so an upgrade deletes no
+  history: while it is off, the daily purge deletes nothing. Turned on, it
+  shows **Keep (days)**, 90 by default, from 1 to 3650, and the daily
+  purge deletes every exchange older than that, whatever the detail
+  setting. The rows stay with their first and last sync. Either way, a
+  row keeps only its 20 newest exchanges. A stored value that is not a
+  whole number between 1 and 3650 counts as 90.
+- The app calls `mobile_trace_settings()` and gets back `{"detail": bool}`,
+  nothing else. `detail` is always `false` for a user who is not internal.

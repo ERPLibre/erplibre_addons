@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 08:54+0000\n"
-"PO-Revision-Date: 2026-12-15 17:10+0000\n"
+"POT-Creation-Date: 2026-12-17 09:57+0000\n"
+"PO-Revision-Date: 2026-12-17 09:57+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_CA\n"
@@ -28,6 +28,11 @@ msgid "Base"
 msgstr "Base"
 
 #. module: erplibre_mobile_sync
+#: model:ir.model,name:erplibre_mobile_sync.model_res_config_settings
+msgid "Config Settings"
+msgstr "Paramètres de configuration"
+
+#. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__create_uid
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__create_uid
 msgid "Created by"
@@ -38,6 +43,16 @@ msgstr "Créé par"
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__create_date
 msgid "Created on"
 msgstr "Créé le"
+
+#. module: erplibre_mobile_sync
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.res_config_settings_view_form
+msgid ""
+"Daily, delete the exchanges older than the days kept; off, every exchange is "
+"kept. Either way, a note keeps only its 20 newest exchanges"
+msgstr ""
+"Chaque jour, supprimer les échanges plus anciens que les jours conservés ; "
+"désactivé, tout échange est gardé. Dans tous les cas, une note ne garde que "
+"ses 20 échanges les plus récents"
 
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__date
@@ -51,6 +66,11 @@ msgstr "Date"
 #: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_event_view_search
 msgid "Deleted"
 msgstr "Suppression"
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_res_config_settings__erplibre_mobile_sync_trace_detail
+msgid "Detailed sync traceability"
+msgstr "Traçabilité détaillée des synchros"
 
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__display_name
@@ -82,6 +102,21 @@ msgstr "Échange de synchro mobile ERPLibre"
 #: model:ir.model,name:erplibre_mobile_sync.model_erplibre_mobile_sync_link
 msgid "ERPLibre mobile sync link"
 msgstr "Lien de synchro mobile ERPLibre"
+
+#. module: erplibre_mobile_sync
+#: model:ir.actions.server,name:erplibre_mobile_sync.ir_cron_erplibre_mobile_sync_purge_exchanges_ir_actions_server
+msgid "ERPLibre mobile: purge sync exchanges past their retention"
+msgstr ""
+"ERPLibre mobile : purger les échanges de synchro au-delà de leur conservation"
+
+#. module: erplibre_mobile_sync
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.res_config_settings_view_form
+msgid ""
+"Each exchange keeps which fields changed and how many paragraphs, never the "
+"text"
+msgstr ""
+"Chaque échange garde quels champs ont changé et combien de paragraphes, "
+"jamais le texte"
 
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__event
@@ -135,6 +170,11 @@ msgstr "Regrouper par"
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__id
 msgid "ID"
 msgstr "ID"
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_res_config_settings__erplibre_mobile_sync_trace_retention_days
+msgid "Keep (days)"
+msgstr "Conserver (jours)"
 
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__write_uid
@@ -237,6 +277,11 @@ msgid "Phone"
 msgstr "Téléphone"
 
 #. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_res_config_settings__erplibre_mobile_sync_trace_purge
+msgid "Purge old sync exchanges"
+msgstr "Purger les anciens échanges de synchro"
+
+#. module: erplibre_mobile_sync
 #: model:ir.model.fields.selection,name:erplibre_mobile_sync.selection__erplibre_mobile_sync_link__last_event__receive
 #: model:ir.model.fields.selection,name:erplibre_mobile_sync.selection__erplibre_mobile_sync_link_event__event__receive
 #: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_event_view_search
@@ -267,6 +312,11 @@ msgid "Sync links whose latest exchange came from this phone."
 msgstr "Liens de synchro dont le dernier échange vient de ce téléphone."
 
 #. module: erplibre_mobile_sync
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.res_config_settings_view_form
+msgid "Sync traceability"
+msgstr "Traçabilité des synchros"
+
+#. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_dashboard__sync_link_count
 msgid "Synced records"
 msgstr "Fiches synchronisées"
@@ -275,6 +325,13 @@ msgstr "Fiches synchronisées"
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_device__sync_link_count
 msgid "Syncs"
 msgstr "Synchros"
+
+#. module: erplibre_mobile_sync
+#. odoo-python
+#: code:addons/erplibre_mobile_sync/models/res_config_settings.py:0
+msgid "The exchange retention must be between %(min)s and %(max)s days."
+msgstr ""
+"La conservation des échanges doit être entre %(min)s et %(max)s jours."
 
 #. module: erplibre_mobile_sync
 #: model:ir.model.constraint,message:erplibre_mobile_sync.constraint_erplibre_mobile_sync_link_link_unique

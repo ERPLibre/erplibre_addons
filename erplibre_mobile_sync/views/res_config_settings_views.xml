@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.erplibre_mobile_sync</field>
+        <field name="model">res.config.settings</field>
+        <field
+            name="inherit_id"
+            ref="erplibre_mobile_pairing.res_config_settings_view_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='erplibre_mobile_pairing']" position="inside">
+                <block title="Sync traceability" name="erplibre_mobile_sync_trace">
+                    <setting
+                        id="erplibre_mobile_sync_trace_detail"
+                        help="Each exchange keeps which fields changed and how many paragraphs, never the text"
+                    >
+                        <field name="erplibre_mobile_sync_trace_detail" />
+                    </setting>
+                    <setting
+                        id="erplibre_mobile_sync_trace_purge"
+                        help="Daily, delete the exchanges older than the days kept; off, every exchange is kept. Either way, a note keeps only its 20 newest exchanges"
+                    >
+                        <field name="erplibre_mobile_sync_trace_purge" />
+                        <div
+                            class="content-group"
+                            invisible="not erplibre_mobile_sync_trace_purge"
+                        >
+                            <div class="row mt16">
+                                <label
+                                    for="erplibre_mobile_sync_trace_retention_days"
+                                    class="o_light_label col-lg-3"
+                                />
+                                <field
+                                    name="erplibre_mobile_sync_trace_retention_days"
+                                    class="oe_inline"
+                                />
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

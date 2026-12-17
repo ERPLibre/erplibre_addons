@@ -6,4 +6,5 @@ from . import (
     erplibre_mobile_device,
     erplibre_mobile_sync_check,
     erplibre_mobile_sync_link,
+    res_config_settings,
 )

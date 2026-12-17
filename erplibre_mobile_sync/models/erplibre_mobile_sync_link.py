@@ -2,17 +2,27 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 import functools
 import re
+from datetime import timedelta
 
 from psycopg2 import IntegrityError
 
 from odoo import api, fields, models
 from odoo.osv import expression
+from odoo.tools import str2bool
 
 EVENTS = [("send", "Sent"), ("receive", "Received"), ("delete", "Deleted")]
 LOG_LIMIT = 20
 BATCH_LIMIT = 500
 APP_VERSION_MAX = 32
 CLIENT_UUID_RE = re.compile(r"^[0-9A-Za-z-]{1,64}$")
+# System parameters of the settings in ``res_config_settings.py``.
+DETAIL_PARAM = "erplibre_mobile_sync.trace_detail"
+# Off unless an administrator turns it on: an upgrade deletes nothing.
+PURGE_PARAM = "erplibre_mobile_sync.trace_purge"
+RETENTION_PARAM = "erplibre_mobile_sync.trace_retention_days"
+RETENTION_DEFAULT = 90
+# Inclusive bounds, in days, of the exchange retention.
+RETENTION_BOUNDS = (1, 3650)
 
 
 class ErplibreMobileSyncLink(models.Model):
@@ -133,6 +143,53 @@ class ErplibreMobileSyncLink(models.Model):
                 self.env["ir.rule"]._make_access_error, operation, forbidden
             )
         return None
+
+    @api.model
+    def _trace_detail_enabled(self):
+        """Return whether an administrator turned the detailed trace on.
+
+        Reads ``DETAIL_PARAM`` in sudo; a missing or unreadable value is off.
+        """
+        value = self.env["ir.config_parameter"].sudo().get_param(DETAIL_PARAM, "False")
+        return str2bool(value, default=False)
+
+    @api.model
+    def _trace_purge_enabled(self):
+        """Return whether an administrator turned the exchange purge on.
+
+        Reads ``PURGE_PARAM`` in sudo; a missing or unreadable value is off.
+        """
+        value = self.env["ir.config_parameter"].sudo().get_param(PURGE_PARAM, "False")
+        return str2bool(value, default=False)
+
+    @api.model
+    def _trace_retention_days(self):
+        """Return how many days an exchange is kept, as an int.
+
+        ``RETENTION_DEFAULT`` replaces a stored value that is missing, not an
+        integer, or outside ``RETENTION_BOUNDS``: a parameter edited by hand
+        to ``0`` or below never makes the purge erase recent exchanges.
+        """
+        value = self.env["ir.config_parameter"].sudo().get_param(RETENTION_PARAM)
+        try:
+            days = int(value)
+        except (TypeError, ValueError):
+            return RETENTION_DEFAULT
+        if not RETENTION_BOUNDS[0] <= days <= RETENTION_BOUNDS[1]:
+            return RETENTION_DEFAULT
+        return days
+
+    @api.model
+    def mobile_trace_settings(self):
+        """Return the trace settings the app follows: ``{"detail": bool}``.
+
+        The app calls it over ``/jsonrpc`` to know whether its entries may
+        carry a summary of the changes. ``detail`` is always ``False`` for a
+        caller who is not an internal user, whose entries ``mobile_trace``
+        refuses anyway. Public: it returns nothing else.
+        """
+        detail = self.env.user._is_internal() and self._trace_detail_enabled()
+        return {"detail": bool(detail)}
 
     @api.model
     def mobile_trace(self, entries, device_uuid=None, app_version=None):
@@ -336,6 +393,26 @@ class ErplibreMobileSyncLinkEvent(models.Model):
             links = self.env["erplibre.mobile.sync.link"]._search([])
             domain = expression.AND([domain, [("link_id", "in", links)]])
         return super()._search(domain, offset=offset, limit=limit, order=order)
+
+    @api.model
+    def _cron_purge_exchanges(self):
+        """Delete, in sudo, every exchange older than the retention.
+
+        Run daily by the cron ``ir_cron_erplibre_mobile_sync_purge_exchanges``
+        and return how many exchanges it removed: 0, without searching, while
+        ``_trace_purge_enabled`` is off. The retention, from
+        ``_trace_retention_days``, applies to every exchange whatever the
+        detail setting. The links stay, with their first and last sync.
+        """
+        links = self.env["erplibre.mobile.sync.link"]
+        if not links._trace_purge_enabled():
+            return 0
+        days = links._trace_retention_days()
+        cutoff = fields.Datetime.now() - timedelta(days=days)
+        exchanges = self.sudo().search([("date", "<", cutoff)])
+        count = len(exchanges)
+        exchanges.unlink()
+        return count
 
     def _check_access(self, operation):
         """Refuse, beyond the record rules, the exchanges ``_search`` hides."""
