@@ -52,7 +52,11 @@ class ErplibreMobileSyncLink(models.Model):
         readonly=True,
     )
     device_id = fields.Many2one(
-        "erplibre.mobile.device", "Phone", ondelete="set null", readonly=True
+        "erplibre.mobile.device",
+        "Phone",
+        index="btree_not_null",
+        ondelete="set null",
+        readonly=True,
     )
     app_version = fields.Char("App version", readonly=True)
     first_sync = fields.Datetime("First sync", readonly=True)
@@ -306,7 +310,11 @@ class ErplibreMobileSyncLinkEvent(models.Model):
     event = fields.Selection(EVENTS, "Exchange", required=True, readonly=True)
     date = fields.Datetime(required=True, readonly=True)
     device_id = fields.Many2one(
-        "erplibre.mobile.device", "Phone", ondelete="set null", readonly=True
+        "erplibre.mobile.device",
+        "Phone",
+        index="btree_not_null",
+        ondelete="set null",
+        readonly=True,
     )
     app_version = fields.Char("App version", readonly=True)
     # Read and searched through the link in sudo, as every related field.

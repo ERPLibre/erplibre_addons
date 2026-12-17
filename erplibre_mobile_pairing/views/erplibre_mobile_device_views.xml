@@ -46,6 +46,8 @@
                     <field name="state" widget="statusbar" />
                 </header>
                 <sheet>
+                    <!-- Filled by the modules that count what a device did. -->
+                    <div class="oe_button_box" name="button_box" />
                     <group>
                         <group>
                             <field name="name" />

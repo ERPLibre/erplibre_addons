@@ -67,3 +67,10 @@ module qu'il met à jour.
   **Dernier échange tracé** est la plus récente dernière synchro des
   lignes. Chaque ligne ne garde que ses 20 échanges les plus récents : une
   ligne échangée plus de 20 fois dans une journée en compte 20 ce jour-là.
+- **Appareils jumelés** : la fiche d'un téléphone a deux boutons,
+  **Synchros** (les lignes dont le dernier échange vient de ce téléphone,
+  la plus récente synchro d'abord, chacune s'ouvrant sur sa fiche avec ses
+  échanges) et **Échanges** (les échanges tracés depuis ce téléphone).
+  Chacun ne compte que les lignes que le lecteur peut voir : sur le
+  téléphone d'un autre utilisateur, un administrateur compte toutes les
+  lignes.

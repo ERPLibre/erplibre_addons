@@ -3,6 +3,7 @@
 from . import (
     base,
     erplibre_mobile_dashboard,
+    erplibre_mobile_device,
     erplibre_mobile_sync_check,
     erplibre_mobile_sync_link,
 )
