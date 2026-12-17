@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- The page of project_task_geo.view_task_form2_geo_track, on the
+         To-do form that a task without a project opens. -->
+    <record id="project_task_view_todo_form_geo_track" model="ir.ui.view">
+        <field name="name">project.task.view.todo.form.geo.track</field>
+        <field name="model">project.task</field>
+        <field
+            name="inherit_id"
+            ref="project_todo_tabs.project_task_view_todo_form_tabs"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook[@name='todo_tabs']" position="inside">
+                <!-- The tab, like geo_track_ids, exists only for the GPS
+                     track group. -->
+                <page
+                    name="geo_tracks"
+                    string="Tracks"
+                    invisible="not geo_track_ids"
+                    groups="geo_track.group_geo_track_user"
+                >
+                    <button
+                        name="action_view_geo_tracks"
+                        type="object"
+                        string="View on map"
+                        icon="fa-map-o"
+                        class="btn-secondary mb-2"
+                    />
+                    <field name="geo_track_ids" nolabel="1">
+                        <list create="0">
+                            <field name="name" />
+                            <field name="distance_km" />
+                            <field name="elapsed_hours" widget="float_time" />
+                            <field name="started_at" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

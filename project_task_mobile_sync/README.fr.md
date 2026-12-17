@@ -9,7 +9,9 @@ Installé automatiquement avec `erplibre_mobile_sync` et `project`.
 - Onglet **Synchro mobile** du formulaire de tâche, en lecture seule et
   affiché dès que le lecteur voit une ligne de la tâche : utilisateur,
   téléphone, version de l'appli, première et dernière synchro, dernier
-  échange. Seule l'appli écrit les lignes, par `mobile_trace`.
+  échange. Seule l'appli écrit les lignes, par `mobile_trace`. Une tâche
+  sans projet ouvre plutôt le formulaire À faire de `project_todo` :
+  `project_todo_mobile_sync` y place le même onglet.
 - **Qui voit quelles lignes** : un utilisateur voit ses propres lignes ; un
   gestionnaire de projet voit les lignes des tâches qu'il peut lire, jamais
   celles d'une tâche d'une autre société ou de la tâche privée d'un autre

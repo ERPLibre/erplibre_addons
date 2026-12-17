@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- The To-do form is a primary view of its own, without the notebook
+         of project.view_task_form2. Each bridge module puts its page in
+         this notebook: an xpath cannot test whether another bridge already
+         added one. Without a visible page the web client renders nothing. -->
+    <record id="project_task_view_todo_form_tabs" model="ir.ui.view">
+        <field name="name">project.task.view.todo.form.tabs</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project_todo.project_task_view_todo_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='description']" position="after">
+                <notebook name="todo_tabs" />
+            </xpath>
+        </field>
+    </record>
+</odoo>
