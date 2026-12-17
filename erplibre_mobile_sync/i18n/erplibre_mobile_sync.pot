@@ -6,14 +6,20 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 10:16+0000\n"
-"PO-Revision-Date: 2026-12-17 10:16+0000\n"
+"POT-Creation-Date: 2026-12-17 10:56+0000\n"
+"PO-Revision-Date: 2026-12-17 10:56+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: erplibre_mobile_sync
+#. odoo-python
+#: code:addons/erplibre_mobile_sync/models/erplibre_mobile_sync_link.py:0
+msgid "After"
+msgstr ""
 
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__app_version
@@ -33,6 +39,38 @@ msgid "Base"
 msgstr ""
 
 #. module: erplibre_mobile_sync
+#. odoo-python
+#: code:addons/erplibre_mobile_sync/models/erplibre_mobile_sync_link.py:0
+msgid "Before"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#. odoo-python
+#: code:addons/erplibre_mobile_sync/models/erplibre_mobile_sync_link.py:0
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__history_html
+msgid "Before and after"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#. odoo-python
+#: code:addons/erplibre_mobile_sync/models/erplibre_mobile_sync_link.py:0
+msgid ""
+"Before: the record 5 minutes before this exchange, or halfway between the "
+"previous exchange of this note and this one if that is closer. After: the "
+"record 5 minutes after, or when the next exchange of this note begins if "
+"that comes first."
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#. odoo-python
+#: code:addons/erplibre_mobile_sync/models/erplibre_mobile_sync_link.py:0
+msgid ""
+"Before: the record at the previous exchange of this note, or 5 minutes "
+"before this reception. After: the record 5 minutes after, or when the next "
+"exchange of this note begins if that comes first."
+msgstr ""
+
+#. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__changed_fields
 msgid "Changed fields"
 msgstr ""
@@ -45,6 +83,11 @@ msgstr ""
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__has_changes
 msgid "Changes recorded"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_event_view_form_history
+msgid "Close"
 msgstr ""
 
 #. module: erplibre_mobile_sync
@@ -188,6 +231,12 @@ msgid "Group By"
 msgstr ""
 
 #. module: erplibre_mobile_sync
+#. odoo-python
+#: code:addons/erplibre_mobile_sync/models/erplibre_mobile_sync_link.py:0
+msgid "History unavailable"
+msgstr ""
+
+#. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__id
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__id
 msgid "ID"
@@ -292,6 +341,18 @@ msgid "No change"
 msgstr ""
 
 #. module: erplibre_mobile_sync
+#. odoo-python
+#: code:addons/erplibre_mobile_sync/models/erplibre_mobile_sync_link.py:0
+msgid "No tracked field changed."
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#. odoo-python
+#: code:addons/erplibre_mobile_sync/models/erplibre_mobile_sync_link.py:0
+msgid "No visible change in this window."
+msgstr ""
+
+#. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__client_uuid
 msgid "Note ID"
 msgstr ""
@@ -339,13 +400,14 @@ msgid "Phone"
 msgstr ""
 
 #. module: erplibre_mobile_sync
-#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_res_config_settings__erplibre_mobile_sync_trace_purge
-msgid "Purge old sync exchanges"
-msgstr ""
-
 #. odoo-python
 #: code:addons/erplibre_mobile_sync/models/erplibre_mobile_sync_link.py:0
 msgid "Pinned"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model:ir.model.fields,field_description:erplibre_mobile_sync.field_res_config_settings__erplibre_mobile_sync_trace_purge
+msgid "Purge old sync exchanges"
 msgstr ""
 
 #. module: erplibre_mobile_sync
@@ -358,6 +420,7 @@ msgstr ""
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__record_ref
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link_event__record_ref
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_event_view_form_history
 #: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_event_view_list
 #: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_view_form
 #: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_view_list
@@ -367,6 +430,12 @@ msgstr ""
 #. module: erplibre_mobile_sync
 #: model:ir.model.fields,field_description:erplibre_mobile_sync.field_erplibre_mobile_sync_link__res_id
 msgid "Record ID"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_event_view_list
+#: model_terms:ir.ui.view,arch_db:erplibre_mobile_sync.erplibre_mobile_sync_link_view_form
+msgid "See before/after"
 msgstr ""
 
 #. module: erplibre_mobile_sync
@@ -415,6 +484,12 @@ msgid "The exchange retention must be between %(min)s and %(max)s days."
 msgstr ""
 
 #. module: erplibre_mobile_sync
+#. odoo-python
+#: code:addons/erplibre_mobile_sync/models/erplibre_mobile_sync_link.py:0
+msgid "The record of this exchange is deleted or you cannot read it."
+msgstr ""
+
+#. module: erplibre_mobile_sync
 #: model:ir.model.constraint,message:erplibre_mobile_sync.constraint_erplibre_mobile_sync_link_link_unique
 msgid "This note is already linked to this record for this user."
 msgstr ""
@@ -423,6 +498,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/erplibre_mobile_sync/models/erplibre_mobile_sync_link.py:0
 msgid "Title"
+msgstr ""
+
+#. module: erplibre_mobile_sync
+#. odoo-python
+#: code:addons/erplibre_mobile_sync/models/erplibre_mobile_sync_link.py:0
+msgid "Tracked fields"
 msgstr ""
 
 #. module: erplibre_mobile_sync

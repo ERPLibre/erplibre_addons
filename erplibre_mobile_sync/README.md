@@ -98,3 +98,47 @@ module it updates.
 - An invalid summary (another key, an unknown or repeated field, a count
   that is not a whole number or out of bounds) is dropped: the exchange is
   still recorded, without it.
+
+## Before and after of an exchange
+
+- **See before/after**, on each row of the exchanges and of a link's
+  form, opens a dialog with the exchange, its record, its changes summary
+  and what the record looked like around the exchange. Nothing of it is
+  stored: it is rebuilt on each opening from what Odoo already keeps of
+  the record, whatever the detail setting.
+- **Description**: rebuilt from Odoo's html history of the description
+  (`html_field_history`, the revisions kept by
+  `html.field.history.mixin`), side by side, **Before** and **After**.
+  Tasks keep that history in Odoo; opportunities keep it through
+  `crm_lead_mobile_sync`.
+- **Tracked fields**: the changes of tracked fields (stage, title,
+  assignees...) that Odoo logged in the record's chatter within the
+  window, among the fields the reader may read.
+- **Only what changed**: a description that reads the same before and
+  after is left out, compared on what a reader sees (the paragraph Odoo
+  hides, where the app writes its marker, and whitespace do not count),
+  and so is a tracked field whose old and new values read the same. When
+  nothing is left, the dialog shows the single line « No visible change
+  in this window. ».
+- **The window**: after is the record 5 minutes after the exchange. Before
+  is the record 5 minutes before a send or a delete; for a receive, the
+  record at the previous exchange of the same note, or 5 minutes before
+  when there is none. The 5 minutes absorb the gap between the phone's
+  clock, which dates the exchange, and the server's, which dates the
+  revisions. The windows of one note never overlap: a send or a delete
+  never starts before the point halfway between the previous exchange of
+  the note and itself, and every window ends where the next one begins
+  when that comes first. Each exchange shows its own changes as long as
+  the two clocks differ by less than half the time between two exchanges
+  of the note; beyond that, a change shows in the window of the next
+  exchange. The dialog states the window it used.
+- **History unavailable** replaces the description when the model keeps no
+  html history (a contact, for instance), when the window starts before
+  that history began (the history of a model starts when its
+  `html_field_history` field is installed, read from the date of that
+  field's external ID), when that start is unknown, or when the oldest
+  revisions were dropped (Odoo keeps the 300 newest of a field) and the
+  window starts before the oldest one kept.
+- **Only for a reader of the record**: the button is hidden and the
+  dialog refused when the record is deleted or the reader cannot read it,
+  even on their own exchange.

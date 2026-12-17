@@ -17,6 +17,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: crm_lead_mobile_sync
+#: model:ir.model,name:crm_lead_mobile_sync.model_erplibre_mobile_sync_link
+msgid "ERPLibre mobile sync link"
+msgstr "Lien de synchro mobile ERPLibre"
+
+#. module: crm_lead_mobile_sync
+#: model:ir.model.fields,field_description:crm_lead_mobile_sync.field_crm_lead__html_field_history
+msgid "History data"
+msgstr "Données de l'historique"
+
+#. module: crm_lead_mobile_sync
+#: model:ir.model.fields,field_description:crm_lead_mobile_sync.field_crm_lead__html_field_history_metadata
+msgid "History metadata"
+msgstr "Métadonnées de l'historique"
+
+#. module: crm_lead_mobile_sync
 #: model:ir.model,name:crm_lead_mobile_sync.model_crm_lead
 msgid "Lead/Opportunity"
 msgstr "Piste/opportunité"

@@ -2,14 +2,16 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 import functools
 import re
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 
+import lxml.html
+from markupsafe import Markup, escape
 from psycopg2 import IntegrityError
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
 from odoo.osv import expression
-from odoo.tools import str2bool
+from odoo.tools import html_sanitize, str2bool
 
 EVENTS = [("send", "Sent"), ("receive", "Received"), ("delete", "Deleted")]
 LOG_LIMIT = 20
@@ -31,6 +33,9 @@ TRACE_FIELDS = ("title", "tags", "date", "done", "archived", "pinned")
 # 0..CHANGES_COUNT_MAX.
 CHANGES_COUNTS = ("added", "changed", "moved", "removed")
 CHANGES_COUNT_MAX = 10000
+# The margin around an exchange date at which its before/after reads the
+# record: the phone's clock dates the exchange, the server's the revisions.
+HISTORY_SKEW = timedelta(minutes=5)
 
 
 class ErplibreMobileSyncLink(models.Model):
@@ -513,6 +518,8 @@ class ErplibreMobileSyncLinkEvent(models.Model):
         string="Record",
         compute="_compute_record_ref",
     )
+    # Rebuilt on each read from what Odoo keeps of the record, never stored.
+    history_html = fields.Html("Before and after", compute="_compute_history_html")
 
     @api.model
     def _selection_record_models(self):
@@ -534,6 +541,363 @@ class ErplibreMobileSyncLinkEvent(models.Model):
         """Return the link's ``action_open_record``, its refusal included."""
         self.ensure_one()
         return self.link_id.action_open_record()
+
+    def _history_window(self):
+        """Return ``(start, end)``, the dates the before/after reads the record at.
+
+        The windows of the exchanges of one link never overlap: each shows
+        only the changes of its own exchange. ``start`` is
+        ``_history_window_start``. ``end`` is the exchange date plus
+        ``HISTORY_SKEW``, cut at the start of the next exchange of the same
+        link when that comes first, so that the two windows meet. The
+        neighbours are searched in sudo, within the link of ``self``.
+        """
+        self.ensure_one()
+        start = self._history_window_start(self._history_neighbour("<"))
+        end = self.date + HISTORY_SKEW
+        following = self._history_neighbour(">")
+        if following:
+            end = min(end, following._history_window_start(self))
+        return start, end
+
+    def _history_window_start(self, previous):
+        """Return the date the before of the exchange reads the record at.
+
+        ``previous`` is the exchange of the same link just before ``self``,
+        or an empty recordset. A ``receive`` starts at ``previous``, the
+        change the phone received having been made since then, or at the
+        exchange date minus ``HISTORY_SKEW`` when there is none. Any other
+        event starts at the exchange date minus ``HISTORY_SKEW``, or halfway
+        between ``previous`` and ``self`` when that is later. Starting
+        earlier would count every web edit made since ``previous`` as part
+        of the phone's send, and the change of ``previous`` itself.
+
+        The exchange is dated by the phone's clock, its write by the
+        server's, after the phone sent it: a phone clock behind the server
+        dates a send before its own change. Halfway, rather than at
+        ``previous``, leaves that change in the window of the exchange that
+        made it as long as the clocks differ by less than half the time
+        between the two exchanges. Beyond that, the change shows in the
+        window of the next exchange.
+        """
+        self.ensure_one()
+        if self.event == "receive":
+            return previous.date if previous else self.date - HISTORY_SKEW
+        start = self.date - HISTORY_SKEW
+        if not previous:
+            return start
+        return max(start, previous.date + (self.date - previous.date) / 2)
+
+    def _history_neighbour(self, operator):
+        """Return, in sudo, the exchange of the link of ``self`` nearest
+        before it (``operator`` ``"<"``) or after it (``">"``), or an empty
+        recordset. Exchanges at the same date as ``self`` are not
+        neighbours."""
+        self.ensure_one()
+        order = "date desc, id desc" if operator == "<" else "date asc, id asc"
+        return self.sudo().search(
+            [("link_id", "=", self.link_id.id), ("date", operator, self.date)],
+            order=order,
+            limit=1,
+        )
+
+    @api.model
+    def _history_start(self, model_name):
+        """Return when the html history of ``model_name`` began, or None.
+
+        The history begins when the ``html_field_history`` field of the
+        model is reflected, which creates its ``ir.model.data`` xmlids: the
+        oldest non-empty ``create_date`` of those, all read in sudo. That
+        column defaults to ``now()`` and a module update keeps it. The
+        ``create_date`` of the ``ir.model.fields`` row is not used: the
+        reflection writes that row with a raw upsert that leaves it NULL.
+        None when the model has no such field, or no dated xmlid on it.
+        """
+        field = self.env["ir.model.fields"]._get(model_name, "html_field_history")
+        if not field:
+            return None
+        xmlid = (
+            self.env["ir.model.data"]
+            .sudo()
+            .search(
+                [
+                    ("model", "=", "ir.model.fields"),
+                    ("res_id", "=", field.id),
+                    ("create_date", "!=", False),
+                ],
+                order="create_date asc",
+                limit=1,
+            )
+        )
+        return xmlid.create_date or None
+
+    @api.model
+    def _html_at(self, record, field_name, when):
+        """Return the content of the html field ``field_name`` of ``record``
+        as of ``when``, a naive UTC datetime, or None when it is unknown.
+
+        Rebuilt from the revisions of ``html_field_history``, newest first,
+        each dated by ``create_date``: the content before the oldest revision
+        dated after ``when`` is the content at ``when``, the current one when
+        no revision is. None, the content being unknown, when the model has
+        no html history, when the history start is unknown or after ``when``,
+        when a revision date is unreadable, or when the oldest revision kept
+        is after ``when`` without being the first one: the older revisions
+        were dropped past the size limit, and the content before them is
+        lost. Read in the env of ``record``, whose rights apply.
+        """
+        if "html_field_history" not in record._fields:
+            return None
+        start = self._history_start(record._name)
+        if start is None or when < start:
+            return None
+        revisions = (record.html_field_history or {}).get(field_name) or []
+        later = []
+        for revision in revisions:
+            date = self._revision_date(revision)
+            if date is None:
+                return None
+            if date > when:
+                later.append(revision["revision_id"])
+        if not later:
+            return record[field_name] or ""
+        oldest = revisions[-1]
+        if oldest["revision_id"] in later and oldest["revision_id"] > 1:
+            return None
+        return record.html_field_history_get_content_at_revision(field_name, min(later))
+
+    @api.model
+    def _revision_date(self, revision):
+        """Return the ``create_date`` of an html revision as a naive UTC
+        datetime, or None when it is missing or not an ISO 8601 time."""
+        try:
+            date = datetime.fromisoformat(revision["create_date"])
+        except (KeyError, TypeError, ValueError):
+            return None
+        if date.tzinfo is not None:
+            date = date.astimezone(timezone.utc).replace(tzinfo=None)
+        return date
+
+    def _history_parts(self):
+        """Return the before/after of the exchange, or None.
+
+        None when ``record_ref`` is empty: the record is deleted or the
+        current user cannot read it. Otherwise ``{"description": [...] or
+        None, "tracking": [...]}``. ``description`` holds, per versioned
+        field of the record, ``{"field", "before", "after"}``, the label in
+        the reader's language and the contents at both ends of
+        ``_history_window``; it is None when the model has no versioned
+        field or when one content is unknown. ``tracking`` holds the
+        ``{"field", "old", "new"}`` of the tracking values of the record's
+        messages dated within the window, start excluded, among those whose
+        field the reader may read. The messages are searched in sudo, on the
+        model and id of the readable record only.
+        """
+        self.ensure_one()
+        record = self.record_ref
+        if not record:
+            return None
+        start, end = self._history_window()
+        names = []
+        if "html_field_history" in record._fields:
+            names = record._get_versioned_fields()
+        description = None
+        if names:
+            labels = record.fields_get(names, ["string"])
+            description = []
+            for name in names:
+                before = self._html_at(record, name, start)
+                after = self._html_at(record, name, end)
+                if before is None or after is None:
+                    description = None
+                    break
+                description.append(
+                    {"field": labels[name]["string"], "before": before, "after": after}
+                )
+        tracking = []
+        if "mail.message" in self.env and "message_ids" in record._fields:
+            messages = (
+                self.env["mail.message"]
+                .sudo()
+                .search(
+                    [
+                        ("model", "=", record._name),
+                        ("res_id", "=", record.id),
+                        ("date", ">", start),
+                        ("date", "<=", end),
+                    ]
+                )
+            )
+            values = messages.tracking_value_ids._filter_has_field_access(self.env)
+            tracking = [
+                {
+                    "field": value["changedField"],
+                    "old": value["oldValue"]["value"],
+                    "new": value["newValue"]["value"],
+                }
+                for value in values._tracking_value_format()
+            ]
+        return {"description": description, "tracking": tracking}
+
+    @api.depends("link_id.record_ref", "date", "event")
+    @api.depends_context("uid", "allowed_company_ids", "lang")
+    def _compute_history_html(self):
+        """Render ``_history_parts`` as html, in the reader's language.
+
+        Each content goes through ``html_sanitize``, every other text is
+        escaped. The user, the allowed companies and the language key the
+        cache: what the dialog shows depends on what the reader may read,
+        and a value computed for a first reader is never served to another.
+        """
+        for event in self:
+            event.history_html = event._render_history(event._history_parts())
+
+    def _render_history(self, parts):
+        """Return the html of ``parts``, the result of ``_history_parts``.
+
+        Only what changed is shown: a description whose
+        ``_history_visible`` content is the same at both ends of the window
+        is left out, and so is a tracking value whose old and new read the
+        same. When a known description and the tracking both leave nothing,
+        a single line says so in place of both sections. An unknown
+        description still shows « History unavailable », above the tracked
+        fields. The window note always closes the html.
+        """
+        if parts is None:
+            return Markup("<p>%s</p>") % self.env._(
+                "The record of this exchange is deleted or you cannot read it."
+            )
+        description = parts["description"]
+        if description is not None:
+            description = [
+                item
+                for item in description
+                if self._history_visible(item["before"])
+                != self._history_visible(item["after"])
+            ]
+        tracking = [
+            value
+            for value in parts["tracking"]
+            if self._history_value(value["old"]) != self._history_value(value["new"])
+        ]
+        html = []
+        if description is None:
+            html.append(
+                Markup("<p><em>%s</em></p>") % self.env._("History unavailable")
+            )
+        for item in description or []:
+            html.append(Markup("<h5>%s</h5>") % item["field"])
+            html.append(
+                Markup(
+                    '<div class="row"><div class="col-6"><h6>%s</h6>%s</div>'
+                    '<div class="col-6"><h6>%s</h6>%s</div></div>'
+                )
+                % (
+                    self.env._("Before"),
+                    html_sanitize(item["before"]),
+                    self.env._("After"),
+                    html_sanitize(item["after"]),
+                )
+            )
+        if description == [] and not tracking:
+            html.append(
+                Markup("<p>%s</p>") % self.env._("No visible change in this window.")
+            )
+        else:
+            html.append(self._render_tracking(tracking))
+        if self.event == "receive":
+            note = self.env._(
+                "Before: the record at the previous exchange of this note, or "
+                "5 minutes before this reception. After: the record 5 minutes "
+                "after, or when the next exchange of this note begins if that "
+                "comes first."
+            )
+        else:
+            note = self.env._(
+                "Before: the record 5 minutes before this exchange, or halfway "
+                "between the previous exchange of this note and this one if "
+                "that is closer. After: the record 5 minutes after, or when "
+                "the next exchange of this note begins if that comes first."
+            )
+        html.append(Markup('<p class="text-muted">%s</p>') % note)
+        return Markup("").join(html)
+
+    def _render_tracking(self, tracking):
+        """Return the html of the tracked fields section of ``tracking``,
+        the rows to show: a table of them, or a line saying none changed."""
+        html = [Markup("<h5>%s</h5>") % self.env._("Tracked fields")]
+        if tracking:
+            rows = Markup("").join(
+                Markup("<tr><td>%s</td><td>%s</td><td>%s</td></tr>")
+                % (
+                    value["field"],
+                    self._history_value(value["old"]),
+                    self._history_value(value["new"]),
+                )
+                for value in tracking
+            )
+            html.append(
+                Markup(
+                    '<table class="table table-sm"><thead><tr><th></th>'
+                    "<th>%s</th><th>%s</th></tr></thead><tbody>%s</tbody></table>"
+                )
+                % (self.env._("Before"), self.env._("After"), rows)
+            )
+        else:
+            html.append(Markup("<p>%s</p>") % self.env._("No tracked field changed."))
+        return Markup("").join(html)
+
+    @api.model
+    def _history_visible(self, content):
+        """Return the html ``content`` reduced to what a reader sees, to
+        compare two contents, never to display.
+
+        ``content`` goes through ``html_sanitize``; every element of class
+        ``d-none``, hidden by Odoo, is dropped with its children, its tail
+        text kept: the paragraph the app writes its client marker in is one.
+        Whitespace runs collapse to one space, and whitespace next to a tag
+        is removed, so that a change of layout alone compares equal.
+        """
+        sanitized = html_sanitize(content or "")
+        if not sanitized:
+            return ""
+        root = lxml.html.fragment_fromstring(sanitized, create_parent="div")
+        for node in root.xpath(
+            "//*[contains(concat(' ', normalize-space(@class), ' '), ' d-none ')]"
+        ):
+            node.drop_tree()
+        text = re.sub(r"\s+", " ", lxml.html.tostring(root, encoding="unicode"))
+        return re.sub(r"\s*(<[^>]+>)\s*", r"\1", text).strip()
+
+    @api.model
+    def _history_value(self, value):
+        """Return a tracked value as text, empty for False or None."""
+        if value is False or value is None:
+            return ""
+        return escape(str(value))
+
+    def action_view_history(self):
+        """Return the dialog action of the exchange's before/after.
+
+        Raise ``AccessError`` when ``record_ref`` is empty: the record is
+        deleted or the current user cannot read it.
+        """
+        self.ensure_one()
+        if not self.record_ref:
+            raise AccessError(
+                self.env._("You cannot read the record of this exchange.")
+            )
+        form = self.env.ref(
+            "erplibre_mobile_sync.erplibre_mobile_sync_link_event_view_form_history"
+        )
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Before and after"),
+            "res_model": self._name,
+            "res_id": self.id,
+            "views": [(form.id, "form")],
+            "target": "new",
+        }
 
     @api.depends(
         "has_changes",

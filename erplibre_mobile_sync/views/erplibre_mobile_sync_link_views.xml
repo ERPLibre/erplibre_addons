@@ -74,6 +74,13 @@
                             <field name="changes_summary" optional="show" />
                             <field name="device_id" />
                             <field name="app_version" />
+                            <button
+                                name="action_view_history"
+                                type="object"
+                                string="See before/after"
+                                icon="fa-history"
+                                invisible="not record_ref"
+                            />
                         </list>
                     </field>
                 </sheet>
@@ -175,7 +182,45 @@
                     icon="fa-external-link"
                     invisible="not record_ref"
                 />
+                <button
+                    name="action_view_history"
+                    type="object"
+                    string="See before/after"
+                    icon="fa-history"
+                    invisible="not record_ref"
+                />
             </list>
+        </field>
+    </record>
+    <!-- The before/after dialog of action_view_history: history_html is
+         rebuilt on each read, for a reader of the record only. -->
+    <record
+        id="erplibre_mobile_sync_link_event_view_form_history"
+        model="ir.ui.view"
+    >
+        <field name="name">erplibre.mobile.sync.link.event.form.history</field>
+        <field name="model">erplibre.mobile.sync.link.event</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <field name="date" />
+                        <field name="event" />
+                        <field name="user_id" />
+                        <field
+                            name="record_ref"
+                            string="Record"
+                            widget="reference"
+                            options="{'hide_model': True}"
+                        />
+                        <field name="changes_summary" />
+                    </group>
+                    <field name="history_html" nolabel="1" readonly="1" />
+                </sheet>
+                <footer>
+                    <button special="cancel" string="Close" />
+                </footer>
+            </form>
         </field>
     </record>
     <record id="erplibre_mobile_sync_link_event_view_search" model="ir.ui.view">
