@@ -64,6 +64,13 @@ Empty coordinates clear the geometry.
 
 ## The map
 
+The map lists the tracks of the search in its left panel. A checkbox before
+each name shows or hides the track on the map. **Show all** and **Hide all**
+act on the tracks the panel lists, i.e. those matching the name typed in its
+own search box. The choice lasts while the view is open: a new search or
+filter shows every track again. Other GeoEngine maps are unchanged: this map
+is its own view (`js_class="geo_track_geoengine"`).
+
 Each track has its own colour, derived from its id, so it stays the same
 from one visit to the next. The seven colours are dark enough to read on
 OpenStreetMap, outlined in white, and stay distinct for the common forms of
@@ -152,6 +159,15 @@ erreur de validation sinon :
 Des coordonnées vides effacent la géométrie.
 
 ## La carte
+
+La carte liste les traces de la recherche dans son panneau de gauche. Une
+case à cocher devant chaque nom montre ou cache la trace sur la carte.
+**Tout montrer** et **Tout cacher** agissent sur les traces que liste le
+panneau, c'est-à-dire celles dont le nom correspond à ce qui est tapé dans
+sa propre boîte de recherche. Le choix vaut tant que la vue reste ouverte :
+une nouvelle recherche ou un nouveau filtre montre de nouveau toutes les
+traces. Les autres cartes GeoEngine ne changent pas : cette carte est sa
+propre vue (`js_class="geo_track_geoengine"`).
 
 Chaque trace a sa couleur, dérivée de son identifiant : elle reste la même
 d'une visite à l'autre. Les sept couleurs sont assez foncées pour se lire sur

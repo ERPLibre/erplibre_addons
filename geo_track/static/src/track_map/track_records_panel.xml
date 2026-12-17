@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- © 2026 TechnoLibre (http://www.technolibre.ca)
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t
+        t-name="geo_track.TrackRecordsPanel"
+        t-inherit="base_geoengine.RecordsPanel"
+        t-inherit-mode="primary"
+    >
+        <xpath expr="//div[hasclass('menu')]" position="attributes">
+            <attribute name="class" separator=" " add="o_geo_track_records_panel" />
+        </xpath>
+        <xpath expr="//SearchBarRecords" position="after">
+            <div class="o_geo_track_bulk d-flex gap-3 mb-2">
+                <button
+                    type="button"
+                    class="btn btn-link btn-sm p-0 o_geo_track_show_all"
+                    t-on-click="() => this.setListedTracksVisible(true)"
+                >Show all</button>
+                <button
+                    type="button"
+                    class="btn btn-link btn-sm p-0 o_geo_track_hide_all"
+                    t-on-click="() => this.setListedTracksVisible(false)"
+                >Hide all</button>
+            </div>
+        </xpath>
+        <!-- base_geoengine spreads the row's children apart
+             (justify-content-between), which would push the name away from
+             its checkbox. Without it, the checkbox and the name sit on the
+             left and ms-auto sends the zoom buttons alone to the right. -->
+        <xpath expr="//li[hasclass('record')]" position="attributes">
+            <attribute
+                name="class"
+                separator=" "
+                add="o_geo_track_record align-items-center gap-2"
+                remove="justify-content-between"
+            />
+            <attribute
+                name="t-att-class"
+            >{'o_geo_track_hidden': !visibility.isVisible(record.resId)}</attribute>
+        </xpath>
+        <xpath expr="//li[hasclass('record')]/t/div" position="attributes">
+            <attribute name="class" separator=" " add="ms-auto" />
+        </xpath>
+        <xpath expr="//button[hasclass('btn-record')]" position="before">
+            <input
+                type="checkbox"
+                class="form-check-input o_geo_track_toggle me-2"
+                title="Show on the map"
+                aria-label="Show on the map"
+                t-att-checked="visibility.isVisible(record.resId)"
+                t-on-change="() => this.props.onToggleTrack(record.resId)"
+            />
+        </xpath>
+        <xpath expr="//button[hasclass('btn-record')]/span" position="before">
+            <span
+                class="o_geo_track_swatch"
+                aria-hidden="true"
+                t-attf-style="background-color: {{ colorOf(record.resId) }};"
+            />
+        </xpath>
+    </t>
+</templates>

@@ -94,7 +94,7 @@ packages the modules need are listed in `requirements.txt`.
 
 | Module | Description |
 |---|---|
-| `geo_track` | GPS tracks stored as PostGIS lines (one per piece between pause and resume) with a map view; written in longitude/latitude and projected to Web Mercator by the server. Every member of the GPS Tracks / User group reads every track, administrators included; other users see none. Requires PostGIS. |
+| `geo_track` | GPS tracks stored as PostGIS lines (one per piece between pause and resume) with a map view where each track has its own colour and can be shown or hidden; written in longitude/latitude and projected to Web Mercator by the server. Every member of the GPS Tracks / User group reads every track, administrators included; other users see none. Requires PostGIS. |
 | `crm_lead_geo` | GPS tracks on CRM opportunities: a Tracks tab on the opportunity form, a map of the opportunity's tracks, and a GPS Tracks menu under CRM › Reporting. |
 | `project_task_geo` | GPS tracks on project tasks: a Tracks tab on the task form, a map of the task's tracks, and a GPS Tracks menu under Project › Reporting. |
 | `project_todo_geo` | Bridge installed automatically with `project_todo` and `project_task_geo`: the same Tracks tab on the To-do form, which a task without a project opens, for the GPS Tracks / User group only, in the tab area of `project_todo_tabs`. On a database where both are already installed, install it once (`-i`). |

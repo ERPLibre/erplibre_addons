@@ -93,8 +93,11 @@
     <record id="geo_track_view_geoengine" model="ir.ui.view">
         <field name="name">geo.track.geoengine</field>
         <field name="model">geo.track</field>
+        <!-- geo_track_geoengine derives the GeoEngine view for this map
+             only: a colour and a show/hide checkbox per track in the record
+             panel. Other GeoEngine maps keep the plain view. -->
         <field name="arch" type="xml">
-            <geoengine>
+            <geoengine js_class="geo_track_geoengine">
                 <!-- display_name names the records in the map's record panel. -->
                 <field name="display_name" />
                 <field name="name" />

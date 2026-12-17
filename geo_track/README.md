@@ -59,6 +59,13 @@ Empty coordinates clear the geometry.
 
 ## The map
 
+The map lists the tracks of the search in its left panel. A checkbox before
+each name shows or hides the track on the map. **Show all** and **Hide all**
+act on the tracks the panel lists, i.e. those matching the name typed in its
+own search box. The choice lasts while the view is open: a new search or
+filter shows every track again. Other GeoEngine maps are unchanged: this map
+is its own view (`js_class="geo_track_geoengine"`).
+
 Each track has its own colour, derived from its id, so it stays the same
 from one visit to the next. The seven colours are dark enough to read on
 OpenStreetMap, outlined in white, and stay distinct for the common forms of

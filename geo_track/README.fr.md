@@ -61,6 +61,15 @@ Des coordonnées vides effacent la géométrie.
 
 ## La carte
 
+La carte liste les traces de la recherche dans son panneau de gauche. Une
+case à cocher devant chaque nom montre ou cache la trace sur la carte.
+**Tout montrer** et **Tout cacher** agissent sur les traces que liste le
+panneau, c'est-à-dire celles dont le nom correspond à ce qui est tapé dans
+sa propre boîte de recherche. Le choix vaut tant que la vue reste ouverte :
+une nouvelle recherche ou un nouveau filtre montre de nouveau toutes les
+traces. Les autres cartes GeoEngine ne changent pas : cette carte est sa
+propre vue (`js_class="geo_track_geoengine"`).
+
 Chaque trace a sa couleur, dérivée de son identifiant : elle reste la même
 d'une visite à l'autre. Les sept couleurs sont assez foncées pour se lire sur
 OpenStreetMap, bordées de blanc, et restent distinctes pour les formes

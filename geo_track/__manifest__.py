@@ -21,6 +21,9 @@
         "web.assets_unit_tests": [
             "geo_track/static/tests/**/*.test.js",
         ],
+        "web.assets_tests": [
+            "geo_track/static/tests/tours/**/*",
+        ],
     },
     "installable": True,
     "application": False,
