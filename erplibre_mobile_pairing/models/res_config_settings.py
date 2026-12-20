@@ -33,7 +33,8 @@ class ResConfigSettings(models.TransientModel):
     # reads back as DEFAULTS, so a True default could never be unticked.
     erplibre_mobile_auto_sync = fields.Boolean(
         "Automatic sync",
-        help="Default sync mode the app receives when it pairs.",
+        help="Default of the phones: they sync on their own, without the "
+        "sync button. Phones that follow Odoo apply it at their next sync.",
     )
     erplibre_mobile_poll_interval = fields.Selection(
         # Keys are const.POLL_INTERVALS; literal labels stay translatable.
@@ -46,7 +47,9 @@ class ResConfigSettings(models.TransientModel):
         "Poll interval",
         config_parameter=ICP_PREFIX + "poll_interval_minutes",
         default=str(DEFAULTS["poll_interval_minutes"]),
-        help="Default delay between two syncs when the app polls the server.",
+        help="Default delay between two checks for changes when the app "
+        "polls the server. Phones that follow Odoo apply it at their next "
+        "sync.",
     )
     erplibre_mobile_ntfy_url = fields.Char(
         "ntfy server URL",

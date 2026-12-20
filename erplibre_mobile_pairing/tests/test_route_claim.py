@@ -139,6 +139,8 @@ class TestRouteClaim(PairingHttpCase):
         self.assertEqual(application["username"], "pair_a@example.org")
         self.assertEqual(application["database"], self.env.cr.dbname)
         self.assertEqual(application["device_uuid"], device.device_uuid)
+        self.assertIs(application["auto_sync"], True)
+        self.assertEqual(application["poll_interval_minutes"], 5)
         self.assertRegex(application["ntfy_topic"], r"^erplibre-[A-Za-z0-9_-]{22}$")
         self.assertRegex(credentials["key"], r"^[0-9a-f]{40}$")
         self.assertRegex(

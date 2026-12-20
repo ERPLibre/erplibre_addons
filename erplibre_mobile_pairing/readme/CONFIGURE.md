@@ -4,7 +4,7 @@
 |---|---|
 | Key lifetime (days), 7 to 365 | 30 |
 | Re-confirmation period (days), 1 to 3650 | 90 |
-| Automatic sync | off |
+| Automatic sync | on |
 | Poll interval (1, 5, 15 or 30 minutes) | 5 |
 | ntfy server URL (empty disables the signal) | empty |
 | ntfy publish token | empty |
@@ -21,6 +21,16 @@ duration* among the user's groups, as a key the user creates would; a group
 duration under 7 days makes the app renew the key at every sync, and groups
 whose durations are all 0 bound it to 1 day, as Odoo bounds a key the user
 creates. Administrators are not bounded by the groups.
+
+## Synchronization
+
+*Automatic sync* and *Poll interval* are the defaults of the phones. A phone
+receives them when it pairs, then in the answer to the ping that ends each
+full sync: a phone that follows Odoo applies a change at its next sync, and
+a phone whose user changed the setting on it keeps its own. An unticked
+box is stored as such. Before version 18.0.1.3.0 an unticked box stored
+nothing, so a database updated from an older version reads it as on: untick
+it again to keep the phones on manual sync.
 
 ## ntfy
 

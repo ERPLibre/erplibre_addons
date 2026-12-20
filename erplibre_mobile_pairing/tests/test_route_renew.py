@@ -293,10 +293,34 @@ class TestRouteRenew(PairingHttpCase):
                 "reconfirm_deadline": device.reconfirm_deadline.strftime(
                     "%Y-%m-%dT%H:%M:%SZ"
                 ),
+                "sync": {"auto_sync": True, "poll_interval_minutes": 5},
             },
         )
         self.assertEqual(device.app_version, "1.2.4")
         self.assertGreater(device.last_activity, before)
+
+    def test_ping_sends_sync_settings(self):
+        # The ping carries the settings as stored now, so a phone that follows
+        # Odoo learns a change at its next sync; a stored interval outside
+        # the selection is sent as the default.
+        Device = self.env["erplibre.mobile.device"].with_user(self.user_a)
+        self.env["res.config.settings"].create(
+            {
+                "erplibre_mobile_auto_sync": False,
+                "erplibre_mobile_poll_interval": "15",
+            }
+        ).execute()
+        self.assertEqual(
+            Device.mobile_ping(self.uuid)["sync"],
+            {"auto_sync": False, "poll_interval_minutes": 15},
+        )
+        self.env["ir.config_parameter"].sudo().set_param(
+            "erplibre_mobile_pairing.poll_interval_minutes", "7"
+        )
+        self.assertEqual(
+            Device.mobile_ping(self.uuid)["sync"],
+            {"auto_sync": False, "poll_interval_minutes": 5},
+        )
 
     def test_ping_other_user(self):
         before = fields.Datetime.now() - timedelta(days=1)

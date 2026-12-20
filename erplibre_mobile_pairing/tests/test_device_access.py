@@ -21,7 +21,7 @@ class TestDeviceAccess(PairingCommon):
             {
                 "key_lifetime_days": 30,
                 "reconfirm_days": 90,
-                "auto_sync": False,
+                "auto_sync": True,
                 "poll_interval_minutes": 5,
                 "ntfy_url": "",
                 "ntfy_publish_token": "",
