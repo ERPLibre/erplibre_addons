@@ -28,10 +28,11 @@ class ResConfigSettings(models.TransientModel):
         default=DEFAULTS["reconfirm_days"],
         help="Days after which a device asks its user to sign in again.",
     )
+    # Stored by get_values/set_values rather than config_parameter: Odoo
+    # deletes the parameter of an unticked Boolean, and a deleted parameter
+    # reads back as DEFAULTS, so a True default could never be unticked.
     erplibre_mobile_auto_sync = fields.Boolean(
         "Automatic sync",
-        config_parameter=ICP_PREFIX + "auto_sync",
-        default=DEFAULTS["auto_sync"],
         help="Default sync mode the app receives when it pairs.",
     )
     erplibre_mobile_poll_interval = fields.Selection(
@@ -88,10 +89,22 @@ class ResConfigSettings(models.TransientModel):
         "against a re-pairing by mistake, it does not stop a modified app.",
     )
 
+    def get_values(self):
+        res = super().get_values()
+        settings = self.env["erplibre.mobile.device"]._get_pairing_settings()
+        res["erplibre_mobile_auto_sync"] = settings["auto_sync"]
+        return res
+
     def set_values(self):
         for settings in self:
             settings._check_erplibre_mobile_values()
-        return super().set_values()
+        res = super().set_values()
+        # Both states are written as text, "False" included, so that an
+        # unticked box stays distinct from a missing parameter.
+        self.env["ir.config_parameter"].sudo().set_param(
+            ICP_PREFIX + "auto_sync", str(bool(self.erplibre_mobile_auto_sync))
+        )
+        return res
 
     def _check_erplibre_mobile_values(self):
         lifetime = self.erplibre_mobile_key_lifetime_days
