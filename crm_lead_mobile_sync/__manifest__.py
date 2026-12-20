@@ -6,9 +6,9 @@
     "author": "TechnoLibre",
     "website": "https://erplibre.ca",
     "category": "Technical",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.2.0",
     "license": "AGPL-3",
-    "depends": ["erplibre_mobile_sync", "crm"],
+    "depends": ["erplibre_mobile_sync", "crm", "web_editor"],
     "data": [
         "security/crm_lead_mobile_sync_security.xml",
         "views/crm_lead_views.xml",
