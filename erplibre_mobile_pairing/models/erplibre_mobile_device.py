@@ -290,6 +290,21 @@ class ErplibreMobileDevice(models.Model):
             "reconfirm_deadline": to_iso(device.reconfirm_deadline),
         }
 
+    @api.model
+    def _sync_defaults_payload(self, settings=None):
+        """Return the sync defaults a phone that follows Odoo applies.
+
+        ``{"auto_sync": bool, "poll_interval_minutes": int}``, read from
+        ``settings`` (a ``_get_pairing_settings`` result) or from the stored
+        settings when None. The interval is one of ``POLL_INTERVALS``.
+        """
+        if settings is None:
+            settings = self._get_pairing_settings()
+        return {
+            "auto_sync": settings["auto_sync"],
+            "poll_interval_minutes": settings["poll_interval_minutes"],
+        }
+
     def _pairing_payload(self, key):
         """Return the pairing reply of the device holding ``key``, minus ``ok``.
 
@@ -299,6 +314,7 @@ class ErplibreMobileDevice(models.Model):
         self.ensure_one()
         device = self.sudo()
         settings = self._get_pairing_settings()
+        sync = self._sync_defaults_payload(settings)
         return {
             "application": {
                 "url": device.get_base_url(),
@@ -307,8 +323,8 @@ class ErplibreMobileDevice(models.Model):
                 "odoo_version": release.major_version,
                 "device_uuid": device.device_uuid,
                 "device_name": device.name,
-                "auto_sync": settings["auto_sync"],
-                "poll_interval_minutes": settings["poll_interval_minutes"],
+                "auto_sync": sync["auto_sync"],
+                "poll_interval_minutes": sync["poll_interval_minutes"],
                 "ntfy_url": settings["ntfy_url"],
                 "ntfy_topic": device.ntfy_topic,
                 # The read-only token: the publish one stays on the server.
@@ -435,7 +451,8 @@ class ErplibreMobileDevice(models.Model):
 
         The app calls it over ``/jsonrpc`` with the device's key, once per
         sync. An active device of the calling user answers its state, key
-        expiry and re-confirmation deadline, and stores ``app_version``
+        expiry, re-confirmation deadline and, under ``sync``, the sync
+        defaults of ``_sync_defaults_payload``; it stores ``app_version``
         (a string of at most 32 characters, ignored otherwise). Any other
         ``device_uuid`` answers ``{"state": "unknown"}`` and writes nothing,
         so a caller learns nothing about the devices of other users.
@@ -458,6 +475,7 @@ class ErplibreMobileDevice(models.Model):
             "state": "active",
             "key_expiry": to_iso(device.key_expiry),
             "reconfirm_deadline": to_iso(device.reconfirm_deadline),
+            "sync": self._sync_defaults_payload(),
         }
 
     def _revoke(self, block_hardware=False):

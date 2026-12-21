@@ -178,21 +178,32 @@ msgstr ""
 
 #. module: erplibre_mobile_pairing
 #: model:ir.model.fields,help:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_poll_interval
-msgid "Default delay between two syncs when the app polls the server."
+msgid ""
+"Default delay between two checks for changes when the app polls the server. "
+"Phones that follow Odoo apply it at their next sync."
 msgstr ""
-"Délai par défaut entre deux synchronisations quand l’application interroge "
-"le serveur."
+"Délai par défaut entre deux recherches de changements quand l’application "
+"interroge le serveur. Les téléphones qui suivent Odoo l’appliquent à leur "
+"prochaine synchro."
 
 #. module: erplibre_mobile_pairing
 #: model:ir.model.fields,help:erplibre_mobile_pairing.field_res_config_settings__erplibre_mobile_auto_sync
-msgid "Default sync mode the app receives when it pairs."
+msgid ""
+"Default of the phones: they sync on their own, without the sync button. "
+"Phones that follow Odoo apply it at their next sync."
 msgstr ""
-"Mode de synchronisation par défaut que l’application reçoit à l’appairage."
+"Défaut des téléphones : ils se synchronisent d’eux-mêmes, sans le bouton de "
+"synchronisation. Les téléphones qui suivent Odoo l’appliquent à leur "
+"prochaine synchro."
 
 #. module: erplibre_mobile_pairing
 #: model_terms:ir.ui.view,arch_db:erplibre_mobile_pairing.res_config_settings_view_form
-msgid "Defaults the app receives when it pairs"
-msgstr "Valeurs par défaut que l’application reçoit à l’appairage"
+msgid ""
+"Defaults of the phones; those that follow Odoo receive them at their next "
+"sync. A user can change them on their phone."
+msgstr ""
+"Valeurs par défaut des téléphones ; ceux qui suivent Odoo les reçoivent à "
+"leur prochaine synchro. Un utilisateur peut les changer sur son téléphone."
 
 #. module: erplibre_mobile_pairing
 #: model:ir.model.fields,field_description:erplibre_mobile_pairing.field_erplibre_mobile_device_revoke_wizard__device_id

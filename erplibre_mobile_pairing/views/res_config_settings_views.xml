@@ -31,7 +31,7 @@
                     <block title="Synchronization" name="erplibre_mobile_pairing_sync">
                         <setting
                             id="erplibre_mobile_auto_sync"
-                            help="Defaults the app receives when it pairs"
+                            help="Defaults of the phones; those that follow Odoo receive them at their next sync. A user can change them on their phone."
                         >
                             <field name="erplibre_mobile_auto_sync" />
                             <div class="content-group mt16">

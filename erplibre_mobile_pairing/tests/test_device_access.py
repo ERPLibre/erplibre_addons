@@ -1,6 +1,7 @@
 # © 2026 TechnoLibre (http://www.technolibre.ca)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 from datetime import datetime
+from unittest.mock import patch
 
 from psycopg2 import IntegrityError
 
@@ -8,6 +9,7 @@ from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import tagged
 from odoo.tools import mute_logger
 
+from ..const import DEFAULTS
 from .common import PairingCommon
 
 
@@ -19,7 +21,7 @@ class TestDeviceAccess(PairingCommon):
             {
                 "key_lifetime_days": 30,
                 "reconfirm_days": 90,
-                "auto_sync": False,
+                "auto_sync": True,
                 "poll_interval_minutes": 5,
                 "ntfy_url": "",
                 "ntfy_publish_token": "",
@@ -74,6 +76,42 @@ class TestDeviceAccess(PairingCommon):
                 settings = self.env["res.config.settings"].create(vals)
                 with self.assertRaises(ValidationError):
                     settings.execute()
+
+    def test_auto_sync_untick_with_true_default(self):
+        # An unticked box is stored as "False" and reads back as False, even
+        # where the default is True: a deleted parameter would bring the
+        # default back.
+        ICP = self.env["ir.config_parameter"].sudo()
+        Settings = self.env["res.config.settings"]
+        with patch.dict(DEFAULTS, {"auto_sync": True}):
+            self.assertTrue(Settings.create({}).erplibre_mobile_auto_sync)
+            Settings.create({"erplibre_mobile_auto_sync": False}).execute()
+            self.assertEqual(
+                ICP.get_param("erplibre_mobile_pairing.auto_sync"), "False"
+            )
+            self.assertFalse(Settings.create({}).erplibre_mobile_auto_sync)
+            self.assertFalse(
+                self.env["erplibre.mobile.device"]._get_pairing_settings()["auto_sync"]
+            )
+            Settings.create({"erplibre_mobile_auto_sync": True}).execute()
+            self.assertEqual(ICP.get_param("erplibre_mobile_pairing.auto_sync"), "True")
+            self.assertTrue(Settings.create({}).erplibre_mobile_auto_sync)
+
+    def test_auto_sync_unknown_value_falls_back(self):
+        # A stored value that is not a boolean reads as the default, on the
+        # settings screen as in the pairing settings.
+        self.env["ir.config_parameter"].sudo().set_param(
+            "erplibre_mobile_pairing.auto_sync", "sometimes"
+        )
+        Settings = self.env["res.config.settings"]
+        Device = self.env["erplibre.mobile.device"]
+        for default in (False, True):
+            with (
+                self.subTest(default=default),
+                patch.dict(DEFAULTS, {"auto_sync": default}),
+            ):
+                self.assertEqual(Settings.create({}).erplibre_mobile_auto_sync, default)
+                self.assertEqual(Device._get_pairing_settings()["auto_sync"], default)
 
     def test_short_stored_lifetime_ignored(self):
         # A lifetime stored under the bound (an older value, a direct write)
